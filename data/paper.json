@@ -61,26 +61,6 @@
    "alpha": 0.0
   },
   {
-   "symbol": "GROWW",
-   "name": "Billionbrains Garage Ventures Limited",
-   "strategy": "core",
-   "entry_date": "2026-12-05",
-   "entry_price": 241.09,
-   "qty": 41.4783,
-   "invested": 10000.0,
-   "stop": 193.06,
-   "nifty_entry": 25698.9,
-   "last_price": 241.09,
-   "last_date": "2026-12-05",
-   "peak": 241.09,
-   "value": 10000.0,
-   "pnl": 0.0,
-   "pnl_pct": 0.0,
-   "days": 0,
-   "nifty_pct": 0.0,
-   "alpha": 0.0
-  },
-  {
    "symbol": "ENGINERSIN",
    "name": "Engineers India Limited",
    "strategy": "core",
@@ -250,8 +230,8 @@
  "history": [
   {
    "date": "2026-12-05",
-   "invested": 120000,
-   "value": 110000,
+   "invested": 110000,
+   "value": 100000,
    "realized": 0,
    "total_pnl": 0,
    "nifty": 25698.9
