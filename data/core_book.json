@@ -1,0 +1,89 @@
+{
+ "version": 1,
+ "capital": 1000000.0,
+ "cash": 1000000.0,
+ "pending": [
+  {
+   "symbol": "BSE",
+   "name": "BSE Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 4121.4,
+   "qscore": 98.7
+  },
+  {
+   "symbol": "GLAXO",
+   "name": "GlaxoSmithKline Pharmaceuticals Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 2913.3,
+   "qscore": 99.8
+  },
+  {
+   "symbol": "GROWW",
+   "name": "Billionbrains Garage Ventures Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 241.09,
+   "qscore": 88.3
+  },
+  {
+   "symbol": "ACUTAAS",
+   "name": "Acutaas Chemicals Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 4179.9,
+   "qscore": 86.0
+  },
+  {
+   "symbol": "ENGINERSIN",
+   "name": "Engineers India Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 299.05,
+   "qscore": 88.6
+  },
+  {
+   "symbol": "GESHIP",
+   "name": "The Great Eastern Shipping Company Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 1683.7,
+   "qscore": 85.5
+  },
+  {
+   "symbol": "MARICO",
+   "name": "Marico Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 929.75,
+   "qscore": 88.5
+  },
+  {
+   "symbol": "SOLARINDS",
+   "name": "Solar Industries India Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 20040.0,
+   "qscore": 87.0
+  },
+  {
+   "symbol": "RUBICON",
+   "name": "Rubicon Research Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 1980.2,
+   "qscore": 80.1
+  },
+  {
+   "symbol": "MAHABANK",
+   "name": "Bank of Maharashtra",
+   "signal_date": "2026-12-04",
+   "signal_close": 99.99,
+   "qscore": 81.7
+  }
+ ],
+ "open": [],
+ "closed": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 1000000.0,
+   "cash": 1000000.0,
+   "positions": 0
+  }
+ ],
+ "last_bar": "2026-12-04",
+ "skipped": []
+}

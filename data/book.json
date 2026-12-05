@@ -15,6 +15,34 @@
    "score": 81.5,
    "band": "BUY",
    "regime": "Bullish"
+  },
+  {
+   "symbol": "FLUOROCHEM",
+   "name": "Gujarat Fluorochemicals Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 5180.3,
+   "stop": 4930.63,
+   "qty": 28,
+   "max_risk": 8738.45,
+   "atr": 166.44581747472026,
+   "score": 84.7,
+   "band": "BUY",
+   "regime": "Bullish",
+   "setup": "breakout"
+  },
+  {
+   "symbol": "RBLBANK",
+   "name": "RBL Bank Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 408.9,
+   "stop": 390.87,
+   "qty": 366,
+   "max_risk": 8248.72,
+   "atr": 12.020621916963814,
+   "score": 80.3,
+   "band": "BUY",
+   "regime": "Bullish",
+   "setup": "breakout"
   }
  ],
  "open": [],
@@ -32,7 +60,9 @@
  ],
  "last_bar": "2026-12-04",
  "signal_ids": [
-  "2026-12-04:PETRONET"
+  "2026-12-04:PETRONET",
+  "2026-12-04:FLUOROCHEM",
+  "2026-12-04:RBLBANK"
  ],
  "exits": {}
 }

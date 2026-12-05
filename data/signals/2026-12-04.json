@@ -362,164 +362,16 @@
  },
  "signals": [
   {
-   "symbol": "PETRONET",
-   "score": 81.5,
-   "band": "BUY",
-   "plan": {
-    "entry": 345.0,
-    "stop": 333.78,
-    "target": 357.07,
-    "stop_pct": 3.25,
-    "target_pct": 3.5,
-    "rr": 1.08
-   },
-   "factors": {
-    "momentum": 22.5,
-    "rs": 17.4,
-    "volume": 2.5,
-    "trend": 15.0,
-    "rsi_macd": 10.0,
-    "breakout": 10.0,
-    "fundamental": 4.1
-   },
-   "close": 345.0,
-   "atr": 7.48054307630195,
-   "rsi": 71.2,
-   "adx": 36.0,
-   "vol_x": 1.25,
-   "rs": 83,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": true,
-   "bo55": true,
-   "macd_hist": 0.057,
-   "from_high": 0.0,
-   "stretch": 6.3,
-   "reason": "",
-   "name": "Petronet LNG Limited",
-   "industry": "Oil Gas & Consumable Fuels",
-   "regime": "Bullish",
-   "news": [
-    {
-     "title": "Petronet LNG Incorporates MC2 Foundation as Wholly-Owned Subsidiary for Energy Sector Innovation - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSHMzSHZSVGU3QjV2czd2MnBnUElIa0tnbGttaTIzNHZoNXZNQVNtbi13dUE2NmJNbHVsQ3haMjFXUDNSSzUyY0FnX0c1TExRT05GcUk2S3haQVpGd3Z6XzZoOHlaSllySjh3YURLLUhOZnRncC0wTzFpLVVsZjRtWFl0NEkwUTBSV3ZtcERNVmRxcC0xVEFHTDY1TkdwaGQwLV9pc1ZUU2ZlVEtMdXlBcWFITVhxZ3VBQnpPdGxwT1VoZ3RBRm9LRW1HUWFMRnVBb1RUSllteUdOUVV0ajJLSXplRHJiTHEt?oc=5",
-     "date": "01 Dec"
-    },
-    {
-     "title": "Petronet LNG Share Price: price action after one-year high - Univest",
-     "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNWGdKcmxaOE01SGRlbENMZk84QXVFVGRvbktXWXVDX0xTWGV5N2U4ajFwQThrazIzeG5Pcm9BcDYtTUhkdFc4N251X1Nod3duRFNacEhGNjZPODVrY214bWlNdFJfbV9LckNQTjVTYms0RU5UeXJMSjNEMjgxREhuQ3VrYnhuMENC?oc=5",
-     "date": "04 Dec"
-    }
-   ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Breakout to 52-week high with volume and new energy subsidiary setup.",
-    "one_line": "Strong volume breakout and profit surge offset concerning 35% revenue contraction."
-   },
-   "explain": {
-    "why": "Shortlisted with an 81.5/100 score driven by momentum (22.5), relative strength (17.4), active 20d and 55d breakouts, and trading right at its 52-week high while beating the Nifty50.",
-    "setup": "Entry at ~345.0 confirms 20-day and 55-day breakouts at the 52-week high, trading 6.3% above its 20EMA with a target of 357.07 and R:R of 1.08.",
-    "momentum": "Robust momentum reflected by an RSI of 71.2, ADX of 36.0, positive MACD histogram of 0.057, and an RS rank of 83/99 outperforming Nifty50.",
-    "volume": "Volume is expanding at 1.25x the 20-day average, supporting the breakout and contributing to a volume factor score of 2.5.",
-    "fundamentals": "Presents an attractive PE of 11.17, ROE of 0.20446, and EPS growth of 0.513, counterbalanced by negative revenue growth of -0.346 and D/E of 8.733.",
-    "news": "Recent headlines note the incorporation of MC2 Foundation as a wholly-owned subsidiary for energy innovation, alongside commentary on price action after reaching a one-year high.",
-    "risks": "Sub-optimal R:R ratio of 1.08, elevated D/E ratio of 8.733, a revenue decline of -0.346, and high RSI indicating overbought conditions.",
-    "invalidation": "The setup is invalidated if the price falls to or below the stop loss price of 333.78 (a 3.25% decline)."
-   }
-  }
- ],
- "watchlist": [
-  {
-   "symbol": "KOTAKBANK",
-   "score": 76.4,
-   "band": "BUY",
-   "plan": {
-    "entry": 529.95,
-    "stop": 512.08,
-    "target": 548.5,
-    "stop_pct": 3.37,
-    "target_pct": 3.5,
-    "rr": 1.04
-   },
-   "factors": {
-    "momentum": 22.2,
-    "rs": 17.7,
-    "volume": 1.8,
-    "trend": 15.0,
-    "rsi_macd": 9.6,
-    "breakout": 9.4,
-    "fundamental": 0.7
-   },
-   "close": 529.9500122070312,
-   "atr": 11.913489338676463,
-   "rsi": 73.0,
-   "adx": 64.2,
-   "vol_x": 1.18,
-   "rs": 85,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": true,
-   "bo55": true,
-   "macd_hist": 0.449,
-   "from_high": -1.3,
-   "stretch": 6.0,
-   "reason": "AI red flag: Received SEBI warning for delayed disclosure.",
-   "name": "Kotak Mahindra Bank Limited",
-   "industry": "Financial Services",
-   "regime": "Bullish",
-   "news": [
-    {
-     "title": "BFSI stocks this week: Bank Nifty gains 1.71%, Kotak, BoB rally after RBI rate hike; NBFCs, Insurers slip - bfsi.economictimes.indiatimes.com",
-     "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxQRHlYTWdzWUZWLVVtY0lWZHBxT3ZscTY5VVQyRDlhVXlINlZQWjkxVWtmZTlhZS1zSTlucF9WamJDZ05BVmNCT0E3Z0k2SWZpZ2hhaEQ4cE05N196NFI2RHhlQXBWQzhlbmxwNUpnRlNvai0zZzMyRlh0LWZFYWZFSWFqUzY1eXIwaDJCNTk5OGdEMUFvVmI3YVozblJrWFlnNWk4RlNjaGYxLVJEQzdsZ1lDZnBSR1FEekYzd2VRaXB2Nm8yS213SG9reHcyVWZ5TW5MV001M3FuMzZnS2J5UU9NaS1WQ0RFMlFnRS0yM1lVd9IB9wFBVV95cUxPVDg5cTd3cnB3dG5yN2VzWFJVOWY1aGw5Si1KeHdITVUyQXJIcDJyQnRmc2o0eXEtN3ZkRklOS1JkM0lVNDZyb0paNElMdENRZm1tUHlDb2FJdXVjcG9sVFpSaFJLdmh4RnA5QXI3aWVUSXVVNnhYd1VvMnpkRW5CelUwV2JjWVdtMUlDNVVCUkQ5bzR6NFZqNVhhblVmYTZHRlR6RHFXVE1wWEVFM2Z5ZXVNTFJwd2RsdHBvT3oxNjBtQmROVjh2ZmtUQmdWNXFTY1FHbURTRU9XVHBJYUJ3Wms5YldsY0dtWEdaclVQSkNCNVV2S0lZ?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Kotak Mahindra Bank slips Thursday, underperforms market - MarketWatch",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOMUNhU3dERXlCVTZsMVBEOU9fdDBfVFBVaWM1dnBBMndnYUZXR0NBbVJxTDBEZkFTM3ZWeXg4ZWx1ZHFHNGEyZnVEOUwxc0VMREpERkRVdk1JOVVVMFlCRERJbzBWbWpjaWIySzRDZmZQLVJfRDJFNXBSNzZ1RTNxbXU0T05Hdzk0VkVLT2NmbmVyYm9WNWFoTHVOMHRPNGxiblV2U2VqTEk5N014cGEtcQ?oc=5",
-     "date": "03 Dec"
-    },
-    {
-     "title": "Kotak Mahindra Bank accepts resignation of group general counsel - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQTjdRaDhRa0VXOVE0a3l5aHBOa0dGaEtWblRrOEhOajFfbHJVTmRZQVN5aWJWcUJQR1FFaU1ZdVlvWTI0WE5YTzk3d1FfbjVfQ0hnMlBCTDNiOUpZNzJ6ZC1XcUdTSUNSYVZ1UFRQTnNaZkxfU2lUMV9SejJNYmhZSW1qVkdtSjEyWmQ3WnE1cDJROVNha2xnTlFkSExqUzZmXzdta3RKckZpUlF1ZXNxSjBCcVdMb011a0E?oc=5",
-     "date": "02 Dec"
-    },
-    {
-     "title": "Top Gainers & Losers Today, December 4, 2026 at 12: 00 PM IST - HDFC Sky",
-     "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBHTlFyUHVDQ2IxRGhVTW4yQm9GSWdENmttSms2WUZhU0d6NWJXMC1ZbHROdEktWWhGcDktUHdkM0owbUYza19UY0lTRWJwVzZfaklndER5SUVaZGQzNUc5dk1aM0JON0pBa2o4ZGQ2aWdEaUpIMmhR?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Kotak Mahindra Bank Ltd Hits New 52-Week High of Rs 531 on Back of Strong Technical Signals - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM0RsdzNCUTlmYVBUTE02M2RDREJFWlRzbDJBZVpqanRJZWJhUVZjbkp2RklPemV4YzdIeDJVMllvR0xCRF9kcl9UN3cyVTNaREFjU1FNQnlOM0dUdVRLMEM5cDE2VFBYVEZMVEJLbVJTQWg5MDVXUDlXVGtZZVZtX2RiWU56RnZHbjRHcjF3WTY0c1hFV0hQNzBJOW9JeU1nZFJrZ25TcXBLWm9JVWY0MFF3?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Kotak Mahindra Bank receives SEBI warning for delayed disclosure - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNY0NlNmpIcmNpeFJoTUJIdWVyY19TZWxnUjA4UkNWNF9ja3NJWkcwYTZDbDRmZjFmR1o0dEU4Tkpna05Sams0SlNXYVRteDZDODdHQlF6dVRIcF9Va1NVT0VLaC02eHRpTkxJUHJLQ1FBMlQzellsUk1ka0RaRWg2ZE9vTXd0NXdBbFdBWVFqYUdVdnVEUkgtRjBxQ1g1eks0VFlTNlB1OTM3M3NPa2FvU01JdlJxYlVa?oc=5",
-     "date": "04 Dec"
-    }
-   ],
-   "ai_flag": {
-    "sentiment": -1,
-    "red_flag": true,
-    "flag_reason": "Received SEBI warning for delayed disclosure.",
-    "catalyst": "Banking sector rally following RBI repo rate hike.",
-    "one_line": "SEBI warning and senior counsel exit spoil rate hike tailwinds despite technical strength."
-   }
-  },
-  {
    "symbol": "FLUOROCHEM",
    "score": 84.7,
    "band": "BUY",
    "plan": {
     "entry": 5180.3,
     "stop": 4930.63,
-    "target": 5361.61,
+    "target": 5679.64,
     "stop_pct": 4.82,
-    "target_pct": 3.5,
-    "rr": 0.73
+    "target_pct": 9.64,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 20.8,
@@ -543,7 +395,8 @@
    "macd_hist": 18.824,
    "from_high": -0.4,
    "stretch": 7.6,
-   "reason": "reward/risk 0.73 < 1.0 (ATR 3.2% too wide for a 3.5% target)",
+   "setup": "breakout",
+   "reason": "",
    "name": "Gujarat Fluorochemicals Limited",
    "industry": "Chemicals",
    "regime": "Bullish",
@@ -569,168 +422,84 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 0,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Analyst plant visit and chart pattern breakout signals.",
-    "one_line": "Stretched valuation at 84x PE and high debt dampen optimism around battery chemicals expansion."
+   "ai_flag": {},
+   "explain": {
+    "why": "Ranked with an 84.7/100 score driven by momentum (20.8), relative strength (18.2), volume (15.0), and 20d/55d breakouts in a bullish market regime.",
+    "setup": "Both 20-day and 55-day breakouts are true, trading 7.6% above 20EMA and -0.4% from 52-week high, with a 2.0 R:R targeting 5679.64.",
+    "momentum": "Momentum score 20.8, RS rank 88/99 beating Nifty50, RSI at 66.8, ADX at 19.7, and positive MACD histogram of 18.824.",
+    "volume": "Volume surged to 3.33x its 20-day average, earning a strong factor score of 15.0.",
+    "fundamentals": "Revenue growth is 0.455 and EPS growth is 0.356, with PE of 84.41, ROE of 0.08299, and D/E of 26.223.",
+    "news": "Headlines report an analyst visit at battery chemicals plant, stock near peak zone, 2027 analyst review, and upside signals following a chart pattern.",
+    "risks": "High PE multiple of 84.41, elevated D/E of 26.223, low fundamental score (0.6), and ADX below 20 at 19.7.",
+    "invalidation": "The bullish trade is invalidated if the price drops to or below the stop loss at 4930.63 (-4.82%)."
    }
   },
   {
-   "symbol": "UNIONBANK",
-   "score": 81.6,
+   "symbol": "PETRONET",
+   "score": 81.5,
    "band": "BUY",
    "plan": {
-    "entry": 208.97,
-    "stop": 199.72,
-    "target": 216.28,
-    "stop_pct": 4.43,
-    "target_pct": 3.5,
-    "rr": 0.79
+    "entry": 345.0,
+    "stop": 333.78,
+    "target": 367.44,
+    "stop_pct": 3.25,
+    "target_pct": 6.5,
+    "rr": 2.0
    },
    "factors": {
-    "momentum": 21.0,
-    "rs": 16.7,
-    "volume": 14.4,
-    "trend": 15.0,
-    "rsi_macd": 7.5,
-    "breakout": 2.6,
-    "fundamental": 4.3
-   },
-   "close": 208.97000122070312,
-   "atr": 6.166179586600079,
-   "rsi": 57.9,
-   "adx": 44.7,
-   "vol_x": 2.44,
-   "rs": 79,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": false,
-   "bo55": false,
-   "macd_hist": -0.947,
-   "from_high": -4.9,
-   "stretch": 1.7,
-   "reason": "no 20-day breakout today",
-   "name": "Union Bank of India",
-   "industry": "Financial Services",
-   "regime": "Bullish",
-   "news": [
-    {
-     "title": "Union Bank of India establishes USD 2.00 billion medium term note programme - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPUzJCMDQ2Ulh1ekRVZEluQlIxMnNCcVhkeG0yRXFUeHM2OUtMeGZ5cjhFM2MzZU9ON0lrb2tRQmVGNkF0cUNaQUNUUnczc092empIUXZBVlE0U0Fmd2RHcHR2dkh5dDdHSkFFQ0tiN1lfbE4yN0lJS2xmV2lMTGtyT2FfY28xOWVjSWp3cWZZTWFZTDZaWEctTjZoQ0lTLU1sQVQweVJncjBtMkg3LWQtT285bWNCRFVuUlo0?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Union Bank of India Revises RLLR To 6% From 5.5% After RBI Rate Decision - \u0634\u0628\u0643\u0629 \u062a\u0648\u0627\u0635\u0644 \u0627\u0644\u0625\u062e\u0628\u0627\u0631\u064a\u0629",
-     "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAxOTNOV0hOOEI3cXNoOXVtdlJMY0tWbk04UkNZUXRpOTczMVQwVnMwSURIdC1mNjhlMWpsRWFFeDFNS0NmUkZzRzFOMEMwUC1VbXE4?oc=5",
-     "date": "05 Dec"
-    },
-    {
-     "title": "Smaller banks under pressure ahead of RBI Policy; CUB, DCB, slide up to 6% - Business Standard",
-     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNb0RMeHNSUllrV3VaQzFmNVh1Mzh2bktDZmVIVGd0bkRWUmthaVI4SVY1b1NoSjJQd2ZHN0E3LXdPUnVKZ1hIZU5fNS1raTUwNTI2UmNtWTFMYmVfTGJYMjlKWEZuTTFIalhuX3ZwQVNPUUk5NEFjRFY5VF9JaHdIdW4xNFVmb0tOZXRQcjZHODFVSzNkQXJITFRYTmRpZWo5d2pDRGVoZEFiMzVKb1NPTDk5N0VTalNNa3o0NnY5Q3hkWVU5RTRtaDFOR1lpWVdSNGVCdUowM3HSAd4BQVVfeXFMTkRTTUIweHVPR0p1dk4tTEVhNHEzOHJkVnR6VFBGeTJZekpfVVI4NmZNVEp6cWRFb08zMTlIUFUza19qemVYR0RfWUU2RWlNa3VCVlJ4aVBBem9CVC1WMXJTMW9LN1FQSzh1Qm1XM3kwekttT3J5R3pyakJtR0FXYkFUdlFWaERmMkFCb1VrS1NYQllSMDZmZ1lTcy1zdzA1TWlKTG5NdExwdXZfVnVqSW5WdTZDT0tSd0VXSm4xTE9tVkt2NTJnMjJ4V2hZTVA1N0FJSE5US3ZTSnRoWU1n?oc=5",
-     "date": "03 Dec"
-    },
-    {
-     "title": "Union Bank Of India Share Price Today: Price Fall Explained - Univest",
-     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSk80d1Y1TWliODg5S1ZzdF85bXFLN29rRzF0QXJkVzdQZ0p4OWVxX2F2RC1ZVS1fMVg5amM2YWVjMWs5akVHaHJMVDFDelFYaHdwYV9YcGtPR1o2LUpSWThSNHFZZGFNMTR0N29MWFZhYWZfX0l2OW81ZWc5Q3daQjhn?oc=5",
-     "date": "02 Dec"
-    },
-    {
-     "title": "Union Bank of India EBLR Revised to 8.75% from 05 Dec 2026 - Kalkine India",
-     "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUnNIaWFCeTlQYUJhYml5RTUzbkZOZjJlUkc3U0c1Q1p6WUFPZ0tIUFhUMEJXNEY5R3hTelU5UTZrSnZWSUZvSVYybXo4Q25hQkZsN2JSamgxT2hjYi1Oa0ozcktjYVVBS0RPNFFHRUJPTTk2VWZtRTg1Z2tPVmUyQUVpY3FVTl9UTEpPYWlvdkg0UXJCU3hacG41cGRhWXY0V3VFRG1WSmZHNHZ1ZUh0QWQtamM5VjkxaGJvaWg3UHd2ZC15N29fQ2lERVg5dw?oc=5",
-     "date": "05 Dec"
-    },
-    {
-     "title": "Aditya Birla Group Raises \u20b914,000 Crore From SBI, Axis Bank and Union Bank for Sprng Energy Deal - Kotak Neo",
-     "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQTnJSTy1LbzljTmVMR0lfQ3gwclBwa1ZPNkVaOUczcHhCZGVNUUgwUU5qTGI1UnJHeU9QS3llYTRUcEp3azRmT1Q0U1NscXpYVV9zNGZPZVNtODZvRE9TbXhrOXNudV9DeWQ5c0JqSlBjXy02clhEOHVDSzdLcUhxY0JxOGRjVDVlbmg2NGZkQUhoaVpvOTFNc1pmNTRPQXVqcVlRS1VuMTFRMjA?oc=5",
-     "date": "02 Dec"
-    }
-   ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Lending rate revisions following RBI rate hike and $2B MTN programme.",
-    "one_line": "Cheap valuation and prompt lending rate hikes position it well to capture rate increase margins."
-   }
-  },
-  {
-   "symbol": "BANKINDIA",
-   "score": 80.5,
-   "band": "BUY",
-   "plan": {
-    "entry": 168.59,
-    "stop": 160.56,
-    "target": 174.49,
-    "stop_pct": 4.76,
-    "target_pct": 3.5,
-    "rr": 0.74
-   },
-   "factors": {
-    "momentum": 23.6,
-    "rs": 15.9,
-    "volume": 12.0,
+    "momentum": 22.5,
+    "rs": 17.4,
+    "volume": 2.5,
     "trend": 15.0,
     "rsi_macd": 10.0,
-    "breakout": 3.2,
-    "fundamental": 0.7
+    "breakout": 10.0,
+    "fundamental": 4.1
    },
-   "close": 168.58999633789062,
-   "atr": 5.351015296978573,
-   "rsi": 70.1,
-   "adx": 46.1,
-   "vol_x": 2.2,
-   "rs": 74,
+   "close": 345.0,
+   "atr": 7.480543076301947,
+   "rsi": 71.2,
+   "adx": 36.0,
+   "vol_x": 1.25,
+   "rs": 83,
    "beats_n50": true,
    "beats_n500": true,
-   "bo20": false,
-   "bo55": false,
-   "macd_hist": 0.26,
-   "from_high": -2.4,
-   "stretch": 7.4,
-   "reason": "no 20-day breakout today",
-   "name": "Bank of India",
-   "industry": "Financial Services",
+   "bo20": true,
+   "bo55": true,
+   "macd_hist": 0.057,
+   "from_high": 0.0,
+   "stretch": 6.3,
+   "setup": "breakout",
+   "reason": "",
+   "name": "Petronet LNG Limited",
+   "industry": "Oil Gas & Consumable Fuels",
    "regime": "Bullish",
    "news": [
     {
-     "title": "SBIN Share Price Today - State Bank of India on NSE/BSE - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aWHZ5LXcwV0pmVF9BUW1zdktZM3FabWptN3l2d0RpdXhfSm85ZGhJTWY1T0dOSnFCVjFFc05OcDNTOWo2YUpOR2tNZmdJYzRkQmVXaWNtWm53bUdvSTlVWA?oc=5",
+     "title": "Petronet LNG Incorporates MC2 Foundation as Wholly-Owned Subsidiary for Energy Sector Innovation - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSHMzSHZSVGU3QjV2czd2MnBnUElIa0tnbGttaTIzNHZoNXZNQVNtbi13dUE2NmJNbHVsQ3haMjFXUDNSSzUyY0FnX0c1TExRT05GcUk2S3haQVpGd3Z6XzZoOHlaSllySjh3YURLLUhOZnRncC0wTzFpLVVsZjRtWFl0NEkwUTBSV3ZtcERNVmRxcC0xVEFHTDY1TkdwaGQwLV9pc1ZUU2ZlVEtMdXlBcWFITVhxZ3VBQnpPdGxwT1VoZ3RBRm9LRW1HUWFMRnVBb1RUSllteUdOUVV0ajJLSXplRHJiTHEt?oc=5",
+     "date": "01 Dec"
+    },
+    {
+     "title": "Petronet LNG Limited (PETRONET/INR) Stock Price Prediction for 2027, 2030-2040 - Traders Union",
+     "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Gd0lBQVkxMnYwMXJtcUpVVmlBLV9PdFdWODhydmpSSDd0NTVBa05PTDNZVjhKWVlSZ2RwZVEwTk45OXJmOFhZWFRjZFY0eU1vNDNKYzYwc19CZ0YzdjVYQW9OQmtUaXlWdmc?oc=5",
      "date": "03 Dec"
     },
     {
-     "title": "Bank of India Share Price Jumps Nearly 5% as PSU Bank Stocks Rally - Equitypandit",
-     "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQXzg4azBNTHZLeGVxSlQ3VEQ2aFh4SXNDWmlyOXdrd2ZUMlQzR3pBM3AtVWdDakl2Qy1HWm1QUDdRdkFFalRVUDBDMjB2QlUwR1VvUHFVTzRBSTJTcWFqNHpRTHhnVW5UM0huWXJDMUNBWlVEQjliN1hUYU4xTzYteXl1c3p4OW16emJPWS1hWFhvNmxsdTlkQVVwVQ?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Bank Of India Share Price today: valuation and sector view - Univest",
-     "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1HSEp5cGg5V1hRRlF0Y3Z2RUo3a3JfNHpwSmZQOFBHaDZLUlRMc1M2VmFqaFB6X3JfS1B3alpnYnNKTEFLSnV1MW8yTFB4dWR2S0cwdUJTOU40U21KNVFTZkRWVHdxWTl2NmgtdlNqQTlmUVAtRm8zWG9B?oc=5",
+     "title": "Petronet LNG Limited Stock Price Today | PETRONET/INR Live Chart & News - Traders Union",
+     "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFAxS1hhTGQtM1pZd09CYWV3am9IN2I0bEdFUjc3QTFXY2RrUTdzQkFDU2R5ZXpDWkxVNXkxU3Atc3QxTjV2TU1WckF1b1UwNVVhTDlGS0MxOUc4ZG55WklrTnAybDJzdw?oc=5",
      "date": "03 Dec"
-    },
-    {
-     "title": "Bank of India Raises RBLR to 8.85% With Immediate Effect After RBI Repo Rate Hike | EquityBulls - Howl.Link",
-     "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE5VZWhHWURjdlJFdmVoNzA5RDh6UV9xTnQxNTE3QUlBQzZEUW1fejV2MjJVWGszTmF1R1E0?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Bank of India Share Price Today Up 5% - Equitymaster",
-     "link": "https://news.google.com/rss/articles/CBMingJBVV95cUxOZ2VzX3BhZEoyUFRJM0lDcFdxdEhtTWE3N2ZfSi1YWUxaS0QwTkRMa0J4Mm54ZnNtdFFWWXE2Yk9oU3hnMW5vem5nbDNMcV92X2taTzA3QndlTmhwUjFmbWpQOTNiVklxUDhxcUlrNzZUSWJzWlVKX1RYd1cxLTNYT3BYU29aNlJ0UUVjUFFuVnRPLUU2cFJrT2hKQzBnWmJWZlpFM3M0R0J3bG5DakFwb3drUFRnUlowdGFiWFZMYUk4bVFiT3E1RDA4RHRWSGZORnVycVkwVFE5a1hubHcwejhmV3Y5cXRncjhxLVNFRV93dWlpcmNYcTk1T2h2X3FvVHFLUDFKQWV3Z1ktendlOTNUdTFJbVI1bFU5V3ZR?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Stock markets fall after RBI hikes repo rate by 50 basis points; later bounce back sharply - DD News",
-     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPTVh0Z1lZRXFqSmpKREFpLTVtQzI5LXlGczFKZ1h2Yjhxbi1fakJkRmEyV0lnWl9EczQ1OFo0ZzdfbllRU2Rab2k5YWJrUldhMmFfVm16Q2txcU1tcEZ0RWRIU2JTdU1JQ1d6RVdCeEJaRVdXSmdwSHljaEFBMlc5Z25YTDIxTHJVZWFndHd2eHZYZ2xCNS01OFpnZ2RFLVl1WHVVV1IwMlQwMTVDRkhFNFBKUjV1QQ?oc=5",
-     "date": "04 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "RBLR hike to 8.85% following RBI repo rate hike.",
-    "one_line": "Deep value PSU play gaining traction on immediate lending rate hikes and volume interest."
+   "ai_flag": {},
+   "explain": {
+    "why": "Achieved an 81.5/100 score fueled by momentum (22.5), trend (15.0), and breakouts hitting 52-week highs in a bullish market regime.",
+    "setup": "Confirmed 20-day and 55-day breakouts, positioned exactly at 52-week high (0.0%), 6.3% above 20EMA, with a 2.0 R:R targeting 367.44.",
+    "momentum": "Strong trend momentum with ADX at 36.0, RSI at 71.2, RS rank 83/99 beating Nifty50, and MACD histogram at 0.057.",
+    "volume": "Volume is 1.25x the 20-day average, receiving a volume factor score of 2.5.",
+    "fundamentals": "EPS growth is 0.513, ROE is 0.20446, PE is 11.17, D/E is 8.733, while revenue growth contracted by -0.346.",
+    "news": "Incorporated MC2 Foundation as a subsidiary for energy sector innovation, alongside price prediction and live chart coverage.",
+    "risks": "Negative revenue growth of -0.346, a low volume score of 2.5, and RSI reaching overbought levels at 71.2.",
+    "invalidation": "The setup is invalidated if the price declines to or below the stop loss at 333.78 (-3.25%)."
    }
   },
   {
@@ -740,10 +509,10 @@
    "plan": {
     "entry": 408.9,
     "stop": 390.87,
-    "target": 423.21,
+    "target": 444.96,
     "stop_pct": 4.41,
-    "target_pct": 3.5,
-    "rr": 0.79
+    "target_pct": 8.82,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 20.6,
@@ -767,7 +536,8 @@
    "macd_hist": 1.701,
    "from_high": -4.8,
    "stretch": 5.1,
-   "reason": "reward/risk 0.79 < 1.0 (ATR 2.9% too wide for a 3.5% target)",
+   "setup": "breakout",
+   "reason": "",
    "name": "RBL Bank Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -783,250 +553,259 @@
      "date": "04 Dec"
     },
     {
-     "title": "RBL Bank holds investor meet with Schonfeld Strategic Advisors - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOX0hEZFlmTDltT0c0VDdtR2xfY0x2WUpkaUZHTklEWlp3Y3RSRzlKeXEwS2pBS0pxWklDcjh1WGxaT3lMaXF3VlVfWURjeEowZFdpV1ZPQ3BETmlEMzl3aGwwT2h2YzNQWXZqcnlyQTRQQjdSbkY2TllMZXk0WmR2LTdmd2pBUWQ4b3Q1Unp0M214dVFBbTdyUlRMcFp1Z0lTUngwZTdVdkgwcWJsQlNvM3FRZVo?oc=5",
-     "date": "01 Dec"
-    },
-    {
-     "title": "RBL Bank flags potential branch disruptions from Dec 3 industry-wide strike - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPX2tYWFl0TjRvM281Y0libDdsMERzMURnUlkwdzdMTVJaQ1d4VS1oVGJXUlF4RGZ6YW4tZFh0Z1dnSnlIajF6UkVWMV9XUG9ydGNRYW1iaWRua2pSUGhoU29UdHA4Sk5RT3VQczljeUJxVXh2em55aVFzaUUtQTE2Y0g1dDhDTnJoXzhJbTRvektLTTdDSmwwc2VuUjZ6RGdsZFpOWDlTamNNdDFtbU14Y0lJZm1aelY0VGNjMm4wV1Q0T243MlE?oc=5",
-     "date": "02 Dec"
-    }
-   ],
-   "ai_flag": {
-    "sentiment": 0,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Expansion bid seeking SEBI nod for investment banking.",
-    "one_line": "Low ROE of 4% and muted earnings growth leave little margin for safety."
-   }
-  },
-  {
-   "symbol": "GROWW",
-   "score": 78.8,
-   "band": "BUY",
-   "plan": {
-    "entry": 241.09,
-    "stop": 229.46,
-    "target": 249.53,
-    "stop_pct": 4.83,
-    "target_pct": 3.5,
-    "rr": 0.73
-   },
-   "factors": {
-    "momentum": 23.2,
-    "rs": 18.5,
-    "volume": 3.3,
-    "trend": 15.0,
-    "rsi_macd": 9.2,
-    "breakout": 4.9,
-    "fundamental": 4.6
-   },
-   "close": 241.08999633789062,
-   "atr": 7.756242277327044,
-   "rsi": 74.0,
-   "adx": 36.7,
-   "vol_x": 1.33,
-   "rs": 90,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": true,
-   "bo55": true,
-   "macd_hist": 0.582,
-   "from_high": -0.5,
-   "stretch": 9.0,
-   "reason": "extended 9% above 20-day EMA",
-   "name": "Billionbrains Garage Ventures Limited",
-   "industry": "Financial Services",
-   "regime": "Bullish",
-   "news": [
-    {
-     "title": "Groww share price up 8th straight day, hits new high; gains 31% in 2 months - Business Standard",
-     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUkhFdVRpUUFUM2FiUnc3R2FLRzNJUXp1S1lyLUFjbzhBNnlUNXdaU0NRTXhlVnpzSG10RXRkOTVGOWJLZEFNdnN2YVU4QlBLTlBpdGRVLVNORk1mdGw3RGJ3WnltZWtkdHpmTzkydEQzSjJrcHZsZGp0bGFMR1c5V2ZHMVBvcXdKRTRoaXNWajZqM2hXUW50djYzUl84cFF1akJBbjFXYVBtLXFTdFRUcE1RdXdBRURrcGJUdkRWVWxiWjdyVV9FRHVPcFBhbkJITXAxa3p30gHbAUFVX3lxTE54TmhpNjYzRkN1SmpfRGx5ZkhWVjI3VWJfY2c1dFZNbEZwWlFQMC1uVVc3VE5IZTdWendaNlRuY0VPaHZSbFc3MGdzZWVqZGFlc0hGbkg4di1xcno3ajNWeVdwUlRWWHUyTWRpZFk5cUUzWERMRHVtNU4zYTRLdEo5b2J6QmhGVldYX01ieVJ0NU1mZUI2Zm1vYWxLMi0yNDFwdmZtQldJd1NPdGFER212N2JIM0p4M1Iyc0FESkloN1hKeXhSWkR1bWk5bHJEMGk4azRiREZmX3F4SQ?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Billionbrains Garage Ventures ESOP Grant December 2026 - Kalkine India",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSl9CdVI3Y1BoRDF6bXdQZDQydEtqYkRHcWlRSWo1bXhQcDNSaEVXdTVLcUdHM0R4NFVuNlFKTXVjdk01d3p2TEpISmNrU2JHZF9VTW1zUkllek5pbFliakh5bVNudlBhZkd0Snpsc3FlY3Q1YmdwMDRGR0ZVNnFoMTB1eTVjR3J3LW1HZ05mdS0xU09LUm5DbUNncEk2aVJVMXhrMEtDOGZkRGdyWlE4TG9XRndkdzY2TW1xNllGUnZOWTVOaXBJTHRCLWNqdVFqX0Rv?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Billionbrains Garage Ventures Ltd is Rated Buy - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSXU3ek1XRzMtbnJNUWxRRmtvVHh4QkU3NW55R2hPTWM0NEVuZXVCU3JUaHFUT0dDMWJxQkRWZzBxTnNNOEl1ZndyS1ZEU1B5dXpiMUVfMUN1bXFRdmxYMEkyN2tfNWtuMlcwSlZiYjVVTlFtc1o0UE5SZzJ4SjhnZ3p4U3RGVzZQSEwxZUJ1RnI4Nnc2UjRUTHQ1ZEFxVUwxZ2JxR3ZRUnZyT0lY?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Billionbrains Garage Ventures Ltd Hits New 52-Week High of Rs 234.15 on Back of Strong Technical Signals - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaHlvMFlqSVh6djd2Wm05eUlpVklDcE5DcmZGV1pGaTAxZXpQY3NGU29fN1huM0JpaDhhM25qQkU2aXdXdzVTMzhKWS1lMmtzdU5WNXhxX0x0ZHdRdWtuQnBUNWlEeUVPaUNOZlh0d3lfNG8yTlRNLU1hU0MydUYtZ2FqT2JDb1NSUk1TWm56bmgxMFhFcHdHQ3A2RWk2bEpMOEFLU3JmbHZJZlFmRlMyMTlJaEhkR2dLdnZqWloxOEVYQQ?oc=5",
+     "title": "RBI rate hike impact: Nifty Bank jumps 1%; Realty, Auto skid up to 2% - Business Standard",
+     "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNS2NYemdwVnVZeGQxWm9sM3hYQkM3SFVPb3d6b0w4bWlzMEk5VEVYWUw4Z1JXel9ldWdlV2xqa0Rnd3U4OEp1eXhOaWQ0d1Y2NE0wdkktb0Z1cjFpbHJhX1lYQWtyWmdHOS1wT2RnNW84VFkyQzU4V1JaSEszZWRtOVpvU0ZMUFgtVnJCcGd1Z2otNGlfX2EzVlNZbHAyUDlUSEpjM21xamc3UmkxZkhWZFpQTm5LNndZWkl6U05kMFhhUXo3VHc3YzlMNNIB0AFBVV95cUxOcUJYUHcxR2hUbjkwcjlQdm4wd1NnZFdlNU9pZXJvSm9iVENqdE5pbk9uY1FDVnFEMFZraGVwZlJnck41S2wxczVZTjFtTHNOdXlWR2Ntek5HczJuME9iSDZMa3NmQWpYcV9iNnVzck1UaGdYMFczODQwazU2WGJJUXBFcHRwa0hKTDNNdEpaNXEyT3llMHNScnc3ZU40TTdPMVRsR2c0TTZmZlZBdXk5czQ0YktxVlJiZ3FzQUNvU3BSNk1tblFDQW02dldPYk1U?oc=5",
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 2,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Strong momentum rally to fresh 52-week highs on heavy volume.",
-    "one_line": "Exceptional revenue and earnings momentum drive clean breakout to new highs."
+   "ai_flag": {},
+   "explain": {
+    "why": "Shortlisted with an 80.3/100 score led by strong volume (15.0), momentum (20.6), and 20-day breakout in a bullish market regime.",
+    "setup": "20-day breakout is true, sitting 5.1% above 20EMA and -4.8% from 52-week high, targeting 444.96 with a 2.0 R:R.",
+    "momentum": "RSI stands at 65.2, ADX at 20.9, MACD histogram is positive at 1.701, and RS rank is 76/99, outperforming Nifty50.",
+    "volume": "Strong volume expansion reaching 2.7x the 20-day average, achieving a factor score of 15.0.",
+    "fundamentals": "Revenue growth is 0.231, EPS growth is 0.026, ROE is 0.04045, PE is 29.52, and D/E is not available.",
+    "news": "Seeking SEBI nod for investment banking entry, held an investor meet with Groww Asset Management, and sector-level RBI rate hike impact.",
+    "risks": "Failed 55-day breakout, low EPS growth of 0.026, weak ROE of 0.04045, and low fundamental score of 0.3.",
+    "invalidation": "The trade is invalidated if price drops to or below the stop loss of 390.87 (-4.41%)."
    }
-  },
+  }
+ ],
+ "watchlist": [
   {
-   "symbol": "LICHSGFIN",
-   "score": 78.1,
-   "band": "BUY",
+   "symbol": "PRESTIGE",
+   "score": 67.4,
+   "band": "WATCH",
    "plan": {
-    "entry": 604.0,
-    "stop": 574.57,
-    "target": 625.14,
-    "stop_pct": 4.87,
-    "target_pct": 3.5,
-    "rr": 0.72
+    "entry": 1810.0,
+    "stop": 1713.39,
+    "target": 2003.22,
+    "stop_pct": 5.34,
+    "target_pct": 10.68,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 22.2,
-    "rs": 15.5,
-    "volume": 15.0,
+    "rs": 16.7,
+    "volume": 0.0,
     "trend": 15.0,
-    "rsi_macd": 7.5,
-    "breakout": 2.4,
-    "fundamental": 0.4
+    "rsi_macd": 10.0,
+    "breakout": 3.4,
+    "fundamental": 0.2
    },
-   "close": 604.0,
-   "atr": 19.619595010393084,
-   "rsi": 61.0,
-   "adx": 36.5,
-   "vol_x": 2.53,
-   "rs": 71,
+   "close": 1810.0,
+   "atr": 63.21345199582274,
+   "rsi": 62.9,
+   "adx": 38.8,
+   "vol_x": 0.89,
+   "rs": 78,
    "beats_n50": true,
    "beats_n500": true,
    "bo20": false,
    "bo55": false,
-   "macd_hist": -1.527,
-   "from_high": -3.5,
-   "stretch": 3.0,
-   "reason": "no 20-day breakout today",
-   "name": "LIC Housing Finance Limited",
+   "macd_hist": 4.954,
+   "from_high": -4.3,
+   "stretch": 5.7,
+   "setup": "pullback",
+   "reason": "ranked below top 3",
+   "name": "Prestige Estates Projects Limited",
+   "industry": "Realty",
+   "regime": "Bullish",
+   "news": [
+    {
+     "title": "Prestige Estates Projects' growth block rests on \u20b946K crore pipeline - Business Standard",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPRXJuUVN4dl93enlESVRmR0NGN2poY1VIcGZrZmF6UFJlVlU2TWR3c1hkZDNoSzZjd1NUbDNiUzdJbC1sVnpleEZlYXp2aUw5OUpUTDdTMTg1RmVYN0VVTnpoNUtJVHdwdXk4VkJ3bDJHTTRnR0xSalhGaEhuVUdTS1Jpcm9SRTZuWFhGdHBUdkY3RF8xb2pjYmp4WTVaRF96eXp3VnVOLXl2ZkdMYm9RM3F2T2lBSlJ1Nlh4ME93cE5UNmI3bmdhNTdLbkhZRlpIR19sc3Z30gHbAUFVX3lxTFBlSUlfUXdnQndPQ1loQW8xRXZNVWJRcEdBN2VtZjlETHNtbEhWZ1gwc2d3NXItVmhqMjdSdVNNTlE3UFMzYjY0S2ZiQ3VSamRWZE9NOEJGa1N3WW1laEpYWWY5REtRTTFWRTFsQ2c1ZWFjd1FHV0dJNkpOXzZSTEVBSmE2SDJUdjJuT0RRcHlRWFR2XzhfeDZWMDk1QURvZmtTclUtMmNxQUdnTUZHLXgwMzZXemhGOWN1alByb0EzNGdOcE5GekpaQm5qd2ktVlNMOEpQS0FZVUk0NA?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "Prestige Estates AGM: All 7 resolutions pass, including \u20b92 dividend - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOZFJISUZjTjkxZ3JIOEM1cER2RU1oZlpoZUxwZXFFOGQyZGNWaWs1RFc5Sk80MmF3NXh1RW1zRkxpZFZlRmNOZDdSV0RRY2Vqdzh0WUU0ckFuY19BeHFzbW5Vb0tVdGwxZkVxbkJXMGRmX3hkOU5jRHFGbnR0LXZZRDZ0U0J4RGI2ZGJUQnVqZkhNMC03clhZUFRWV3FadDU4cTdmeUpBaENWeFY1Q3duc3o3OFNIcU0wNTQzR3djcw?oc=5",
+     "date": "02 Dec"
+    }
+   ],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "PNBHOUSING",
+   "score": 69.1,
+   "band": "WATCH",
+   "plan": {
+    "entry": 1162.8,
+    "stop": 1107.28,
+    "target": 1273.85,
+    "stop_pct": 4.78,
+    "target_pct": 9.55,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 16.2,
+    "rs": 16.3,
+    "volume": 14.5,
+    "trend": 13.4,
+    "rsi_macd": 7.0,
+    "breakout": 1.2,
+    "fundamental": 0.4
+   },
+   "close": 1162.800048828125,
+   "atr": 37.016326046211134,
+   "rsi": 54.1,
+   "adx": 29.6,
+   "vol_x": 2.45,
+   "rs": 76,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": -0.102,
+   "from_high": -5.2,
+   "stretch": 1.2,
+   "setup": "pullback",
+   "reason": "ranked below top 3",
+   "name": "PNB Housing Finance Limited",
    "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [
+    {
+     "title": "PNB Housing Finance participates in Antique BFSI Conference 2026 - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPWmp2WS13NUYyOVZVU3NQRFplZXRMT0ZwRkdzNzZ3aXdUNmdDM3BYSF9scHdRaUdTazZVUzRwWnY0Y3V3VS1TdHY3eEt3RjF4QzdqR2QwOTlJbC1aNzY4bEVmSHVLbmxKYVpIYWJPb1g4cDA0dUpsMVpVSURscjhiNGVjUkxnYkxVY3p3dXh4RkQ5M0xnVWt4bktjNTN2bV9Uel92dFVVcVdBcFZ1SjN1MGE1RVdTTzNzYVE?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "PNB Housing Finance Share Price News: Latest Price Action - Univest",
+     "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNT2k3Qk5TLVJ3cGpveWZ6V1dKWXE4UGNOWWxoSlFfcDJBZDRsNXFkLVhYTzE4SEZQVVJ2MUJKamcxajNkakhsRmUybnRqRnhDVDJRY1dCN1F3cHppTEQzOVVOUG10WVFZc01CUkZQTGFXbU9RNkNaMmVobjZkMFpadnVB?oc=5",
+     "date": "02 Dec"
+    },
+    {
+     "title": "PNB Housing Finance (NSE:PNBHOUSING): What Is Planned for Its December 2026 Investor Meetings? - Kalkine India",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaWhpSXM2SUFUOG10ZXZVUjRfQVFKY2hndWd6WHJ2Q1B6N01DdW5ZcGw3ZUkxTkl1Q0QxeGRnU1JlZTU5YzhoWUhIRXhQeGg4Sm9hbUFyYVU2Uk9aejI0U3RaanR6QWd5bHBIMDVoWUFPNC0ybms4aGkxMGJVVWZBSmRTOFBkY05oTU9KVGI2TnpLZUxiY1pFVVNFMVdMNERQTDFGcGc1RWF6VzRjLWZPV2FQdVppUmtOTzZoVDFRdGhXQ1ctQTBWUGgwZHhVVXR4a19J?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "PNB Housing Finance schedules investor meets for Dec 9-11, 2026 - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUWVKYjRyZlFLMjBVWGduczRYejBNMkt5UUVjYmtZUC1nd1gteGpqU1lnNm55YTkzRHV5ZmhfR29KaDZlSFlBYXpQMVVQOVZEUlZpS1lVdEhUYUNTTHJjUEUweFQyS0QxU2RVVlhYc0l4YldHYm80Vy01cmhXcUs4eEMydFNlY3A0bzNMSElzTWVxMWNNU0FMVmxZSHZOaC1vc3JQNDFBSWl1VkxGWkZIaTZGUzA5Zw?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "PNB Housing Finance Share Price Fall Streak, Valuation - Univest",
+     "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxON3FlYUpiaFFKNjZyb3pNX1M1ZDIzTU5faDNpYlYxR0JMWjZWdWpMYUZRTXFWLTFVN2k5TU1NN0Y3cWx6clAyNERpajZIVWFqZnlQekkySnJ1TjBKaWtkZVRkWDg4ZjcxeHdwZjV1NzdzWGR2N29pRWNhblNXX2JuWkwtYU9xLVpsdkE?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "Top 3 Nifty Housing Finance Stocks to Watch in 2027: LIC Housing, PNB Housing and Aptus - Univest",
+     "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5rY180eWJuekswRjZZYTcyQlFxUmpDdzVJaHFKcGp4Zk5YdUFjcGtXV0ZqOXFQOE00RkVDeHFjSWc3RGNqZThwVlNHSlhfOUtJMk1SYWRMMmI5UnhoMnZSUVNROGlKWFVJY0pSbmhKTWl3eVQtWWc?oc=5",
+     "date": "03 Dec"
+    }
+   ],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "VIJAYA",
+   "score": 70.2,
+   "band": "WATCH",
+   "plan": {
+    "entry": 1632.5,
+    "stop": 1534.55,
+    "target": 1828.4,
+    "stop_pct": 6.0,
+    "target_pct": 12.0,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 20.0,
+    "rs": 18.4,
+    "volume": 0.0,
+    "trend": 14.4,
+    "rsi_macd": 10.0,
+    "breakout": 3.2,
+    "fundamental": 4.2
+   },
+   "close": 1632.5,
+   "atr": 57.15365459607108,
+   "rsi": 64.8,
+   "adx": 32.9,
+   "vol_x": 0.43,
+   "rs": 89,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": 7.547,
+   "from_high": -1.6,
+   "stretch": 6.2,
+   "setup": "pullback",
+   "reason": "ranked below top 3",
+   "name": "Vijaya Diagnostic Centre Limited",
+   "industry": "Healthcare",
    "regime": "Bullish",
    "news": [],
    "ai_flag": {}
   },
   {
-   "symbol": "INOXINDIA",
-   "score": 77.3,
-   "band": "BUY",
+   "symbol": "BALRAMCHIN",
+   "score": 74.2,
+   "band": "WATCH",
    "plan": {
-    "entry": 2310.2,
-    "stop": 2175.15,
-    "target": 2391.06,
-    "stop_pct": 5.85,
-    "target_pct": 3.5,
-    "rr": 0.6
+    "entry": 697.2,
+    "stop": 656.04,
+    "target": 779.51,
+    "stop_pct": 5.9,
+    "target_pct": 11.81,
+    "rr": 2.0
    },
    "factors": {
-    "momentum": 21.1,
-    "rs": 19.4,
-    "volume": 9.6,
-    "trend": 12.1,
+    "momentum": 16.4,
+    "rs": 17.9,
+    "volume": 15.0,
+    "trend": 9.6,
     "rsi_macd": 10.0,
-    "breakout": 1.2,
-    "fundamental": 3.8
+    "breakout": 4.8,
+    "fundamental": 0.5
    },
-   "close": 2310.199951171875,
-   "atr": 90.03187063433221,
-   "rsi": 67.6,
-   "adx": 25.5,
-   "vol_x": 1.96,
-   "rs": 96,
+   "close": 697.2000122070312,
+   "atr": 27.438306170112547,
+   "rsi": 60.3,
+   "adx": 17.1,
+   "vol_x": 11.5,
+   "rs": 86,
    "beats_n50": true,
    "beats_n500": true,
-   "bo20": false,
+   "bo20": true,
    "bo55": false,
-   "macd_hist": 25.679,
-   "from_high": -2.6,
-   "stretch": 8.7,
-   "reason": "no 20-day breakout today",
-   "name": "INOX India Limited",
-   "industry": "Capital Goods",
+   "macd_hist": 6.684,
+   "from_high": -10.2,
+   "stretch": 5.6,
+   "setup": "pullback",
+   "reason": "ranked below top 3",
+   "name": "Balrampur Chini Mills Limited",
+   "industry": "Fast Moving Consumer Goods",
    "regime": "Bullish",
    "news": [
     {
-     "title": "INOXINDIA Share Price Today - INOX India on NSE/BSE - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16M0lrUC1FRUJsTUlDYWRFRWtPbjNkUE5KUVR3c2txYy01T1RoMVpQRFEwNWp3WnJVa0tWWDFUN2R0d05rWURnbTl1aF9yZURlTVdJbQ?oc=5",
-     "date": "02 Dec"
-    },
-    {
-     "title": "Inox India Signs \u20b9500 Crore MoU With Gujarat Government To Manufacture Space Equipment - Kotak Neo",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUURmem55N0tvMVlqN0dmeVltN0VQSmdEaksyTGxLenptR3VwZ3pUZDh0LTRPUlhGSGx6SWZfTHpWQlBQanZXclJja2pXV3laNzBRamxCbU4xd3Fnc2tTSHoyMWFJOFpjbElyckZmRHZVRk5GYWdvMjhZUWtWUUtsbGstZkItNEtYbEVWaW9HenVrTlV0UEtYSE5Pc05xWWVULUJNV1p1cnZPWkloQ2xMaEhB?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Stocks to Watch Today: INOX India, KSH, Paras Defence - HDFC Sky",
-     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOElkc0lTaTNLQldYbmpqQXowODJNeS05RG5HQV9TZFFEVHA5UmFicUxaYzhVRlEyTU53MEtxekpBUXVTb2huQW1QeUowY1RFUldNOFJsQklxYVVQWDU4SnlKd1BlOG04bHBsUkQtM2E0NXhfRXM1TnZ4SV9xYkJzNzV1eHc1VEp5ZVhqUm5mZVJ4dnZidUlxcVFGbmlwd1AzM01OOG8tUl9mYTdlUHRfMWxQdG5VYnFHNGZBWXF6Wi1xdm5uMFNDWjBaRy1VU0hVcTk3YmI0OA?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "NIFTY above 25,650, SENSEX climbs over 500 pts; rate-sensitive shares, Paras Defence, Inox India among buzzing stocks - Upstox",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNNElsWkhWckduNUU1cHdtRlF2SVVHZFl0R1F3Z1lVV21kaUdZbnp4aWdrQS1Ed05ZdzZhV2NXQVg1bldfOURhdDBJUFlXSkJBd0t1bDVDcGlSX1VXdG0wVWlwdjdJeTZyQmN2RzBCR2w2V2U2V29uZ2tMNzB0ellRRC1QX0lqdXd4Sy02MG1iY2xYbmpmX3M2ZVBmTk5nT0VzNHBWRnRMUjcwZzFDdGxGM1dTM0QzRTJaeXJSSndkWlhxQUREMjdPaWpaRGVJX2JGRTZULXZEeDhacjI3dzROYmFiSEc0a2l4Y21jclFhLTdINWdPS1lsUzlNZjhscFBUdlE?oc=5",
-     "date": "04 Dec"
-    },
-    {
-     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
+     "title": "BALRAMCHIN Share Price Today - Balrampur Chini Mills on NSE/BSE - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTFBfT3RzVE53QmJqWDVCV1ROWE1lTHBlN0RKMHRWQWdNMnlTNzlHOE5IY043aUc5d3dQUWRrSmNyaHZ6X3k4bmRpNEt4a0pTRVhTRGFOdWpPdFI1MlFKU3dIelZVZw?oc=5",
      "date": "03 Dec"
     },
     {
-     "title": "INOX India signs \u20b9500 crore MoU with Gujarat, plans 1,200 jobs in space-sector manufacturing - CNBC TV18",
-     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTWZvRDdZTnA3RXlrT0lBSVRBTzBLandxYWNFa2JZTFJCX0h0TVhXazFMVU84RjRtTzNZM0Vqc0VFck4xUnlLTHBMTUY2X1BHOWxXU2NGSFJVRVB0VlB3Y0laUG1CZFNqdTJBWnFzR1VuVWN4cUtDVkRIQk5kc2hvQVpuUHcyLVdPclNzcW9NMWs5X3Y0a0xXMzB2Q0hPR1NsSUVQR0tVVFJOLXQyd3Y3SEFBRUdGMzBJUWF5eUpXMm92ZTF1N2c0bHFfbWZOck42WWNTb19VSGMwczdtUVFVbWp3YnNNb2RPemd6WdIB8gFBVV95cUxPMlpobkpCWFR0Snl0NklZb3hfdy1GSzhJdGMzaHBZa21qT29hZE54OXhFYmlxMDBGX08zMm4xWTB0UWYyd05lTm9NQW0tZEJRdWFraU9lYWh2cnV2OVRiY2pETl9rNnhKUDB6STZ2UmZ3Q1JSOG4yOUJhWUdBMVhfN2l2Q1M1Ri1tLUJmblp2YzlSVXhMUkcyaUM1QUJCc2pobDA0SkswS0lpbkJjRjVQOHNnOFQ2R0NseEtYcl9JTEVoSFFGVmJ2dFhXNzJkbjB1YncyeEtiQldPMndSNUpWcnVUbHZQT0FscW1GbU5IYUlhQQ?oc=5",
-     "date": "03 Dec"
+     "title": "Sugar Stocks Extend Rally, Balrampur Chini and Bajaj Hindustan Gain Up to 7% on Higher Cane Prices - Kotak Neo",
+     "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQN1ZVazZQbnNERUZxcXhEMWdPMXVuakhVUm4zYjlHZWxUVnJtNWstWGdsZ3RZZTJ0cld1R0hlNU5OeHY5WjFXOHlLNjV1eUNMdDk2QV85bUd6T1hpQ3pLc3JSQ0RCd05nNzI2ajd5d0tRMjFYMmsyQjlIcmhkWEswdkxaWUlRaFBQUWhnZ1lhQ0VuNy1IRGZkYjVqWWZGa2xkUmpacElfU1dCOHNxQm12SnpxVXpibGVDbl9iYkY3a0RCdE9w?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Sugar stocks extend rally; Balrampur, Bajaj Hind, Triveni surge up to 7% - Business Standard",
+     "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNUzlRRlNWSzVQZTUtMUl0MWdBOXhDblM5SHQ4RWg3MUw0MjBSVTByc3VOa2tJMzZIU0JPOUFhX19aMG0zcHdoekw0ZTlCV0syeGZwQjZmQTdHbFZpTXY1SFo1ZHZWb1FSVFk1cWNhdWVFZnNvc0kxcElzOVNLSEluM3lXcVJnMHB3Mjg3STRwVlBTODQ5MzJEUnFPUkpCVGEybXI3ZEFaQnlhbXlNVEpTYUExc3JJeGlMMVFYcjBQVkt6WUdTNGtIWE1ORHByNEZC0gHWAUFVX3lxTE9nZEFfSUVZcjczcEptSnA0cUVrcUN5STFhUjhrRng5QkswLURhVDlsT01EbG1nVjJXb2N0SXJnUDdLT0c1cDA4VmlPcVJRd3RnRERvVE5NTVp6R2ZLN3ZqYlRvSy1CenNqSUlJaXU2VFdWWVhSbUR4LVRsbTlpVlgtRkpONl9WMWE3a3I3Y2VkV05XRU5uVWNCR2xhSXRGbmVaWF84cU4zdXFHOU9IZFE2aV9KbzdweEl1S3BXaVczNm9wTzBTSjEwME9Dc1JKUkthamdVdnc?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Balrampur Chini Mills (NSE:BALRAMCHIN): What Is the Investor Conference Scheduled for December 2026? - Kalkine India",
+     "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOdERRTVJ5ZHplWGtfemJ1QmZ1eUk5LUcyanM4YTlBUTZRTFRCSi1mOXJwMXRPVVFHN0k5a2cwWkhlM000Wi05UUFDeW8yQzkzYWU2bkdURUNtQ20ySWVxZXB1YTFLTDlqWUdjM00tZ0tsb3hObVRwUUhsZWlBWm1HRldSa29ndVVsSnYzazU1OGl2VEFGWmVlUGhjQU5TMHgtWjFyWDM5enFJRm5vcTBCTEJPaVBqYkNyQm14a1dDMWZ5NHB0NlpHN3hOOVhnOTMzWVVDQUJjN2ZuTzQ?oc=5",
+     "date": "05 Dec"
+    },
+    {
+     "title": "Balrampur Chini to host virtual investor meet on December 9 - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQd2hzTTdoSlM4Rl9WbWJCZ21xdVZSV3pfOVVkeXBCY3d6ZFMzY05wSEdFNjRCNk5aMm1VZmRrU3FwU2h0WFhqbFVCLUllY29LSm9qZC04OGF5eS1aSThkcHlmajVRY2FJS1JXYmdCT1YzNjg1T1dhWXJKblpPcjlDclRpVDVscHd4elgtLXNNUklqaXNVLWZTaS13TUl4NUVrSDRZVnNRaTFWQXV5Unp3?oc=5",
+     "date": "05 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Signed \u20b9500 crore Gujarat government MoU for space equipment manufacturing.",
-    "one_line": "Major space manufacturing MoU provides tangible growth catalyst on strong trading volumes."
-   }
-  },
-  {
-   "symbol": "MAHABANK",
-   "score": 76.1,
-   "band": "BUY",
-   "plan": {
-    "entry": 99.99,
-    "stop": 95.26,
-    "target": 103.49,
-    "stop_pct": 4.73,
-    "target_pct": 3.5,
-    "rr": 0.74
-   },
-   "factors": {
-    "momentum": 23.6,
-    "rs": 18.6,
-    "volume": 1.0,
-    "trend": 15.0,
-    "rsi_macd": 10.0,
-    "breakout": 3.5,
-    "fundamental": 4.5
-   },
-   "close": 99.98999786376953,
-   "atr": 3.1549369396263756,
-   "rsi": 66.1,
-   "adx": 39.0,
-   "vol_x": 1.1,
-   "rs": 90,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": false,
-   "bo55": false,
-   "macd_hist": 0.044,
-   "from_high": -1.4,
-   "stretch": 5.7,
-   "reason": "no 20-day breakout today",
-   "name": "Bank of Maharashtra",
-   "industry": "Financial Services",
-   "regime": "Bullish",
-   "news": [],
    "ai_flag": {}
   },
   {
@@ -1036,10 +815,10 @@
    "plan": {
     "entry": 589.0,
     "stop": 561.59,
-    "target": 609.62,
+    "target": 643.82,
     "stop_pct": 4.65,
-    "target_pct": 3.5,
-    "rr": 0.75
+    "target_pct": 9.31,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 18.9,
@@ -1063,8 +842,360 @@
    "macd_hist": 1.93,
    "from_high": -5.7,
    "stretch": 4.2,
-   "reason": "reward/risk 0.75 < 1.0 (ATR 3.1% too wide for a 3.5% target)",
+   "setup": "breakout",
+   "reason": "ranked below top 3",
    "name": "Star Health and Allied Insurance Company Limited",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "score": 76.4,
+   "band": "BUY",
+   "plan": {
+    "entry": 529.95,
+    "stop": 512.08,
+    "target": 565.69,
+    "stop_pct": 3.37,
+    "target_pct": 6.74,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 22.2,
+    "rs": 17.7,
+    "volume": 1.8,
+    "trend": 15.0,
+    "rsi_macd": 9.6,
+    "breakout": 9.4,
+    "fundamental": 0.7
+   },
+   "close": 529.9500122070312,
+   "atr": 11.913489338676463,
+   "rsi": 73.0,
+   "adx": 64.2,
+   "vol_x": 1.18,
+   "rs": 85,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": true,
+   "bo55": true,
+   "macd_hist": 0.449,
+   "from_high": -1.3,
+   "stretch": 6.0,
+   "setup": "breakout",
+   "reason": "ranked below top 3",
+   "name": "Kotak Mahindra Bank Limited",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "UNIONBANK",
+   "score": 81.6,
+   "band": "BUY",
+   "plan": {
+    "entry": 208.97,
+    "stop": 199.72,
+    "target": 227.47,
+    "stop_pct": 4.43,
+    "target_pct": 8.85,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 21.0,
+    "rs": 16.7,
+    "volume": 14.4,
+    "trend": 15.0,
+    "rsi_macd": 7.5,
+    "breakout": 2.6,
+    "fundamental": 4.3
+   },
+   "close": 208.97000122070312,
+   "atr": 6.166179586600079,
+   "rsi": 57.9,
+   "adx": 44.7,
+   "vol_x": 2.44,
+   "rs": 79,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": -0.947,
+   "from_high": -4.9,
+   "stretch": 1.7,
+   "setup": null,
+   "reason": "no 20-day breakout today; no reversal yet (needs a close above yesterday's high)",
+   "name": "Union Bank of India",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "BANKINDIA",
+   "score": 80.5,
+   "band": "BUY",
+   "plan": {
+    "entry": 168.59,
+    "stop": 160.56,
+    "target": 184.64,
+    "stop_pct": 4.76,
+    "target_pct": 9.52,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 23.6,
+    "rs": 15.9,
+    "volume": 12.0,
+    "trend": 15.0,
+    "rsi_macd": 10.0,
+    "breakout": 3.2,
+    "fundamental": 0.7
+   },
+   "close": 168.58999633789062,
+   "atr": 5.351015296978573,
+   "rsi": 70.1,
+   "adx": 46.1,
+   "vol_x": 2.2,
+   "rs": 74,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": 0.26,
+   "from_high": -2.4,
+   "stretch": 7.4,
+   "setup": null,
+   "reason": "no 20-day breakout today; has not pulled back to the 20-day EMA",
+   "name": "Bank of India",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "GROWW",
+   "score": 78.8,
+   "band": "BUY",
+   "plan": {
+    "entry": 241.09,
+    "stop": 229.46,
+    "target": 264.36,
+    "stop_pct": 4.83,
+    "target_pct": 9.65,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 23.2,
+    "rs": 18.5,
+    "volume": 3.3,
+    "trend": 15.0,
+    "rsi_macd": 9.2,
+    "breakout": 4.9,
+    "fundamental": 4.6
+   },
+   "close": 241.08999633789062,
+   "atr": 7.756242277327044,
+   "rsi": 74.0,
+   "adx": 36.7,
+   "vol_x": 1.33,
+   "rs": 90,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": true,
+   "bo55": true,
+   "macd_hist": 0.582,
+   "from_high": -0.5,
+   "stretch": 9.0,
+   "setup": null,
+   "reason": "extended 9% above 20-day EMA; has not pulled back to the 20-day EMA",
+   "name": "Billionbrains Garage Ventures Limited",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [
+    {
+     "title": "Groww share price up 8th straight day, hits new high; gains 31% in 2 months - Business Standard",
+     "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUkhFdVRpUUFUM2FiUnc3R2FLRzNJUXp1S1lyLUFjbzhBNnlUNXdaU0NRTXhlVnpzSG10RXRkOTVGOWJLZEFNdnN2YVU4QlBLTlBpdGRVLVNORk1mdGw3RGJ3WnltZWtkdHpmTzkydEQzSjJrcHZsZGp0bGFMR1c5V2ZHMVBvcXdKRTRoaXNWajZqM2hXUW50djYzUl84cFF1akJBbjFXYVBtLXFTdFRUcE1RdXdBRURrcGJUdkRWVWxiWjdyVV9FRHVPcFBhbkJITXAxa3p30gHbAUFVX3lxTE54TmhpNjYzRkN1SmpfRGx5ZkhWVjI3VWJfY2c1dFZNbEZwWlFQMC1uVVc3VE5IZTdWendaNlRuY0VPaHZSbFc3MGdzZWVqZGFlc0hGbkg4di1xcno3ajNWeVdwUlRWWHUyTWRpZFk5cUUzWERMRHVtNU4zYTRLdEo5b2J6QmhGVldYX01ieVJ0NU1mZUI2Zm1vYWxLMi0yNDFwdmZtQldJd1NPdGFER212N2JIM0p4M1Iyc0FESkloN1hKeXhSWkR1bWk5bHJEMGk4azRiREZmX3F4SQ?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Billionbrains Garage Ventures ESOP Grant December 2026 - Kalkine India",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQSl9CdVI3Y1BoRDF6bXdQZDQydEtqYkRHcWlRSWo1bXhQcDNSaEVXdTVLcUdHM0R4NFVuNlFKTXVjdk01d3p2TEpISmNrU2JHZF9VTW1zUkllek5pbFliakh5bVNudlBhZkd0Snpsc3FlY3Q1YmdwMDRGR0ZVNnFoMTB1eTVjR3J3LW1HZ05mdS0xU09LUm5DbUNncEk2aVJVMXhrMEtDOGZkRGdyWlE4TG9XRndkdzY2TW1xNllGUnZOWTVOaXBJTHRCLWNqdVFqX0Rv?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Billionbrains Garage Ventures Ltd Sees Technical Momentum Shift Amid Strong Returns - MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOakthRmpaTHlxalJpSFJhNERsTGdrNC1mZF9meEM2clJDZE1rcEJSaDdUMFlYVFpxaThPaVhieUtRcUpBUGhzLVpVc2RFYlRocnczOTlnOUY1OTRiVkwxRjN0OHR4VXdGcUJVaHl2dzluNTdwamlJSDdUVnlaSGkwQmZTVHNWZU9ySUxOVV9LZGhjcjNvVlRMTXhFTHR3aTNZeEtDVmp1V09mZkoxdVE0SXpKNm5JNFlQSWNoeFZEeXlpVmY5LXRoS3lUZ0JwWG9wM2FMV2VQbzA?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Billionbrains Garage Ventures Ltd is Rated Buy - MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSXU3ek1XRzMtbnJNUWxRRmtvVHh4QkU3NW55R2hPTWM0NEVuZXVCU3JUaHFUT0dDMWJxQkRWZzBxTnNNOEl1ZndyS1ZEU1B5dXpiMUVfMUN1bXFRdmxYMEkyN2tfNWtuMlcwSlZiYjVVTlFtc1o0UE5SZzJ4SjhnZ3p4U3RGVzZQSEwxZUJ1RnI4Nnc2UjRUTHQ1ZEFxVUwxZ2JxR3ZRUnZyT0lY?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Billionbrains Garage Ventures Ltd Hits New 52-Week High of Rs 234.15 on Back of Strong Technical Signals - MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPaHlvMFlqSVh6djd2Wm05eUlpVklDcE5DcmZGV1pGaTAxZXpQY3NGU29fN1huM0JpaDhhM25qQkU2aXdXdzVTMzhKWS1lMmtzdU5WNXhxX0x0ZHdRdWtuQnBUNWlEeUVPaUNOZlh0d3lfNG8yTlRNLU1hU0MydUYtZ2FqT2JDb1NSUk1TWm56bmgxMFhFcHdHQ3A2RWk2bEpMOEFLU3JmbHZJZlFmRlMyMTlJaEhkR2dLdnZqWloxOEVYQQ?oc=5",
+     "date": "04 Dec"
+    }
+   ],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "LICHSGFIN",
+   "score": 78.1,
+   "band": "BUY",
+   "plan": {
+    "entry": 604.0,
+    "stop": 574.57,
+    "target": 662.86,
+    "stop_pct": 4.87,
+    "target_pct": 9.74,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 22.2,
+    "rs": 15.5,
+    "volume": 15.0,
+    "trend": 15.0,
+    "rsi_macd": 7.5,
+    "breakout": 2.4,
+    "fundamental": 0.4
+   },
+   "close": 604.0,
+   "atr": 19.619595010393084,
+   "rsi": 61.0,
+   "adx": 36.5,
+   "vol_x": 2.53,
+   "rs": 71,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": -1.527,
+   "from_high": -3.5,
+   "stretch": 3.0,
+   "setup": null,
+   "reason": "no 20-day breakout today; no reversal yet (needs a close above yesterday's high)",
+   "name": "LIC Housing Finance Limited",
+   "industry": "Financial Services",
+   "regime": "Bullish",
+   "news": [],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "INOXINDIA",
+   "score": 77.3,
+   "band": "BUY",
+   "plan": {
+    "entry": 2310.2,
+    "stop": 2175.15,
+    "target": 2580.3,
+    "stop_pct": 5.85,
+    "target_pct": 11.69,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 21.1,
+    "rs": 19.4,
+    "volume": 9.6,
+    "trend": 12.1,
+    "rsi_macd": 10.0,
+    "breakout": 1.2,
+    "fundamental": 3.8
+   },
+   "close": 2310.199951171875,
+   "atr": 90.03187063433221,
+   "rsi": 67.6,
+   "adx": 25.5,
+   "vol_x": 1.96,
+   "rs": 96,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": 25.679,
+   "from_high": -2.6,
+   "stretch": 8.7,
+   "setup": null,
+   "reason": "no 20-day breakout today; has not pulled back to the 20-day EMA",
+   "name": "INOX India Limited",
+   "industry": "Capital Goods",
+   "regime": "Bullish",
+   "news": [
+    {
+     "title": "Inox India Signs \u20b9500 Crore MoU With Gujarat Government To Manufacture Space Equipment - Kotak Neo",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUURmem55N0tvMVlqN0dmeVltN0VQSmdEaksyTGxLenptR3VwZ3pUZDh0LTRPUlhGSGx6SWZfTHpWQlBQanZXclJja2pXV3laNzBRamxCbU4xd3Fnc2tTSHoyMWFJOFpjbElyckZmRHZVRk5GYWdvMjhZUWtWUUtsbGstZkItNEtYbEVWaW9HenVrTlV0UEtYSE5Pc05xWWVULUJNV1p1cnZPWkloQ2xMaEhB?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "INOXINDIA Share Price Today - INOX India on NSE/BSE - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16M0lrUC1FRUJsTUlDYWRFRWtPbjNkUE5KUVR3c2txYy01T1RoMVpQRFEwNWp3WnJVa0tWWDFUN2R0d05rWURnbTl1aF9yZURlTVdJbQ?oc=5",
+     "date": "02 Dec"
+    },
+    {
+     "title": "Stocks to Watch Today: INOX India, KSH, Paras Defence - HDFC Sky",
+     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOElkc0lTaTNLQldYbmpqQXowODJNeS05RG5HQV9TZFFEVHA5UmFicUxaYzhVRlEyTU53MEtxekpBUXVTb2huQW1QeUowY1RFUldNOFJsQklxYVVQWDU4SnlKd1BlOG04bHBsUkQtM2E0NXhfRXM1TnZ4SV9xYkJzNzV1eHc1VEp5ZVhqUm5mZVJ4dnZidUlxcVFGbmlwd1AzM01OOG8tUl9mYTdlUHRfMWxQdG5VYnFHNGZBWXF6Wi1xdm5uMFNDWjBaRy1VU0hVcTk3YmI0OA?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "NIFTY above 25,650, SENSEX climbs over 500 pts; rate-sensitive shares, Paras Defence, Inox India among buzzing stocks - Upstox",
+     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNNElsWkhWckduNUU1cHdtRlF2SVVHZFl0R1F3Z1lVV21kaUdZbnp4aWdrQS1Ed05ZdzZhV2NXQVg1bldfOURhdDBJUFlXSkJBd0t1bDVDcGlSX1VXdG0wVWlwdjdJeTZyQmN2RzBCR2w2V2U2V29uZ2tMNzB0ellRRC1QX0lqdXd4Sy02MG1iY2xYbmpmX3M2ZVBmTk5nT0VzNHBWRnRMUjcwZzFDdGxGM1dTM0QzRTJaeXJSSndkWlhxQUREMjdPaWpaRGVJX2JGRTZULXZEeDhacjI3dzROYmFiSEc0a2l4Y21jclFhLTdINWdPS1lsUzlNZjhscFBUdlE?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "INOX India signs \u20b9500 crore MoU with Gujarat, plans 1,200 jobs in space-sector manufacturing - CNBC TV18",
+     "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTWZvRDdZTnA3RXlrT0lBSVRBTzBLandxYWNFa2JZTFJCX0h0TVhXazFMVU84RjRtTzNZM0Vqc0VFck4xUnlLTHBMTUY2X1BHOWxXU2NGSFJVRVB0VlB3Y0laUG1CZFNqdTJBWnFzR1VuVWN4cUtDVkRIQk5kc2hvQVpuUHcyLVdPclNzcW9NMWs5X3Y0a0xXMzB2Q0hPR1NsSUVQR0tVVFJOLXQyd3Y3SEFBRUdGMzBJUWF5eUpXMm92ZTF1N2c0bHFfbWZOck42WWNTb19VSGMwczdtUVFVbWp3YnNNb2RPemd6WdIB8gFBVV95cUxPMlpobkpCWFR0Snl0NklZb3hfdy1GSzhJdGMzaHBZa21qT29hZE54OXhFYmlxMDBGX08zMm4xWTB0UWYyd05lTm9NQW0tZEJRdWFraU9lYWh2cnV2OVRiY2pETl9rNnhKUDB6STZ2UmZ3Q1JSOG4yOUJhWUdBMVhfN2l2Q1M1Ri1tLUJmblp2YzlSVXhMUkcyaUM1QUJCc2pobDA0SkswS0lpbkJjRjVQOHNnOFQ2R0NseEtYcl9JTEVoSFFGVmJ2dFhXNzJkbjB1YncyeEtiQldPMndSNUpWcnVUbHZQT0FscW1GbU5IYUlhQQ?oc=5",
+     "date": "03 Dec"
+    },
+    {
+     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
+     "date": "03 Dec"
+    }
+   ],
+   "ai_flag": {}
+  },
+  {
+   "symbol": "MAHABANK",
+   "score": 76.1,
+   "band": "BUY",
+   "plan": {
+    "entry": 99.99,
+    "stop": 95.26,
+    "target": 109.45,
+    "stop_pct": 4.73,
+    "target_pct": 9.47,
+    "rr": 2.0
+   },
+   "factors": {
+    "momentum": 23.6,
+    "rs": 18.6,
+    "volume": 1.0,
+    "trend": 15.0,
+    "rsi_macd": 10.0,
+    "breakout": 3.5,
+    "fundamental": 4.5
+   },
+   "close": 99.98999786376953,
+   "atr": 3.154936939626422,
+   "rsi": 66.1,
+   "adx": 39.0,
+   "vol_x": 1.1,
+   "rs": 90,
+   "beats_n50": true,
+   "beats_n500": true,
+   "bo20": false,
+   "bo55": false,
+   "macd_hist": 0.044,
+   "from_high": -1.4,
+   "stretch": 5.7,
+   "setup": null,
+   "reason": "no 20-day breakout today; has not pulled back to the 20-day EMA",
+   "name": "Bank of Maharashtra",
    "industry": "Financial Services",
    "regime": "Bullish",
    "news": [],
@@ -1077,10 +1208,10 @@
    "plan": {
     "entry": 439.9,
     "stop": 415.06,
-    "target": 455.3,
+    "target": 489.59,
     "stop_pct": 5.65,
-    "target_pct": 3.5,
-    "rr": 0.62
+    "target_pct": 11.29,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.9,
@@ -1104,7 +1235,8 @@
    "macd_hist": 6.221,
    "from_high": -0.1,
    "stretch": 13.7,
-   "reason": "extended 14% above 20-day EMA",
+   "setup": null,
+   "reason": "extended 14% above 20-day EMA; has not pulled back to the 20-day EMA",
    "name": "Cupid Limited",
    "industry": "Fast Moving Consumer Goods",
    "regime": "Bullish",
@@ -1118,10 +1250,10 @@
    "plan": {
     "entry": 1901.6,
     "stop": 1836.61,
-    "target": 1968.16,
+    "target": 2031.58,
     "stop_pct": 3.42,
-    "target_pct": 3.5,
-    "rr": 1.02
+    "target_pct": 6.84,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 20.7,
@@ -1145,7 +1277,8 @@
    "macd_hist": 3.96,
    "from_high": -0.1,
    "stretch": 5.1,
-   "reason": "score 75 < 75",
+   "setup": null,
+   "reason": "score 75 < 75; RSI 67 outside the 40-65 pullback zone",
    "name": "Aurobindo Pharma Limited",
    "industry": "Healthcare",
    "regime": "Bullish",
@@ -1159,10 +1292,10 @@
    "plan": {
     "entry": 12841.0,
     "stop": 12353.58,
-    "target": 13290.43,
+    "target": 13815.84,
     "stop_pct": 3.8,
-    "target_pct": 3.5,
-    "rr": 0.92
+    "target_pct": 7.59,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.7,
@@ -1186,7 +1319,8 @@
    "macd_hist": 99.486,
    "from_high": -0.7,
    "stretch": 11.4,
-   "reason": "score 75 < 75",
+   "setup": null,
+   "reason": "score 75 < 75; has not pulled back to the 20-day EMA",
    "name": "Divi's Laboratories Limited",
    "industry": "Healthcare",
    "regime": "Bullish",
@@ -1200,10 +1334,10 @@
    "plan": {
     "entry": 10699.0,
     "stop": 10228.37,
-    "target": 11073.46,
+    "target": 11640.26,
     "stop_pct": 4.4,
-    "target_pct": 3.5,
-    "rr": 0.8
+    "target_pct": 8.8,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.1,
@@ -1215,7 +1349,7 @@
     "fundamental": 4.3
    },
    "close": 10699.0,
-   "atr": 313.7529689291621,
+   "atr": 313.75296892916197,
    "rsi": 68.9,
    "adx": 46.7,
    "vol_x": 0.57,
@@ -1227,7 +1361,8 @@
    "macd_hist": 32.618,
    "from_high": -1.9,
    "stretch": 6.5,
-   "reason": "score 74 < 75",
+   "setup": null,
+   "reason": "score 74 < 75; has not pulled back to the 20-day EMA",
    "name": "Navin Fluorine International Limited",
    "industry": "Chemicals",
    "regime": "Bullish",
@@ -1248,23 +1383,12 @@
      "date": "03 Dec"
     },
     {
-     "title": "Navin Fluorine International Ltd Hits All-Time High of Rs 10,525 as Momentum Builds Across Timeframes - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQVWNvR3MzMndIekFCdXFlYV9zeVM5em9GMGhaR2JKZUVHNVNxNElmVHh5T0U3Y3kya3p5UVV1NzVFZlh2QklvdVdySnFvOXVPdmVvVDJPLUZaZkhEdmxlNHVRRFY5QmZGQmM5SWdXamZ6ZGRYTnZBVHRfMHgzUmFaT3FsWmFvV1N3VVBjeGhLM0RnMDRmc2RMN1pJQlZSRGd0bldrMU5IbTNDcnJ5ODlUME1qTEpTaWc0T2tWUWV0MA?oc=5",
-     "date": "01 Dec"
-    },
-    {
      "title": "Broad-Based Technical Strength Lifts Navin Fluorine International Ltd to 52-Week High of Rs 10,687.6 - MarketsMojo",
      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQTkVwZkMzX1JKTll5X1BHRENqb2FKNktpcXdTUDNQRi1Ca2dDSU1mVmE1V0t4alRJSmk5YnQ0Z3lkSUwya29QOFNyaWNPbGctcVJ5VEN4NS1aZGVUWW5BT2tVM0lIN2lpTXQxSFFCeGNMUGkxcE5qT1pzR0dLQkVFOTViRlJYWkpIMGVaMnNxR0ladWthT2tqVGJxcHhlTUtWdXR2SnNMQWdVdWhwM1d0MlQ0WlQ1YjdJVkJ6VkQ4My1UUQ?oc=5",
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Jefferies price target increase to Rs 12,050 amidst all-time highs.",
-    "one_line": "Robust operational growth and bullish broker targets power high-conviction breakout."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "ACE",
@@ -1273,10 +1397,10 @@
    "plan": {
     "entry": 1320.7,
     "stop": 1256.14,
-    "target": 1366.92,
+    "target": 1449.82,
     "stop_pct": 4.89,
-    "target_pct": 3.5,
-    "rr": 0.72
+    "target_pct": 9.78,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.8,
@@ -1300,50 +1424,10 @@
    "macd_hist": 13.525,
    "from_high": -3.5,
    "stretch": 6.4,
-   "reason": "score 74 < 75",
+   "setup": null,
+   "reason": "score 74 < 75; has not pulled back to the 20-day EMA",
    "name": "Action Construction Equipment Limited",
    "industry": "Capital Goods",
-   "regime": "Bullish",
-   "news": [],
-   "ai_flag": {}
-  },
-  {
-   "symbol": "BALRAMCHIN",
-   "score": 74.2,
-   "band": "WATCH",
-   "plan": {
-    "entry": 697.2,
-    "stop": 656.04,
-    "target": 721.6,
-    "stop_pct": 5.9,
-    "target_pct": 3.5,
-    "rr": 0.59
-   },
-   "factors": {
-    "momentum": 16.4,
-    "rs": 17.9,
-    "volume": 15.0,
-    "trend": 9.6,
-    "rsi_macd": 10.0,
-    "breakout": 4.8,
-    "fundamental": 0.5
-   },
-   "close": 697.2000122070312,
-   "atr": 27.438306170112575,
-   "rsi": 60.3,
-   "adx": 17.1,
-   "vol_x": 11.5,
-   "rs": 86,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": true,
-   "bo55": false,
-   "macd_hist": 6.684,
-   "from_high": -10.2,
-   "stretch": 5.6,
-   "reason": "score 74 < 75",
-   "name": "Balrampur Chini Mills Limited",
-   "industry": "Fast Moving Consumer Goods",
    "regime": "Bullish",
    "news": [],
    "ai_flag": {}
@@ -1355,10 +1439,10 @@
    "plan": {
     "entry": 554.7,
     "stop": 526.89,
-    "target": 574.11,
+    "target": 610.32,
     "stop_pct": 5.01,
-    "target_pct": 3.5,
-    "rr": 0.7
+    "target_pct": 10.03,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 22.8,
@@ -1382,7 +1466,8 @@
    "macd_hist": 1.873,
    "from_high": -1.1,
    "stretch": 7.2,
-   "reason": "score 74 < 75",
+   "setup": null,
+   "reason": "score 74 < 75; has not pulled back to the 20-day EMA",
    "name": "Honasa Consumer Limited",
    "industry": "Fast Moving Consumer Goods",
    "regime": "Bullish",
@@ -1398,13 +1483,7 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Turnaround narrative and 86% profit growth lifting stock from lows.",
-    "one_line": "Strong operational turnaround and 36% top-line growth support ongoing multi-month recovery."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "ANGELONE",
@@ -1413,10 +1492,10 @@
    "plan": {
     "entry": 389.45,
     "stop": 367.57,
-    "target": 403.08,
+    "target": 433.22,
     "stop_pct": 5.62,
-    "target_pct": 3.5,
-    "rr": 0.62
+    "target_pct": 11.24,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.5,
@@ -1428,7 +1507,7 @@
     "fundamental": 4.0
    },
    "close": 389.45001220703125,
-   "atr": 14.588786557039828,
+   "atr": 14.588786557040049,
    "rsi": 72.1,
    "adx": 47.4,
    "vol_x": 0.55,
@@ -1440,7 +1519,8 @@
    "macd_hist": 3.301,
    "from_high": -1.9,
    "stretch": 9.3,
-   "reason": "score 74 < 75",
+   "setup": null,
+   "reason": "score 74 < 75; has not pulled back to the 20-day EMA",
    "name": "Angel One Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1451,13 +1531,7 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Sharp 39% quarterly rally backed by strong 57% earnings growth.",
-    "one_line": "Solid capital return and retail market share sustain bullish momentum near 52-week highs."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "MCX",
@@ -1466,10 +1540,10 @@
    "plan": {
     "entry": 4112.3,
     "stop": 3902.75,
-    "target": 4256.23,
+    "target": 4531.41,
     "stop_pct": 5.1,
-    "target_pct": 3.5,
-    "rr": 0.69
+    "target_pct": 10.19,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.2,
@@ -1493,7 +1567,8 @@
    "macd_hist": 34.26,
    "from_high": -0.2,
    "stretch": 9.5,
-   "reason": "score 74 < 75",
+   "setup": null,
+   "reason": "score 74 < 75; has not pulled back to the 20-day EMA",
    "name": "Multi Commodity Exchange of India Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1507,10 +1582,10 @@
    "plan": {
     "entry": 1042.4,
     "stop": 996.87,
-    "target": 1078.88,
+    "target": 1133.47,
     "stop_pct": 4.37,
-    "target_pct": 3.5,
-    "rr": 0.8
+    "target_pct": 8.74,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 22.4,
@@ -1534,7 +1609,8 @@
    "macd_hist": 7.302,
    "from_high": -0.6,
    "stretch": 7.8,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "Anthem Biosciences Limited",
    "industry": "Healthcare",
    "regime": "Bullish",
@@ -1548,10 +1624,10 @@
    "plan": {
     "entry": 1443.0,
     "stop": 1389.91,
-    "target": 1493.5,
+    "target": 1549.18,
     "stop_pct": 3.68,
-    "target_pct": 3.5,
-    "rr": 0.95
+    "target_pct": 7.36,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 22.1,
@@ -1575,7 +1651,8 @@
    "macd_hist": 1.638,
    "from_high": -1.3,
    "stretch": 5.2,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "Axis Bank Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1589,10 +1666,10 @@
    "plan": {
     "entry": 1864.8,
     "stop": 1766.12,
-    "target": 1930.07,
+    "target": 2062.15,
     "stop_pct": 5.29,
-    "target_pct": 3.5,
-    "rr": 0.66
+    "target_pct": 10.58,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.4,
@@ -1616,7 +1693,8 @@
    "macd_hist": -3.982,
    "from_high": -4.6,
    "stretch": 4.4,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "Sai Life Sciences Limited",
    "industry": "Healthcare",
    "regime": "Bullish",
@@ -1627,13 +1705,7 @@
      "date": "02 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 0,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Sector tailwinds following peer highs in pharma CDMO space.",
-    "one_line": "Triple-digit PE is hard to defend against modest 16.5% earnings growth and low volume."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "BSE",
@@ -1642,10 +1714,10 @@
    "plan": {
     "entry": 4121.4,
     "stop": 3940.5,
-    "target": 4265.65,
+    "target": 4483.19,
     "stop_pct": 4.39,
-    "target_pct": 3.5,
-    "rr": 0.8
+    "target_pct": 8.78,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 21.9,
@@ -1669,7 +1741,8 @@
    "macd_hist": 10.412,
    "from_high": -7.1,
    "stretch": 6.3,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "BSE Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1683,10 +1756,10 @@
    "plan": {
     "entry": 876.1,
     "stop": 827.44,
-    "target": 906.76,
+    "target": 973.42,
     "stop_pct": 5.55,
-    "target_pct": 3.5,
-    "rr": 0.63
+    "target_pct": 11.11,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.7,
@@ -1710,7 +1783,8 @@
    "macd_hist": 7.552,
    "from_high": -4.4,
    "stretch": 7.7,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "Allied Blenders and Distillers Limited",
    "industry": "Fast Moving Consumer Goods",
    "regime": "Bullish",
@@ -1724,10 +1798,10 @@
    "plan": {
     "entry": 677.5,
     "stop": 636.85,
-    "target": 701.21,
+    "target": 758.8,
     "stop_pct": 6.0,
-    "target_pct": 3.5,
-    "rr": 0.58
+    "target_pct": 12.0,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.8,
@@ -1751,7 +1825,8 @@
    "macd_hist": 0.859,
    "from_high": -7.1,
    "stretch": 4.1,
-   "reason": "score 72 < 75",
+   "setup": null,
+   "reason": "score 72 < 75; has not pulled back to the 20-day EMA",
    "name": "Kalyan Jewellers India Limited",
    "industry": "Consumer Durables",
    "regime": "Bullish",
@@ -1767,13 +1842,7 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Strong 64% earnings growth and positive analyst recommendations.",
-    "one_line": "Impressive retail growth trajectory offsets concerns over elevated debt and bullion price fluctuations."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "MOTILALOFS",
@@ -1782,10 +1851,10 @@
    "plan": {
     "entry": 1240.7,
     "stop": 1176.49,
-    "target": 1284.12,
+    "target": 1369.13,
     "stop_pct": 5.18,
-    "target_pct": 3.5,
-    "rr": 0.68
+    "target_pct": 10.35,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.6,
@@ -1809,7 +1878,8 @@
    "macd_hist": -3.046,
    "from_high": -2.9,
    "stretch": 4.4,
-   "reason": "score 71 < 75",
+   "setup": null,
+   "reason": "score 71 < 75; has not pulled back to the 20-day EMA",
    "name": "Motilal Oswal Financial Services Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1823,10 +1893,10 @@
    "plan": {
     "entry": 149.1,
     "stop": 142.4,
-    "target": 154.32,
+    "target": 162.49,
     "stop_pct": 4.49,
-    "target_pct": 3.5,
-    "rr": 0.78
+    "target_pct": 8.98,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 24.0,
@@ -1850,7 +1920,8 @@
    "macd_hist": -0.881,
    "from_high": -4.7,
    "stretch": 3.8,
-   "reason": "score 71 < 75",
+   "setup": null,
+   "reason": "score 71 < 75; no reversal yet (needs a close above yesterday's high)",
    "name": "Punjab National Bank",
    "industry": "Financial Services",
    "regime": "Bullish",
@@ -1864,10 +1935,10 @@
    "plan": {
     "entry": 2592.0,
     "stop": 2470.84,
-    "target": 2682.72,
+    "target": 2834.33,
     "stop_pct": 4.67,
-    "target_pct": 3.5,
-    "rr": 0.75
+    "target_pct": 9.35,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 22.0,
@@ -1879,7 +1950,7 @@
     "fundamental": 4.2
    },
    "close": 2592.0,
-   "atr": 80.77642423794964,
+   "atr": 80.77642423794966,
    "rsi": 67.0,
    "adx": 22.8,
    "vol_x": 0.65,
@@ -1891,7 +1962,8 @@
    "macd_hist": 9.08,
    "from_high": -0.3,
    "stretch": 6.7,
-   "reason": "score 71 < 75",
+   "setup": null,
+   "reason": "score 71 < 75; has not pulled back to the 20-day EMA",
    "name": "Laurus Labs Limited",
    "industry": "Healthcare",
    "regime": "Bullish",
@@ -1910,25 +1982,9 @@
      "title": "Laurus Labs vs Ipca Labs Share Which Is Better: P/E, ROE - Univest",
      "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE4yQjltTldwbW12azZtQjN3Q0ZlNFNEcjNyYVpMSWtuNkJKMlhYSXJtOUlEaHRXa3dwMXpxVnU0QWpzeHYyVHRwSXdkaHJGeW16bXFEX2dfamNCVG01OGMtMHpFZERfYzJqZ0NsVEgwbmFxVXM2LVZ1Y3FrSQ?oc=5",
      "date": "02 Dec"
-    },
-    {
-     "title": "Laurus Labs RTA Office Change: KFin Technologies New Address - Kalkine India",
-     "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPUFpLN1JNWThYWmxONkxPYXV1Vmt6Rkp3X2tyYzdGTTZxU3Q1UU9fcU1xVXlCVDMwenZERlBpRkhkeHNUMkJQeDNEWUw4VURndy1lYUxDT1RCcnp1d1FEb2lxODE4QkU5MkNDU0t6VWpvaWhJOERRN19xclN5czFQamFQM19PQXJqSXE2MmpobHFlX3htR2JwSElzX085cnVYTWNSb1RSY1J1Q0NTYS1CUGJ5eGhLaGcwVVlHTzFEaw?oc=5",
-     "date": "01 Dec"
-    },
-    {
-     "title": "Laurus Labs Ltd is Rated Buy by MarketsMOJO - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOejJVVWU0ejhqbEE0NV9OUm1ZSzU1dWNhTGtSVVBxQTJNUkRic3ppMzVXX0RudVJfMGVMdnM2LTcyTkhtLVVzTWV2dkxXaE9jem9SdlhNaUFTT09oZUdMNXBuWlR4T2dmTkNwTHVCLVJobnRqUTdKU0M4QkZmQldULVJPWVJFUlpqY2Ftd1VBblJwZks2RkdPZjFURVVzMWhNdml2ZGpUQng?oc=5",
-     "date": "01 Dec"
     }
    ],
-   "ai_flag": {
-    "sentiment": 1,
-    "red_flag": false,
-    "flag_reason": "",
-    "catalyst": "Broad rally across midcap pharma and robust 126% earnings expansion.",
-    "one_line": "Rapid earnings recovery justifies momentum, but PE over 100x leaves zero room for missteps."
-   }
+   "ai_flag": {}
   },
   {
    "symbol": "MEESHO",
@@ -1937,10 +1993,10 @@
    "plan": {
     "entry": 268.7,
     "stop": 252.58,
-    "target": 278.1,
+    "target": 300.94,
     "stop_pct": 6.0,
-    "target_pct": 3.5,
-    "rr": 0.58
+    "target_pct": 12.0,
+    "rr": 2.0
    },
    "factors": {
     "momentum": 23.9,
@@ -1964,65 +2020,31 @@
    "macd_hist": 0.524,
    "from_high": -2.5,
    "stretch": 6.2,
-   "reason": "score 71 < 75",
+   "setup": null,
+   "reason": "score 71 < 75; has not pulled back to the 20-day EMA",
    "name": "Meesho Limited",
    "industry": "Consumer Services",
-   "regime": "Bullish",
-   "news": [],
-   "ai_flag": {}
-  },
-  {
-   "symbol": "ANURAS",
-   "score": 70.8,
-   "band": "WATCH",
-   "plan": {
-    "entry": 1386.5,
-    "stop": 1338.6,
-    "target": 1435.03,
-    "stop_pct": 3.45,
-    "target_pct": 3.5,
-    "rr": 1.01
-   },
-   "factors": {
-    "momentum": 21.8,
-    "rs": 14.9,
-    "volume": 3.9,
-    "trend": 12.8,
-    "rsi_macd": 7.2,
-    "breakout": 9.8,
-    "fundamental": 0.5
-   },
-   "close": 1386.5,
-   "atr": 31.932167401677297,
-   "rsi": 78.9,
-   "adx": 37.4,
-   "vol_x": 1.39,
-   "rs": 67,
-   "beats_n50": true,
-   "beats_n500": true,
-   "bo20": true,
-   "bo55": true,
-   "macd_hist": 5.496,
-   "from_high": -1.9,
-   "stretch": 6.4,
-   "reason": "score 71 < 75",
-   "name": "Anupam Rasayan India Ltd",
-   "industry": "Chemicals",
    "regime": "Bullish",
    "news": [],
    "ai_flag": {}
   }
  ],
  "config": {
-  "TARGET_PCT": 0.035,
+  "SETUPS": "both",
+  "TARGET_R": 2.0,
   "STOP_ATR_MIN": 1.5,
   "STOP_ATR_MAX": 2.0,
-  "MIN_RR": 1.0,
-  "MAX_HOLD": 15,
+  "BREAKEVEN_R": 1.0,
+  "TRAIL_START_R": 1.5,
+  "TRAIL_ATR": 3.0,
+  "STALE_SESSIONS": 20,
+  "MAX_HOLD": 120,
+  "MAX_GAP_UP": 0.02,
   "PORT_RISK": 0.01,
   "MAX_EXPOSURE": 0.7,
   "MAX_POSITIONS": 8,
   "MAX_SIGNALS": 3,
+  "PULLBACK_MIN_SCORE": 65.0,
   "SCORE_STRONG": 85.0,
   "SCORE_BUY": 75.0,
   "SCORE_WATCH": 60.0,
@@ -2030,7 +2052,7 @@
  },
  "data_quality": {
   "session_date": "2026-12-04",
-  "checked_at": "2026-12-05 18:26 IST",
+  "checked_at": "2026-12-05 21:06 IST",
   "counts": {
    "ok": 491,
    "incomplete": 7,
