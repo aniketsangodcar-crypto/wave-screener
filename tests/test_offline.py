@@ -109,3 +109,6 @@ assert os.path.exists(os.path.join(os.environ["DATA_DIR"], "book.json"))
 assert v2["data_quality"]["session_date"] == "2026-12-04"
 assert '"v2"' in open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
 print("ALL CHECKS PASSED ->", os.path.join(os.environ["DOCS_DIR"], "index.html"))
+rot = res["v2"]["rotation"]
+print("rotation:", rot["summary"]["next"] and rot["summary"]["next"]["targets"][:5], "| ranking top:", [r["symbol"] for r in rot["ranking"][:5]])
+assert rot["pending"] and rot["pending"]["targets"], "first run queues a rebalance for the next open"

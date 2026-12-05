@@ -7,7 +7,7 @@ os.environ["DATA_DIR"] = tempfile.mkdtemp()
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from screener import book, corebook, costs, execution as E, indicators as I, risk, scoring, strategy  # noqa: E402
+from screener import book, corebook, costs, rotation, execution as E, indicators as I, risk, scoring, strategy  # noqa: E402
 from screener import config as C  # noqa: E402
 from tests.synth import market  # noqa: E402
 
@@ -145,6 +145,29 @@ def test_book():
     eq = b["history"][-1]["equity"]
     b = book.update(b, p, cal, [], "Bullish", d2)               # re-run same day: idempotent
     assert len(b["history"]) == h and b["history"][-1]["equity"] == eq
+
+
+def test_rotation():
+    row = pd.Series({"A": 3.0, "B": 2.5, "C": 2.0, "D": 1.5, "E": 1.0, "F": np.nan})
+    tg, rank = rotation.targets(row, ["E"], n=2, buffer=2.0)
+    assert tg == ["A", "B"] and rank["E"] == 5          # E ranks 5 > 2x2 -> dropped
+    tg, _ = rotation.targets(row, ["D"], n=2, buffer=2.0)
+    assert tg == ["D", "A"]                               # D ranks 4 <= 4 -> kept (less churn)
+    p, n50, _ = market(n=400, n_stocks=12, seed=4)
+    old = C.MIN_TURNOVER_CR; C.MIN_TURNOVER_CR = 0
+    try:
+        cal = [str(d.date()) for d in n50.index]
+        st = rotation.new_state(1_000_000)
+        sub = {k: v[v.index <= n50.index[-3]] for k, v in p.items()}
+        st, _ = rotation.live_update(st, sub, n50, cal[-3])
+        assert st["pending"] and not st["pos"]                 # queued at the close, nothing bought yet
+        st, _ = rotation.live_update(st, p, n50, cal[-1])
+        assert st["pos"] and st["pending"] is None and all(v["date"] == cal[-2] for v in st["pos"].values())
+        h = len(st["history"])
+        st, _ = rotation.live_update(st, p, n50, cal[-1])     # idempotent re-run
+        assert len(st["history"]) == h
+    finally:
+        C.MIN_TURNOVER_CR = old
 
 
 if __name__ == "__main__":
