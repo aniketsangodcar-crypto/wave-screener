@@ -1,0 +1,55 @@
+name: Wave Screener
+
+on:
+  schedule:
+    - cron: "0 4 * * 1-5"    # 09:30 IST - after the opening noise
+    - cron: "0 7 * * 1-5"    # 12:30 IST - midday check
+    - cron: "15 10 * * 1-5"  # 15:45 IST - after close (main signal run)
+    - cron: "0 3 * * 0"      # Sunday 08:30 IST - refresh fundamentals
+  workflow_dispatch:          # "Run workflow" button for a manual run
+    inputs:
+      refresh:
+        description: "Refresh fundamentals"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run screener
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PORTFOLIO_CSV: ${{ secrets.PORTFOLIO_CSV }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DASHBOARD_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          CAPITAL: ${{ vars.CAPITAL || '750000' }}
+        run: |
+          if [ "${{ github.event.schedule }}" = "0 3 * * 0" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+            python run.py --refresh-fundamentals
+          else
+            python run.py
+          fi
+      - name: Save results
+        run: |
+          mkdir -p data docs
+          git config user.name "wave-bot"
+          git config user.email "wave-bot@users.noreply.github.com"
+          git add docs data
+          git diff --cached --quiet || git commit -m "scan $(date -u +%F_%H%M)"
+          git pull --rebase -X ours && git push
