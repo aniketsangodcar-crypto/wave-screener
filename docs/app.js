@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'mom', 'book', 'bt', 'signals', 'paper', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'mom', 'book', 'bt', 'core', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
@@ -75,7 +75,7 @@ window.WS = {showStock, D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, is
 
 /* ---------- overview ---------- */
 function overview() {
-  const m = D.market || {}, n = m.nifty || {}, b = m.breadth || {}, st = D.stats, ps = D.paper?.summary || {};
+  const m = D.market || {}, n = m.nifty || {}, b = m.breadth || {}, st = D.stats, ps = D.v2?.book?.summary || {};
   const heatCol = v => { const a = Math.min(Math.abs(v) / 12, 1); return v >= 0 ? `rgba(60,207,145,${0.12 + a * 0.55})` : `rgba(255,93,93,${0.12 + a * 0.55})`; };
   const shortlist = [...D.momentum, ...D.core, ...D.watch.filter(w => (w.signal || '').startsWith('WATCH'))];
   const seen = new Set(), sl = shortlist.filter(r => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 12);
@@ -100,7 +100,7 @@ function overview() {
   </div>
   <div class="grid g6" style="margin-top:10px">
     ${[['Scanned', st.universe], ['Pass quality gate', st.gate], ['Gate + uptrend', st.trend], ['Breakouts today', D.momentum.length],
-       ['Core picks', D.core.length], ['Paper book', ps.open || ps.closed ? `${ps.total_ret >= 0 ? '+' : ''}${num(ps.total_ret, 2)}%` : '–']]
+       ['Core picks', D.core.length], ['Momentum book', isNum(ps.return_pct) ? `${ps.return_pct >= 0 ? '+' : ''}${num(ps.return_pct, 2)}%` : '–']]
       .map(([l, v]) => `<div class="card kpi"><div class="v">${v ?? '–'}</div><div class="l">${l}</div></div>`).join('')}
   </div>
   <div class="split" style="margin-top:0">

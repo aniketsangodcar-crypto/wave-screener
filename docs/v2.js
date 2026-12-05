@@ -17,7 +17,7 @@ function strip() {
     <div class="card kpi"><div class="l">Market regime</div><div class="v"><span class="tag ${regCls(r.state)}" style="font-size:14px">${esc(r.state)}</span></div>
       <div class="s">score ${r.score ?? '–'}/10 · breadth ${num(r.breadth, 0)}% · ${r.allow_new ? `max ${r.max_positions} positions` : 'no new longs'}</div></div>
     ${k(`${(v.signals || []).length} <span class="dim">/ ${(v.watchlist || []).length}</span>`, 'BUY signals / watchlist', `session ${esc(v.session_date || '–')}`)}
-    ${k(inr(s.equity), 'Paper portfolio', `${pct(s.return_pct, 2)} since ${esc(s.since || '–')}`)}
+    ${k(inr(s.equity), 'Momentum book', `${pct(s.return_pct, 2)} · core book ${pct(v.core?.book?.summary?.return_pct, 2)}`)}
     ${k(`${num(s.exposure_pct, 0)}%`, 'Exposure', `${s.open || 0} open · ${s.pending || 0} pending`)}
     ${k(`${s.win_rate == null ? '–' : s.win_rate + '%'} <span class="dim">·</span> ${s.profit_factor ?? '–'}`, 'Win rate · profit factor', `max drawdown ${num(s.max_dd, 1)}% · ${s.closed || 0} closed`)}
   </div>${dq.intraday_run ? '<div class="note">Market is open: signals below are from the last completed candle; they refresh after 15:40 IST.</div>' : ''}`;
@@ -26,9 +26,9 @@ function strip() {
 function sigRow(it, i) {
   const p = it.plan || {}, zone = isNum(p.entry) ? `${num(p.entry, 2)}–${num(p.entry * (1 + (V().config?.MAX_GAP_UP || 0.02)), 2)}` : '–';
   return `<tr class="click" data-x="${i}"><td class="l"><span class="sym">${esc(it.symbol)}</span><div class="c-name">${esc((it.industry || '').slice(0, 24))}</div></td>
-    <td><span class="tag ${bandCls(it.band)}">${esc(it.band)}</span></td><td data-v="${it.score}"><b>${num(it.score, 1)}</b></td><td>${num(it.close, 2)}</td><td>${zone}</td>
-    <td>${num(p.target, 2)} <span class="pos">+${num(p.target_pct, 1)}%</span></td><td>${num(p.stop, 2)} <span class="neg">-${num(p.stop_pct, 1)}%</span></td>
-    <td data-v="${p.rr}">${num(p.rr, 2)}</td><td>${it.rs}</td><td>${num(it.vol_x, 1)}x</td><td>${num(it.rsi, 0)}</td><td>${num(it.adx, 0)}</td></tr>
+    <td><span class="tag ${it.setup === 'pullback' ? 't-watch' : 't-buy'}">${esc(it.setup || it.band)}</span></td><td data-v="${it.score}"><b>${num(it.score, 1)}</b></td><td>${num(it.close, 2)}</td><td>${zone}</td>
+    <td>${num(p.stop, 2)} <span class="neg">-${num(p.stop_pct, 1)}%</span></td><td>${num(p.target, 2)} <span class="pos">+${num(p.target_pct, 1)}%</span></td>
+    <td data-v="${p.stop_pct}">${num(p.stop_pct, 1)}%</td><td>${it.rs}</td><td>${num(it.vol_x, 1)}x</td><td>${num(it.rsi, 0)}</td><td>${num(it.adx, 0)}</td></tr>
     <tr class="xrow" id="x-${i}" hidden><td colspan="12">${explain(it)}</td></tr>`;
 }
 function explain(it) {
@@ -46,9 +46,9 @@ function mom() {
   const v = V(), el = $('#p-mom');
   if (!v.regime) { el.innerHTML = '<div class="empty">The momentum engine has not run yet.</div>'; return; }
   const r = v.regime, dq = v.data_quality || {}, c = v.config || {}, sig = v.signals || [], wl = v.watchlist || [];
-  const head = `<tr><th class="l">Stock</th><th>Band</th><th>Score</th><th>CMP</th><th>Entry zone</th><th>Target</th><th>Stop</th><th>R:R</th><th>RS</th><th>Vol</th><th>RSI</th><th>ADX</th></tr>`;
+  const head = `<tr><th class="l">Stock</th><th>Setup</th><th>Score</th><th>CMP</th><th>Entry zone</th><th>Stop</th><th>Objective (2R)</th><th>Risk</th><th>RS</th><th>Vol</th><th>RSI</th><th>ADX</th></tr>`;
   el.innerHTML = strip() + `
-  <h2>Live BUY signals <span class="hint">top ${c.MAX_SIGNALS} by score · signal at close, enter next open within the zone · click a row for the AI research note</span></h2>
+  <h2>Live BUY signals <span class="hint">top ${c.MAX_SIGNALS} by score · breakout or pullback · enter next open within the zone · no fixed target: the trailing stop decides the exit · click a row for the AI note</span></h2>
   ${sig.length ? `<div class="tbl"><table class="sortable" id="sig-t"><thead>${head}</thead><tbody>${sig.map(sigRow).join('')}</tbody></table></div>`
     : `<div class="empty">No stock passed every rule today${r.allow_new ? '' : ` — the ${esc(r.state)} regime blocks new longs`}. Three good signals beat thirty weak ones.</div>`}
   <h2>Watchlist <span class="hint">score ≥ ${c.SCORE_WATCH} but a rule is not met yet — the reason is shown</span></h2>
@@ -63,7 +63,7 @@ function mom() {
       <span>New entries</span><span>${r.allow_new ? 'allowed' : '<span class="neg">disabled</span>'}</span>
       <span>Risk per trade</span><span>${num((c.PORT_RISK || 0) * 100 * (r.size_mult || 0), 2)}% of equity (×${r.size_mult})</span>
       <span>Max positions</span><span>${r.max_positions}</span>
-      <span>Exits</span><span>${num(c.STOP_ATR_MIN, 1)}–${num(c.STOP_ATR_MAX, 1)} ATR stop · +${num((c.TARGET_PCT || 0) * 100, 1)}% books half, trail the rest · break-even · ${c.MAX_HOLD}-session time exit</span>
+      <span>Exits</span><span>${num(c.STOP_ATR_MIN, 1)}–${num(c.STOP_ATR_MAX, 1)} ATR stop · break-even at +${c.BREAKEVEN_R}R · trail highest close − ${c.TRAIL_ATR} ATR from +${c.TRAIL_START_R}R · out if no +1R in ${c.STALE_SESSIONS} sessions · winners run up to ${c.MAX_HOLD} sessions</span>
     </div><div class="chart" id="reg-chart" style="height:120px"></div></div></div>
     <div><h2>Data quality <span class="hint">${esc(dq.checked_at || '')}</span></h2><div class="card"><div class="kv">
       <span>Last completed session</span><span>${esc(dq.session_date || '–')}</span>
@@ -83,13 +83,13 @@ function book() {
   if (!B.summary) { el.innerHTML = '<div class="empty">Paper trading v2 starts with the first after-close run.</div>'; return; }
   const open = B.open || [], closed = [...(B.closed || [])].reverse(), pend = B.pending || [];
   const tbl = (rows, isClosed) => `<div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Signal</th><th>Entry date</th><th>Entry</th><th>Qty</th><th>Capital</th><th>Max risk</th>
-    <th>Stop</th><th>Target</th><th>${isClosed ? 'Exit' : 'Now'}</th><th>Sessions</th><th>Realised</th><th>Unrealised</th><th>P&amp;L %</th>${isClosed ? '<th>Exit date</th><th class="l">Exit reason</th>' : '<th class="l">Stop type</th>'}</tr></thead><tbody>
+    <th>Stop</th><th>Setup</th><th>${isClosed ? 'Exit' : 'Now'}</th><th>Sessions</th><th>Realised</th><th>Unrealised</th><th>P&amp;L %</th>${isClosed ? '<th>Exit date</th><th class="l">Exit reason</th>' : '<th class="l">Stop type</th>'}</tr></thead><tbody>
     ${rows.map(p => `<tr class="click" onclick="WS.showStock('${esc(p.symbol)}')"><td class="l"><span class="sym">${esc(p.symbol)}</span><div class="c-name">${esc((p.name || '').slice(0, 26))}</div></td>
       <td>${esc(p.signal_date)}</td><td>${esc(p.entry_date)}</td><td>${num(p.entry_price, 2)}</td><td>${p.qty_open !== p.qty && !isClosed ? `${p.qty_open}/${p.qty}` : p.qty}</td><td>${inr(p.capital)}</td><td>${inr(p.max_risk)}</td>
-      <td>${num(p.stop, 2)}</td><td>${num(p.target, 2)}</td><td>${num(isClosed ? p.exit_price : p.last_price, 2)}</td><td>${p.sessions}</td>
+      <td>${num(p.stop, 2)}</td><td>${esc(p.setup || '–')}</td><td>${num(isClosed ? p.exit_price : p.last_price, 2)}</td><td>${p.sessions}</td>
       <td data-v="${p.realised}">${sinr(p.realised)}</td><td data-v="${p.unrealised}">${sinr(p.unrealised)}</td><td data-v="${p.pnl_pct}">${pct(p.pnl_pct, 2)}</td>
       ${isClosed ? `<td>${esc(p.exit_date)}</td><td class="l">${esc(p.exit_reason)}</td>` : `<td class="l mut">${esc(p.stop_kind)}</td>`}</tr>`).join('')}</tbody></table></div>`;
-  el.innerHTML = `<h2>Paper trading <span class="hint">₹${num(s.capital, 0)} notional · fills at next open + slippage · all charges included · since ${esc(s.since || '–')}</span></h2>
+  el.innerHTML = `<h2>Momentum book <span class="hint">₹${num(s.capital, 0)} notional · fills at next open + slippage · all charges included · winners run on a trailing stop · since ${esc(s.since || '–')}</span></h2>
   <div class="grid g6">${k(inr(s.equity), 'Portfolio value', pct(s.return_pct, 2))}${k(sinr(s.realised), 'Realised P&amp;L', `${s.closed} closed`)}${k(sinr(s.unrealised), 'Unrealised P&amp;L', `${s.open} open`)}
     ${k(`${num(s.exposure_pct, 0)}%`, 'Capital utilisation', `cash ${inr(s.cash)}`)}${k(inr(s.risk_open), 'Open risk to stops', `${num(s.risk_open / (s.equity || 1) * 100, 2)}% of equity`)}
     ${k(`${s.win_rate == null ? '–' : s.win_rate + '%'}`, 'Win rate', `PF ${s.profit_factor ?? '–'} · DD ${num(s.max_dd, 1)}% · hold ${s.avg_hold ?? '–'}`)}</div>
@@ -136,7 +136,7 @@ async function bt() {
   <div class="tbl"><table class="heatm"><thead><tr><th class="l">Year</th>${['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map(m => `<th>${m}</th>`).join('')}</tr></thead><tbody>
     ${Object.keys(years).sort().reverse().map(y => `<tr><td class="l">${y}</td>${Array.from({length: 12}, (_, i) => `<td style="${heat(years[y][i + 1])}">${isNum(years[y][i + 1]) ? num(years[y][i + 1], 1) : ''}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <div class="grid g2" style="margin-top:0"><div><h2>By market regime at entry</h2>${grp(B.by_regime, 'Regime')}</div><div><h2>Bull / sideways / bear</h2>${grp(B.by_market, 'Market')}</div></div>
-  <div class="grid g2" style="margin-top:0"><div><h2>By year</h2>${grp(B.by_year, 'Year')}</div><div><h2>By exit reason</h2>${grp(B.by_exit, 'Exit')}</div></div>
+  <div class="grid g2" style="margin-top:0"><div><h2>By setup</h2>${grp(B.by_setup, 'Setup')}<h2>By year</h2>${grp(B.by_year, 'Year')}</div><div><h2>By exit reason</h2>${grp(B.by_exit, 'Exit')}</div></div>
   <h2>Walk-forward folds <span class="hint">parameters picked on the prior 2 years, then traded blind</span></h2>
   <div class="tbl"><table><thead><tr><th>Year</th><th class="l">Chosen parameters</th><th>In-sample expectancy</th><th>OOS trades</th><th>OOS win rate</th><th>OOS expectancy</th><th>OOS PF</th></tr></thead><tbody>
     ${(B.walk_forward?.folds || []).map(x => `<tr><td>${x.year}</td><td class="l">${esc(x.chosen)}</td><td>${pct(x.is_expectancy, 2)}</td><td>${x.oos.trades}</td><td>${x.oos.win_rate ?? '–'}%</td><td>${pct(x.oos.expectancy_pct, 2)}</td><td>${x.oos.profit_factor ?? '–'}</td></tr>`).join('')}</tbody></table></div>
@@ -151,14 +151,47 @@ async function bt() {
   W.makeSortable(el);
 }
 
+function core() {
+  const C = V().core || {}, B = C.book || {}, s = B.summary || {}, R = C.rules || {}, el = $('#p-core');
+  if (!C.book) { el.innerHTML = '<div class="empty">The core book starts with the next run.</div>'; return; }
+  const cands = C.candidates || [], open = B.open || [], closed = [...(B.closed || [])].reverse(), pend = B.pending || [];
+  const posT = (rows, isClosed) => `<div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Bought</th><th>Entry</th><th>Qty</th><th>Capital</th><th>${isClosed ? 'Exit' : 'Now'}</th><th>P&amp;L</th><th>P&amp;L %</th>${isClosed ? '<th>Exit date</th><th class="l">Exit reason</th>' : '<th>Days</th><th class="l">Quality</th>'}</tr></thead><tbody>
+    ${rows.map(p => `<tr class="click" onclick="WS.showStock('${esc(p.symbol)}')"><td class="l"><span class="sym">${esc(p.symbol)}</span><div class="c-name">${esc((p.name || '').slice(0, 26))}</div></td>
+      <td>${esc(p.entry_date)}</td><td>${num(p.entry_price, 2)}</td><td>${p.qty}</td><td>${inr(p.capital)}</td><td>${num(isClosed ? p.exit_price : p.last_price, 2)}</td>
+      <td data-v="${p.pnl}">${sinr(p.pnl)}</td><td data-v="${p.pnl_pct}">${pct(p.pnl_pct, 2)}</td>
+      ${isClosed ? `<td>${esc(p.exit_date)}</td><td class="l">${esc(p.exit_reason)}</td>` : `<td>${p.days ?? 0}</td><td class="l ${p.fails ? 'neg' : 'mut'}">${esc(p.quality_note || 'intact')}${p.fails ? ` (${p.fails}/${R.CORE_FAIL_SESSIONS})` : ''}</td>`}</tr>`).join('')}</tbody></table></div>`;
+  el.innerHTML = `<h2>Core quality book <span class="hint">Buffett gate · hold while the quality lasts · ₹${num(s.capital, 0)} notional, ${R.CORE_POSITIONS} equal-weight slots · since ${esc(s.since || '–')}</span></h2>
+  <div class="grid g6">${k(inr(s.equity), 'Value', pct(s.return_pct, 2))}${k(sinr(s.unrealised), 'Unrealised', `${s.open} holdings`)}${k(sinr(s.realised), 'Realised', `${s.closed} sold`)}
+    ${k(`${num(s.invested_pct, 0)}%`, 'Invested', `cash ${inr(s.cash)}`)}${k(`${num(s.max_dd, 1)}%`, 'Max drawdown', '')}${k(s.win_rate == null ? '–' : s.win_rate + '%', 'Win rate (sold)', '')}</div>
+  <div class="card" style="margin-top:10px"><div class="kv">
+    <span>Buy</span><span>Passes the quality gate (ROE ≥ ${num((R.CORE_MIN_ROE || 0) * 100, 0)}%, low debt, growing, ₹2,000 Cr+), above the 200-day average and not stretched. Bought at the next open.</span>
+    <span>Hold</span><span>No price target and no time limit. Held as long as the quality holds.</span>
+    <span>Sell</span><span>Quality fails on ${R.CORE_FAIL_SESSIONS} sessions in a row (guards against one bad data read)${R.CORE_MAX_DD ? `, or the safety net: ${num(R.CORE_MAX_DD * 100, 0)}% below the highest close since buying` : ''}. Executed at the next open.</span>
+    <span>Backtest</span><span class="dim">Not possible honestly with free data: there is no point-in-time history of fundamentals, so this book is tracked forward only.</span></div></div>
+  <div class="card" style="margin-top:10px"><div class="mut">Core book value (₹)</div><div class="chart" id="core-chart"></div></div>
+  ${pend.length ? `<h2>Buying at next open</h2><div class="tbl"><table><thead><tr><th class="l">Stock</th><th>Signal date</th><th>Last close</th><th>Quality score</th></tr></thead><tbody>${pend.map(o => `<tr><td class="l sym">${esc(o.symbol)}</td><td>${esc(o.signal_date)}</td><td>${num(o.signal_close, 2)}</td><td>${num(o.qscore, 0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+  <h2>Holdings <span class="hint">${open.length}</span></h2>${open.length ? posT(open, false) : '<div class="empty">No holdings yet.</div>'}
+  <h2>Today's quality candidates <span class="hint">ranked by quality score + relative strength</span></h2>
+  <div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Quality</th><th>ROE</th><th>D/E</th><th>EPS growth</th><th>P/E</th><th>RS</th><th>Close</th><th class="l">AI note</th></tr></thead><tbody>
+    ${cands.map(c => `<tr class="click" onclick="WS.showStock('${esc(c.symbol)}')"><td class="l"><span class="sym">${esc(c.symbol)}</span><div class="c-name">${esc((c.industry || '').slice(0, 24))}</div></td><td data-v="${c.qscore}">${num(c.qscore, 0)}</td>
+      <td>${H.frac(c.roe, 0)}</td><td>${isNum(c.de) ? num(c.de / 100, 2) + 'x' : '–'}</td><td>${H.frac(c.eps_g, 0)}</td><td>${num(c.pe, 1)}</td><td>${c.rs}</td><td>${num(c.close, 2)}</td><td class="l mut">${esc(c.ai || '')}</td></tr>`).join('') || '<tr><td colspan="9" class="empty">None today.</td></tr>'}</tbody></table></div>
+  <h2>Sold <span class="hint">${closed.length}</span></h2>${closed.length ? posT(closed, true) : '<div class="empty">Nothing sold yet.</div>'}`;
+  const h = B.history || [];
+  if (h.length >= 2) W.lineChart($('#core-chart'), [{data: h.map(p => ({time: toT(p.date), value: p.equity})), color: '#3ccf91', last: true}]);
+  else $('#core-chart').innerHTML = '<div class="empty">The curve appears after 2+ sessions.</div>';
+  W.makeSortable(el);
+}
+
 function detail(sym) {
   const v = V(), it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
   const pos = ((v.book || {}).open || []).find(p => p.symbol === sym);
   const r = W.D().stocks?.find(s => s.symbol === sym) || {}, f = r.f || {}, dq = r.dq;
   let h = '';
+  const cp = ((v.core || {}).book?.open || []).find(p => p.symbol === sym);
+  if (cp) h += `<div class="card" style="border-color:#3a3320"><div class="amb">Core holding</div><div class="kv"><span>Bought</span><span>${cp.qty} @ ${num(cp.entry_price, 2)} on ${esc(cp.entry_date)}</span><span>P&amp;L</span><span>${sinr(cp.pnl)} ${pct(cp.pnl_pct, 2)}</span><span>Quality</span><span>${esc(cp.quality_note || 'intact')}${cp.fails ? ` (failed ${cp.fails}×)` : ''}</span></div></div>`;
   if (pos) h += `<div class="card" style="border-color:#3a3320"><div class="amb">Paper position (v2)</div><div class="kv"><span>Bought</span><span>${pos.qty_open}/${pos.qty} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}</span>
     <span>Stop</span><span>${num(pos.stop, 2)} (${esc(pos.stop_kind)})</span><span>Target</span><span>${num(pos.target, 2)}</span><span>P&amp;L</span><span>${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}</span><span>Sessions</span><span>${pos.sessions}</span></div></div>`;
-  if (it) h += `<div class="card"><div class="amb">Momentum score ${num(it.score, 1)} · ${esc(it.band)}</div><div class="kv"><span>Entry / stop / target</span><span>${num(it.plan.entry, 2)} / ${num(it.plan.stop, 2)} / ${num(it.plan.target, 2)}</span>
+  if (it) h += `<div class="card"><div class="amb">Momentum score ${num(it.score, 1)} · ${esc(it.setup || it.band)}</div><div class="kv"><span>Entry / stop / objective</span><span>${num(it.plan.entry, 2)} / ${num(it.plan.stop, 2)} / ${num(it.plan.target, 2)}</span>
     <span>R:R</span><span>${num(it.plan.rr, 2)}</span><span>RSI · ADX · Vol</span><span>${num(it.rsi, 0)} · ${num(it.adx, 0)} · ${num(it.vol_x, 1)}x</span>${it.reason ? `<span>Not a BUY because</span><span class="mut">${esc(it.reason)}</span>` : ''}</div>${explain(it)}</div>`;
   const na = '<span class="dim">not in free data</span>';
   h += `<div class="card"><div class="mut">Stock research</div><div class="kv"><span>Fundamental quality</span><span>${r.gate ? '<span class="pos">passes gate</span>' : '<span class="dim">fails gate</span>'}</span>
@@ -174,5 +207,5 @@ function plan(sym) {
   const it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
   return it ? it.plan : null;
 }
-window.WSX = {mom, book, bt, strip, detail, plan};
+window.WSX = {mom, book, bt, core, strip, detail, plan};
 })();
