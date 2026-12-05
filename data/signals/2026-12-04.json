@@ -3,7 +3,7 @@
  "regime": {
   "state": "Bullish",
   "score": 8,
-  "breadth": 57.0,
+  "breadth": 57.1,
   "date": "2026-12-04",
   "source": "Nifty 50 + Nifty 500",
   "allow_new": true,
@@ -423,16 +423,7 @@
     }
    ],
    "ai_flag": {},
-   "explain": {
-    "why": "Ranked with an 84.7/100 score driven by momentum (20.8), relative strength (18.2), volume (15.0), and 20d/55d breakouts in a bullish market regime.",
-    "setup": "Both 20-day and 55-day breakouts are true, trading 7.6% above 20EMA and -0.4% from 52-week high, with a 2.0 R:R targeting 5679.64.",
-    "momentum": "Momentum score 20.8, RS rank 88/99 beating Nifty50, RSI at 66.8, ADX at 19.7, and positive MACD histogram of 18.824.",
-    "volume": "Volume surged to 3.33x its 20-day average, earning a strong factor score of 15.0.",
-    "fundamentals": "Revenue growth is 0.455 and EPS growth is 0.356, with PE of 84.41, ROE of 0.08299, and D/E of 26.223.",
-    "news": "Headlines report an analyst visit at battery chemicals plant, stock near peak zone, 2027 analyst review, and upside signals following a chart pattern.",
-    "risks": "High PE multiple of 84.41, elevated D/E of 26.223, low fundamental score (0.6), and ADX below 20 at 19.7.",
-    "invalidation": "The bullish trade is invalidated if the price drops to or below the stop loss at 4930.63 (-4.82%)."
-   }
+   "explain": null
   },
   {
    "symbol": "PETRONET",
@@ -456,7 +447,7 @@
     "fundamental": 4.1
    },
    "close": 345.0,
-   "atr": 7.480543076301947,
+   "atr": 7.480543075931575,
    "rsi": 71.2,
    "adx": 36.0,
    "vol_x": 1.25,
@@ -491,16 +482,7 @@
     }
    ],
    "ai_flag": {},
-   "explain": {
-    "why": "Achieved an 81.5/100 score fueled by momentum (22.5), trend (15.0), and breakouts hitting 52-week highs in a bullish market regime.",
-    "setup": "Confirmed 20-day and 55-day breakouts, positioned exactly at 52-week high (0.0%), 6.3% above 20EMA, with a 2.0 R:R targeting 367.44.",
-    "momentum": "Strong trend momentum with ADX at 36.0, RSI at 71.2, RS rank 83/99 beating Nifty50, and MACD histogram at 0.057.",
-    "volume": "Volume is 1.25x the 20-day average, receiving a volume factor score of 2.5.",
-    "fundamentals": "EPS growth is 0.513, ROE is 0.20446, PE is 11.17, D/E is 8.733, while revenue growth contracted by -0.346.",
-    "news": "Incorporated MC2 Foundation as a subsidiary for energy sector innovation, alongside price prediction and live chart coverage.",
-    "risks": "Negative revenue growth of -0.346, a low volume score of 2.5, and RSI reaching overbought levels at 71.2.",
-    "invalidation": "The setup is invalidated if the price declines to or below the stop loss at 333.78 (-3.25%)."
-   }
+   "explain": null
   },
   {
    "symbol": "RBLBANK",
@@ -543,13 +525,13 @@
    "regime": "Bullish",
    "news": [
     {
-     "title": "RBL Bank seeks Sebi nod to enter investment banking amid buoyant IPO market - Business Standard",
-     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxON0N0bWhHYVRaSTZLanVGa2F0TGVPRlZoUTg5eDNHd2k5ckJNeGlUOUZwTktQWGpXeUVZSlh5a2lEUndiWHItZnNHRXQzbXAxMkJJT3FhVGNoemhfUy16cUl5aEFHajA4RzhsUWFaX3ZrTTE5ZzYteXhoazZHdVRSSlEzTGxHQ0loMTJTVW1qNUR0MUR4VzhBODc1NmxkTG1UUjd4c0NPMGZJWFlfNXdjUlctbGN5b0VmRERBSWxfWm5tM0c0ZlBGRWJFeHZJRnpXQk9Vc2V6UWtGV0ZFLU930gHkAUFVX3lxTFBORHU4STZnajZlZnRERUkxZER5SmVWUVROMnB2X1QtdUpjNHhKV0o1TzNGUmt6ZFZTZXZMaVcxQmJaWWwtQVBuajJLWThMbnVncjdRREtzMDNSaHJ5Q1I1VTRINGxHX0hoY0F6UTlUOUt1SWI2SzBac3IzQlJ4S2RrNzF2WGlCTnMzUkxwaGZnU1kwcU9tQWRnMC1YY2hkejJ4LTNENE1VX09Ga29Jdjd0WE9jWGFfN1JIYnZkWXFBWEVzbWJkU09UMDBXN3dWN1JYQ0JvaWF4UUMyd3ZPZjdlbnNJTw?oc=5",
+     "title": "RBL Bank conducts investor meet with Groww Asset Management - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZkxTdm9QUGZhOUktaG5rNzBUdzRnOWRzay1uSWV1cldzbUpFb055aFZFTmx4T09FeF9fcGV2aWs5SW9DZjJjSVpiWWpyaUV6Q3U5ekowejNWQ253Nmg4bDRvd0RUdy00ZVhrMUhFLVdfT1JQMm9TTldQYXNsbWFMX21xbTJqZVBGbFlKQ1JpcVpFeVBGOHZrMGtlS2NXOVVMOEhVX2NNc09SSldMWHk1eg?oc=5",
      "date": "04 Dec"
     },
     {
-     "title": "RBL Bank conducts investor meet with Groww Asset Management - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZkxTdm9QUGZhOUktaG5rNzBUdzRnOWRzay1uSWV1cldzbUpFb055aFZFTmx4T09FeF9fcGV2aWs5SW9DZjJjSVpiWWpyaUV6Q3U5ekowejNWQ253Nmg4bDRvd0RUdy00ZVhrMUhFLVdfT1JQMm9TTldQYXNsbWFMX21xbTJqZVBGbFlKQ1JpcVpFeVBGOHZrMGtlS2NXOVVMOEhVX2NNc09SSldMWHk1eg?oc=5",
+     "title": "RBL Bank seeks Sebi nod to enter investment banking amid buoyant IPO market - Business Standard",
+     "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxON0N0bWhHYVRaSTZLanVGa2F0TGVPRlZoUTg5eDNHd2k5ckJNeGlUOUZwTktQWGpXeUVZSlh5a2lEUndiWHItZnNHRXQzbXAxMkJJT3FhVGNoemhfUy16cUl5aEFHajA4RzhsUWFaX3ZrTTE5ZzYteXhoazZHdVRSSlEzTGxHQ0loMTJTVW1qNUR0MUR4VzhBODc1NmxkTG1UUjd4c0NPMGZJWFlfNXdjUlctbGN5b0VmRERBSWxfWm5tM0c0ZlBGRWJFeHZJRnpXQk9Vc2V6UWtGV0ZFLU930gHkAUFVX3lxTFBORHU4STZnajZlZnRERUkxZER5SmVWUVROMnB2X1QtdUpjNHhKV0o1TzNGUmt6ZFZTZXZMaVcxQmJaWWwtQVBuajJLWThMbnVncjdRREtzMDNSaHJ5Q1I1VTRINGxHX0hoY0F6UTlUOUt1SWI2SzBac3IzQlJ4S2RrNzF2WGlCTnMzUkxwaGZnU1kwcU9tQWRnMC1YY2hkejJ4LTNENE1VX09Ga29Jdjd0WE9jWGFfN1JIYnZkWXFBWEVzbWJkU09UMDBXN3dWN1JYQ0JvaWF4UUMyd3ZPZjdlbnNJTw?oc=5",
      "date": "04 Dec"
     },
     {
@@ -559,16 +541,7 @@
     }
    ],
    "ai_flag": {},
-   "explain": {
-    "why": "Shortlisted with an 80.3/100 score led by strong volume (15.0), momentum (20.6), and 20-day breakout in a bullish market regime.",
-    "setup": "20-day breakout is true, sitting 5.1% above 20EMA and -4.8% from 52-week high, targeting 444.96 with a 2.0 R:R.",
-    "momentum": "RSI stands at 65.2, ADX at 20.9, MACD histogram is positive at 1.701, and RS rank is 76/99, outperforming Nifty50.",
-    "volume": "Strong volume expansion reaching 2.7x the 20-day average, achieving a factor score of 15.0.",
-    "fundamentals": "Revenue growth is 0.231, EPS growth is 0.026, ROE is 0.04045, PE is 29.52, and D/E is not available.",
-    "news": "Seeking SEBI nod for investment banking entry, held an investor meet with Groww Asset Management, and sector-level RBI rate hike impact.",
-    "risks": "Failed 55-day breakout, low EPS growth of 0.026, weak ROE of 0.04045, and low fundamental score of 0.3.",
-    "invalidation": "The trade is invalidated if price drops to or below the stop loss of 390.87 (-4.41%)."
-   }
+   "explain": null
   }
  ],
  "watchlist": [
@@ -586,7 +559,7 @@
    },
    "factors": {
     "momentum": 22.2,
-    "rs": 16.7,
+    "rs": 16.6,
     "volume": 0.0,
     "trend": 15.0,
     "rsi_macd": 10.0,
@@ -627,7 +600,7 @@
   },
   {
    "symbol": "PNBHOUSING",
-   "score": 69.1,
+   "score": 69.0,
    "band": "WATCH",
    "plan": {
     "entry": 1162.8,
@@ -742,7 +715,7 @@
   },
   {
    "symbol": "BALRAMCHIN",
-   "score": 74.2,
+   "score": 74.1,
    "band": "WATCH",
    "plan": {
     "entry": 697.2,
@@ -847,7 +820,18 @@
    "name": "Star Health and Allied Insurance Company Limited",
    "industry": "Financial Services",
    "regime": "Bullish",
-   "news": [],
+   "news": [
+    {
+     "title": "STARHEALTH Share Price Today - Star Health Insurance on NSE/BSE - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9oT3ltb3dlcHdNV1pLdTdrb05NWFM1TFNWTkNrQlBia3BvZHVTYnhkX3FWVllFdTRSdXZFTXozTmYwcDlUbl9zUHlsSWtvX0MxeXFrc18zV004S1JVV1BMSExvOA?oc=5",
+     "date": "04 Dec"
+    },
+    {
+     "title": "Star Health rejects widow's Rs 50 lakh claim after husband dies on railway track, calls it suicide; consu - The Times of India",
+     "link": "https://news.google.com/rss/articles/CBMihwNBVV95cUxNcnFHRlFseUtKQmtwbXVwdnRCV0xKcVAwcjhVeHQzX3ZtVWVnemdlTmwxVV9DWDFmX0JoTEVKRzRWNENNNVlWQ3l0ek5BRTRBNlJrNU12Y0xuMDNLVE9abHZLTW9TT1JzU1NERzhoZnJURWNCR1VyRmxaYXI5d0lDa0poUkNkcUNPME9tOU85c2E4MXg1MkQ1X2RrYndZWHZndnl4d2dmX2ppdHI0V2xOTDZ6RVlaZ3h5ZlpsZEdYWnVOR1FsYWxxRWE2aldPYXJmY0FOcjczeGpBM2tudkJpN3pxblZTNUphNTlPSHNHUUhuckozZDJzdUVFQUNjRGQzcXNWdUNaeWlRbjliQUliazRPcEFLVHQ2dzhrVXo2RmtXUTRGenNWNGZpVkRyLWNiWEQ4cG02NFdJTVFCVHVYVW4wbksyYW1RV2JKb3JTR0Q2eVFRMmIwNzlzSHBwdU9oNF9rcEd3NHFIdFY0X3RKSFBSRThQVlppbG9hdVAtX0RZdUhPdEJF0gGHA0FVX3lxTE1ycUdGUWx5S0pCa3BtdXB2dEJXTEpxUDByOFV4dDNfdm1VZWd6Z2VObDFVX0NYMWZfQmhMRUpHNFY0Q001WVZDeXR6TkFFNEE2Ums1TXZjTG4wM0tUT1psdktNb1NPUnNTU0RHOGhmclRFY0JHVXJGbFphcjl3SUNrSmhSQ2RxQ08wT205TzlzYTgxeDUyRDVfZGtid1lYdmd2eXh3Z2Zfaml0cjRXbE5MNnpFWVpneHlmWmxkR1hadU5HUWxhbHFFYTZqV09hcmZjQU5yNzN4akEza252Qmk3enFuVlM1SmE1OU9Ic0dRSG5ySjNkMnN1RUVBQ2NEZDNxc1Z1Q1p5aVFuOWJBSWJrNE9wQUtUdDZ3OGtVejZGa1dRNEZ6c1Y0ZmlWRHItY2JYRDhwbTY0V0lNUUJUdVhVbjBuSzJhbVFXYkpvclNHRDZ5UVEyYjA3OXNIcHB1T2g0X2twR3c0cUh0VjRfdEpIUFJFOFBWWmlsb2F1UC1fRFl1SE90QkU?oc=5",
+     "date": "02 Dec"
+    }
+   ],
    "ai_flag": {}
   },
   {
@@ -894,7 +878,7 @@
   },
   {
    "symbol": "UNIONBANK",
-   "score": 81.6,
+   "score": 81.5,
    "band": "BUY",
    "plan": {
     "entry": 208.97,
@@ -918,7 +902,7 @@
    "rsi": 57.9,
    "adx": 44.7,
    "vol_x": 2.44,
-   "rs": 79,
+   "rs": 78,
    "beats_n50": true,
    "beats_n500": true,
    "bo20": false,
@@ -936,7 +920,7 @@
   },
   {
    "symbol": "BANKINDIA",
-   "score": 80.5,
+   "score": 80.4,
    "band": "BUY",
    "plan": {
     "entry": 168.59,
@@ -1127,19 +1111,24 @@
    "regime": "Bullish",
    "news": [
     {
-     "title": "Inox India Signs \u20b9500 Crore MoU With Gujarat Government To Manufacture Space Equipment - Kotak Neo",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUURmem55N0tvMVlqN0dmeVltN0VQSmdEaksyTGxLenptR3VwZ3pUZDh0LTRPUlhGSGx6SWZfTHpWQlBQanZXclJja2pXV3laNzBRamxCbU4xd3Fnc2tTSHoyMWFJOFpjbElyckZmRHZVRk5GYWdvMjhZUWtWUUtsbGstZkItNEtYbEVWaW9HenVrTlV0UEtYSE5Pc05xWWVULUJNV1p1cnZPWkloQ2xMaEhB?oc=5",
-     "date": "04 Dec"
-    },
-    {
      "title": "INOXINDIA Share Price Today - INOX India on NSE/BSE - scanx.trade",
      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE16M0lrUC1FRUJsTUlDYWRFRWtPbjNkUE5KUVR3c2txYy01T1RoMVpQRFEwNWp3WnJVa0tWWDFUN2R0d05rWURnbTl1aF9yZURlTVdJbQ?oc=5",
      "date": "02 Dec"
     },
     {
+     "title": "Inox India Signs \u20b9500 Crore MoU With Gujarat Government To Manufacture Space Equipment - Kotak Neo",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPUURmem55N0tvMVlqN0dmeVltN0VQSmdEaksyTGxLenptR3VwZ3pUZDh0LTRPUlhGSGx6SWZfTHpWQlBQanZXclJja2pXV3laNzBRamxCbU4xd3Fnc2tTSHoyMWFJOFpjbElyckZmRHZVRk5GYWdvMjhZUWtWUUtsbGstZkItNEtYbEVWaW9HenVrTlV0UEtYSE5Pc05xWWVULUJNV1p1cnZPWkloQ2xMaEhB?oc=5",
+     "date": "04 Dec"
+    },
+    {
      "title": "Stocks to Watch Today: INOX India, KSH, Paras Defence - HDFC Sky",
      "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOElkc0lTaTNLQldYbmpqQXowODJNeS05RG5HQV9TZFFEVHA5UmFicUxaYzhVRlEyTU53MEtxekpBUXVTb2huQW1QeUowY1RFUldNOFJsQklxYVVQWDU4SnlKd1BlOG04bHBsUkQtM2E0NXhfRXM1TnZ4SV9xYkJzNzV1eHc1VEp5ZVhqUm5mZVJ4dnZidUlxcVFGbmlwd1AzM01OOG8tUl9mYTdlUHRfMWxQdG5VYnFHNGZBWXF6Wi1xdm5uMFNDWjBaRy1VU0hVcTk3YmI0OA?oc=5",
      "date": "04 Dec"
+    },
+    {
+     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
+     "date": "03 Dec"
     },
     {
      "title": "NIFTY above 25,650, SENSEX climbs over 500 pts; rate-sensitive shares, Paras Defence, Inox India among buzzing stocks - Upstox",
@@ -1149,11 +1138,6 @@
     {
      "title": "INOX India signs \u20b9500 crore MoU with Gujarat, plans 1,200 jobs in space-sector manufacturing - CNBC TV18",
      "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPTWZvRDdZTnA3RXlrT0lBSVRBTzBLandxYWNFa2JZTFJCX0h0TVhXazFMVU84RjRtTzNZM0Vqc0VFck4xUnlLTHBMTUY2X1BHOWxXU2NGSFJVRVB0VlB3Y0laUG1CZFNqdTJBWnFzR1VuVWN4cUtDVkRIQk5kc2hvQVpuUHcyLVdPclNzcW9NMWs5X3Y0a0xXMzB2Q0hPR1NsSUVQR0tVVFJOLXQyd3Y3SEFBRUdGMzBJUWF5eUpXMm92ZTF1N2c0bHFfbWZOck42WWNTb19VSGMwczdtUVFVbWp3YnNNb2RPemd6WdIB8gFBVV95cUxPMlpobkpCWFR0Snl0NklZb3hfdy1GSzhJdGMzaHBZa21qT29hZE54OXhFYmlxMDBGX08zMm4xWTB0UWYyd05lTm9NQW0tZEJRdWFraU9lYWh2cnV2OVRiY2pETl9rNnhKUDB6STZ2UmZ3Q1JSOG4yOUJhWUdBMVhfN2l2Q1M1Ri1tLUJmblp2YzlSVXhMUkcyaUM1QUJCc2pobDA0SkswS0lpbkJjRjVQOHNnOFQ2R0NseEtYcl9JTEVoSFFGVmJ2dFhXNzJkbjB1YncyeEtiQldPMndSNUpWcnVUbHZQT0FscW1GbU5IYUlhQQ?oc=5",
-     "date": "03 Dec"
-    },
-    {
-     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
      "date": "03 Dec"
     }
    ],
@@ -1349,7 +1333,7 @@
     "fundamental": 4.3
    },
    "close": 10699.0,
-   "atr": 313.75296892916197,
+   "atr": 313.75296892786133,
    "rsi": 68.9,
    "adx": 46.7,
    "vol_x": 0.57,
@@ -1507,7 +1491,7 @@
     "fundamental": 4.0
    },
    "close": 389.45001220703125,
-   "atr": 14.588786557040049,
+   "atr": 14.588786555037982,
    "rsi": 72.1,
    "adx": 47.4,
    "vol_x": 0.55,
@@ -1630,7 +1614,7 @@
     "rr": 2.0
    },
    "factors": {
-    "momentum": 22.1,
+    "momentum": 22.0,
     "rs": 15.3,
     "volume": 6.0,
     "trend": 15.0,
@@ -1950,7 +1934,7 @@
     "fundamental": 4.2
    },
    "close": 2592.0,
-   "atr": 80.77642423794966,
+   "atr": 80.77642423770904,
    "rsi": 67.0,
    "adx": 22.8,
    "vol_x": 0.65,
@@ -2052,9 +2036,9 @@
  },
  "data_quality": {
   "session_date": "2026-12-04",
-  "checked_at": "2026-12-05 21:06 IST",
+  "checked_at": "2026-12-05 21:34 IST",
   "counts": {
-   "ok": 491,
+   "ok": 490,
    "incomplete": 7,
    "suspect": 1
   },
@@ -2069,8 +2053,9 @@
   "fetch": {
    "requested": 502,
    "failed_chunks": 0,
-   "received": 501,
+   "received": 500,
    "missing": [
+    "ACC",
     "BAGMANE"
    ]
   },

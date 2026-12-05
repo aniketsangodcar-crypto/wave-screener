@@ -1,0 +1,45 @@
+{
+ "capital": 1000000.0,
+ "cash": 1000000.0,
+ "pos": {},
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 1000000.0,
+   "cash": 1000000.0,
+   "n": 0,
+   "nifty": 25698.9
+  }
+ ],
+ "pending": {
+  "signal_date": "2026-12-04",
+  "targets": [
+   "CUPID",
+   "DIVISLAB",
+   "LAURUSLABS",
+   "SANSERA",
+   "ATHERENERG",
+   "ANANDRATHI",
+   "STLTECH",
+   "RUBICON",
+   "SAILIFE",
+   "SONACOMS",
+   "WELCORP",
+   "WELSPUNLIV",
+   "PVRINOX",
+   "GLAND",
+   "AETHER",
+   "NAVINFLUOR",
+   "AEGISLOG",
+   "HONASA",
+   "CPPLUS",
+   "ANTHEM"
+  ],
+  "invest": 1.0,
+  "bear": false
+ },
+ "fy_gains": {},
+ "taxes": [],
+ "last_signal": "2026-12-04"
+}
