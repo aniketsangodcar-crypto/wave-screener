@@ -156,3 +156,45 @@ def summary(book):
         "total_invested": round(total_inv),
         "since": min([p["entry_date"] for p in o + c], default=None),
     }
+
+
+def analytics(book, by_sym):
+    """Monthly returns, breakdown by strategy and sector, best/worst trades, equity curve."""
+    o, c = book["open"], book["closed"]
+    for p in o + c:
+        if not p.get("industry"):
+            p["industry"] = (by_sym.get(p["symbol"]) or {}).get("industry", "") or "Other"
+    months = {}
+    for p in c:
+        m = (p.get("exit_date") or "")[:7]
+        d = months.setdefault(m, {"month": m, "trades": 0, "wins": 0, "pnl": 0.0, "invested": 0.0})
+        d["trades"] += 1; d["wins"] += p.get("pnl", 0) > 0
+        d["pnl"] += p.get("pnl", 0); d["invested"] += p["invested"]
+    monthly = [dict(v, pnl=round(v["pnl"]), ret=round(v["pnl"] / v["invested"] * 100, 2) if v["invested"] else 0)
+               for k, v in sorted(months.items())]
+
+    def group(key):
+        g = {}
+        for p in o + c:
+            k = p.get(key) or "Other"
+            d = g.setdefault(k, {"name": k, "n": 0, "closed": 0, "wins": 0, "pnl": 0.0, "invested": 0.0})
+            d["n"] += 1; d["pnl"] += p.get("pnl", 0); d["invested"] += p["invested"]
+            if p in c:
+                d["closed"] += 1; d["wins"] += p.get("pnl", 0) > 0
+        return sorted([dict(v, pnl=round(v["pnl"]), ret=round(v["pnl"] / v["invested"] * 100, 2) if v["invested"] else 0,
+                            win_rate=round(v["wins"] / v["closed"] * 100) if v["closed"] else None)
+                       for v in g.values()], key=lambda x: -x["pnl"])
+
+    allp = [dict(p, status="closed") for p in c] + [dict(p, status="open") for p in o]
+    ranked = sorted(allp, key=lambda p: -p.get("pnl_pct", 0))
+    slim = lambda p: {k: p.get(k) for k in ("symbol", "strategy", "status", "entry_date", "exit_date",  # noqa: E731
+                                            "pnl", "pnl_pct", "days", "reason")}
+    curve = []
+    for h in book["history"]:
+        n0 = (book["history"][0].get("nifty") or 1)
+        curve.append({"date": h["date"], "book": round(h["total_pnl"] / h["invested"] * 100, 2) if h["invested"] else 0,
+                      "nifty": round(((h.get("nifty") or n0) / n0 - 1) * 100, 2)})
+    holds = [p["days"] for p in c if p.get("days") is not None]
+    return {"monthly": monthly, "by_strategy": group("strategy"), "by_sector": group("industry"),
+            "best": [slim(p) for p in ranked[:5]], "worst": [slim(p) for p in ranked[::-1][:5]],
+            "curve": curve, "avg_hold": round(sum(holds) / len(holds), 1) if holds else None}

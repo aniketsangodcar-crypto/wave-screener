@@ -7,7 +7,7 @@ import argparse
 import os
 from datetime import datetime, timedelta, timezone
 
-from screener import ai, alerts, data, holdings, news, paper, private, render, signals
+from screener import ai, alerts, data, holdings, market, news, paper, private, render, signals
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -96,7 +96,18 @@ def main(refresh=False):
     else:
         priv_state = "no_holdings"
 
+    # Market context, sector valuations, 4-year financials and price history for the website
+    detail = list(dict.fromkeys(r["symbol"] for r in mom + core + watch))
+    paper_syms = [p["symbol"] for p in book["open"]] + [p["symbol"] for p in book["closed"][-30:]]
+    mkt_ctx = market.context(rows, idx)
+    spe = market.sector_pe(rows)
+    fins = market.financials(detail)
+    if idx is not None:
+        prices["NIFTY"] = idx
+    price_series = render.series(prices, list(dict.fromkeys(detail + paper_syms + ["NIFTY"])))
+
     result = {
+        "market": mkt_ctx, "sector_pe": spe, "financials": fins,
         "run_at_ist": run_at,
         "private_enc": priv_enc, "private_state": priv_state,
         "is_close_run": now.hour >= 15,
@@ -106,10 +117,10 @@ def main(refresh=False):
                   "trend": sum(r["gate"] and r["tech"]["trend_ok"] for r in rows)},
         "momentum": mom, "core": core, "watch": watch,
         "holdings": hold_review,
-        "paper": {"summary": paper.summary(book), "open": book["open"], "closed": book["closed"][-50:],
-                  "history": book["history"]},
+        "paper": {"summary": paper.summary(book), "open": book["open"], "closed": book["closed"][-100:],
+                  "history": book["history"], "analytics": paper.analytics(book, by_sym)},
     }
-    render.write(result, sorted(rows, key=lambda r: (-r["gate"], -r["tech"]["rs"])))
+    render.write(result, sorted(rows, key=lambda r: (-r["gate"], -r["tech"]["rs"])), price_series)
     alerts.send(result, os.getenv("DASHBOARD_URL", ""))
     print(f"[done] {result['stats']} | breakouts {len(mom)} | core {len(core)} | on deck {len(watch)}")
     return result

@@ -84,8 +84,10 @@ def load_prices(symbols, period="14mo"):
 FIELDS = ["longName", "sector", "returnOnEquity", "debtToEquity", "earningsGrowth", "revenueGrowth",
           "profitMargins", "marketCap", "trailingPE", "heldPercentInsiders", "heldPercentInstitutions",
           "trailingEps", "bookValue", "targetMeanPrice", "targetHighPrice", "targetLowPrice",
-          "numberOfAnalystOpinions", "recommendationKey", "dividendRate", "exDividendDate"]
-FIELDS_VERSION = 2
+          "numberOfAnalystOpinions", "recommendationKey", "dividendRate", "exDividendDate",
+          "forwardPE", "priceToBook", "operatingMargins", "returnOnAssets", "beta", "enterpriseToEbitda",
+          "currentRatio", "totalRevenue", "freeCashflow"]
+FIELDS_VERSION = 3
 
 
 def _one_fund(sym):
