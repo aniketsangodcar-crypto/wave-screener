@@ -8,7 +8,7 @@ from .indicators import frame, weighted_return
 
 PANEL_COLS = ["open", "high", "low", "close", "ema9", "ema20", "ema50", "sma50", "sma100", "sma150", "sma200",
               "sma200_slope", "atr", "atr_pct", "rsi", "macd", "macd_sig", "macd_hist", "adx", "pdi", "mdi",
-              "vol_x", "turnover_cr", "hi20", "hi55", "lo10", "hi252", "from_high", "close_pos", "ret_1m",
+              "vol_x", "turnover_cr", "hi20", "hi55", "lo10", "lo3", "phigh", "hi252", "from_high", "close_pos", "ret_1m",
               "ret_3m", "rs_raw"]
 
 
@@ -43,8 +43,11 @@ def pick(day, state, equity=None):
     rules = R.rules(state)
     min_score = C.SCORE_STRONG if rules["min_score"] == "strong" else C.SCORE_BUY
     buys, watch = [], []
-    for sym, r in day[day["score"] >= C.SCORE_WATCH].sort_values("score", ascending=False).iterrows():
-        pl = risk.plan(float(r["close"]), float(r["atr"]), float(r["lo10"]) if r["lo10"] == r["lo10"] else None)
+    floor = min(C.SCORE_WATCH, C.PULLBACK_MIN_SCORE)
+    for sym, r in day[day["score"] >= floor].sort_values("score", ascending=False).iterrows():
+        ok, why, setup = scoring.trigger_ok(r, rules["strict"], min_score)
+        sup = r["lo3"] if setup == "pullback" else r["lo10"]
+        pl = risk.plan(float(r["close"]), float(r["atr"]), float(sup) if sup == sup else None)
         item = {"symbol": sym, "score": float(r["score"]), "band": scoring.band(r["score"]), "plan": pl,
                 "factors": {k: round(float(r[f"f_{k}"]) * w, 1) for k, w in scoring.WEIGHTS.items()},
                 "close": float(r["close"]), "atr": float(r["atr"]), "rsi": round(float(r["rsi"]), 1),
@@ -52,9 +55,9 @@ def pick(day, state, equity=None):
                 "beats_n50": bool(r["beats_n50"]), "beats_n500": bool(r["beats_n500"]),
                 "bo20": bool(r["bo20"]), "bo55": bool(r["bo55"]), "macd_hist": round(float(r["macd_hist"]), 3),
                 "from_high": round(float(r["from_high"]) * 100, 1), "stretch": round(float(r["stretch"]) * 100, 1)}
-        ok, why = scoring.trigger_ok(r, rules["strict"], min_score)
+        item["setup"] = setup
         if ok and pl["rr"] < C.MIN_RR:
-            ok, why = False, f"reward/risk {pl['rr']} < {C.MIN_RR} (ATR {r['atr_pct']:.1%} too wide for a {C.TARGET_PCT:.1%} target)"
+            ok, why = False, f"reward/risk {pl['rr']} < {C.MIN_RR}"
         if ok and not rules["allow"]:
             ok, why = False, f"regime {state}: no new longs"
         item["reason"] = why

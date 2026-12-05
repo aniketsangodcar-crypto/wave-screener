@@ -87,6 +87,8 @@ def frame(df):
     out["hi20"] = df["High"].shift(1).rolling(20, min_periods=20).max()   # prior highs: today must exceed them
     out["hi55"] = df["High"].shift(1).rolling(55, min_periods=55).max()
     out["lo10"] = df["Low"].rolling(10, min_periods=10).min()
+    out["lo3"] = df["Low"].rolling(3, min_periods=3).min()           # recent swing low (pullback support)
+    out["phigh"] = df["High"].shift(1)                                # yesterday's high (reversal trigger)
     out["hi252"] = df["High"].rolling(252, min_periods=120).max()
     out["from_high"] = c / out["hi252"] - 1
     rng = (df["High"] - df["Low"]).replace(0, np.nan)

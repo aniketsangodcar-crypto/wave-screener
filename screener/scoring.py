@@ -74,10 +74,7 @@ def band(s):
     return "REJECT"
 
 
-def trigger_ok(row, strict, min_score):
-    """Hard entry conditions on top of the score. Returns (ok, reason_if_not)."""
-    if row["score"] < min_score:
-        return False, f"score {row['score']:.0f} < {min_score:.0f}"
+def _breakout(row, strict):
     if not row["bo20"]:
         return False, "no 20-day breakout today"
     if row["close"] < row["sma50"]:
@@ -87,3 +84,44 @@ def trigger_ok(row, strict, min_score):
     if strict and row["vol_x"] < C.BREAKOUT_VOL:
         return False, f"volume {row['vol_x']:.1f}x below {C.BREAKOUT_VOL}x (regime needs confirmation)"
     return True, ""
+
+
+def _pullback(row, strict):
+    """Uptrend intact, price dipped to the 20-day EMA, held it, and today turned back up."""
+    if not (row["close"] > row["sma50"] and row["ema20"] > row["ema50"] > row["sma200"] and row["sma200_slope"] > 0):
+        return False, "no intact uptrend for a pullback"
+    if row["lo3"] > row["ema20"] * 1.01:
+        return False, "has not pulled back to the 20-day EMA"
+    if row["close"] < row["ema20"]:
+        return False, "closed below the 20-day EMA"
+    if not 40 <= row["rsi"] <= 65:
+        return False, f"RSI {row['rsi']:.0f} outside the 40-65 pullback zone"
+    if not (row["close"] > row["phigh"] and row["close"] > row["open"]):
+        return False, "no reversal yet (needs a close above yesterday's high)"
+    if strict and row["close_pos"] < 0.6:
+        return False, "weak close (regime needs confirmation)"
+    return True, ""
+
+
+def trigger_ok(row, strict, min_score):
+    """Hard entry conditions on top of the score. Returns (ok, reason_if_not, setup).
+    Fluid: a stock qualifies on a breakout OR a pullback, whichever its chart shows today."""
+    why = []
+    if C.SETUPS in ("breakout", "both"):
+        if row["score"] >= min_score:
+            ok, w = _breakout(row, strict)
+            if ok:
+                return True, "", "breakout"
+            why.append(w)
+        else:
+            why.append(f"score {row['score']:.0f} < {min_score:.0f}")
+    if C.SETUPS in ("pullback", "both"):
+        pmin = max(C.PULLBACK_MIN_SCORE, min_score - (C.SCORE_BUY - C.PULLBACK_MIN_SCORE))
+        if row["score"] >= pmin:
+            ok, w = _pullback(row, strict)
+            if ok:
+                return True, "", "pullback"
+            why.append(w)
+        elif not why or why[-1].startswith("score"):
+            why = [f"score {row['score']:.0f} < {pmin:.0f}"]
+    return False, "; ".join(dict.fromkeys(why)), None

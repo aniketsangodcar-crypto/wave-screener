@@ -143,7 +143,7 @@ def _queue(b, buys, state, session_date, calendar, names):
         b["pending"].append({"symbol": s["symbol"], "name": names.get(s["symbol"], s["symbol"]), "signal_date": session_date,
                              "signal_close": pl["entry"], "stop": pl["stop"], "qty": qty,
                              "max_risk": round(qty * (pl["entry"] - pl["stop"]) * 1.25, 2), "atr": s["atr"],
-                             "score": s["score"], "band": s["band"], "regime": state})
+                             "score": s["score"], "band": s["band"], "regime": state, "setup": s.get("setup")})
         b["signal_ids"].append(sid)
         held.add(s["symbol"])
     b["signal_ids"] = b["signal_ids"][-2000:]

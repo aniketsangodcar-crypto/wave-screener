@@ -53,11 +53,16 @@ STOP_ATR_MIN = _f("STOP_ATR_MIN", 1.5)           # initial stop 1.5-2 ATR below 
 STOP_ATR_MAX = _f("STOP_ATR_MAX", 2.0)
 MIN_STOP_PCT = _f("MIN_STOP_PCT", 0.015)
 MAX_STOP_PCT = _f("MAX_STOP_PCT", 0.06)
-MIN_RR = _f("MIN_RR", 1.0)                       # reward/risk floor (brief: 1.5 "where practical"; backtest compares)
-PARTIAL_PCT = _f("PARTIAL_PCT", 0.5)             # book half at target, trail the rest
-TRAIL_ATR = _f("TRAIL_ATR", 1.5)
-BREAKEVEN_AT = _f("BREAKEVEN_AT", 0.02)          # move stop to entry once +2%
-MAX_HOLD = int(_f("MAX_HOLD", 15))               # time exit after 15 sessions
+MIN_RR = _f("MIN_RR", 0.0)                       # no fixed target any more, so no reward/risk floor by default
+SETUPS = os.getenv("SETUPS", "both")             # breakout | pullback | both
+PULLBACK_MIN_SCORE = _f("PULLBACK_MIN_SCORE", 65)  # pullbacks score lower on volume/breakout factors by design
+TARGET_R = _f("TARGET_R", 2.0)                   # first objective shown on the site (2R); NOT an exit
+PARTIAL_PCT = _f("PARTIAL_PCT", 0.0)             # 0 = let winners run (no profit booking at the objective)
+BREAKEVEN_R = _f("BREAKEVEN_R", 1.0)             # stop to entry once the close is +1R
+TRAIL_START_R = _f("TRAIL_START_R", 1.5)         # start trailing once the close is +1.5R
+TRAIL_ATR = _f("TRAIL_ATR", 3.0)                 # trail = highest close - 3 ATR (chandelier)
+STALE_SESSIONS = int(_f("STALE_SESSIONS", 20))   # exit if still below +1R after 20 sessions (no follow-through)
+MAX_HOLD = int(_f("MAX_HOLD", 120))              # hard cap, ~6 months
 MAX_GAP_UP = _f("MAX_GAP_UP", 0.02)              # skip entry if next open > signal close + 2%
 COOLDOWN = int(_f("COOLDOWN", 5))                # sessions before re-entering a stock after exit
 PORT_RISK = _f("PORT_RISK", 0.01)                # 1% of equity at risk per trade
@@ -71,3 +76,8 @@ NIFTY500_TICKER = os.getenv("NIFTY500_TICKER", "^CRSLDX")
 BROKERAGE_PCT = _f("BROKERAGE_PCT", 0.0003)      # per order, capped at BROKERAGE_CAP (set 0 for zero-brokerage delivery)
 BROKERAGE_CAP = _f("BROKERAGE_CAP", 20)
 DP_CHARGE = _f("DP_CHARGE", 15.93)               # per scrip per sell day (incl. GST)
+# ---- Core (Buffett) book: hold quality for as long as the quality lasts ----
+CORE_CAPITAL = _f("CORE_CAPITAL", 1000000)       # notional
+CORE_POSITIONS = int(_f("CORE_POSITIONS", 10))   # equal weight, 10% each
+CORE_FAIL_SESSIONS = int(_f("CORE_FAIL_SESSIONS", 3))  # quality must fail on 3 consecutive sessions before exit (data noise guard)
+CORE_MAX_DD = _f("CORE_MAX_DD", 0.30)            # safety net: exit if 30% below the highest close since entry (0 = off)

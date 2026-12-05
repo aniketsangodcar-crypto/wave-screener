@@ -76,7 +76,7 @@ def write(result, all_rows, price_series=None):
         "core": [slim(r, spe, fins.get(r["symbol"])) for r in result["core"]],
         "watch": [slim(r, spe, fins.get(r["symbol"])) for r in result["watch"]],
         "stocks": [slim(r, spe, fins.get(r["symbol"]) if r["symbol"] in detail else None) for r in all_rows],
-        "paper": result.get("paper"), "v2": result.get("v2"),
+        "v2": result.get("v2"),
         "private_state": result.get("private_state"), "private_enc": result.get("private_enc"),
     }
     if C.PUBLISH_HOLDINGS:
