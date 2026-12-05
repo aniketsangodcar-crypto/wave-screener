@@ -18,11 +18,12 @@ from screener import data, regime, strategy  # noqa: E402
 
 from backtest import engine, metrics  # noqa: E402
 
-GRID = [{"SCORE_BUY": s, "MIN_RR": rr} for s in (70, 75, 80, 85) for rr in (1.0, 1.5)]
+GRID = [{"SETUPS": st, "TRAIL_ATR": t} for st in ("breakout", "pullback", "both") for t in (2.5, 3.5)]
 CAVEATS = [
+    "Exits: no fixed target. Break-even at +1R, trail at highest close - 3 ATR from +1.5R, exit if no +1R within 20 sessions.",
     "Universe is today's Nifty 500, so stocks that left the index or delisted are missing (survivorship bias, flatters results).",
     "Fundamental factor (5%) is held neutral in the backtest: free point-in-time fundamentals are not available.",
-    "Daily bars: when a bar touches both stop and target, the stop is assumed to hit first.",
+    "Daily bars: stops are checked against each day's low and only move up at the close; a gap below the stop fills at the open.",
     "Fills at next session open + 0.1% slippage; STT, exchange, SEBI, stamp duty, GST, DP and brokerage included.",
     "Prices are split/bonus adjusted by Yahoo; dividends are not added to returns.",
 ]
@@ -101,7 +102,7 @@ def main(out_path=None, loaded=None):
     runs = {}
     for g in GRID:
         with engine.params(**g):
-            runs[f"score>={g['SCORE_BUY']}, R:R>={g['MIN_RR']}"] = engine.run(prep)
+            runs[f"{g['SETUPS']}, trail {g['TRAIL_ATR']} ATR"] = engine.run(prep)
     years = sorted({d.year for d in prep["dates"]})
     def _class(s):
         return "Bull" if "ullish" in (s or "") else "Bear" if "earish" in (s or "") else "Sideways"
@@ -112,12 +113,13 @@ def main(out_path=None, loaded=None):
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "universe": len(frames), "regime_source": reg.attrs.get("source"),
         "range": [str(prep["dates"][0].date()), str(last.date())], "caveats": CAVEATS,
-        "config": {k: getattr(C, k) for k in ("SCORE_BUY", "SCORE_STRONG", "MIN_RR", "TARGET_PCT", "STOP_ATR_MIN",
-                                              "STOP_ATR_MAX", "MAX_HOLD", "PORT_RISK", "MAX_EXPOSURE", "MAX_POSITIONS",
-                                              "SLIPPAGE", "MAX_SIGNALS", "PAPER_CAPITAL")},
+        "config": {k: getattr(C, k) for k in ("SETUPS", "SCORE_BUY", "PULLBACK_MIN_SCORE", "STOP_ATR_MIN", "STOP_ATR_MAX",
+                                              "BREAKEVEN_R", "TRAIL_START_R", "TRAIL_ATR", "STALE_SESSIONS", "MAX_HOLD",
+                                              "PORT_RISK", "MAX_EXPOSURE", "MAX_POSITIONS", "SLIPPAGE", "MAX_SIGNALS",
+                                              "PAPER_CAPITAL")},
         "full": metrics.summary(full), "windows": windows, "monthly": metrics.monthly(full),
         "by_regime": metrics.by_group(full["trades"], "regime"), "by_market": metrics.by_group(full["trades"], "market"),
-        "by_year": sorted(metrics.by_group(full["trades"], "year"), key=lambda r: r["name"], reverse=True), "by_exit": metrics.by_group(full["trades"], "exit_reason"),
+        "by_year": sorted(metrics.by_group(full["trades"], "year"), key=lambda r: r["name"], reverse=True), "by_exit": metrics.by_group(full["trades"], "exit_reason"), "by_setup": metrics.by_group(full["trades"], "setup"),
         "grid": [{"params": k, **metrics.summary(v)} for k, v in runs.items()],
         "walk_forward": walk_forward(runs, years),
         "curve": _curve(full["equity"], n50) if len(full["equity"]) else [],

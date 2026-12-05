@@ -92,7 +92,7 @@ def run(prep, capital=None, start=None, end=None):
             expo += qty * pl["entry"]
             pending.append({"symbol": s, "signal_date": ds, "signal_close": pl["entry"], "stop": pl["stop"],
                             "qty": qty, "max_risk": qty * (pl["entry"] - pl["stop"]) * 1.25, "atr": b["atr"],
-                            "score": b["score"], "regime": state, "band": b["band"]})
+                            "score": b["score"], "regime": state, "band": b["band"], "setup": b.get("setup")})
     for s, pos in positions.items():                         # open at the end: marked, flagged
         r = _rec(pos); r["exit_reason"] = "open at end of test"; trades.append(r)
     eq = pd.DataFrame(curve).set_index("date") if curve else pd.DataFrame(columns=["equity"])
@@ -102,4 +102,4 @@ def run(prep, capital=None, start=None, end=None):
 def _rec(p):
     return {k: p.get(k) for k in ("symbol", "signal_date", "entry_date", "exit_date", "entry_price", "exit_price",
                                   "qty", "capital", "max_risk", "pnl", "pnl_pct", "sessions", "exit_reason",
-                                  "regime", "score", "band", "costs")}
+                                  "regime", "score", "band", "costs", "setup")}
