@@ -98,3 +98,38 @@ def apply(rows, ai):
         r["ai"] = note
         if note.get("red_flag") and r.get("signal", "").startswith(("BUY", "WATCH")):
             r["signal"] = "AVOID - AI red flag"
+
+
+EXPLAIN = """You are an equity research assistant. Explain why each NSE stock below was shortlisted by a
+rules-based momentum screener. Use ONLY the numbers and headlines given. Never invent indicator values,
+prices, targets or news, and never upgrade or downgrade the signal: the rules already decided it.
+If something is not provided, say "not available".
+
+Return JSON only: {{"SYMBOL": {{"why": "", "setup": "", "momentum": "", "volume": "", "fundamentals": "",
+"news": "", "risks": "", "invalidation": ""}}}}  Each field max 30 words. "invalidation" must reference the
+given stop price or the given conditions.
+
+STOCKS:
+{stocks}
+"""
+
+
+def explain(items):
+    """One Gemini call that narrates computed data for the day's BUY candidates. Returns {symbol: notes}."""
+    if not items:
+        return {}
+    blocks = []
+    for s in items:
+        f, pl = s.get("fund") or {}, s["plan"]
+        heads = "; ".join(n["title"] for n in s.get("news", [])[:5]) or "none"
+        blocks.append(
+            f"{s['symbol']} ({s.get('name', '')}, {s.get('industry', '')}): score {s['score']}/100 "
+            f"(factors {s['factors']}), close {s['close']}, entry ~{pl['entry']}, stop {pl['stop']} ({pl['stop_pct']}%), "
+            f"target {pl['target']} (+{pl['target_pct']}%), R:R {pl['rr']}, RSI {s['rsi']}, ADX {s['adx']}, "
+            f"MACD hist {s['macd_hist']}, volume {s['vol_x']}x 20-day avg, RS rank {s['rs']}/99, beats Nifty50 "
+            f"{s['beats_n50']}, 20d breakout {s['bo20']}, 55d breakout {s['bo55']}, {s['from_high']}% from 52w high, "
+            f"{s['stretch']}% above 20EMA | ROE {f.get('returnOnEquity')}, D/E {f.get('debtToEquity')}, "
+            f"rev growth {f.get('revenueGrowth')}, EPS growth {f.get('earningsGrowth')}, PE {f.get('trailingPE')} | "
+            f"market regime {s.get('regime')} | headlines: {heads}")
+    out = call_json(EXPLAIN.format(stocks="\n\n".join(blocks)))
+    return out if isinstance(out, dict) else {}

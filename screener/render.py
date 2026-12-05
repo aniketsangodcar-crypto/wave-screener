@@ -40,7 +40,7 @@ def slim(r, sector_pe=None, fin=None):
         out["f"]["graham"] = round(math.sqrt(22.5 * eps * bv), 1)
     if sector_pe:
         out["f"]["sector_pe"] = sector_pe.get(r.get("industry") or "Other")
-    for k in ("plan", "plan_core", "qscore", "ai", "news"):
+    for k in ("plan", "plan_core", "qscore", "ai", "news", "m", "dq"):
         if r.get(k):
             out[k] = r[k]
     if fin:
@@ -66,6 +66,8 @@ def write(result, all_rows, price_series=None):
     os.makedirs(C.DOCS_DIR, exist_ok=True)
     spe, fins = result.get("sector_pe") or {}, result.get("financials") or {}
     detail = {r["symbol"] for r in result["momentum"] + result["core"] + result["watch"]}
+    v2 = result.get("v2") or {}
+    detail |= {i["symbol"] for i in v2.get("signals", []) + v2.get("watchlist", [])}
     data = {
         "run_at": result["run_at_ist"], "market_mood": result.get("market_mood", ""),
         "ai_model": result.get("ai_model"), "stats": result["stats"], "market": result.get("market", {}),
@@ -74,7 +76,7 @@ def write(result, all_rows, price_series=None):
         "core": [slim(r, spe, fins.get(r["symbol"])) for r in result["core"]],
         "watch": [slim(r, spe, fins.get(r["symbol"])) for r in result["watch"]],
         "stocks": [slim(r, spe, fins.get(r["symbol"]) if r["symbol"] in detail else None) for r in all_rows],
-        "paper": result.get("paper"),
+        "paper": result.get("paper"), "v2": result.get("v2"),
         "private_state": result.get("private_state"), "private_enc": result.get("private_enc"),
     }
     if C.PUBLISH_HOLDINGS:

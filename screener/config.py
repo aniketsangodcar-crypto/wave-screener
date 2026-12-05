@@ -40,3 +40,34 @@ PUBLISH_HOLDINGS = os.getenv("PUBLISH_HOLDINGS", "false").lower() == "true"
 DATA_DIR = os.getenv("DATA_DIR", "data")
 DOCS_DIR = os.getenv("DOCS_DIR", "docs")
 INDEX_TICKER = "^NSEI"
+
+# ---- Momentum engine v2 (scoring, regime, risk). All overridable by env vars. ----
+MIN_PRICE = _f("MIN_PRICE", 50)                  # skip penny stocks
+MIN_TURNOVER_CR = _f("MIN_TURNOVER_CR", 10)      # median 20-day traded value, Rs crore
+SCORE_STRONG = _f("SCORE_STRONG", 85)
+SCORE_BUY = _f("SCORE_BUY", 75)
+SCORE_WATCH = _f("SCORE_WATCH", 60)
+MAX_SIGNALS = int(_f("MAX_SIGNALS", 3))          # quality over quantity: top N BUYs per day
+TARGET_PCT = _f("TARGET_PCT", 0.035)             # 3-4% target band; 3.5% default
+STOP_ATR_MIN = _f("STOP_ATR_MIN", 1.5)           # initial stop 1.5-2 ATR below entry, at support if it sits there
+STOP_ATR_MAX = _f("STOP_ATR_MAX", 2.0)
+MIN_STOP_PCT = _f("MIN_STOP_PCT", 0.015)
+MAX_STOP_PCT = _f("MAX_STOP_PCT", 0.06)
+MIN_RR = _f("MIN_RR", 1.0)                       # reward/risk floor (brief: 1.5 "where practical"; backtest compares)
+PARTIAL_PCT = _f("PARTIAL_PCT", 0.5)             # book half at target, trail the rest
+TRAIL_ATR = _f("TRAIL_ATR", 1.5)
+BREAKEVEN_AT = _f("BREAKEVEN_AT", 0.02)          # move stop to entry once +2%
+MAX_HOLD = int(_f("MAX_HOLD", 15))               # time exit after 15 sessions
+MAX_GAP_UP = _f("MAX_GAP_UP", 0.02)              # skip entry if next open > signal close + 2%
+COOLDOWN = int(_f("COOLDOWN", 5))                # sessions before re-entering a stock after exit
+PORT_RISK = _f("PORT_RISK", 0.01)                # 1% of equity at risk per trade
+MAX_EXPOSURE = _f("MAX_EXPOSURE", 0.70)
+MAX_POSITIONS = int(_f("MAX_POSITIONS", 8))
+MAX_POS_PCT = _f("MAX_POS_PCT", 0.15)            # no single position above 15% of equity
+SLIPPAGE = _f("SLIPPAGE", 0.001)                 # 0.1% per side
+PAPER_CAPITAL = _f("PAPER_CAPITAL", 1000000)     # notional paper/backtest equity
+STALE_DAYS = int(_f("STALE_DAYS", 3))            # last candle older than this many sessions = stale
+NIFTY500_TICKER = os.getenv("NIFTY500_TICKER", "^CRSLDX")
+BROKERAGE_PCT = _f("BROKERAGE_PCT", 0.0003)      # per order, capped at BROKERAGE_CAP (set 0 for zero-brokerage delivery)
+BROKERAGE_CAP = _f("BROKERAGE_CAP", 20)
+DP_CHARGE = _f("DP_CHARGE", 15.93)               # per scrip per sell day (incl. GST)

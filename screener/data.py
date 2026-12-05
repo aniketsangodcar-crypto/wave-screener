@@ -30,6 +30,10 @@ def _path(name):
     return os.path.join(C.DATA_DIR, name)
 
 
+LAST_FETCH = {}
+UNIVERSE_SOURCE = {"source": "unknown"}
+
+
 def load_universe():
     """Returns DataFrame[symbol, name, industry]. Tries NSE, then cache, then fallback list."""
     cache = _path("universe.csv")
@@ -42,22 +46,27 @@ def load_universe():
                 df = df[["symbol", "name", "industry"]]
                 df.to_csv(cache, index=False)
                 print(f"[universe] {len(df)} stocks from {url}")
+                UNIVERSE_SOURCE.update(source="NSE live", url=url, n=len(df))
                 return df
         except Exception as e:  # noqa: BLE001
             print(f"[universe] {url} failed: {e}")
     if os.path.exists(cache):
         print("[universe] using cached list")
+        UNIVERSE_SOURCE.update(source="cached list (NSE download failed)", n=None)
         return pd.read_csv(cache)
     print("[universe] using fallback list")
+    UNIVERSE_SOURCE.update(source="FALLBACK 48-stock list (NSE download failed, no cache)", n=len(FALLBACK))
     return pd.DataFrame({"symbol": FALLBACK, "name": FALLBACK, "industry": ""})
 
 
-def load_prices(symbols, period="14mo"):
-    """Daily OHLCV for each symbol (+ Nifty). Returns dict symbol -> DataFrame."""
+def load_prices(symbols, period="14mo", extra=None):
+    """Daily OHLCV for each symbol (+ Nifty, + any extra index tickers). Returns dict symbol -> DataFrame.
+    Failed chunks are recorded in LAST_FETCH so the site can show what is missing."""
     import yfinance as yf
 
-    tickers = [f"{s}.NS" for s in symbols] + [C.INDEX_TICKER]
+    tickers = [f"{s}.NS" for s in symbols] + (extra if extra is not None else [C.INDEX_TICKER, C.NIFTY500_TICKER])
     out = {}
+    LAST_FETCH.update(requested=len(tickers), failed_chunks=0)
     for i in range(0, len(tickers), 100):
         chunk = tickers[i:i + 100]
         for attempt in range(3):
@@ -69,6 +78,7 @@ def load_prices(symbols, period="14mo"):
                 print(f"[prices] chunk {i} attempt {attempt + 1} failed: {e}")
                 time.sleep(5)
         else:
+            LAST_FETCH["failed_chunks"] += 1
             continue
         for t in chunk:
             try:
@@ -77,6 +87,8 @@ def load_prices(symbols, period="14mo"):
                 continue
             if len(df) > 0:
                 out[t.replace(".NS", "")] = df[["Open", "High", "Low", "Close", "Volume"]]
+    LAST_FETCH["received"] = len(out)
+    LAST_FETCH["missing"] = sorted(t.replace(".NS", "") for t in tickers if t.replace(".NS", "") not in out)[:50]
     print(f"[prices] got {len(out)} of {len(tickers)}")
     return out
 
