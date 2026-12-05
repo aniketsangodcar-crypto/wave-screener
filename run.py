@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -72,9 +72,9 @@ def main(refresh=False):
         if s not in meta:
             syms.append(s)
 
-    b2, cb = book.load(), corebook.load()
-    for p in b2["open"] + b2["pending"] + cb["open"] + cb["pending"]:   # paper positions must keep getting candles
-        if p["symbol"] not in syms:
+    b2, cb, rb = book.load(), corebook.load(), rotation.load()
+    for p in b2["open"] + b2["pending"] + cb["open"] + cb["pending"] + [{"symbol": s} for s in rb["pos"]]:
+        if p["symbol"] not in syms:                # paper positions must keep getting candles
             syms.append(p["symbol"])
 
     prices = data.load_prices(syms)
@@ -128,6 +128,7 @@ def main(refresh=False):
     if v2:
         v2_out = _finish_v2(v2, by_sym)
         v2_out["core"] = _core_book(v2, core, funds, meta)
+        v2_out["rotation"] = _rotation(v2, meta, funds)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
     hold_review = holdings.review(port, by_sym)
 
@@ -149,6 +150,7 @@ def main(refresh=False):
     # Market context, sector valuations, 4-year financials and price history for the website
     detail = list(dict.fromkeys(r["symbol"] for r in mom + core + watch))
     paper_syms = [p["symbol"] for p in (v2_out or {}).get("core", {}).get("book", {}).get("open", [])]
+    paper_syms += [h["symbol"] for h in (v2_out or {}).get("rotation", {}).get("holdings", [])]
     mkt_ctx = market.context(rows, idx)
     spe = market.sector_pe(rows)
     fins = market.financials(detail)
@@ -252,6 +254,36 @@ def _core_book(v2, core, funds, meta):
                                           "closed": cb["closed"][-100:], "history": cb["history"]},
             "rules": {k: getattr(C, k) for k in ("CORE_CAPITAL", "CORE_POSITIONS", "CORE_FAIL_SESSIONS", "CORE_MAX_DD",
                                                  "CORE_MIN_ROE", "CORE_MAX_DE")}}
+
+
+def _rotation(v2, meta, funds):
+    """Monthly momentum rotation: live paper book (data/rotation_book.json)."""
+    rb = rotation.load()
+    keep = set(meta) | set(rb["pos"])
+    px = {s: df for s, df in v2["comp"].items() if s in keep and df is not None and len(df) > 60}
+    if not v2["session"]:
+        return None
+    rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"])
+    rotation.save(rb)
+    close, _, _ = rotation.panels(px)
+    last = close.iloc[-1]
+    name = lambda s: (funds.get(s) or {}).get("longName") or getattr(meta.get(s), "name", s)  # noqa: E731
+    hold = []
+    for s, p in rb["pos"].items():
+        c = float(last.get(s)) if s in last and last.get(s) == last.get(s) else p["price"]
+        v = p["qty"] * c
+        hold.append({"symbol": s, "name": name(s), "industry": getattr(meta.get(s), "industry", ""), "qty": p["qty"],
+                     "entry_price": round(p["price"], 2), "entry_date": p["date"], "last": round(c, 2), "value": round(v),
+                     "pnl": round(v - p["cost_basis"]), "pnl_pct": round((v / p["cost_basis"] - 1) * 100, 2),
+                     "rank": int(list(ranking.index).index(s) + 1) if s in ranking.index else None})
+    hold.sort(key=lambda h: -h["value"])
+    top = [{"symbol": s, "name": name(s), "industry": getattr(meta.get(s), "industry", ""), "score": round(float(v), 2),
+            "close": round(float(last.get(s)), 2), "held": s in rb["pos"]} for s, v in ranking.head(40).items()]
+    out = {"summary": rotation.summary(rb, last), "holdings": hold, "ranking": top, "pending": rb.get("pending"),
+           "history": rb["history"][-400:], "trades": rb["trades"][-60:], "taxes": rb["taxes"],
+           "rules": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "ROT_CAPITAL")}}
+    print(f"[rotation] {out['summary']}")
+    return out
 
 
 if __name__ == "__main__":

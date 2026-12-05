@@ -62,3 +62,18 @@ so the stop is assumed first; dividends are not added.
 `python -m tests.test_engine` covers indicators, costs, sizing, execution rules, no look-ahead and paper
 book idempotency. `python -m tests.test_offline` runs the whole pipeline on synthetic data. Both run in CI
 before every scan and backtest.
+
+## Momentum rotation (monthly, fully invested)
+
+`screener/rotation.py`, live book `data/rotation_book.json`, backtest `python -m backtest.rotation_bt` →
+`docs/rotation.json` (runs in the weekly Backtest workflow, ~10 years of data).
+
+- Score: 6- and 12-month returns, each divided by 1-year volatility, z-scored and averaged (NSE momentum-index style).
+  Eligible: price ≥ ₹50, median turnover ≥ ₹10 Cr/day, above the 200-day average, 12 months of history.
+- Hold the top `ROT_N` (20), equal weight. A holding is kept while it ranks inside `ROT_BUFFER` × N (40) to cut churn.
+- Rebalance: signal at the close of the first trading day of each month, executed at the next open.
+- Regime: if the Nifty 50 is below its 200-day average on the signal day, invest `ROT_BEAR_INVEST` (50%).
+- Idle cash earns `ROT_CASH_RATE` (6.5%). Costs and slippage as above. Capital-gains tax (20% short-term,
+  12.5% long-term above ₹1.25 lakh; July 2024 rates, configurable) is deducted each April in the backtest.
+- The backtest reports after-tax and pre-tax returns against the Nifty 50, year by year, both halves of the period,
+  and 9 parameter variants, so a result that only works for one setting is visible.
