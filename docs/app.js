@@ -49,9 +49,9 @@ async function boot() {
   try { D = await fetch('data.json?' + Date.now()).then(r => r.json()); }
   catch (e) { $('#p-overview').innerHTML = '<div class="empty">No data yet. Run the workflow once.</div>'; $('#p-overview').classList.add('on'); return; }
   try { S = await fetch('series.json?' + Date.now()).then(r => r.json()); } catch (e) { S = {}; }
-  $('#updated').textContent = `Buffett gate → trend timing → AI veto · updated ${D.run_at}`;
+  $('#updated').textContent = `Momentum score → regime → risk plan → AI veto · updated ${D.run_at}`;
   $('#mood').textContent = D.market_mood || '';
-  $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · AI: ${esc(D.ai_model || 'off')} · Paper book: ₹${(D.config?.ticket || 10000).toLocaleString('en-IN')} per stock, +${D.config?.target_pct || 5}% target · Rules-based screen, not investment advice.`;
+  $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · AI: ${esc(D.ai_model || 'off')} (explains, can only veto) · Signals use completed daily candles; paper fills at next open with costs · Rules-based screen, not investment advice.`;
   document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => go(a.dataset.t));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
   $('#drawer').addEventListener('click', e => { if (e.target.dataset.close !== undefined) closeDetail(); });
@@ -63,15 +63,15 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'signals', 'paper', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'mom', 'book', 'bt', 'signals', 'paper', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
-  if (!rendered[t]) { ({overview, signals, paper, stocks, private: priv})[t](); rendered[t] = true; }
+  if (!rendered[t]) { ({overview, signals, paper, stocks, private: priv, ...(window.WSX || {})})[t](); rendered[t] = true; }
   if (tab === 'stock' && arg) openDetail(decodeURIComponent(arg)); else closeDetail(true);
 }
 function showStock(sym) { location.hash = 'stock/' + encodeURIComponent(sym); }
-window.WS = {showStock};
+window.WS = {showStock, D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, isNum, frac, cr}, lineChart, makeSortable, spark};
 
 /* ---------- overview ---------- */
 function overview() {
@@ -80,7 +80,7 @@ function overview() {
   const shortlist = [...D.momentum, ...D.core, ...D.watch.filter(w => (w.signal || '').startsWith('WATCH'))];
   const seen = new Set(), sl = shortlist.filter(r => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 12);
   const advPct = b.n ? b.adv / (b.adv + b.dec || 1) * 100 : 0;
-  $('#p-overview').innerHTML = `
+  $('#p-overview').innerHTML = `${window.WSX ? WSX.strip() : ''}
   <div class="split">
     <div class="card">
       <div class="c-top"><div><span class="sym">NIFTY 50</span> <span class="tag ${n.trend === 'Uptrend' ? 't-buy' : n.trend === 'Downtrend' ? 't-avoid' : 't-watch'}">${esc(n.trend || '–')}</span></div>
@@ -163,7 +163,8 @@ function paper() {
   const open = [...(P.open || [])].sort((a, b) => (b.pnl_pct || 0) - (a.pnl_pct || 0));
   const closed = [...(P.closed || [])].sort((a, b) => (b.exit_date || '').localeCompare(a.exit_date || ''));
   $('#p-paper').innerHTML = `
-  <h2>Paper track record <span class="hint">₹${(D.config?.ticket || 10000).toLocaleString('en-IN')} per stock · +${D.config?.target_pct || 5}% target · since ${esc(s.since || '')}</span></h2>
+  <div class="note">Archived legacy book: these tickets were filled at the signal-day close (not executable) without costs, so they are kept for reference only. Live tracking moved to Paper trading.</div>
+  <h2>Legacy paper record <span class="hint">₹${(D.config?.ticket || 10000).toLocaleString('en-IN')} per stock · +${D.config?.target_pct || 5}% target · since ${esc(s.since || '')}</span></h2>
   <div class="grid g6">
     ${k(sinr(s.total_pnl), 'Total P&amp;L', `${s.total_ret >= 0 ? '+' : ''}${num(s.total_ret, 2)}% on ${inr(s.total_invested)}`)}
     ${k(sinr(s.unrealized), 'Open P&amp;L', `${s.open} positions · ${inr(s.invested_open)} deployed`)}
@@ -202,6 +203,10 @@ function paper() {
 /* ---------- all stocks explorer ---------- */
 const COLS = [
   ['Stock', r => r.symbol, r => `<span class="sym">${esc(r.symbol)}</span>`, 'l'],
+  ['Score', r => r.m?.score, r => r.m ? `<b>${num(r.m.score, 0)}</b>` : '<span class="dim">–</span>'],
+  ['Band', r => r.m?.score, r => r.m && r.m.band !== 'REJECT' ? `<span class="${r.m.band === 'WATCH' ? 't-watch' : 't-buy'}">${esc(r.m.band)}</span>` : '<span class="dim">–</span>', 'l'],
+  ['RSI', r => r.m?.rsi, r => num(r.m?.rsi, 0)],
+  ['ADX', r => r.m?.adx, r => num(r.m?.adx, 0)],
   ['Sector', r => r.industry, r => `<span class="mut">${esc((r.industry || '').slice(0, 22))}</span>`, 'l'],
   ['Price', r => r.t.close, r => num(r.t.close, 2)],
   ['1D', r => r.t.chg_1d, r => pct(r.t.chg_1d, 2)],
@@ -219,13 +224,14 @@ const COLS = [
   ['Gate', r => r.gate ? 1 : 0, r => r.gate ? '<span class="pos">✓</span>' : '<span class="dim">✗</span>'],
   ['Trend', r => r.t.trend_ok ? 1 : 0, r => r.t.trend_ok ? '<span class="pos">✓</span>' : '<span class="dim">·</span>'],
   ['Signal', r => r.signal, r => `<span class="${tagCls(r.signal)}">${esc(shortSig(r.signal))}</span>`, 'l'],
+  ['Data', r => r.dq?.status, r => !r.dq ? '<span class="dim">–</span>' : r.dq.status === 'ok' ? `<span class="dim" title="last candle ${esc(r.dq.last_bar)}">✓</span>` : `<span class="neg" title="${esc(r.dq.note)}">${esc(r.dq.status)}</span>`],
 ];
-const ST = {q: '', chip: 'all', sector: '', sort: 7, dir: -1};
+const ST = {q: '', chip: 'all', sector: '', sort: 1, dir: -1};
 function stocks() {
   const sectors = [...new Set(allStocks().map(r => r.industry).filter(Boolean))].sort();
   $('#p-stocks').innerHTML = `<div class="controls">
     <input class="search" id="st-q" placeholder="Search symbol or name…">
-    ${[['all', 'All'], ['gate', 'Pass gate'], ['trend', 'Uptrend'], ['breakout', 'Breakout'], ['near', 'Near 52w high']].map(([k, l]) => `<span class="chip${k === 'all' ? ' on' : ''}" data-chip="${k}">${l}</span>`).join('')}
+    ${[['all', 'All'], ['score', 'Score ≥ 60'], ['gate', 'Pass gate'], ['trend', 'Uptrend'], ['breakout', 'Breakout'], ['near', 'Near 52w high']].map(([k, l]) => `<span class="chip${k === 'all' ? ' on' : ''}" data-chip="${k}">${l}</span>`).join('')}
     <select id="st-sec"><option value="">All sectors</option>${sectors.map(s => `<option>${esc(s)}</option>`).join('')}</select>
     <span class="dim" id="st-n"></span></div><div class="tbl" id="st-tbl"></div>`;
   $('#st-q').oninput = e => { ST.q = e.target.value.toLowerCase(); drawStocks(); };
@@ -237,7 +243,7 @@ function stocks() {
 function drawStocks() {
   let rows = allStocks().filter(r => (!ST.q || r.symbol.toLowerCase().includes(ST.q) || (r.name || '').toLowerCase().includes(ST.q)) &&
     (!ST.sector || r.industry === ST.sector) &&
-    (ST.chip === 'all' || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)));
+    (ST.chip === 'all' || (ST.chip === 'score' && (r.m?.score || 0) >= 60) || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)));
   const key = COLS[ST.sort][1];
   rows.sort((a, b) => { const x = key(a), y = key(b); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ST.dir; });
   $('#st-n').textContent = `${rows.length} stocks`;
@@ -306,7 +312,8 @@ function openDetail(sym) {
       <div class="card" style="margin-top:10px"><div class="mut">News</div><ul class="news">${(r.news || []).map(x => `<li><span class="d">${esc(x.date)}</span><a href="${esc(x.link || '#')}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') || '<li>No recent headlines.</li>'}</ul></div>
     </div>
     <div class="grid" style="align-content:start">
-      ${plan || pos ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Paper position' : 'Trade plan'}</div>${kv([
+      ${window.WSX ? WSX.detail(r.symbol) : ''}
+      ${plan || pos ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Legacy paper ticket (archived)' : 'Legacy trade plan'}</div>${kv([
         ...(pos ? [['Bought', `${num(pos.qty, 0)} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}`], ['Invested', inr(pos.invested)], ['P&amp;L', `${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}`], ['Target (+5%)', num(pos.target, 2)], ['Stop', num(pos.stop, 2)]] : []),
         ...(plan && !pos ? [['Entry', num(plan.entry, 2)], ['Stop', `${num(plan.stop, 2)} <span class="neg">-${num(plan.stop_pct)}%</span>`], ['2R target', num(plan.target_2r, 2)], ['Qty (1% risk)', `${plan.qty} · ${inr(plan.value)}`], ['Max loss', inr(plan.max_loss)]] : [])])}</div>` : ''}
       <div class="card"><div class="mut">Valuation</div>${kv([['Market cap', cr(f.mcap)], ['PE (trailing)', num(f.pe, 1)], ['Sector median PE', num(f.sector_pe, 1)], ['Forward PE', num(f.fpe, 1)],
@@ -346,7 +353,9 @@ function drawDetailChart(sym, r, pos, range) {
   [[s50, '#5aa9ff'], [s200, '#8a9099']].forEach(([arr, col]) => { const ls = ch.addLineSeries({color: col, lineWidth: 1, priceLineVisible: false, lastValueVisible: false});
     ls.setData(s.t.slice(start).map((t, i) => arr[start + i] == null ? null : {time: t, value: +arr[start + i].toFixed(2)}).filter(Boolean)); });
   const line = (price, color, title) => isNum(price) && cs.createPriceLine({price, color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title});
-  if (pos) { line(pos.entry_price, '#f5a524', 'Entry'); line(pos.target, '#3ccf91', 'Target'); line(pos.stop, '#ff5d5d', 'Stop'); }
+  const v2p = window.WSX && WSX.plan(sym);
+  if (v2p) { line(v2p.entry, '#f5a524', 'Entry'); line(v2p.target, '#3ccf91', 'Target'); line(v2p.stop, '#ff5d5d', 'Stop'); }
+  else if (pos) { line(pos.entry_price, '#f5a524', 'Entry'); line(pos.target, '#3ccf91', 'Target'); line(pos.stop, '#ff5d5d', 'Stop'); }
   else if (r.plan) { line(r.plan.entry, '#f5a524', 'Entry'); line(r.plan.target_2r, '#3ccf91', '2R'); line(r.plan.stop, '#ff5d5d', 'Stop'); }
   ch.timeScale().fitContent();
 }
