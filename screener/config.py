@@ -81,3 +81,13 @@ CORE_CAPITAL = _f("CORE_CAPITAL", 1000000)       # notional
 CORE_POSITIONS = int(_f("CORE_POSITIONS", 10))   # equal weight, 10% each
 CORE_FAIL_SESSIONS = int(_f("CORE_FAIL_SESSIONS", 3))  # quality must fail on 3 consecutive sessions before exit (data noise guard)
 CORE_MAX_DD = _f("CORE_MAX_DD", 0.30)            # safety net: exit if 30% below the highest close since entry (0 = off)
+# ---- Monthly momentum rotation ----
+ROT_CAPITAL = _f("ROT_CAPITAL", 1000000)         # notional
+ROT_N = int(_f("ROT_N", 20))                     # stocks held, equal weight
+ROT_BUFFER = _f("ROT_BUFFER", 2.0)               # keep a holding while it ranks inside 2 x N (cuts churn)
+ROT_BEAR_INVEST = _f("ROT_BEAR_INVEST", 0.5)     # invest 50% when Nifty 50 is below its 200-day average
+ROT_CASH_RATE = _f("ROT_CASH_RATE", 0.065)       # idle cash earns a liquid-fund rate
+ROT_APPLY_TAX = os.getenv("ROT_APPLY_TAX", "1") == "1"
+TAX_STCG = _f("TAX_STCG", 0.20)                  # listed equity, held <= 12 months (rates as of the July 2024 budget)
+TAX_LTCG = _f("TAX_LTCG", 0.125)                 # held > 12 months
+TAX_LTCG_EXEMPT = _f("TAX_LTCG_EXEMPT", 125000)  # yearly LTCG exemption

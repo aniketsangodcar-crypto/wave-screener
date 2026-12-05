@@ -1,0 +1,248 @@
+"""Monthly momentum rotation: hold the strongest N stocks, rebalance once a month, stay invested.
+
+Score (NSE momentum-index style): 6- and 12-month price returns, each divided by 1-year volatility,
+z-scored across eligible stocks and averaged. Eligible = price >= MIN_PRICE, median turnover >= MIN_TURNOVER_CR,
+close above its 200-day average, 12 months of history.
+
+Rebalance: signal at the close of the first trading day of each month, executed at the next open.
+Hold the top ROT_N; a current holding is kept while it ranks inside ROT_BUFFER x ROT_N (cuts churn).
+Regime: if the Nifty 50 closes below its 200-day average on the signal day, invest only ROT_BEAR_INVEST
+of equity (the rest earns the liquid-fund rate). The same functions run the backtest and the live book.
+"""
+import json
+import math
+import os
+
+import numpy as np
+import pandas as pd
+
+from . import config as C
+from .costs import fill_price, order_cost
+
+PATH = lambda: os.path.join(C.DATA_DIR, "rotation_book.json")  # noqa: E731
+
+
+def panels(prices):
+    """Close, open and turnover (Rs crore, 20-day median) panels, dates x symbols."""
+    close = pd.DataFrame({s: df["Close"] for s, df in prices.items()}).sort_index()
+    opn = pd.DataFrame({s: df["Open"] for s, df in prices.items()}).reindex(close.index)
+    vol = pd.DataFrame({s: df["Volume"] for s, df in prices.items()}).reindex(close.index)
+    turn = (close * vol).rolling(20, min_periods=15).median() / 1e7
+    return close, opn, turn
+
+
+def scores(close, turn):
+    """Momentum score per date and stock (NaN = not eligible). Uses only data up to each date."""
+    r6, r12 = close / close.shift(126) - 1, close / close.shift(252) - 1
+    vol = np.log(close).diff().rolling(252, min_periods=200).std() * math.sqrt(252)
+    sma200 = close.rolling(200, min_periods=200).mean()
+    elig = (close >= C.MIN_PRICE) & (turn >= C.MIN_TURNOVER_CR) & (close > sma200) & r12.notna() & vol.notna()
+
+    def z(x):
+        x = x.where(elig)
+        return x.sub(x.mean(axis=1), axis=0).div(x.std(axis=1), axis=0)
+    return (0.5 * z(r6 / vol) + 0.5 * z(r12 / vol)).where(elig)
+
+
+def targets(score_row, held, n=None, buffer=None):
+    """Top-n names, keeping current holdings that still rank within buffer x n."""
+    n, buffer = n or C.ROT_N, buffer or C.ROT_BUFFER
+    ranked = score_row.dropna().sort_values(ascending=False)
+    rank = {s: i + 1 for i, s in enumerate(ranked.index)}
+    keep = [s for s in held if rank.get(s, 10 ** 9) <= buffer * n]
+    keep = sorted(keep, key=lambda s: rank[s])[:n]
+    for s in ranked.index:
+        if len(keep) >= n:
+            break
+        if s not in keep:
+            keep.append(s)
+    return keep, rank
+
+
+def bear(nifty_close, d):
+    s = nifty_close.loc[:d]
+    if len(s) < 200:
+        return False
+    return bool(s.iloc[-1] < s.iloc[-200:].mean())
+
+
+def signal_days(dates):
+    """First trading day of each month."""
+    out, last = [], None
+    for d in dates:
+        if (d.year, d.month) != last:
+            out.append(d)
+            last = (d.year, d.month)
+    return set(out)
+
+
+# ---------------------------------------------------------------- portfolio state (shared by backtest and live)
+def new_state(capital):
+    return {"capital": capital, "cash": capital, "pos": {}, "trades": [], "history": [], "pending": None,
+            "fy_gains": {}, "taxes": [], "last_signal": None}
+
+
+def _fy(d):
+    d = pd.Timestamp(d)
+    return d.year if d.month >= 4 else d.year - 1
+
+
+def _sell(st, sym, px, d, why, qty=None):
+    p = st["pos"][sym]
+    qty = p["qty"] if qty is None or qty >= p["qty"] else qty
+    frac = qty / p["qty"]
+    basis = p["cost_basis"] * frac
+    fp = fill_price(px, "sell")
+    val = qty * fp
+    cost = order_cost(val, "sell")
+    st["cash"] += val - cost
+    gain = val - cost - basis
+    held = (pd.Timestamp(d) - pd.Timestamp(p["date"])).days
+    g = st["fy_gains"].setdefault(str(_fy(d)), {"st": 0.0, "lt": 0.0})
+    g["lt" if held > 365 else "st"] += gain
+    st["trades"].append({"symbol": sym, "entry_date": p["date"], "exit_date": str(pd.Timestamp(d).date()),
+                         "entry_price": round(p["price"], 2), "exit_price": round(fp, 2), "qty": qty,
+                         "pnl": round(gain, 2), "pnl_pct": round(gain / basis * 100, 2), "days": held, "why": why,
+                         "value": round(val, 2)})
+    if qty == p["qty"]:
+        del st["pos"][sym]
+    else:
+        p["qty"] -= qty
+        p["cost_basis"] -= basis
+
+
+def _buy(st, sym, px, d, amount):
+    fp = fill_price(px, "buy")
+    qty = math.floor(amount / (fp * 1.0015))
+    if qty < 1:
+        return
+    val = qty * fp
+    cost = order_cost(val, "buy")
+    if val + cost > st["cash"]:
+        return
+    st["cash"] -= val + cost
+    st["pos"][sym] = {"qty": qty, "price": fp, "date": str(pd.Timestamp(d).date()), "cost_basis": val + cost}
+    st.setdefault("bought", 0.0)
+    st["bought"] += val
+
+
+def equity(st, prices_row):
+    return st["cash"] + sum(p["qty"] * float(prices_row.get(s, p["price"]) if pd.notna(prices_row.get(s, np.nan)) else p["price"])
+                            for s, p in st["pos"].items())
+
+
+def execute(st, opens_row, d, closes_prev):
+    """Run the pending rebalance at today's open."""
+    order = st.get("pending")
+    if not order:
+        return
+    tgt = set(order["targets"])
+    for s in list(st["pos"]):
+        if s not in tgt:
+            px = opens_row.get(s)
+            px = closes_prev.get(s) if px is None or pd.isna(px) else px
+            if px is not None and pd.notna(px):
+                _sell(st, s, float(px), d, "dropped from top ranks")
+    eq = st["cash"] + sum(p["qty"] * float(opens_row.get(s) if pd.notna(opens_row.get(s, np.nan)) else p["price"])
+                          for s, p in st["pos"].items())
+    slot = eq * order["invest"] / max(1, len(order["targets"]))
+    invested = eq - st["cash"]
+    room = eq * order["invest"] - invested
+    for s in order["targets"]:
+        if s in st["pos"] or room < slot * 0.5:
+            continue
+        px = opens_row.get(s)
+        if px is None or pd.isna(px):
+            continue
+        _buy(st, s, float(px), d, min(slot, room))
+        room = eq * order["invest"] - (eq - st["cash"])
+    if order["invest"] < 1:                       # bear regime: trim every holding down to its reduced slot
+        for sym, p in list(st["pos"].items()):
+            px = opens_row.get(sym)
+            if px is None or pd.isna(px):
+                continue
+            over = p["qty"] * float(px) - slot
+            if over > slot * 0.25:
+                q = math.floor(over / float(px))
+                if q > 0:
+                    _sell(st, sym, float(px), d, "regime trim", q)
+    st["pending"] = None
+
+
+def accrue_and_tax(st, d, prev_d):
+    """Idle cash earns the liquid-fund rate; capital-gains tax is paid at the start of each new FY."""
+    if prev_d is not None:
+        days = (pd.Timestamp(d) - pd.Timestamp(prev_d)).days
+        st["cash"] *= (1 + C.ROT_CASH_RATE) ** (days / 365)
+        if _fy(d) != _fy(prev_d):
+            g = st["fy_gains"].get(str(_fy(prev_d)), {"st": 0.0, "lt": 0.0})
+            st_g, lt_g = g["st"], g["lt"]
+            if st_g < 0:
+                lt_g += st_g
+                st_g = 0.0
+            tax = C.TAX_STCG * max(st_g, 0) + C.TAX_LTCG * max(lt_g - C.TAX_LTCG_EXEMPT, 0)
+            if C.ROT_APPLY_TAX and tax > 0:
+                st["cash"] -= tax
+            st["taxes"].append({"fy": f"FY{_fy(prev_d) + 1 - 2000}", "stcg": round(g["st"]), "ltcg": round(g["lt"]),
+                                "tax": round(tax)})
+
+
+# ---------------------------------------------------------------- live book
+def load():
+    if os.path.exists(PATH()):
+        with open(PATH()) as f:
+            return json.load(f)
+    return new_state(C.ROT_CAPITAL)
+
+
+def save(st):
+    os.makedirs(C.DATA_DIR, exist_ok=True)
+    with open(PATH(), "w") as f:
+        json.dump(st, f, indent=1, default=str)
+
+
+def live_update(st, prices, nifty, session_date):
+    """Process each completed session once: execute the pending rebalance at the open, mark, accrue, and
+    on the first session of a new month queue the next rebalance."""
+    close, opn, turn = panels(prices)
+    sc = scores(close, turn)
+    dates = [d for d in close.index if str(d.date()) <= session_date]
+    last = st["history"][-1]["date"] if st["history"] else None
+    new = [d for d in dates if last is None or str(d.date()) > last]
+    if last is None:
+        new = new[-1:]
+    sig = signal_days(dates)
+    prev = pd.Timestamp(last) if last else None
+    for d in new:
+        prev_close = close.loc[:d].iloc[-2] if len(close.loc[:d]) > 1 else close.loc[d]
+        accrue_and_tax(st, d, prev)
+        execute(st, opn.loc[d], str(d.date()), prev_close)
+        eq = equity(st, close.loc[d])
+        st["history"].append({"date": str(d.date()), "equity": round(eq, 2), "cash": round(st["cash"], 2),
+                              "n": len(st["pos"]), "nifty": round(float(nifty["Close"].reindex([d]).ffill().iloc[0]), 2)
+                              if d in nifty.index else None})
+        first_run = st["last_signal"] is None
+        if d in sig or first_run:
+            is_bear = bear(nifty["Close"], d)
+            tg, rank = targets(sc.loc[d], list(st["pos"]))
+            st["pending"] = {"signal_date": str(d.date()), "targets": tg, "invest": C.ROT_BEAR_INVEST if is_bear else 1.0,
+                             "bear": is_bear}
+            st["last_signal"] = str(d.date())
+        prev = d
+    st["trades"] = st["trades"][-300:]
+    row = sc.loc[dates[-1]].dropna().sort_values(ascending=False)
+    return st, row
+
+
+def summary(st, close_row):
+    eq = equity(st, close_row)
+    h = pd.Series({x["date"]: x["equity"] for x in st["history"]})
+    dd = float((h / h.cummax() - 1).min() * 100) if len(h) else 0.0
+    n0 = next((x["nifty"] for x in st["history"] if x.get("nifty")), None)
+    n1 = next((x["nifty"] for x in reversed(st["history"]) if x.get("nifty")), None)
+    return {"capital": st["capital"], "equity": round(eq), "cash": round(st["cash"]),
+            "return_pct": round((eq / st["capital"] - 1) * 100, 2),
+            "nifty_pct": round((n1 / n0 - 1) * 100, 2) if n0 and n1 else None,
+            "invested_pct": round((eq - st["cash"]) / eq * 100, 1) if eq else 0, "holdings": len(st["pos"]),
+            "max_dd": round(dd, 2), "since": st["history"][0]["date"] if st["history"] else None,
+            "trades": len(st["trades"]), "next": st.get("pending")}
