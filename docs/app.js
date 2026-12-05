@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'mom', 'book', 'bt', 'core', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'mom', 'book', 'bt', 'core', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));

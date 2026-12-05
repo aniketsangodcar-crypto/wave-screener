@@ -182,6 +182,50 @@ function core() {
   W.makeSortable(el);
 }
 
+async function rot() {
+  const L = V().rotation || {}, s = L.summary || {}, Rr = L.rules || {}, el = $('#p-rot');
+  let B = null;
+  try { B = await fetch('rotation.json?' + Date.now()).then(r => { if (!r.ok) throw 0; return r.json(); }); } catch (e) {}
+  const st = B?.strategy || {}, nf = B?.nifty || {}, pre = B?.strategy_pretax || {};
+  const beat = B && st.cagr > nf.cagr;
+  const row = (l, a, b, fm) => `<tr><td class="l">${l}</td><td>${fm(a)}</td><td>${fm(b)}</td></tr>`;
+  const next = L.pending;
+  el.innerHTML = `<h2>Momentum rotation <span class="hint">top ${Rr.ROT_N} Nifty 500 stocks by 6- and 12-month risk-adjusted strength · rebalanced monthly · fully invested · half in cash when the Nifty is below its 200-day average</span></h2>
+  ${B ? `<div class="card note-card"><b>Backtest verdict (${esc(B.range[0])} → ${esc(B.range[1])}):</b> ${beat ? `<span class="pos">beat the Nifty 50 by ${num(st.cagr - nf.cagr, 1)} points a year after costs and tax</span>` : `<span class="neg">did not beat the Nifty 50 after costs and tax</span>`} · ${esc(B.variants_beating_nifty)} parameter variants beat it.
+    <ul>${(B.caveats || []).map(c => `<li class="dim">${esc(c)}</li>`).join('')}</ul></div>
+  <div class="grid g2" style="margin-top:10px">
+    <div class="tbl"><table><thead><tr><th class="l"></th><th>Rotation</th><th>Nifty 50</th></tr></thead><tbody>
+      ${row('Yearly return (after tax)', st.cagr, nf.cagr, x => pct(x, 1))}${row('Yearly return (before tax)', pre.cagr, nf.cagr, x => pct(x, 1))}
+      ${row('Total return', st.total, nf.total, x => pct(x, 0))}${row('Worst fall', st.max_dd, nf.max_dd, x => pct(x, 1))}
+      ${row('Volatility', st.vol, nf.vol, x => num(x, 1) + '%')}${row('Sharpe', st.sharpe, nf.sharpe, x => num(x, 2))}
+      ${row('Beat Nifty over rolling 12 months', st.beat_12m_pct, null, x => x == null ? '–' : num(x, 0) + '% of the time')}
+      ${row('Turnover a year', st.turnover, null, x => x == null ? '–' : num(x, 1) + 'x')}</tbody></table></div>
+    <div class="card"><div class="mut">Growth, % (rotation after tax vs Nifty 50, weekly)</div><div class="chart" id="rot-chart"></div>
+      <div class="legend"><span><i style="background:#3ccf91"></i>Rotation</span><span><i style="background:#8a9099"></i>Nifty 50</span></div></div></div>
+  <div class="grid g2" style="margin-top:0">
+    <div><h2>Year by year</h2><div class="tbl"><table><thead><tr><th>Year</th><th>Rotation</th><th>Nifty 50</th><th>Edge</th></tr></thead><tbody>
+      ${[...(B.yearly || [])].reverse().map(y => `<tr><td>${y.year}</td><td>${pct(y.strategy, 1)}</td><td>${pct(y.nifty, 1)}</td><td>${pct(y.edge, 1)}</td></tr>`).join('')}</tbody></table></div>
+      <h2>Consistency</h2><div class="tbl"><table><thead><tr><th class="l">Half</th><th>Rotation</th><th>Nifty 50</th></tr></thead><tbody>
+      ${(B.halves || []).map(h => `<tr><td class="l">${esc(h.from)} → ${esc(h.to)}</td><td>${pct(h.strategy, 1)}</td><td>${pct(h.nifty, 1)}</td></tr>`).join('')}</tbody></table></div></div>
+    <div><h2>Parameter sensitivity <span class="hint">after tax</span></h2><div class="tbl"><table><thead><tr><th class="l">Variant</th><th>Yearly</th><th>Worst fall</th><th>Turnover</th><th>Beats Nifty</th></tr></thead><tbody>
+      ${(B.variants || []).map(v => `<tr><td class="l">${esc(v.params)}</td><td>${pct(v.cagr, 1)}</td><td>${pct(v.max_dd, 1)}</td><td>${num(v.turnover, 1)}x</td><td>${v.beats_nifty ? '<span class="pos">yes</span>' : '<span class="neg">no</span>'}</td></tr>`).join('')}</tbody></table></div>
+      <h2>Tax paid in the backtest</h2><div class="tbl"><table><thead><tr><th>FY</th><th>Short-term gains</th><th>Long-term gains</th><th>Tax</th></tr></thead><tbody>
+      ${(B.taxes || []).map(t => `<tr><td>${esc(t.fy)}</td><td>${sinr(t.stcg)}</td><td>${sinr(t.ltcg)}</td><td>${inr(t.tax)}</td></tr>`).join('')}</tbody></table></div></div></div>`
+  : '<div class="empty">The rotation backtest runs with the weekly Backtest workflow (or start it from GitHub → Actions → Backtest).</div>'}
+  <h2>Live paper book <span class="hint">₹${num(s.capital, 0)} notional · since ${esc(s.since || '–')}</span></h2>
+  ${L.summary ? `<div class="grid g6">${k(inr(s.equity), 'Value', pct(s.return_pct, 2))}${k(pct(s.nifty_pct, 2), 'Nifty 50 same period', '')}${k(`${s.holdings}`, 'Holdings', `${num(s.invested_pct, 0)}% invested`)}
+    ${k(inr(s.cash), 'Cash (earns 6.5%)', '')}${k(`${num(s.max_dd, 1)}%`, 'Max drawdown', '')}${k(`${s.trades}`, 'Trades', '')}</div>
+  ${next ? `<div class="note">Next rebalance at the open after ${esc(next.signal_date)}: hold ${next.targets.length} stocks, ${num(next.invest * 100, 0)}% invested${next.bear ? ' (Nifty below its 200-day average)' : ''}.</div>` : ''}
+  <div class="grid g2" style="margin-top:0"><div><h2>Holdings</h2><div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Bought</th><th>Entry</th><th>Now</th><th>Value</th><th>P&amp;L %</th><th>Rank</th></tr></thead><tbody>
+    ${(L.holdings || []).map(h => `<tr class="click" onclick="WS.showStock('${esc(h.symbol)}')"><td class="l"><span class="sym">${esc(h.symbol)}</span><div class="c-name">${esc((h.industry || '').slice(0, 22))}</div></td><td>${esc(h.entry_date)}</td><td>${num(h.entry_price, 2)}</td><td>${num(h.last, 2)}</td><td>${inr(h.value)}</td><td data-v="${h.pnl_pct}">${pct(h.pnl_pct, 2)}</td><td>${h.rank ?? '–'}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Buys at the next open.</td></tr>'}</tbody></table></div></div>
+    <div><h2>Current ranking <span class="hint">top 40 by momentum score</span></h2><div class="tbl"><table class="sortable"><thead><tr><th>#</th><th class="l">Stock</th><th>Score</th><th>Close</th><th>Held</th></tr></thead><tbody>
+    ${(L.ranking || []).map((r, i) => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')"><td>${i + 1}</td><td class="l"><span class="sym">${esc(r.symbol)}</span><div class="c-name">${esc((r.industry || '').slice(0, 22))}</div></td><td data-v="${r.score}">${num(r.score, 2)}</td><td>${num(r.close, 2)}</td><td>${r.held ? '✓' : ''}</td></tr>`).join('')}</tbody></table></div></div></div>`
+  : '<div class="empty">The live book starts with the next run.</div>'}`;
+  const c = B?.curve || [];
+  if (c.length > 2) W.lineChart($('#rot-chart'), [{data: c.map(p => ({time: toT(p.d), value: p.s})), color: '#3ccf91', last: true}, {data: c.map(p => ({time: toT(p.d), value: p.n})), color: '#8a9099', w: 1, last: true}], 260);
+  W.makeSortable(el);
+}
+
 function detail(sym) {
   const v = V(), it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
   const pos = ((v.book || {}).open || []).find(p => p.symbol === sym);
@@ -207,5 +251,5 @@ function plan(sym) {
   const it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
   return it ? it.plan : null;
 }
-window.WSX = {mom, book, bt, core, strip, detail, plan};
+window.WSX = {rot, mom, book, bt, core, strip, detail, plan};
 })();
