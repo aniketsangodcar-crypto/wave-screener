@@ -1,0 +1,38 @@
+{
+ "version": 2,
+ "capital": 1000000.0,
+ "cash": 1000000.0,
+ "pending": [
+  {
+   "symbol": "PETRONET",
+   "name": "Petronet LNG Limited",
+   "signal_date": "2026-12-04",
+   "signal_close": 345.0,
+   "stop": 333.78,
+   "qty": 434,
+   "max_risk": 6086.85,
+   "atr": 7.48054307630195,
+   "score": 81.5,
+   "band": "BUY",
+   "regime": "Bullish"
+  }
+ ],
+ "open": [],
+ "closed": [],
+ "skipped": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 1000000.0,
+   "cash": 1000000.0,
+   "exposure": 0.0,
+   "positions": 0,
+   "regime": "Bullish"
+  }
+ ],
+ "last_bar": "2026-12-04",
+ "signal_ids": [
+  "2026-12-04:PETRONET"
+ ],
+ "exits": {}
+}
