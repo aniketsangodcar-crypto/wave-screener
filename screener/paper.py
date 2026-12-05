@@ -1,0 +1,143 @@
+"""Paper portfolio: every new recommendation gets a notional Rs 10,000 position and is tracked to exit.
+
+Stored in data/paper.json so the full history builds up run after run.
+Book updates only on the after-close run, weekends or manual runs, so entries/exits use closing prices.
+"""
+import json
+import os
+from datetime import datetime, timedelta, timezone
+
+from . import config as C
+
+IST = timezone(timedelta(hours=5, minutes=30))
+PATH = lambda: os.path.join(C.DATA_DIR, "paper.json")  # noqa: E731
+TICKET = float(os.getenv("PAPER_TICKET", 10000))
+
+
+def load():
+    if os.path.exists(PATH()):
+        with open(PATH()) as f:
+            return json.load(f)
+    return {"open": [], "closed": [], "history": []}
+
+
+def save(book):
+    os.makedirs(C.DATA_DIR, exist_ok=True)
+    with open(PATH(), "w") as f:
+        json.dump(book, f, indent=1)
+
+
+def should_update(now=None):
+    now = now or datetime.now(IST)
+    manual = os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    return manual or now.weekday() >= 5 or now.hour >= 15
+
+
+def _exit_reason(p, r):
+    """Same rules the screener uses for real holdings."""
+    t = r["tech"]
+    if p["strategy"] == "wave":
+        if t["close"] <= p["stop"]:
+            return "stop hit"
+        if t["close"] < t["s50"] * 0.98:
+            return "closed below 50DMA"
+    else:
+        if t["close"] < t["s200"]:
+            return "closed below 200DMA"
+        if not r["gate"]:
+            return "failed quality gate"
+    if (r.get("ai") or {}).get("red_flag"):
+        return "AI red flag: " + r["ai"].get("flag_reason", "")
+    return None
+
+
+def update(book, by_sym, momentum, core, nifty_close, now=None):
+    now = now or datetime.now(IST)
+    today = now.strftime("%Y-%m-%d")
+
+    # 1) mark open positions to market, close the ones that broke
+    still_open = []
+    for p in book["open"]:
+        r = by_sym.get(p["symbol"])
+        if not r or not r.get("tech"):
+            still_open.append(p)
+            continue
+        px = r["tech"]["close"]
+        p["last_price"], p["last_date"] = px, today
+        p["peak"] = max(p.get("peak", px), px)
+        reason = _exit_reason(p, r)
+        if reason:
+            p.update(exit_date=today, exit_price=px, reason=reason, nifty_exit=nifty_close)
+            _stats(p, nifty_close)
+            book["closed"].append(p)
+        else:
+            _stats(p, nifty_close)
+            still_open.append(p)
+    book["open"] = still_open
+
+    # 2) open a notional ticket for each new recommendation (one open position per symbol+strategy)
+    held = {(p["symbol"], p["strategy"]) for p in book["open"]}
+    new = [(r, "wave") for r in momentum] + [(r, "core") for r in core]
+    for r, strat in new:
+        if (r["symbol"], strat) in held:
+            continue
+        px = r["tech"]["close"]
+        stop = r.get("plan", {}).get("stop") if strat == "wave" else round(r["tech"]["s200"], 2)
+        p = {"symbol": r["symbol"], "name": r.get("name", ""), "strategy": strat,
+             "entry_date": today, "entry_price": px, "qty": round(TICKET / px, 4), "invested": TICKET,
+             "stop": stop, "nifty_entry": nifty_close, "last_price": px, "last_date": today, "peak": px}
+        _stats(p, nifty_close)
+        book["open"].append(p)
+        held.add((r["symbol"], strat))
+
+    # 3) daily equity snapshot (one per day, last run of the day wins)
+    s = summary(book)
+    snap = {"date": today, "invested": s["total_invested"], "value": s["value_open"],
+            "realized": s["realized"], "total_pnl": s["total_pnl"], "nifty": nifty_close}
+    book["history"] = [h for h in book["history"] if h["date"] != today] + [snap]
+    return book
+
+
+def _stats(p, nifty_now):
+    px = p.get("exit_price", p["last_price"])
+    p["value"] = round(p["qty"] * px, 2)
+    p["pnl"] = round(p["value"] - p["invested"], 2)
+    p["pnl_pct"] = round((px / p["entry_price"] - 1) * 100, 2)
+    end = p.get("exit_date") or p["last_date"]
+    p["days"] = (datetime.strptime(end, "%Y-%m-%d") - datetime.strptime(p["entry_date"], "%Y-%m-%d")).days
+    ne = p.get("nifty_exit", nifty_now)
+    if p.get("nifty_entry") and ne:
+        p["nifty_pct"] = round((ne / p["nifty_entry"] - 1) * 100, 2)
+        p["alpha"] = round(p["pnl_pct"] - p["nifty_pct"], 2)
+
+
+def summary(book):
+    o, c = book["open"], book["closed"]
+    inv_o = sum(p["invested"] for p in o)
+    val_o = sum(p.get("value", p["invested"]) for p in o)
+    realized = sum(p.get("pnl", 0) for p in c)
+    wins = [p for p in c if p.get("pnl", 0) > 0]
+    losses = [p for p in c if p.get("pnl", 0) <= 0]
+    total_inv = inv_o + sum(p["invested"] for p in c)
+    total_pnl = (val_o - inv_o) + realized
+    alphas = [p["alpha"] for p in o + c if "alpha" in p]
+
+    def by(strat):
+        ps = [p for p in o + c if p["strategy"] == strat]
+        inv = sum(p["invested"] for p in ps)
+        pnl = sum(p.get("pnl", 0) for p in ps)
+        return {"n": len(ps), "pnl": round(pnl), "ret": round(pnl / inv * 100, 2) if inv else 0}
+
+    return {
+        "open": len(o), "closed": len(c),
+        "invested_open": round(inv_o), "value_open": round(val_o),
+        "unrealized": round(val_o - inv_o), "realized": round(realized),
+        "total_pnl": round(total_pnl), "total_ret": round(total_pnl / total_inv * 100, 2) if total_inv else 0,
+        "win_rate": round(len(wins) / len(c) * 100) if c else None,
+        "avg_win": round(sum(p["pnl_pct"] for p in wins) / len(wins), 1) if wins else None,
+        "avg_loss": round(sum(p["pnl_pct"] for p in losses) / len(losses), 1) if losses else None,
+        "avg_alpha": round(sum(alphas) / len(alphas), 2) if alphas else None,
+        "wave": by("wave"), "core": by("core"),
+        "total_invested": round(total_inv),
+        "since": min([p["entry_date"] for p in o + c], default=None),
+    }

@@ -22,7 +22,7 @@ border-bottom:1px solid var(--line);padding-bottom:6px}
 .sub{color:var(--mut);margin-top:4px}.mood{margin-top:10px;color:var(--amb)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.kpi b{display:block;font-size:18px}.kpi span{color:var(--mut);font-size:11px}
+.kpi b{display:block;font-size:18px}.kpi>span{color:var(--mut);font-size:11px}.kpi b span{font-size:inherit}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
 .card .top{display:flex;justify-content:space-between;align-items:baseline}
@@ -138,6 +138,68 @@ def _table(rows):
             f"<tbody>{''.join(body)}</tbody></table>")
 
 
+def _curve(hist):
+    """Tiny SVG: portfolio P&L % vs Nifty % since the first snapshot."""
+    if len(hist) < 2:
+        return "<div class='empty'>Chart appears after 2+ days of history.</div>"
+    n0 = hist[0]["nifty"] or 1
+    port = [(h["total_pnl"] / max(h["invested"] + 1e-9, 1)) * 100 if h["invested"] else 0 for h in hist]
+    nif = [((h["nifty"] or n0) / n0 - 1) * 100 for h in hist]
+    lo, hi = min(port + nif + [0]), max(port + nif + [0])
+    rng = (hi - lo) or 1
+    W, H = 700, 140
+    def pts(v):
+        return " ".join(f"{i * W / (len(v) - 1):.1f},{H - (x - lo) / rng * H:.1f}" for i, x in enumerate(v))
+    zero = H - (0 - lo) / rng * H
+    return (f"<svg viewBox='0 0 {W} {H}' preserveAspectRatio='none' style='width:100%;height:140px;background:var(--card);border:1px solid var(--line);"
+            f"border-radius:8px'><line x1='0' x2='{W}' y1='{zero:.1f}' y2='{zero:.1f}' stroke='#333' stroke-dasharray='4'/>"
+            f"<polyline fill='none' stroke='#8a9099' stroke-width='1.5' points='{pts(nif)}'/>"
+            f"<polyline fill='none' stroke='#f5a524' stroke-width='2' points='{pts(port)}'/></svg>"
+            f"<div class='sub'><span style='color:var(--amb)'>━ Paper book</span> &nbsp; <span>━ Nifty 50</span> "
+            f"&nbsp; {e(hist[0]['date'])} → {e(hist[-1]['date'])}</div>")
+
+
+def _sgn(x, suf="%"):
+    if x is None:
+        return "-"
+    return f"<span class='{'pos' if x >= 0 else 'neg'}'>{x:+,.2f}{suf}</span>" if suf else \
+        f"<span class='{'pos' if x >= 0 else 'neg'}'>{'+' if x >= 0 else '-'}₹{abs(x):,.0f}</span>"
+
+
+def _paper_html(pp):
+    if not pp:
+        return ""
+    s = pp["summary"]
+    if not s["open"] and not s["closed"]:
+        return ("<h2>Paper track record · ₹10K per signal</h2><div class='empty'>Starts with the next after-close run: "
+                "every new BUY / core pick gets a notional ₹10,000 ticket and is tracked to exit.</div>")
+    kpis = f"""<div class="kpis">
+<div class="kpi"><b>{_sgn(s['total_pnl'], '')}</b><span>total P&amp;L ({_sgn(s['total_ret'])})</span></div>
+<div class="kpi"><b>{_sgn(s['unrealized'], '')}</b><span>open · {s['open']} positions</span></div>
+<div class="kpi"><b>{_sgn(s['realized'], '')}</b><span>booked · {s['closed']} closed</span></div>
+<div class="kpi"><b>{'-' if s['win_rate'] is None else str(s['win_rate']) + '%'}</b><span>win rate (avg W {s['avg_win'] or '-'}% / L {s['avg_loss'] or '-'}%)</span></div>
+<div class="kpi"><b>{_sgn(s['avg_alpha'])}</b><span>avg edge vs Nifty, same days</span></div>
+<div class="kpi"><b>{_sgn(s['wave']['ret'])} / {_sgn(s['core']['ret'])}</b><span>waves ({s['wave']['n']}) / core ({s['core']['n']})</span></div>
+</div>"""
+    head = "<tr><th>Symbol</th><th>Type</th><th>Entry date</th><th>Entry</th><th>{px}</th><th>Days</th><th>P&amp;L</th><th>P&amp;L %</th><th>Nifty %</th><th>Edge</th>{extra}</tr>"
+    def row(p, closed):
+        px = p.get("exit_price") if closed else p.get("last_price")
+        extra = f"<td>{e(p.get('reason', ''))}</td>" if closed else f"<td>{p.get('stop') or '-'}</td>"
+        return (f"<tr><td>{e(p['symbol'])}</td><td>{p['strategy']}</td><td>{p['entry_date']}</td><td>{p['entry_price']}</td>"
+                f"<td>{px}</td><td>{p.get('days', 0)}</td><td data-v='{p.get('pnl', 0)}'>{_sgn(p.get('pnl', 0), '')}</td>"
+                f"<td data-v='{p.get('pnl_pct', 0)}'>{_sgn(p.get('pnl_pct', 0))}</td><td>{_sgn(p.get('nifty_pct'))}</td>"
+                f"<td data-v='{p.get('alpha', 0)}'>{_sgn(p.get('alpha'))}</td>{extra}</tr>")
+    op = sorted(pp["open"], key=lambda p: -p.get("pnl_pct", 0))
+    cl = sorted(pp["closed"], key=lambda p: p.get("exit_date", ""), reverse=True)
+    open_t = (f"<table><thead>{head.format(px='Now', extra='<th>Stop</th>')}</thead><tbody>"
+              f"{''.join(row(p, False) for p in op)}</tbody></table>") if op else "<div class='empty'>No open positions.</div>"
+    closed_t = (f"<details><summary>Closed trades ({len(cl)}) ▸</summary><table><thead>{head.format(px='Exit', extra='<th>Why</th>')}"
+                f"</thead><tbody>{''.join(row(p, True) for p in cl)}</tbody></table></details>") if cl else ""
+    return (f"<h2>Paper track record · ₹10K per signal · since {e(s['since'] or '')}</h2>{kpis}"
+            f"<div style='margin-top:12px'>{_curve(pp.get('history', []))}</div>"
+            f"<h2>Open paper positions</h2>{open_t}{closed_t}")
+
+
 def write(result, all_rows):
     os.makedirs(C.DOCS_DIR, exist_ok=True)
     k = result["stats"]
@@ -158,6 +220,7 @@ def write(result, all_rows):
 <div class="kpi"><b>{_inr(C.CAPITAL)}</b><span>{C.CORE_PCT:.0%} core · {C.MOM_PCT:.0%} waves · {C.CASH_PCT:.0%} cash</span></div>
 </div>
 {hold_html}
+{_paper_html(result.get('paper'))}
 <h2>Ride the wave · breakouts today</h2>{_cards(result['momentum'], _mom_card, 'No clean breakouts this run. Patience is a position.')}
 <h2>Buffett core · quality in a healthy trend</h2>{_cards(result['core'], _core_card, 'No core candidates.')}
 <h2>On deck · uptrend, waiting for trigger</h2>{_cards(result['watch'], _mom_card, 'Nothing on deck.')}

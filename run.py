@@ -7,7 +7,7 @@ import argparse
 import os
 from datetime import datetime, timedelta, timezone
 
-from screener import ai, alerts, data, holdings, news, render, signals
+from screener import ai, alerts, data, holdings, news, paper, render, signals
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -23,6 +23,11 @@ def main(refresh=False):
         s = str(s).strip().upper()
         if s not in meta:
             syms.append(s)
+
+    book = paper.load()
+    for p in book["open"]:                     # keep pricing paper positions even if they leave the index
+        if p["symbol"] not in syms:
+            syms.append(p["symbol"])
 
     prices = data.load_prices(syms)
     funds = data.load_fundamentals(syms, force=refresh)
@@ -68,6 +73,11 @@ def main(refresh=False):
     watch = vetoed + watch
 
     now = datetime.now(IST)
+    nifty_close = round(float(idx["Close"].iloc[-1]), 2) if idx is not None and len(idx) else None
+    if paper.should_update(now):
+        book = paper.update(book, by_sym, mom, core, nifty_close, now)
+        paper.save(book)
+        print(f"[paper] {len(book['open'])} open, {len(book['closed'])} closed")
     result = {
         "run_at_ist": now.strftime("%a %d %b %Y, %H:%M IST"),
         "is_close_run": now.hour >= 15,
@@ -77,6 +87,8 @@ def main(refresh=False):
                   "trend": sum(r["gate"] and r["tech"]["trend_ok"] for r in rows)},
         "momentum": mom, "core": core, "watch": watch,
         "holdings": holdings.review(port, by_sym),
+        "paper": {"summary": paper.summary(book), "open": book["open"], "closed": book["closed"][-50:],
+                  "history": book["history"]},
     }
     render.write(result, sorted(rows, key=lambda r: (-r["gate"], -r["tech"]["rs"])))
     alerts.send(result, os.getenv("DASHBOARD_URL", ""))
