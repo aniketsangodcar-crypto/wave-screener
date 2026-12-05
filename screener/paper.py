@@ -54,6 +54,11 @@ def _exit_reason(p, r):
 def update(book, by_sym, momentum, core, nifty_close, now=None):
     now = now or datetime.now(IST)
     today = now.strftime("%Y-%m-%d")
+    seen, uniq = set(), []
+    for p in book["open"]:          # one ticket per stock (older books may hold the same stock twice)
+        if p["symbol"] not in seen:
+            seen.add(p["symbol"]); uniq.append(p)
+    book["open"] = uniq
 
     # 1) mark open positions to market, close the ones that broke
     still_open = []
@@ -76,10 +81,10 @@ def update(book, by_sym, momentum, core, nifty_close, now=None):
     book["open"] = still_open
 
     # 2) open a notional ticket for each new recommendation (one open position per symbol+strategy)
-    held = {(p["symbol"], p["strategy"]) for p in book["open"]}
+    held = {p["symbol"] for p in book["open"]}
     new = [(r, "wave") for r in momentum] + [(r, "core") for r in core]
     for r, strat in new:
-        if (r["symbol"], strat) in held:
+        if r["symbol"] in held:
             continue
         px = r["tech"]["close"]
         stop = r.get("plan", {}).get("stop") if strat == "wave" else round(r["tech"]["s200"], 2)
@@ -88,7 +93,7 @@ def update(book, by_sym, momentum, core, nifty_close, now=None):
              "stop": stop, "nifty_entry": nifty_close, "last_price": px, "last_date": today, "peak": px}
         _stats(p, nifty_close)
         book["open"].append(p)
-        held.add((r["symbol"], strat))
+        held.add(r["symbol"])
 
     # 3) daily equity snapshot (one per day, last run of the day wins)
     s = summary(book)

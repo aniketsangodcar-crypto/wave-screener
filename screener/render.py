@@ -187,6 +187,10 @@ def _curve(hist):
 def _sgn(x, suf="%"):
     if x is None:
         return "-"
+    if not suf:
+        x = round(x)
+        if x == 0:
+            return "₹0"
     return f"<span class='{'pos' if x >= 0 else 'neg'}'>{x:+,.2f}{suf}</span>" if suf else \
         f"<span class='{'pos' if x >= 0 else 'neg'}'>{'+' if x >= 0 else '-'}₹{abs(x):,.0f}</span>"
 
@@ -243,7 +247,7 @@ def _private_pane(result):
 def _overview(result):
     k = result["stats"]
     pp = (result.get("paper") or {}).get("summary") or {}
-    top = result["momentum"][:3] + result["core"][:3]
+    top = list({r["symbol"]: r for r in result["core"][:3] + result["momentum"][:3]}.values())
     quick = "".join(f"<li><b>{e(r['symbol'])}</b> · {e(r.get('signal') or 'core pick')} · RS {r['tech']['rs']}</li>" for r in top)
     paper_line = (f"<div class='kpi'><b>{_sgn(pp.get('total_ret'))}</b><span>paper book · {pp.get('open', 0)} open / "
                   f"{pp.get('closed', 0)} closed</span></div>") if pp else ""
@@ -254,7 +258,6 @@ def _overview(result):
 <div class="kpi"><b>{k['trend']}</b><span>gate + uptrend</span></div>
 <div class="kpi"><b>{len(result['momentum'])}</b><span>breakouts today</span></div>
 {paper_line}
-<div class="kpi"><b>{_inr(C.CAPITAL)}</b><span>{C.CORE_PCT:.0%} core · {C.MOM_PCT:.0%} waves · {C.CASH_PCT:.0%} cash</span></div>
 </div><h2>Today's shortlist</h2><ul>{quick or '<li>Nothing today.</li>'}</ul>
 <div class='sub'>Details in the Signals tab. Paper results in Track record. Your own holdings in Private.</div>"""
 
