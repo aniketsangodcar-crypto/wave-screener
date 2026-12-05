@@ -12,6 +12,7 @@ from . import config as C
 IST = timezone(timedelta(hours=5, minutes=30))
 PATH = lambda: os.path.join(C.DATA_DIR, "paper.json")  # noqa: E731
 TICKET = float(os.getenv("PAPER_TICKET", 10000))
+TARGET = float(os.getenv("PAPER_TARGET", 0.05))   # book profit at +5%, free the money for the next signal
 
 
 def load():
@@ -36,6 +37,8 @@ def should_update(now=None):
 def _exit_reason(p, r):
     """Same rules the screener uses for real holdings."""
     t = r["tech"]
+    if t["close"] >= p.get("target", float("inf")):
+        return f"target hit +{TARGET:.0%}"
     if p["strategy"] == "wave":
         if t["close"] <= p["stop"]:
             return "stop hit"
@@ -59,6 +62,12 @@ def update(book, by_sym, momentum, core, nifty_close, now=None):
         if p["symbol"] not in seen:
             seen.add(p["symbol"]); uniq.append(p)
     book["open"] = uniq
+    for p in book["open"]:          # upgrade older tickets: whole shares + a profit target
+        if "target" not in p:
+            p["target"] = round(p["entry_price"] * (1 + TARGET), 2)
+        if p["qty"] != int(p["qty"]):
+            p["qty"] = max(1, int(TICKET // p["entry_price"]))
+            p["invested"] = round(p["qty"] * p["entry_price"], 2)
 
     # 1) mark open positions to market, close the ones that broke
     still_open = []
@@ -89,7 +98,8 @@ def update(book, by_sym, momentum, core, nifty_close, now=None):
         px = r["tech"]["close"]
         stop = r.get("plan", {}).get("stop") if strat == "wave" else round(r["tech"]["s200"], 2)
         p = {"symbol": r["symbol"], "name": r.get("name", ""), "strategy": strat,
-             "entry_date": today, "entry_price": px, "qty": round(TICKET / px, 4), "invested": TICKET,
+             "entry_date": today, "entry_price": px, "qty": max(1, int(TICKET // px)),
+             "invested": round(max(1, int(TICKET // px)) * px, 2), "target": round(px * (1 + TARGET), 2),
              "stop": stop, "nifty_entry": nifty_close, "last_price": px, "last_date": today, "peak": px}
         _stats(p, nifty_close)
         book["open"].append(p)

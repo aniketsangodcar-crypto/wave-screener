@@ -210,21 +210,27 @@ def _paper_html(pp):
 <div class="kpi"><b>{_sgn(s['avg_alpha'])}</b><span>avg edge vs Nifty, same days</span></div>
 <div class="kpi"><b>{_sgn(s['wave']['ret'])} / {_sgn(s['core']['ret'])}</b><span>waves ({s['wave']['n']}) / core ({s['core']['n']})</span></div>
 </div>"""
-    head = "<tr><th>Symbol</th><th>Type</th><th>Entry date</th><th>Entry</th><th>{px}</th><th>Days</th><th>P&amp;L</th><th>P&amp;L %</th><th>Nifty %</th><th>Edge</th>{extra}</tr>"
+    head = ("<tr><th>Symbol</th><th>Type</th><th>Entry date</th><th>Qty</th><th>Entry</th><th>Invested</th><th>{px}</th>"
+            "<th>Days</th><th>P&amp;L</th><th>P&amp;L %</th><th>Nifty %</th><th>Edge</th>{extra}</tr>")
     def row(p, closed):
         px = p.get("exit_price") if closed else p.get("last_price")
-        extra = f"<td>{e(p.get('reason', ''))}</td>" if closed else f"<td>{p.get('stop') or '-'}</td>"
-        return (f"<tr><td>{e(p['symbol'])}</td><td>{p['strategy']}</td><td>{p['entry_date']}</td><td>{p['entry_price']}</td>"
+        extra = (f"<td>{p.get('exit_date', '')}</td><td>{e(p.get('reason', ''))}</td>" if closed else
+                 f"<td>{p.get('target') or '-'}</td><td>{p.get('stop') or '-'}</td>")
+        return (f"<tr><td>{e(p['symbol'])}</td><td>{p['strategy']}</td><td>{p['entry_date']}</td><td>{p['qty']:g}</td>"
+                f"<td>{p['entry_price']}</td><td>{_inr(p['invested'])}</td>"
                 f"<td>{px}</td><td>{p.get('days', 0)}</td><td data-v='{p.get('pnl', 0)}'>{_sgn(p.get('pnl', 0), '')}</td>"
                 f"<td data-v='{p.get('pnl_pct', 0)}'>{_sgn(p.get('pnl_pct', 0))}</td><td>{_sgn(p.get('nifty_pct'))}</td>"
                 f"<td data-v='{p.get('alpha', 0)}'>{_sgn(p.get('alpha'))}</td>{extra}</tr>")
     op = sorted(pp["open"], key=lambda p: -p.get("pnl_pct", 0))
     cl = sorted(pp["closed"], key=lambda p: p.get("exit_date", ""), reverse=True)
-    open_t = (f"<table><thead>{head.format(px='Now', extra='<th>Stop</th>')}</thead><tbody>"
+    open_t = (f"<table><thead>{head.format(px='Now', extra='<th>Target</th><th>Stop</th>')}</thead><tbody>"
               f"{''.join(row(p, False) for p in op)}</tbody></table>") if op else "<div class='empty'>No open positions.</div>"
-    closed_t = (f"<details><summary>Closed trades ({len(cl)}) ▸</summary><table><thead>{head.format(px='Exit', extra='<th>Why</th>')}"
-                f"</thead><tbody>{''.join(row(p, True) for p in cl)}</tbody></table></details>") if cl else ""
-    return (f"<h2>Paper track record · ₹10K per signal · since {e(s['since'] or '')}</h2>{kpis}"
+    booked = sum(p.get("pnl", 0) for p in cl)
+    closed_t = (f"<h2>Closed trades · booked {_sgn(booked, '')} on {len(cl)} trades</h2><table><thead>"
+                f"{head.format(px='Exit', extra='<th>Exit date</th><th>Why</th>')}</thead><tbody>"
+                f"{''.join(row(p, True) for p in cl)}</tbody></table>") if cl else \
+        "<h2>Closed trades</h2><div class='empty'>None yet. Each trade exits at +5% target, its stop, or a trend break.</div>"
+    return (f"<h2>Paper track record · ₹10K per stock · +5% target · since {e(s['since'] or '')}</h2>{kpis}"
             f"<div style='margin-top:12px'>{_curve(pp.get('history', []))}</div>"
             f"<h2>Open paper positions</h2>{open_t}{closed_t}")
 
