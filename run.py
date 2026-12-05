@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, data, holdings, market, news, paper, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -72,12 +72,8 @@ def main(refresh=False):
         if s not in meta:
             syms.append(s)
 
-    legacy = paper.load()
-    for p in legacy["open"]:                     # keep pricing paper positions even if they leave the index
-        if p["symbol"] not in syms:
-            syms.append(p["symbol"])
-    b2 = book.load()
-    for p in b2["open"] + b2["pending"]:          # v2 paper positions must keep getting candles
+    b2, cb = book.load(), corebook.load()
+    for p in b2["open"] + b2["pending"] + cb["open"] + cb["pending"]:   # paper positions must keep getting candles
         if p["symbol"] not in syms:
             syms.append(p["symbol"])
 
@@ -128,11 +124,10 @@ def main(refresh=False):
     mom = [r for r in mom if not r["signal"].startswith("AVOID")]
     watch = vetoed + watch
 
-    # Legacy Rs 10K paper book is archived (it filled at the signal-day close, which is not executable).
-    # Paper trading v2 below fills at the next open with costs. Old trades stay visible as an archive.
     v2_out = None
     if v2:
         v2_out = _finish_v2(v2, by_sym)
+        v2_out["core"] = _core_book(v2, core, funds, meta)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
     hold_review = holdings.review(port, by_sym)
 
@@ -153,7 +148,7 @@ def main(refresh=False):
 
     # Market context, sector valuations, 4-year financials and price history for the website
     detail = list(dict.fromkeys(r["symbol"] for r in mom + core + watch))
-    paper_syms = [p["symbol"] for p in legacy["open"]] + [p["symbol"] for p in legacy["closed"][-30:]]
+    paper_syms = [p["symbol"] for p in (v2_out or {}).get("core", {}).get("book", {}).get("open", [])]
     mkt_ctx = market.context(rows, idx)
     spe = market.sector_pe(rows)
     fins = market.financials(detail)
@@ -174,8 +169,6 @@ def main(refresh=False):
                   "trend": sum(r["gate"] and r["tech"]["trend_ok"] for r in rows)},
         "momentum": mom, "core": core, "watch": watch, "v2": v2_out,
         "holdings": hold_review,
-        "paper": {"summary": paper.summary(legacy), "open": legacy["open"], "closed": legacy["closed"][-100:],
-                  "history": legacy["history"], "analytics": paper.analytics(legacy, by_sym), "archived": True},
     }
     for r in rows:
         r["m"] = (v2 or {}).get("scores", {}).get(r["symbol"])
@@ -220,8 +213,9 @@ def _finish_v2(v2, by_sym):
                "flagged": [{"symbol": s, **v} for s, v in v2["dq"]["per"].items() if v["status"] != "ok"][:60]},
            "book": {"summary": book.summary(b), "open": b["open"], "pending": b["pending"],
                     "closed": b["closed"][-150:], "history": b["history"], "skipped": b["skipped"][-40:]},
-           "config": {k: getattr(C, k) for k in ("TARGET_PCT", "STOP_ATR_MIN", "STOP_ATR_MAX", "MIN_RR", "MAX_HOLD",
-                                                 "PORT_RISK", "MAX_EXPOSURE", "MAX_POSITIONS", "MAX_SIGNALS",
+           "config": {k: getattr(C, k) for k in ("SETUPS", "TARGET_R", "STOP_ATR_MIN", "STOP_ATR_MAX", "BREAKEVEN_R",
+                                                 "TRAIL_START_R", "TRAIL_ATR", "STALE_SESSIONS", "MAX_HOLD", "MAX_GAP_UP",
+                                                 "PORT_RISK", "MAX_EXPOSURE", "MAX_POSITIONS", "MAX_SIGNALS", "PULLBACK_MIN_SCORE",
                                                  "SCORE_STRONG", "SCORE_BUY", "SCORE_WATCH", "PAPER_CAPITAL")}}
     if v2["session"]:
         os.makedirs(os.path.join(C.DATA_DIR, "signals"), exist_ok=True)
@@ -230,6 +224,34 @@ def _finish_v2(v2, by_sym):
                       | {"data_quality": out["data_quality"]}, f, default=str, indent=1)
     print(f"[v2] {v2['regime']['state']} | signals {[i['symbol'] for i in final]} | book {out['book']['summary']}")
     return out
+
+
+def _core_book(v2, core, funds, meta):
+    """Buffett core: hold quality while it lasts (forward paper book, data/core_book.json)."""
+    def quality_of(sym):
+        f = funds.get(sym)
+        if not f:
+            return None, []
+        ind = getattr(meta.get(sym), "industry", "")
+        ok, fails = signals.buffett_gate(f, ind)
+        strong = signals.is_core_quality(f, ind)
+        reasons = list(fails) + ([] if strong else [f"ROE/debt below core bar (ROE >= {C.CORE_MIN_ROE:.0%})"])
+        return ok and strong, reasons
+    okd = {s for s, v in v2["dq"]["per"].items() if v["status"] == "ok"}
+    cands = [{"symbol": r["symbol"], "name": r["name"], "industry": r.get("industry", ""), "qscore": r.get("qscore"),
+              "close": r["tech"]["close"], "rs": r["tech"]["rs"], "roe": r["fund"].get("returnOnEquity"),
+              "de": r["fund"].get("debtToEquity"), "pe": r["fund"].get("trailingPE"),
+              "eps_g": r["fund"].get("earningsGrowth"), "ai": (r.get("ai") or {}).get("one_line", "")}
+             for r in core if r["symbol"] in okd]
+    cb = corebook.load()
+    if v2["session"]:
+        cb = corebook.update(cb, v2["comp"], list(v2["n50"].index), cands, quality_of, v2["session"])
+        corebook.save(cb)
+    print(f"[core] {corebook.summary(cb)}")
+    return {"candidates": cands, "book": {"summary": corebook.summary(cb), "open": cb["open"], "pending": cb["pending"],
+                                          "closed": cb["closed"][-100:], "history": cb["history"]},
+            "rules": {k: getattr(C, k) for k in ("CORE_CAPITAL", "CORE_POSITIONS", "CORE_FAIL_SESSIONS", "CORE_MAX_DD",
+                                                 "CORE_MIN_ROE", "CORE_MAX_DE")}}
 
 
 if __name__ == "__main__":
