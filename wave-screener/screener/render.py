@@ -1,0 +1,173 @@
+"""Static dashboard for GitHub Pages: actions first, full table one click away."""
+import json
+import os
+from html import escape as e
+
+import re
+
+from . import config as C
+
+_ROW = re.compile(r"<div class='row'>.*?</div>")
+_KV = re.compile(r"([A-Za-z0-9/%&;]+) <b>([^<]*)</b>((?: \([^)]*\))?)")
+
+CSS = """
+:root{--bg:#0e0f11;--card:#16181c;--line:#262a30;--tx:#e6e6e6;--mut:#8a9099;--amb:#f5a524;
+--grn:#3ccf91;--red:#ff5d5d;--yel:#f5d24a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);
+font:13px/1.5 'JetBrains Mono',ui-monospace,Menlo,monospace}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 16px 60px}
+h1{font-size:20px;margin:0;color:var(--amb);letter-spacing:.5px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:1.5px;color:var(--mut);margin:28px 0 10px;
+border-bottom:1px solid var(--line);padding-bottom:6px}
+.sub{color:var(--mut);margin-top:4px}.mood{margin-top:10px;color:var(--amb)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.kpi b{display:block;font-size:18px}.kpi span{color:var(--mut);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.card .top{display:flex;justify-content:space-between;align-items:baseline}
+.sym{font-size:15px;font-weight:700}.tag{font-size:11px;padding:2px 7px;border-radius:4px;border:1px solid}
+.buy{color:var(--grn);border-color:var(--grn)}.watch{color:var(--yel);border-color:var(--yel)}
+.avoid,.exit{color:var(--red);border-color:var(--red)}.review{color:var(--yel);border-color:var(--yel)}
+.hold{color:var(--mut);border-color:var(--mut)}
+.row span{white-space:nowrap}.row{display:flex;gap:4px 14px;flex-wrap:wrap;color:var(--mut);margin-top:6px}.row b{color:var(--tx);font-weight:500}
+.ai{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);color:#cfd3d8}
+.news{margin:6px 0 0;padding-left:16px;color:var(--mut)}.news a{color:var(--mut)}
+.empty{color:var(--mut);padding:10px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 8px;border-bottom:1px solid var(--line);
+text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);cursor:pointer;position:sticky;top:0;
+background:var(--bg)}details summary{cursor:pointer;color:var(--amb);margin:24px 0 8px}
+.pos{color:var(--grn)}.neg{color:var(--red)}.foot{color:var(--mut);margin-top:30px;font-size:11px}
+"""
+
+JS = """
+document.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{const tb=th.closest('table').tBodies[0];
+const rows=[...tb.rows];const asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
+rows.sort((a,b)=>{const x=a.cells[i].dataset.v??a.cells[i].innerText,y=b.cells[i].dataset.v??b.cells[i].innerText;
+const nx=parseFloat(x),ny=parseFloat(y);return (isNaN(nx)||isNaN(ny)?x.localeCompare(y):nx-ny)*(asc?1:-1)});
+rows.forEach(r=>tb.appendChild(r))});
+"""
+
+
+def _cls(sig):
+    s = sig.split()[0].lower()
+    return {"buy": "buy", "watch": "watch", "avoid": "avoid", "extended": "hold"}.get(s, "hold")
+
+
+def _inr(x):
+    return f"₹{x:,.0f}"
+
+
+def _ai_html(r):
+    a = r.get("ai")
+    if not a:
+        return ""
+    s = a.get("sentiment", 0)
+    dot = "🟢" if s > 0 else "🔴" if s < 0 else "⚪"
+    bits = [f"{dot} {e(a.get('one_line', ''))}"]
+    if a.get("catalyst"):
+        bits.append(f"<br>Catalyst: {e(a['catalyst'])}")
+    if a.get("red_flag"):
+        bits.append(f"<br><span class='neg'>⚠ {e(a.get('flag_reason', ''))}</span>")
+    return f"<div class='ai'>{''.join(bits)}</div>"
+
+
+def _news_html(r):
+    n = r.get("news") or []
+    if not n:
+        return ""
+    items = "".join(f"<li><a href='{e(x['link'] or '#')}' target='_blank'>{e(x['date'])} · {e(x['title'][:110])}</a></li>"
+                    for x in n[:3])
+    return f"<ul class='news'>{items}</ul>"
+
+
+def _mom_card(r):
+    t, p = r["tech"], r.get("plan", {})
+    plan = (f"<div class='row'>Entry <b>{p.get('entry')}</b> Stop <b>{p.get('stop')}</b> (-{p.get('stop_pct')}%) "
+            f"2R <b>{p.get('target_2r')}</b></div><div class='row'>Qty <b>{p.get('qty')}</b> "
+            f"Value <b>{_inr(p.get('value', 0))}</b> Max loss <b>{_inr(p.get('max_loss', 0))}</b></div>") if p else ""
+    return (f"<div class='card'><div class='top'><span class='sym'>{e(r['symbol'])}</span>"
+            f"<span class='tag {_cls(r['signal'])}'>{e(r['signal'])}</span></div>"
+            f"<div class='sub'>{e(str(r.get('name', ''))[:40])} · {e(str(r.get('industry', '') or ''))}</div>"
+            f"<div class='row'>RS <b>{t['rs']}</b> 52wH <b>{t['from_high']}%</b> 3m <b>{t['ret_3m']}%</b> "
+            f"Vol <b>{t['vol_x']}x</b> vs50DMA <b>+{t['ext50']}%</b></div>{plan}{_ai_html(r)}{_news_html(r)}</div>")
+
+
+def _core_card(r):
+    t, f, p = r["tech"], r["fund"], r["plan_core"]
+    roe = f.get("returnOnEquity") or 0
+    de = f.get("debtToEquity")
+    pe = f.get("trailingPE")
+    return (f"<div class='card'><div class='top'><span class='sym'>{e(r['symbol'])}</span>"
+            f"<span class='tag buy'>Quality {r['qscore']}</span></div>"
+            f"<div class='sub'>{e(str(r.get('name', ''))[:40])}</div>"
+            f"<div class='row'>ROE <b>{roe:.0%}</b> D/E <b>{'-' if de is None else f'{de / 100:.2f}x'}</b> "
+            f"PE <b>{'-' if not pe else f'{pe:.0f}'}</b> RS <b>{t['rs']}</b></div>"
+            f"<div class='row'>Price <b>{t['close']}</b> Qty <b>{p['qty']}</b> ({_inr(p['value'])}) "
+            f"Review if &lt; <b>{p['review_below']}</b> (200DMA)</div>{_ai_html(r)}{_news_html(r)}</div>")
+
+
+def _hold_card(h):
+    pnl = h.get("pnl_pct")
+    pc = "" if pnl is None else f"<b class='{'pos' if pnl >= 0 else 'neg'}'>{pnl:+.1f}%</b>"
+    return (f"<div class='card'><div class='top'><span class='sym'>{e(h['symbol'])}</span>"
+            f"<span class='tag {h['action'].lower()}'>{h['action']}</span></div>"
+            f"<div class='row'>{e(h.get('bucket', ''))} · P&amp;L {pc} · {_inr(h.get('value', 0))}</div>"
+            f"<div class='ai'>{e(h['why'])}</div></div>")
+
+
+def _cards(items, fn, empty):
+    return f"<div class='cards'>{''.join(fn(x) for x in items)}</div>" if items else f"<div class='empty'>{empty}</div>"
+
+
+def _table(rows):
+    head = ["Symbol", "Gate", "Trend", "RS", "52wH%", "3m%", "1d%", "Vol x", "ROE", "D/E", "Signal"]
+    body = []
+    for r in rows:
+        t, f = r["tech"], r["fund"] or {}
+        roe = f.get("returnOnEquity")
+        de = f.get("debtToEquity")
+        body.append(
+            f"<tr><td>{e(r['symbol'])}</td><td>{'✓' if r['gate'] else '✗'}</td><td>{'✓' if t['trend_ok'] else '·'}</td>"
+            f"<td>{t['rs']}</td><td>{t['from_high']}</td><td>{t['ret_3m']}</td>"
+            f"<td class='{'pos' if t['chg_1d'] >= 0 else 'neg'}'>{t['chg_1d']}</td><td>{t['vol_x']}</td>"
+            f"<td data-v='{roe or -1}'>{'-' if roe is None else f'{roe:.0%}'}</td>"
+            f"<td data-v='{de if de is not None else 999}'>{'-' if de is None else f'{de / 100:.2f}'}</td>"
+            f"<td>{e(r.get('signal', ''))}</td></tr>")
+    return (f"<table><thead><tr>{''.join(f'<th>{h}</th>' for h in head)}</tr></thead>"
+            f"<tbody>{''.join(body)}</tbody></table>")
+
+
+def write(result, all_rows):
+    os.makedirs(C.DOCS_DIR, exist_ok=True)
+    k = result["stats"]
+    hold_html = ""
+    if C.PUBLISH_HOLDINGS and result.get("holdings"):
+        hold_html = "<h2>Your holdings</h2>" + _cards(result["holdings"], _hold_card, "")
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave Screener</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><div class="wrap">
+<h1>WAVE SCREENER</h1><div class="sub">Buffett gate → trend timing → AI veto · updated {e(result['run_at_ist'])}</div>
+{f"<div class='mood'>{e(result['market_mood'])}</div>" if result.get('market_mood') else ''}
+<div class="kpis">
+<div class="kpi"><b>{k['universe']}</b><span>stocks scanned</span></div>
+<div class="kpi"><b>{k['gate']}</b><span>pass Buffett gate</span></div>
+<div class="kpi"><b>{k['trend']}</b><span>gate + uptrend</span></div>
+<div class="kpi"><b>{len(result['momentum'])}</b><span>breakouts today</span></div>
+<div class="kpi"><b>{_inr(C.CAPITAL)}</b><span>{C.CORE_PCT:.0%} core · {C.MOM_PCT:.0%} waves · {C.CASH_PCT:.0%} cash</span></div>
+</div>
+{hold_html}
+<h2>Ride the wave · breakouts today</h2>{_cards(result['momentum'], _mom_card, 'No clean breakouts this run. Patience is a position.')}
+<h2>Buffett core · quality in a healthy trend</h2>{_cards(result['core'], _core_card, 'No core candidates.')}
+<h2>On deck · uptrend, waiting for trigger</h2>{_cards(result['watch'], _mom_card, 'Nothing on deck.')}
+<details><summary>Full table ({len(all_rows)} stocks) ▸</summary>{_table(all_rows)}</details>
+<div class="foot">Free data: NSE constituents, Yahoo Finance, Google News. AI: {e(result.get('ai_model') or 'off')}.
+Rules-based screen, not investment advice. Sizing: risk {C.RISK_PCT:.0%} of capital per wave trade, stop ≤ {C.MAX_STOP:.0%}.</div>
+</div><script>{JS}</script></body></html>"""
+    html = _ROW.sub(lambda m: _KV.sub(r"<span>\1 <b>\2</b>\3</span>", m.group(0)), html)
+    with open(os.path.join(C.DOCS_DIR, "index.html"), "w") as f:
+        f.write(html)
+    public = {k2: v for k2, v in result.items() if C.PUBLISH_HOLDINGS or k2 != "holdings"}
+    with open(os.path.join(C.DOCS_DIR, "data.json"), "w") as f:
+        json.dump(public, f, default=str)

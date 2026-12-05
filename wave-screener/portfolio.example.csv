@@ -1,0 +1,3 @@
+symbol,qty,buy_price,bucket,buy_date
+PERSISTENT,10,5200,momentum,2026-11-20
+HDFCBANK,60,1750,core,2026-03-10
