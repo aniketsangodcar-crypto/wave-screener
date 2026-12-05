@@ -92,28 +92,12 @@ assert SENT and "Subject" in SENT[0], "email should be sent"
 assert res["private_state"] == "ok" and res["private_enc"]["c"]
 dj = open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
 assert "Concentrated in test stocks" not in dj, "private analysis must not be in plain text"
-# --- paper book ---
-from screener import paper
-from datetime import datetime, timedelta
-by_all = {r["symbol"]: r for r in res["momentum"] + res["core"]}
-book = paper.update(paper.load(), by_all, res["momentum"], res["core"], 26000, datetime.now())
-assert book["open"], "legacy book still opens tickets when called directly"
-assert all(p["qty"] == int(p["qty"]) and p["invested"] <= 10000 + p["entry_price"] and "target" in p for p in book["open"])
-syms_open = {p["symbol"] for p in book["open"]}
-print("paper open:", syms_open)
-# day 2: WAVE2 crashes below its stop -> must close; others unchanged
-by = {r["symbol"]: r for r in res["momentum"] + res["core"]}
-crash = dict(by["WAVE2"]); crash["tech"] = dict(crash["tech"], close=crash["plan"]["stop"] * 0.95)
-by2 = {s: by[s] for s in by}; by2["WAVE2"] = crash
-book = paper.update(book, by2, [], [], 26000, datetime.now() + timedelta(days=1))
-closed = [p for p in book["closed"] if p["symbol"] == "WAVE2"]
-assert closed and closed[0]["reason"] == "stop hit" and closed[0]["pnl"] < 0, closed
-s = paper.summary(book); print("paper summary:", s)
-assert len(book["history"]) >= 1
-from screener import render
-res["paper"] = {"summary": s, "open": book["open"], "closed": book["closed"], "history": book["history"]}
-res["paper"]["analytics"] = paper.analytics(book, {})
-render.write(res, [dict(r) for r in res["momentum"] + res["core"] + res["watch"]] + [], json.load(open(os.path.join(os.environ["DOCS_DIR"], "series.json"))))
+# --- core (Buffett) book ---
+core_out = res["v2"]["core"]
+print("core candidates:", [c["symbol"] for c in core_out["candidates"]], "| pending:", [o["symbol"] for o in core_out["book"]["pending"]])
+assert core_out["book"]["pending"], "core candidates are queued for the next open"
+assert "JUNK1" not in [c["symbol"] for c in core_out["candidates"]]
+assert "paper" not in res, "legacy book removed"
 import json as _j
 v2 = res["v2"]
 print("v2 regime:", v2["regime"]["state"], "| signals:", [(i["symbol"], i["score"]) for i in v2["signals"]],

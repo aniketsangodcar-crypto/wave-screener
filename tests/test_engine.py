@@ -7,7 +7,7 @@ os.environ["DATA_DIR"] = tempfile.mkdtemp()
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
-from screener import book, costs, execution as E, indicators as I, risk, scoring, strategy  # noqa: E402
+from screener import book, corebook, costs, execution as E, indicators as I, risk, scoring, strategy  # noqa: E402
 from screener import config as C  # noqa: E402
 from tests.synth import market  # noqa: E402
 
@@ -40,7 +40,7 @@ def test_costs():
 
 def test_risk():
     pl = risk.plan(100, 1.0, support=98.5)
-    assert 98.0 <= pl["stop"] <= 98.5 and pl["target"] == 103.5
+    assert 98.0 <= pl["stop"] <= 98.5 and abs(pl["target"] - (100 + 2 * (100 - pl["stop"]))) < 0.02 and pl["rr"] == 2.0
     assert risk.plan(100, 10)["stop"] == 94.0                   # capped at MAX_STOP_PCT 6%
     q = risk.size(1_000_000, 100, 98)                           # 1% risk = 10,000 / 2 = 5,000 sh, capped 15% = 1,500
     assert q == 1500
@@ -67,15 +67,50 @@ def test_execution():
     E.step(pos, {"open": 100, "high": 101, "low": 99.5, "close": 100.5}, "d1")
     E.step(pos, {"open": 95, "high": 96, "low": 94, "close": 95}, "d2")
     assert pos["exit_reason"] == "gap below initial stop" and pos["fills"][-1]["price"] < 95   # filled at the gap
-    pos, _ = E.open_position(_order(), {"open": 100}, "d1")
-    E.step(pos, {"open": 100, "high": 103.7, "low": 99.6, "close": 103.0}, "d1")
-    assert pos["partial"] and pos["qty_open"] == 50 and pos["stop"] >= pos["entry_price"]
-    for i in range(2, 30):
-        E.step(pos, {"open": 103, "high": 103.5, "low": 102.6, "close": 103.1}, f"d{i}")
+    pos, _ = E.open_position(_order(), {"open": 100}, "d1")    # winner keeps running past the 2R objective
+    for i in range(1, 40):
+        c = 100 + i * 0.6
+        E.step(pos, {"open": c - 0.2, "high": c + 0.5, "low": c - 0.8, "close": c}, f"d{i}")
+    assert pos["status"] == "open" and pos["stop_kind"] == "trailing" and pos["last_price"] > pos["target"]
+    E.step(pos, {"open": 120, "high": 120, "low": 110, "close": 111}, "dx")
+    assert pos["exit_reason"] == "trailing stop" and pos["pnl_pct"] > 15
+    pos, _ = E.open_position(_order(), {"open": 100}, "d1")    # dead money exits
+    for i in range(1, 40):
+        E.step(pos, {"open": 100.5, "high": 101, "low": 99.5, "close": 100.6}, f"d{i}")
         if pos["status"] == "closed":
             break
-    assert pos["exit_reason"].startswith("time exit") and pos["sessions"] == C.MAX_HOLD
-    assert pos["pnl"] > 0 and pos["costs"] > 0
+    assert pos["exit_reason"].startswith("no follow-through") and pos["sessions"] == C.STALE_SESSIONS
+
+
+def test_pullback_trigger():
+    row = pd.Series({"score": 70, "bo20": False, "close": 104, "open": 102, "sma50": 98, "ema20": 102.5, "ema50": 99,
+                     "sma200": 90, "sma200_slope": 0.03, "lo3": 101.8, "rsi": 52, "phigh": 103.5, "close_pos": 0.8,
+                     "stretch": 0.015, "vol_x": 0.9})
+    ok, why, setup = scoring.trigger_ok(row, False, C.SCORE_BUY)
+    assert ok and setup == "pullback", why
+    ok, why, _ = scoring.trigger_ok(row.copy().replace({103.5: 105.0}), False, C.SCORE_BUY)
+    assert not ok and "reversal" in why
+    bo = row.copy(); bo["bo20"] = True; bo["score"] = 80; bo["vol_x"] = 2.0
+    assert scoring.trigger_ok(bo, False, C.SCORE_BUY)[2] == "breakout"
+
+
+def test_corebook():
+    p, n50, _ = market(n=300, n_stocks=3, seed=9)
+    cal = list(n50.index)
+    d = [str(x.date()) for x in cal]
+    good = {"S00": True}
+    q = lambda s: (good.get(s, True), [] if good.get(s, True) else ["ROE 9% < 15%"])  # noqa: E731
+    b = corebook.load()
+    b = corebook.update(b, p, cal[:-5], [{"symbol": "S00", "name": "S00", "close": 100}], q, d[-6])
+    assert len(b["pending"]) == 1
+    b = corebook.update(b, p, cal[:-4], [], q, d[-5])
+    assert b["open"] and b["open"][0]["entry_date"] == d[-5]
+    good["S00"] = False
+    for k in (-3, -2, -1):
+        b = corebook.update(b, p, cal[:k], [], q, d[k - 1])
+    assert b["open"][0]["fails"] == 3 and b["open"][0]["exit_pending"].startswith("quality failed")
+    b = corebook.update(b, p, cal, [], q, d[-1])
+    assert b["closed"] and b["closed"][0]["exit_date"] == d[-1]   # executed at the next open
 
 
 def test_no_lookahead():
