@@ -7,7 +7,7 @@ import argparse
 import os
 from datetime import datetime, timedelta, timezone
 
-from screener import ai, alerts, data, holdings, news, paper, render, signals
+from screener import ai, alerts, data, holdings, news, paper, private, render, signals
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -78,15 +78,34 @@ def main(refresh=False):
         book = paper.update(book, by_sym, mom, core, nifty_close, now)
         paper.save(book)
         print(f"[paper] {len(book['open'])} open, {len(book['closed'])} closed")
+    run_at = now.strftime("%a %d %b %Y, %H:%M IST")
+    hold_review = holdings.review(port, by_sym)
+
+    # Private portfolio deep-dive (encrypted on the page, emailed every other day)
+    priv_enc, priv_state = None, "no_password"
+    if len(port):
+        cands = mom + core + [w for w in watch if w["signal"].startswith("WATCH")]
+        items = private.analyse(port, by_sym, cands, hold_review)
+        note = private.ai_review(items)
+        priv_html = private.section_html(items, note, run_at)
+        pw = os.getenv("PRIVATE_PASSWORD")
+        if pw:
+            priv_enc, priv_state = private.encrypt(priv_html, pw), "ok"
+        if private.should_email():
+            private.send_email(items, note, run_at, os.getenv("DASHBOARD_URL", ""))
+    else:
+        priv_state = "no_holdings"
+
     result = {
-        "run_at_ist": now.strftime("%a %d %b %Y, %H:%M IST"),
+        "run_at_ist": run_at,
+        "private_enc": priv_enc, "private_state": priv_state,
         "is_close_run": now.hour >= 15,
         "market_mood": review.get("market_mood", ""),
         "ai_model": review.get("model"),
         "stats": {"universe": len(rows), "gate": sum(r["gate"] for r in rows),
                   "trend": sum(r["gate"] and r["tech"]["trend_ok"] for r in rows)},
         "momentum": mom, "core": core, "watch": watch,
-        "holdings": holdings.review(port, by_sym),
+        "holdings": hold_review,
         "paper": {"summary": paper.summary(book), "open": book["open"], "closed": book["closed"][-50:],
                   "history": book["history"]},
     }

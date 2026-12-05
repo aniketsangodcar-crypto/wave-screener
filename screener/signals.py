@@ -83,6 +83,8 @@ def technicals(df):
         "vol_x": round(float(v.iloc[-1]) / vol50, 2) if vol50 else 0,
         "rs_raw": _rs_raw(c),
         "ret_3m": round(float(_ret(c, 63)) * 100, 1),
+        "ret_1w": round(float(_ret(c, 5)) * 100, 1),
+        "ret_1m": round(float(_ret(c, 21)) * 100, 1),
     }
     t["trend_ok"] = bool(
         close > t["s50"] > t["s150"] > t["s200"]

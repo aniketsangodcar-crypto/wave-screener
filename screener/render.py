@@ -38,9 +38,34 @@ table{width:100%;border-collapse:collapse;font-size:12px}th,td{padding:6px 8px;b
 text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);cursor:pointer;position:sticky;top:0;
 background:var(--bg)}details summary{cursor:pointer;color:var(--amb);margin:24px 0 8px}
 .pos{color:var(--grn)}.neg{color:var(--red)}.foot{color:var(--mut);margin-top:30px;font-size:11px}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:4px;overflow-x:auto;margin:18px 0 0;
+border-bottom:1px solid var(--line)}.tabs a{padding:10px 14px;color:var(--mut);text-decoration:none;white-space:nowrap;
+border-bottom:2px solid transparent}.tabs a.on{color:var(--amb);border-bottom-color:var(--amb)}
+.pane{display:none}.pane.on{display:block}.lock{max-width:360px;margin:40px auto;text-align:center}
+.lock input{width:100%;padding:10px;background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:6px;
+font:inherit;margin:10px 0}.lock button{padding:9px 18px;background:var(--amb);border:0;border-radius:6px;font:inherit;
+font-weight:700;cursor:pointer}.err{color:var(--red);min-height:18px}
 """
 
 JS = """
+function show(t){document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==='p-'+t));
+document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));}
+document.querySelectorAll('.tabs a').forEach(a=>a.onclick=ev=>{ev.preventDefault();show(a.dataset.t);
+try{history.replaceState(null,'','#'+a.dataset.t)}catch(e){}});
+show((location.hash||'#overview').slice(1));
+async function unlock(pw){const P=window.PRIV;if(!P)return false;const enc=new TextEncoder();
+const b=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const km=await crypto.subtle.importKey('raw',enc.encode(pw),'PBKDF2',false,['deriveKey']);
+const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b(P.s),iterations:P.n,hash:'SHA-256'},km,
+{name:'AES-GCM',length:256},false,['decrypt']);
+try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b(P.i)},key,b(P.c));
+document.getElementById('priv-body').innerHTML=new TextDecoder().decode(pt);
+document.getElementById('priv-lock').style.display='none';try{sessionStorage.setItem('wpw',pw)}catch(e){}return true}
+catch(e){return false}}
+const f=document.getElementById('priv-form');if(f){f.onsubmit=async ev=>{ev.preventDefault();
+const ok=await unlock(document.getElementById('priv-pw').value);
+document.getElementById('priv-err').textContent=ok?'':'Wrong password';};
+try{const s=sessionStorage.getItem('wpw');if(s)unlock(s)}catch(e){}}
 document.querySelectorAll('th').forEach((th,i)=>th.onclick=()=>{const tb=th.closest('table').tBodies[0];
 const rows=[...tb.rows];const asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
 rows.sort((a,b)=>{const x=a.cells[i].dataset.v??a.cells[i].innerText,y=b.cells[i].dataset.v??b.cells[i].innerText;
@@ -200,37 +225,67 @@ def _paper_html(pp):
             f"<h2>Open paper positions</h2>{open_t}{closed_t}")
 
 
-def write(result, all_rows):
-    os.makedirs(C.DOCS_DIR, exist_ok=True)
+def _private_pane(result):
+    st = result.get("private_state")
+    if st == "no_holdings":
+        return ("<div class='empty'>No holdings yet. Add them to the <b>PORTFOLIO_CSV</b> secret "
+                "(symbol,qty,buy_price,buy_date) and run the workflow.</div>")
+    if st != "ok":
+        return "<div class='empty'>Private tab is locked until the <b>PRIVATE_PASSWORD</b> secret is set.</div>"
+    blob = json.dumps(result["private_enc"])
+    return (f"<script>window.PRIV={blob};</script><div id='priv-lock' class='lock'><div style='font-size:28px'>🔒</div>"
+            "<div>Private portfolio</div><form id='priv-form'><input id='priv-pw' type='password' "
+            "placeholder='Password' autocomplete='current-password'><button>Unlock</button></form>"
+            "<div id='priv-err' class='err'></div><div class='sub'>Encrypted (AES-256). Decrypts only in your browser.</div></div>"
+            "<div id='priv-body'></div>")
+
+
+def _overview(result):
     k = result["stats"]
-    hold_html = ""
-    if C.PUBLISH_HOLDINGS and result.get("holdings"):
-        hold_html = "<h2>Your holdings</h2>" + _cards(result["holdings"], _hold_card, "")
-    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave Screener</title>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="wrap">
-<h1>WAVE SCREENER</h1><div class="sub">Buffett gate → trend timing → AI veto · updated {e(result['run_at_ist'])}</div>
-{f"<div class='mood'>{e(result['market_mood'])}</div>" if result.get('market_mood') else ''}
+    pp = (result.get("paper") or {}).get("summary") or {}
+    top = result["momentum"][:3] + result["core"][:3]
+    quick = "".join(f"<li><b>{e(r['symbol'])}</b> · {e(r.get('signal') or 'core pick')} · RS {r['tech']['rs']}</li>" for r in top)
+    paper_line = (f"<div class='kpi'><b>{_sgn(pp.get('total_ret'))}</b><span>paper book · {pp.get('open', 0)} open / "
+                  f"{pp.get('closed', 0)} closed</span></div>") if pp else ""
+    return f"""{f"<div class='mood'>{e(result['market_mood'])}</div>" if result.get('market_mood') else ''}
 <div class="kpis">
 <div class="kpi"><b>{k['universe']}</b><span>stocks scanned</span></div>
 <div class="kpi"><b>{k['gate']}</b><span>pass Buffett gate</span></div>
 <div class="kpi"><b>{k['trend']}</b><span>gate + uptrend</span></div>
 <div class="kpi"><b>{len(result['momentum'])}</b><span>breakouts today</span></div>
+{paper_line}
 <div class="kpi"><b>{_inr(C.CAPITAL)}</b><span>{C.CORE_PCT:.0%} core · {C.MOM_PCT:.0%} waves · {C.CASH_PCT:.0%} cash</span></div>
-</div>
-{hold_html}
-{_paper_html(result.get('paper'))}
-<h2>Ride the wave · breakouts today</h2>{_cards(result['momentum'], _mom_card, 'No clean breakouts this run. Patience is a position.')}
-<h2>Buffett core · quality in a healthy trend</h2>{_cards(result['core'], _core_card, 'No core candidates.')}
-<h2>On deck · uptrend, waiting for trigger</h2>{_cards(result['watch'], _mom_card, 'Nothing on deck.')}
-<details><summary>Full table ({len(all_rows)} stocks) ▸</summary>{_table(all_rows)}</details>
+</div><h2>Today's shortlist</h2><ul>{quick or '<li>Nothing today.</li>'}</ul>
+<div class='sub'>Details in the Signals tab. Paper results in Track record. Your own holdings in Private.</div>"""
+
+
+def write(result, all_rows):
+    os.makedirs(C.DOCS_DIR, exist_ok=True)
+    hold_html = ""
+    if C.PUBLISH_HOLDINGS and result.get("holdings"):
+        hold_html = "<h2>Your holdings</h2>" + _cards(result["holdings"], _hold_card, "")
+    signals = (f"{hold_html}<h2>Ride the wave · breakouts today</h2>"
+               f"{_cards(result['momentum'], _mom_card, 'No clean breakouts this run. Patience is a position.')}"
+               f"<h2>Buffett core · quality in a healthy trend</h2>{_cards(result['core'], _core_card, 'No core candidates.')}"
+               f"<h2>On deck · uptrend, waiting for trigger</h2>{_cards(result['watch'], _mom_card, 'Nothing on deck.')}")
+    tabs = [("overview", "Overview"), ("signals", "Signals"), ("paper", "Track record"),
+            ("table", f"All stocks ({len(all_rows)})"), ("private", "🔒 Private")]
+    panes = {"overview": _overview(result), "signals": signals,
+             "paper": _paper_html(result.get("paper")) or "<div class='empty'>No paper trades yet.</div>",
+             "table": _table(all_rows), "private": _private_pane(result)}
+    html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Wave Screener</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>{CSS}</style></head><body><div class="wrap">
+<h1>WAVE SCREENER</h1><div class="sub">Buffett gate → trend timing → AI veto · updated {e(result['run_at_ist'])}</div>
+<nav class="tabs">{''.join(f"<a href='#{t}' data-t='{t}'>{lbl}</a>" for t, lbl in tabs)}</nav>
+{''.join(f"<section class='pane' id='p-{t}'>{panes[t]}</section>" for t, _ in tabs)}
 <div class="foot">Free data: NSE constituents, Yahoo Finance, Google News. AI: {e(result.get('ai_model') or 'off')}.
 Rules-based screen, not investment advice. Sizing: risk {C.RISK_PCT:.0%} of capital per wave trade, stop ≤ {C.MAX_STOP:.0%}.</div>
 </div><script>{JS}</script></body></html>"""
     html = _ROW.sub(lambda m: _KV.sub(r"<span>\1 <b>\2</b>\3</span>", m.group(0)), html)
     with open(os.path.join(C.DOCS_DIR, "index.html"), "w") as f:
         f.write(html)
-    public = {k2: v for k2, v in result.items() if C.PUBLISH_HOLDINGS or k2 != "holdings"}
+    public = {k2: v for k2, v in result.items() if (C.PUBLISH_HOLDINGS or k2 != "holdings") and k2 != "private_enc"}
     with open(os.path.join(C.DOCS_DIR, "data.json"), "w") as f:
         json.dump(public, f, default=str)

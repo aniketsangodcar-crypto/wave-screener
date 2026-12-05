@@ -70,6 +70,25 @@ def review(rows, market_news):
     return {"market_mood": "", "stocks": {}}
 
 
+def call_json(prompt):
+    """One Gemini call returning parsed JSON, or None."""
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        return None
+    body = {"contents": [{"parts": [{"text": prompt}]}],
+            "generationConfig": {"responseMimeType": "application/json", "temperature": 0.2}}
+    for m in ([C.GEMINI_MODEL] if C.GEMINI_MODEL else DEFAULT_MODELS):
+        try:
+            r = requests.post(URL.format(m=m), params={"key": key}, json=body, timeout=120)
+            if r.status_code == 404:
+                continue
+            r.raise_for_status()
+            return json.loads(r.json()["candidates"][0]["content"]["parts"][0]["text"])
+        except Exception as e:  # noqa: BLE001
+            print(f"[ai] {m} failed: {e}")
+    return None
+
+
 def apply(rows, ai):
     """Attach AI notes; a red flag downgrades a BUY to AVOID. AI never upgrades."""
     for r in rows:

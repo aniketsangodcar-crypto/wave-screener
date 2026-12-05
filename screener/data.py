@@ -82,7 +82,10 @@ def load_prices(symbols, period="14mo"):
 
 
 FIELDS = ["longName", "sector", "returnOnEquity", "debtToEquity", "earningsGrowth", "revenueGrowth",
-          "profitMargins", "marketCap", "trailingPE", "heldPercentInsiders"]
+          "profitMargins", "marketCap", "trailingPE", "heldPercentInsiders", "heldPercentInstitutions",
+          "trailingEps", "bookValue", "targetMeanPrice", "targetHighPrice", "targetLowPrice",
+          "numberOfAnalystOpinions", "recommendationKey", "dividendRate", "exDividendDate"]
+FIELDS_VERSION = 2
 
 
 def _one_fund(sym):
@@ -90,7 +93,9 @@ def _one_fund(sym):
     for attempt in range(2):
         try:
             info = yf.Ticker(f"{sym}.NS").info or {}
-            return sym, {k: info.get(k) for k in FIELDS}
+            row = {k: info.get(k) for k in FIELDS}
+            row["_v"] = FIELDS_VERSION
+            return sym, row
         except Exception:  # noqa: BLE001
             time.sleep(2)
     return sym, None
@@ -104,7 +109,7 @@ def load_fundamentals(symbols, force=False):
         with open(cache) as f:
             data = json.load(f)
     age_days = (time.time() - data.get("_ts", 0)) / 86400
-    missing = [s for s in symbols if s not in data]
+    missing = [s for s in symbols if s not in data or data[s].get("_v") != FIELDS_VERSION]
     todo = symbols if (force or age_days > C.FUND_CACHE_DAYS) else missing
     if todo:
         print(f"[fundamentals] fetching {len(todo)} (cache age {age_days:.1f}d)")

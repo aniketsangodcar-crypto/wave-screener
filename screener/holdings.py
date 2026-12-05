@@ -31,7 +31,8 @@ def review(port, by_sym):
             continue
         t = r["tech"]
         buy, qty = float(h["buy_price"]), float(h["qty"])
-        bucket = str(h.get("bucket", "momentum")).lower()
+        bucket = str(h.get("bucket") or "core").lower()
+        bucket = "core" if bucket in ("nan", "", "none") else bucket
         pnl = (t["close"] / buy - 1) * 100
         held = None
         try:
