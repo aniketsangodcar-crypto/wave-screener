@@ -126,8 +126,14 @@ def main(refresh=False):
 
     v2_out = None
     if v2:
-        v2_out = _finish_v2(v2, by_sym)
-        v2_out["core"] = _core_book(v2, core, funds, meta)
+        if C.SWING_BOOK:
+            v2_out = _finish_v2(v2, by_sym)
+        else:                                      # only what the rotation and the site still need
+            v2_out = {"session_date": v2["session"], "regime": v2["regime"],
+                      "data_quality": {k: v for k, v in v2["dq"].items() if k != "per"} | {
+                          "universe": data.UNIVERSE_SOURCE, "fetch": data.LAST_FETCH}}
+        if C.CORE_BOOK:
+            v2_out["core"] = _core_book(v2, core, funds, meta)
         v2_out["rotation"] = _rotation(v2, meta, funds)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
     hold_review = holdings.review(port, by_sym)
@@ -294,6 +300,9 @@ def _rotation(v2, meta, funds):
     out["ledger"] = list(reversed(rb.get("ledger", [])))
     out["rebalances"] = list(reversed(rb.get("rebalances", [])))
     out["realised"] = round(sum(t["pnl"] for t in rb["trades"]))
+    out["charges"] = round(sum(x["costs"] for x in rb.get("ledger", [])))
+    out["taxes_paid"] = round(sum(t["tax"] for t in rb.get("taxes", [])))
+    out["eligible"] = int(len(ranking))
     if new_signal and rb.get("pending"):
         notify.rebalance_email(rb["pending"], out["summary"], {s: name(s) for s in rb["pending"]["targets"] + list(rb["pos"])},
                                os.getenv("DASHBOARD_URL", ""))
