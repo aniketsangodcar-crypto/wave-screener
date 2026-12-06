@@ -96,3 +96,13 @@ MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM3
 # The site runs ONE strategy: the Rs 5 lakh monthly rotation. The older 10-lakh swing and core paper books are off.
 SWING_BOOK = os.getenv("SWING_BOOK", "0") == "1"
 CORE_BOOK = os.getenv("CORE_BOOK", "0") == "1"
+# Rs 5 lakh long-term book: great businesses bought cheap, held for years (see screener/longterm.py)
+LT_CAPITAL = _f("LT_CAPITAL", 500000)
+LT_N = int(_f("LT_N", 10))                         # 10 slots of Rs 50,000; winners are never trimmed
+LT_MIN_ROE = _f("LT_MIN_ROE", 0.18)
+LT_MIN_ROE_FIN = _f("LT_MIN_ROE_FIN", 0.14)        # banks / NBFCs
+LT_MAX_DE = _f("LT_MAX_DE", 50)                    # Yahoo % units: 50 = 0.5x
+LT_MIN_MCAP = _f("LT_MIN_MCAP", 1.5e10)            # Rs 1,500 cr: small enough to still multiply
+LT_MAX_PE = _f("LT_MAX_PE", 45)
+LT_FAIL_SESSIONS = int(_f("LT_FAIL_SESSIONS", 3))
+LT_STOP = _f("LT_STOP", 0.40)
