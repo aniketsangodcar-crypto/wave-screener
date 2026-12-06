@@ -3,7 +3,7 @@
  "regime": {
   "state": "Bullish",
   "score": 8,
-  "breadth": 57.1,
+  "breadth": 57.0,
   "date": "2026-12-04",
   "source": "Nifty 50 + Nifty 500",
   "allow_new": true,
@@ -422,16 +422,22 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {},
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Analyst visit at battery chemicals plant and bullish chart pattern",
+    "one_line": "Strong volume near highs backed by battery chemicals expansion, though valuation is quite steep."
+   },
    "explain": {
-    "why": "Ranked with score 84.7/100 due to strong momentum, 20-day and 55-day breakouts, high volume, and outperforming Nifty50 with an RS rank of 88/99.",
-    "setup": "Price is 5180.3, 7.6% above 20EMA and -0.4% from 52-week high, breaking out over 20d and 55d with target 5679.64 and 2.0 R:R.",
-    "momentum": "RSI is 66.8, MACD histogram is 18.824, ADX is 19.7, and RS rank is 88/99 while beating the Nifty50 index.",
-    "volume": "Strong volume expansion at 3.33x the 20-day average, contributing 15.0 to the factor score.",
-    "fundamentals": "PE ratio of 84.41, ROE of 0.08299, D/E of 26.223, revenue growth of 0.455, and EPS growth of 0.356.",
-    "news": "Headlines report an analyst visit at battery chemicals plant, share price near peak zone, and upside pattern formations on charts.",
-    "risks": "Trend strength ADX is low at 19.7, valuation is elevated at 84.41 PE, and debt-to-equity is high at 26.223.",
-    "invalidation": "Invalidated if price breaches the stop loss level of 4930.63 (-4.82%)."
+    "why": "Scored 84.7/100 due to strong momentum (20.8), high volume factor (15.0), and dual 20d and 55d breakouts in a bullish market regime.",
+    "setup": "Close 5180.3, entry ~5180.3, target 5679.64 (+9.64%), stop 4930.63 (-4.82%), R:R 2.0. Trades 7.6% above 20EMA and -0.4% from 52-week high.",
+    "momentum": "RSI is 66.8, MACD histogram is 18.824, RS rank is 88/99 beating Nifty50, and ADX is 19.7 with active 20d and 55d breakouts.",
+    "volume": "Trading volume is strong at 3.33x the 20-day average, earning a 15.0 volume score.",
+    "fundamentals": "Rev growth is 0.455, EPS growth is 0.356, ROE is 0.08299, PE is 84.405594, and D/E is 26.223.",
+    "news": "Headlines report battery chemicals plant analyst visit, share price near peak zone, 2027 analyst review, and upside signals from strong pattern formation.",
+    "risks": "High valuation with PE 84.41, D/E of 26.223, and ADX at 19.7 indicates weak trend strength.",
+    "invalidation": "Invalidated if price drops to or below the stop loss level of 4930.63."
    }
   },
   {
@@ -456,7 +462,7 @@
     "fundamental": 4.1
    },
    "close": 345.0,
-   "atr": 7.480543076301947,
+   "atr": 7.480543075931575,
    "rsi": 71.2,
    "adx": 36.0,
    "vol_x": 1.25,
@@ -485,16 +491,22 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {},
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Breakout to fresh 52-week high on volume",
+    "one_line": "Technical breakout supported by strong EPS growth and low valuation, despite contracting revenue."
+   },
    "explain": {
-    "why": "Score of 81.5/100 supported by strong momentum factor (22.5), 20d and 55d breakouts, hitting 52-week high, and RS rank of 83/99 beating Nifty50.",
-    "setup": "Trading at 52-week high (345.0), 6.3% above 20EMA, confirming 20d and 55d breakouts with target 367.44 (+6.5%) and 2.0 R:R.",
-    "momentum": "ADX is strong at 36.0, RSI is 71.2, MACD histogram is positive at 0.057, and RS rank is 83/99 beating Nifty50.",
-    "volume": "Volume is 1.25x the 20-day average, contributing 2.5 to the overall factor score.",
-    "fundamentals": "PE is 11.17, ROE is 0.20446, D/E is 8.733, EPS growth is 0.513, while revenue growth declined by -0.346.",
-    "news": "Headlines include long-term price predictions for 2027 and 2030-2040, alongside live chart updates from Traders Union.",
-    "risks": "Revenue contracted by -0.346, RSI is in overbought territory at 71.2, and volume participation is relatively low at 1.25x.",
-    "invalidation": "Invalidated if price falls to or below the stop loss at 333.78 (-3.25%)."
+    "why": "Scored 81.5/100 driven by high momentum (22.5), relative strength (17.4), trend (15.0), and reaching its 52-week high in a bullish regime.",
+    "setup": "Close 345.0, entry ~345.0, target 367.44 (+6.5%), stop 333.78 (-3.25%), R:R 2.0. Sitting 0.0% from 52-week high and 6.3% above 20EMA.",
+    "momentum": "Strong trend with ADX at 36.0, RSI 71.2, MACD histogram 0.057, RS rank 83/99 beating Nifty50, and confirmed 20d and 55d breakouts.",
+    "volume": "Volume is 1.25x the 20-day average, receiving a 2.5 volume score.",
+    "fundamentals": "EPS growth is 0.513, ROE is 0.20446, PE is 11.165049, D/E is 8.733, while revenue growth contracted at -0.346.",
+    "news": "Headlines cover stock price predictions for 2027 and 2030-2040, along with live chart and price tracking updates.",
+    "risks": "Negative revenue growth of -0.346, RSI is 71.2, and low volume factor score of 2.5.",
+    "invalidation": "Invalidated if price falls to or below the stop loss of 333.78."
    }
   },
   {
@@ -553,16 +565,22 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {},
+   "ai_flag": {
+    "sentiment": 0,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Seeking SEBI approval to enter investment banking",
+    "one_line": "Low ROE and sluggish profit growth temper enthusiasm for its proposed investment banking foray."
+   },
    "explain": {
-    "why": "Screened with an 80.3/100 score on high volume (2.7x), a 20-day breakout, and an RS rank of 76/99 beating Nifty50.",
-    "setup": "Price closed at 408.9, 5.1% above 20EMA, executing a 20-day breakout with target 444.96 (+8.82%) and 2.0 R:R.",
-    "momentum": "RSI stands at 65.2, MACD histogram is positive at 1.701, ADX is 20.9, and RS rank is 76/99 beating Nifty50.",
-    "volume": "Substantial volume activity at 2.7x the 20-day average, adding a 15.0 volume factor score.",
-    "fundamentals": "PE is 29.52, ROE is 0.04045, revenue growth is 0.231, EPS growth is 0.026, and D/E is not available.",
-    "news": "RBL Bank seeks SEBI nod for investment banking, met with Groww Asset Management, amid broader banking moves following RBI rate hikes.",
-    "risks": "55-day breakout failed (False), ROE is low at 0.04045, and ADX is modest at 20.9.",
-    "invalidation": "Invalidated if the stock drops to or below the stop loss price of 390.87 (-4.41%)."
+    "why": "Scored 80.3/100 supported by momentum (20.6), relative strength (16.3), high volume score (15.0), and a 20-day breakout in a bullish regime.",
+    "setup": "Close 408.9, entry ~408.9, target 444.96 (+8.82%), stop 390.87 (-4.41%), R:R 2.0. Positioned 5.1% above 20EMA and -4.8% from 52-week high.",
+    "momentum": "RSI is 65.2, ADX is 20.9, MACD histogram is 1.701, and RS rank is 76/99 beating Nifty50. Triggered 20d breakout, but 55d breakout is False.",
+    "volume": "Elevated volume at 2.7x the 20-day average, reflecting a volume factor score of 15.0.",
+    "fundamentals": "PE is 29.523464, rev growth is 0.231, EPS growth is 0.026, ROE is 0.04045; D/E is not available.",
+    "news": "Conducted investor meet with Groww Asset Management; seeks SEBI nod for investment banking; featured in RBI rate hike market reporting.",
+    "risks": "55-day breakout is False, EPS growth is modest at 0.026, ROE is low at 0.04045, and D/E is not available.",
+    "invalidation": "Invalidated if price drops to or below the stop loss price of 390.87."
    }
   }
  ],
@@ -581,7 +599,7 @@
    },
    "factors": {
     "momentum": 22.2,
-    "rs": 16.6,
+    "rs": 16.7,
     "volume": 0.0,
     "trend": 15.0,
     "rsi_macd": 10.0,
@@ -618,11 +636,17 @@
      "date": "02 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": -1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "\u20b946,000 crore project pipeline announcement",
+    "one_line": "Sharp earnings contraction and high leverage create significant risk at an 83x PE multiple."
+   }
   },
   {
    "symbol": "PNBHOUSING",
-   "score": 69.0,
+   "score": 69.1,
    "band": "WATCH",
    "plan": {
     "entry": 1162.8,
@@ -671,6 +695,11 @@
      "date": "02 Dec"
     },
     {
+     "title": "PNB Housing Finance (NSE:PNBHOUSING): What Is Planned for Its December 2026 Investor Meetings? - Kalkine India",
+     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaWhpSXM2SUFUOG10ZXZVUjRfQVFKY2hndWd6WHJ2Q1B6N01DdW5ZcGw3ZUkxTkl1Q0QxeGRnU1JlZTU5YzhoWUhIRXhQeGg4Sm9hbUFyYVU2Uk9aejI0U3RaanR6QWd5bHBIMDVoWUFPNC0ybms4aGkxMGJVVWZBSmRTOFBkY05oTU9KVGI2TnpLZUxiY1pFVVNFMVdMNERQTDFGcGc1RWF6VzRjLWZPV2FQdVppUmtOTzZoVDFRdGhXQ1ctQTBWUGgwZHhVVXR4a19J?oc=5",
+     "date": "03 Dec"
+    },
+    {
      "title": "PNB Housing Finance schedules investor meets for Dec 9-11, 2026 - scanx.trade",
      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUWVKYjRyZlFLMjBVWGduczRYejBNMkt5UUVjYmtZUC1nd1gteGpqU1lnNm55YTkzRHV5ZmhfR29KaDZlSFlBYXpQMVVQOVZEUlZpS1lVdEhUYUNTTHJjUEUweFQyS0QxU2RVVlhYc0l4YldHYm80Vy01cmhXcUs4eEMydFNlY3A0bzNMSElzTWVxMWNNU0FMVmxZSHZOaC1vc3JQNDFBSWl1VkxGWkZIaTZGUzA5Zw?oc=5",
      "date": "03 Dec"
@@ -681,17 +710,18 @@
      "date": "03 Dec"
     },
     {
-     "title": "PNB Housing Finance (NSE:PNBHOUSING): What Is Planned for Its December 2026 Investor Meetings? - Kalkine India",
-     "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOaWhpSXM2SUFUOG10ZXZVUjRfQVFKY2hndWd6WHJ2Q1B6N01DdW5ZcGw3ZUkxTkl1Q0QxeGRnU1JlZTU5YzhoWUhIRXhQeGg4Sm9hbUFyYVU2Uk9aejI0U3RaanR6QWd5bHBIMDVoWUFPNC0ybms4aGkxMGJVVWZBSmRTOFBkY05oTU9KVGI2TnpLZUxiY1pFVVNFMVdMNERQTDFGcGc1RWF6VzRjLWZPV2FQdVppUmtOTzZoVDFRdGhXQ1ctQTBWUGgwZHhVVXR4a19J?oc=5",
-     "date": "03 Dec"
-    },
-    {
      "title": "Top 3 Nifty Housing Finance Stocks to Watch in 2027: LIC Housing, PNB Housing and Aptus - Univest",
      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5rY180eWJuekswRjZZYTcyQlFxUmpDdzVJaHFKcGp4Zk5YdUFjcGtXV0ZqOXFQOE00RkVDeHFjSWc3RGNqZThwVlNHSlhfOUtJMk1SYWRMMmI5UnhoMnZSUVNROGlKWFVJY0pSbmhKTWl3eVQtWWc?oc=5",
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 0,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Upcoming series of investor meetings",
+    "one_line": "High leverage and modest single-digit growth keep performance subdued despite a modest valuation."
+   }
   },
   {
    "symbol": "VIJAYA",
@@ -733,11 +763,17 @@
    "industry": "Healthcare",
    "regime": "Bullish",
    "news": [],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Steady uptrend near 52-week high",
+    "one_line": "Solid double-digit growth keeps the uptrend intact, but low trading volume urges patience."
+   }
   },
   {
    "symbol": "BALRAMCHIN",
-   "score": 74.1,
+   "score": 74.2,
    "band": "WATCH",
    "plan": {
     "entry": 697.2,
@@ -801,7 +837,13 @@
      "date": "05 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Sector-wide rally driven by higher cane prices",
+    "one_line": "Massive volume surge on cane price tailwinds, though stock remains 10% below annual highs."
+   }
   },
   {
    "symbol": "STARHEALTH",
@@ -854,7 +896,13 @@
      "date": "02 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": -1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Negative press regarding contested claim rejection",
+    "one_line": "Reputational headwind from disputed claim rejection mars an otherwise sharp reported earnings turnaround."
+   }
   },
   {
    "symbol": "KOTAKBANK",
@@ -900,7 +948,7 @@
   },
   {
    "symbol": "UNIONBANK",
-   "score": 81.5,
+   "score": 81.6,
    "band": "BUY",
    "plan": {
     "entry": 208.97,
@@ -924,7 +972,7 @@
    "rsi": 57.9,
    "adx": 44.7,
    "vol_x": 2.44,
-   "rs": 78,
+   "rs": 79,
    "beats_n50": true,
    "beats_n500": true,
    "bo20": false,
@@ -942,7 +990,7 @@
   },
   {
    "symbol": "BANKINDIA",
-   "score": 80.4,
+   "score": 80.5,
    "band": "BUY",
    "plan": {
     "entry": 168.59,
@@ -1048,7 +1096,13 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 2,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Eight-day rally to new 52-week highs on volume breakout",
+    "one_line": "Strong fundamental expansion and heavy momentum drive the stock to consecutive record levels."
+   }
   },
   {
    "symbol": "LICHSGFIN",
@@ -1143,8 +1197,8 @@
      "date": "04 Dec"
     },
     {
-     "title": "Inox India shares in focus after signing Rs 500 crore MoU with Gujarat govt - The Economic Times",
-     "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOZjU5bVZFWVhCNUR6TW5TSHUwQ2w5Z21mZDZmS2ptZDhMTzJ2bnB3amg5am5QUHhPUkZqTkhkY2tNeWd5ODVNdmpkN0xWbjNuZkM4NXRITFgwRHp5OWVYLU1aZWxRbF9PVVBrSzdMcmkzRTJwQjIwY1NBdGIxOHNVRnlTN3l3MGo5VE9kbUhDNFE4c2FXS2hSZzBmdU9FMWJrVzdPN1FSb2tHaWZ0NVZIcXh6QWZjQklLVGp0SGFYOVlPWng1NU1ra0xGM0Z0ZFp0VlVHUUY0S2l3eGVld1FhZnFxMNIB6AFBVV95cUxNTXUxRHBSSi1aeTlZRElHM2h1WXdSYm9vQ1hDcGpEQmU1R3dlLVRXV0FFQUhLNTFuczhKbk1oSWxMdUk1MkhqZzdSLTNhUzZybll3ak53SThhbnp0RDMwRnRFRXVkd0tPWDUxM2R4ZXJ5aGZiUnVvTjJlZDJPQTkxZ2xFR250R2tjNTYwd1lkSVJ2cGFIREk0cDc2SVhxZ1dvRm9obDBaNy14aXFLX3owT3pYME5HOGJ0R3gwSTJlQVR3bTl0WU03ZkVxZ1BGbU1NRTVwTW9sR2NnSFEwbjQ3c1ZBV0ZyLWsw?oc=5",
+     "title": "Stocks to Watch Today: INOX India, KSH, Paras Defence - HDFC Sky",
+     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOElkc0lTaTNLQldYbmpqQXowODJNeS05RG5HQV9TZFFEVHA5UmFicUxaYzhVRlEyTU53MEtxekpBUXVTb2huQW1QeUowY1RFUldNOFJsQklxYVVQWDU4SnlKd1BlOG04bHBsUkQtM2E0NXhfRXM1TnZ4SV9xYkJzNzV1eHc1VEp5ZVhqUm5mZVJ4dnZidUlxcVFGbmlwd1AzM01OOG8tUl9mYTdlUHRfMWxQdG5VYnFHNGZBWXF6Wi1xdm5uMFNDWjBaRy1VU0hVcTk3YmI0OA?oc=5",
      "date": "04 Dec"
     },
     {
@@ -1153,17 +1207,23 @@
      "date": "03 Dec"
     },
     {
-     "title": "Stocks to Watch Today: INOX India, KSH, Paras Defence - HDFC Sky",
-     "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNOElkc0lTaTNLQldYbmpqQXowODJNeS05RG5HQV9TZFFEVHA5UmFicUxaYzhVRlEyTU53MEtxekpBUXVTb2huQW1QeUowY1RFUldNOFJsQklxYVVQWDU4SnlKd1BlOG04bHBsUkQtM2E0NXhfRXM1TnZ4SV9xYkJzNzV1eHc1VEp5ZVhqUm5mZVJ4dnZidUlxcVFGbmlwd1AzM01OOG8tUl9mYTdlUHRfMWxQdG5VYnFHNGZBWXF6Wi1xdm5uMFNDWjBaRy1VU0hVcTk3YmI0OA?oc=5",
-     "date": "04 Dec"
-    },
-    {
      "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
      "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
      "date": "03 Dec"
+    },
+    {
+     "title": "Stock Market News Today: Inox India, KSH International, Paras Defence, TVS Motors and Avenue Supermarts in Focus; India Targets $1 Trillion Exports in FY27 by GEPL Capital Ltd - Investment Guru India",
+     "link": "https://news.google.com/rss/articles/CBMixAJBVV95cUxPUnlHMlBQQUFlSkVRRzZPLVFJUDRQckF3em1jVE0wUzZVQUJYUzRoaTlDZWRlakpHZGpvQkFaN0xaRk1WZDJoSWJUblNDV1dRTUtkZzNjajZWNGZhNXN1MXpYVVRLQjdjV0M3UU5uOXRmZzRRT3lXM0IzS19MeFFvbzF1TUtDWDZ6ZHhNWWE4a2pDeVU4NkgtcUlIdVNZMFUtS3lzamNLT2daQXc1N2dBSVBGcTVMeWRQZXBXZW05UlZrQWpENHlRa1gtenE0UGdfeUNlUmNlU2x1YXRhdXZFQjh6dlh5aDNmckdkd2ZWUXMtUUlsbWs1YWlDSERxVmxaMTE2elFsd2g0d0ZwS00yRENhSnZqMGh2SVNHTTVuZ3FIY1owNzFZMlVQenhfaTlSMGhsQy1fdEZIeWUtZmNQR25xVDQ?oc=5",
+     "date": "04 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "\u20b9500 crore space equipment MoU with Gujarat government",
+    "one_line": "Significant space equipment manufacturing agreement drives volume near peak with negligible insider selling."
+   }
   },
   {
    "symbol": "MAHABANK",
@@ -1355,7 +1415,7 @@
     "fundamental": 4.3
    },
    "close": 10699.0,
-   "atr": 313.75296892786133,
+   "atr": 313.7529689291621,
    "rsi": 68.9,
    "adx": 46.7,
    "vol_x": 0.57,
@@ -1394,7 +1454,13 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 2,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Jefferies target price hike and all-time high momentum",
+    "one_line": "Analyst target upgrade and explosive 80% earnings growth propel stock into fresh record territory."
+   }
   },
   {
    "symbol": "ACE",
@@ -1479,11 +1545,6 @@
    "regime": "Bullish",
    "news": [
     {
-     "title": "Honasa Consumer's 117% Rally: Growth Is Back, But Can Mamaearth Parent Justify Its Premium Valuation? - NDTV Profit",
-     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNOWJOT25JaVk5NFFscTgzRXdTY3ltSFZPY2RlR25TSzl0WU5tUXF6ZVFac0VnQWpfQm5QT2FDQklhaVhZUFFRVGpoMFoyTldLUHo1eFVrTFpjT3Fzd3JHWTVxczFGR1ZPZTZTaGdOSDJHalpMb05kOHRObm04am0wSEZMN19oaGJEZmxQdTBxLTBjd09HTlJnS1F2MGwyNnA3UGZjanJFLTI1aDlsc1hqbUxMeTRhR0tvTE9SVDBZX0cwMTdnWmdmbmRudWttVkw1LUtEYVB3Z0UwS0pxVzhqcmlkWHVWRmZl0gHwAUFVX3lxTFBLM0dmYTc2MF9pYXRITjdkZ0wxMHppUFVza1JhTWtMR1ozMXI0OUlJTmJxeXEwWlp3OWkzNERKZ29ZYjNSUk10eV9HMjRtUGRpY2F5OWVPSHFEN2g0dzc0eXc0QWE3bDhfYWJxcEo1Vjg5VmxwMTU2WmwzOEpZVVRmQ0VyQ2JoM01PY2Z6T2FhZnJoRWJyRWx4UzJtSEhhUnkzY25OdTV1MTJsbjMyRndrR0M3MDh1WFgyVnc5RERjdnU3b2tiMDNVUDlWc05TUTFPcEZQRWdEX2lpYUpZYmdrWHZYd1lUOWVIcHZYVC00Nw?oc=5",
-     "date": "03 Dec"
-    },
-    {
      "title": "Honasa Consumer Shares Gain 117% From 52-Week Low On Growth Revival - TradingView",
      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQNWlaVV9aQnM1aWQwYnlrMGYxaFB0bW1BNjZhTW9yXzh3aDVsckJMQUdoWUtMYzBJSUNKWmdoYUk4TDVSbmh6R1JUT2cxSEo2YXJkaUtvTzh5R25PU3Z4YU5kM28yZ2otQVR2dG1iSUNxZjF4UjRyNlRiUXg4bDVwRTNoUV82elgxeWNWakxPSWtYM2tqRFRhZnYyNGpmWU5ISzhYVWg3RDE3R0t1QUwwWDZEVjhzallGYlJ3YlFWVGI?oc=5",
      "date": "03 Dec"
@@ -1494,7 +1555,13 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Growth revival and rebound from 52-week low",
+    "one_line": "Solid 85% earnings surge supports a strong recovery rally toward 52-week highs."
+   }
   },
   {
    "symbol": "ANGELONE",
@@ -1518,7 +1585,7 @@
     "fundamental": 4.0
    },
    "close": 389.45001220703125,
-   "atr": 14.588786557049321,
+   "atr": 14.5887865550379,
    "rsi": 72.1,
    "adx": 47.4,
    "vol_x": 0.55,
@@ -1542,7 +1609,13 @@
      "date": "03 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Strong multi-month momentum and solid earnings growth",
+    "one_line": "Healthy 57% earnings growth and sustained uptrend keep the stock well-positioned near peak levels."
+   }
   },
   {
    "symbol": "MCX",
@@ -1641,7 +1714,7 @@
     "rr": 2.0
    },
    "factors": {
-    "momentum": 22.0,
+    "momentum": 22.1,
     "rs": 15.3,
     "volume": 6.0,
     "trend": 15.0,
@@ -1721,7 +1794,13 @@
      "date": "02 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Q2 revenue growth of 23% and intact capex",
+    "one_line": "Steady operational execution supports uptrend, but premium PE multiple limits immediate upside."
+   }
   },
   {
    "symbol": "BSE",
@@ -1858,7 +1937,13 @@
      "date": "04 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Robust 64% EPS growth despite gold price fluctuations",
+    "one_line": "High earnings growth underpins the business despite mild pullbacks tied to gold price volatility."
+   }
   },
   {
    "symbol": "MOTILALOFS",
@@ -1966,7 +2051,7 @@
     "fundamental": 4.2
    },
    "close": 2592.0,
-   "atr": 80.77642423794966,
+   "atr": 80.77642423770907,
    "rsi": 67.0,
    "adx": 22.8,
    "vol_x": 0.65,
@@ -2005,7 +2090,13 @@
      "date": "02 Dec"
     }
    ],
-   "ai_flag": {}
+   "ai_flag": {
+    "sentiment": 1,
+    "red_flag": false,
+    "flag_reason": "",
+    "catalyst": "Pharma sector momentum",
+    "one_line": "Impressive 126% earnings rebound propels price near highs, though valuation leaves little buffer."
+   }
   },
   {
    "symbol": "MEESHO",
@@ -2073,9 +2164,9 @@
  },
  "data_quality": {
   "session_date": "2026-12-04",
-  "checked_at": "2026-12-06 09:20 IST",
+  "checked_at": "2026-12-06 09:24 IST",
   "counts": {
-   "ok": 490,
+   "ok": 491,
    "incomplete": 7,
    "suspect": 1
   },
@@ -2090,9 +2181,8 @@
   "fetch": {
    "requested": 502,
    "failed_chunks": 0,
-   "received": 500,
+   "received": 501,
    "missing": [
-    "ALKEM",
     "BAGMANE"
    ]
   },

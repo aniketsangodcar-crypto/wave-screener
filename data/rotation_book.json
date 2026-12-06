@@ -46,33 +46,33 @@
    "buy": [
     {
      "symbol": "CUPID",
-     "qty": 56,
+     "qty": 57,
      "est_price": 439.9,
-     "amount": 24634
+     "amount": 25074
     },
     {
      "symbol": "DIVISLAB",
-     "qty": 1,
+     "qty": 2,
      "est_price": 12841.0,
-     "amount": 12841
+     "amount": 25682
     },
     {
      "symbol": "LAURUSLABS",
-     "qty": 9,
+     "qty": 10,
      "est_price": 2592.0,
-     "amount": 23328
+     "amount": 25920
     },
     {
      "symbol": "SANSERA",
-     "qty": 4,
+     "qty": 5,
      "est_price": 5100.1,
-     "amount": 20400
+     "amount": 25501
     },
     {
      "symbol": "ATHERENERG",
-     "qty": 12,
+     "qty": 13,
      "est_price": 1947.0,
-     "amount": 23364
+     "amount": 25311
     },
     {
      "symbol": "ANANDRATHI",
@@ -88,9 +88,9 @@
     },
     {
      "symbol": "RUBICON",
-     "qty": 12,
+     "qty": 13,
      "est_price": 1980.2,
-     "amount": 23762
+     "amount": 25743
     },
     {
      "symbol": "SAILIFE",
@@ -106,21 +106,21 @@
     },
     {
      "symbol": "WELCORP",
-     "qty": 10,
+     "qty": 11,
      "est_price": 2335.0,
-     "amount": 23350
+     "amount": 25685
     },
     {
      "symbol": "WELSPUNLIV",
-     "qty": 87,
+     "qty": 88,
      "est_price": 283.9,
-     "amount": 24699
+     "amount": 24983
     },
     {
      "symbol": "PVRINOX",
-     "qty": 14,
+     "qty": 15,
      "est_price": 1681.0,
-     "amount": 23534
+     "amount": 25215
     },
     {
      "symbol": "GLAND",
@@ -142,9 +142,9 @@
     },
     {
      "symbol": "AEGISLOG",
-     "qty": 17,
+     "qty": 18,
      "est_price": 1399.5,
-     "amount": 23792
+     "amount": 25191
     },
     {
      "symbol": "HONASA",
@@ -154,15 +154,15 @@
     },
     {
      "symbol": "CPPLUS",
-     "qty": 5,
+     "qty": 6,
      "est_price": 4194.0,
-     "amount": 20970
+     "amount": 25164
     },
     {
      "symbol": "ANTHEM",
-     "qty": 23,
+     "qty": 24,
      "est_price": 1042.4,
-     "amount": 23975
+     "amount": 25018
     }
    ],
    "keep": [],
