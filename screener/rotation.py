@@ -87,7 +87,7 @@ def _fy(d):
     return d.year if d.month >= 4 else d.year - 1
 
 
-def _sell(st, sym, px, d, why, qty=None):
+def _sell(st, sym, px, d, why, qty=None, sig=None):
     p = st["pos"][sym]
     qty = p["qty"] if qty is None or qty >= p["qty"] else qty
     frac = qty / p["qty"]
@@ -104,6 +104,9 @@ def _sell(st, sym, px, d, why, qty=None):
                          "entry_price": round(p["price"], 2), "exit_price": round(fp, 2), "qty": qty,
                          "pnl": round(gain, 2), "pnl_pct": round(gain / basis * 100, 2), "days": held, "why": why,
                          "value": round(val, 2)})
+    st.setdefault("ledger", []).append({"date": str(pd.Timestamp(d).date()), "side": "SELL", "symbol": sym, "qty": qty,
+                                        "price": round(fp, 2), "value": round(val, 2), "costs": round(cost, 2),
+                                        "pnl": round(gain, 2), "reason": why, "signal_date": sig})
     if qty == p["qty"]:
         del st["pos"][sym]
     else:
@@ -111,7 +114,7 @@ def _sell(st, sym, px, d, why, qty=None):
         p["cost_basis"] -= basis
 
 
-def _buy(st, sym, px, d, amount):
+def _buy(st, sym, px, d, amount, why="entered the top ranks", sig=None):
     fp = fill_price(px, "buy")
     qty = math.floor(amount / (fp * 1.0015))
     if qty < 1:
@@ -124,6 +127,9 @@ def _buy(st, sym, px, d, amount):
     st["pos"][sym] = {"qty": qty, "price": fp, "date": str(pd.Timestamp(d).date()), "cost_basis": val + cost}
     st.setdefault("bought", 0.0)
     st["bought"] += val
+    st.setdefault("ledger", []).append({"date": str(pd.Timestamp(d).date()), "side": "BUY", "symbol": sym, "qty": qty,
+                                        "price": round(fp, 2), "value": round(val, 2), "costs": round(cost, 2),
+                                        "pnl": None, "reason": why, "signal_date": sig})
 
 
 def equity(st, prices_row):
@@ -136,13 +142,14 @@ def execute(st, opens_row, d, closes_prev):
     order = st.get("pending")
     if not order:
         return
-    tgt = set(order["targets"])
+    tgt, sig = set(order["targets"]), order.get("signal_date")
+    n_led = len(st.get("ledger", []))
     for s in list(st["pos"]):
         if s not in tgt:
             px = opens_row.get(s)
             px = closes_prev.get(s) if px is None or pd.isna(px) else px
             if px is not None and pd.notna(px):
-                _sell(st, s, float(px), d, "dropped from top ranks")
+                _sell(st, s, float(px), d, "dropped out of the top ranks", sig=sig)
     eq = st["cash"] + sum(p["qty"] * float(opens_row.get(s) if pd.notna(opens_row.get(s, np.nan)) else p["price"])
                           for s, p in st["pos"].items())
     slot = eq * order["invest"] / max(1, len(order["targets"]))
@@ -154,7 +161,7 @@ def execute(st, opens_row, d, closes_prev):
         px = opens_row.get(s)
         if px is None or pd.isna(px):
             continue
-        _buy(st, s, float(px), d, min(slot, room))
+        _buy(st, s, float(px), d, min(slot, room), "first build" if order.get("first") else "entered the top ranks", sig)
         room = eq * order["invest"] - (eq - st["cash"])
     if order["invest"] < 1:                       # bear regime: trim every holding down to its reduced slot
         for sym, p in list(st["pos"].items()):
@@ -165,8 +172,36 @@ def execute(st, opens_row, d, closes_prev):
             if over > slot * 0.25:
                 q = math.floor(over / float(px))
                 if q > 0:
-                    _sell(st, sym, float(px), d, "regime trim", q)
+                    _sell(st, sym, float(px), d, "trim: Nifty below its 200-day average", q, sig)
+    new = st.get("ledger", [])[n_led:]
+    st.setdefault("rebalances", []).append({
+        "signal_date": sig, "executed": str(pd.Timestamp(d).date()), "bear": order.get("bear"), "invest": order.get("invest"),
+        "sold": [x["symbol"] for x in new if x["side"] == "SELL"], "bought": [x["symbol"] for x in new if x["side"] == "BUY"],
+        "held": len(st["pos"]), "turnover": round(sum(x["value"] for x in new), 2)})
     st["pending"] = None
+
+
+def plan_orders(st, targets, invest, close_row):
+    """Human-readable order list for the next open, estimated at today's close."""
+    px = lambda s: float(close_row.get(s)) if pd.notna(close_row.get(s, np.nan)) else None  # noqa: E731
+    eq = equity(st, close_row)
+    slot = eq * invest / max(1, len(targets))
+    sells = [{"symbol": s, "qty": p["qty"], "est_price": px(s), "why": "dropped out of the top ranks"}
+             for s, p in st["pos"].items() if s not in targets]
+    buys = []
+    for s in targets:
+        if s in st["pos"] or not px(s):
+            continue
+        q = math.floor(slot / (px(s) * 1.0015))
+        if q >= 1:
+            buys.append({"symbol": s, "qty": q, "est_price": round(px(s), 2), "amount": round(q * px(s))})
+    trims = []
+    if invest < 1:
+        for s, p in st["pos"].items():
+            if s in targets and px(s) and p["qty"] * px(s) - slot > slot * 0.25:
+                trims.append({"symbol": s, "qty": math.floor((p["qty"] * px(s) - slot) / px(s)), "est_price": px(s)})
+    keep = [s for s in targets if s in st["pos"]]
+    return {"sell": sells, "trim": trims, "buy": buys, "keep": keep, "slot": round(slot)}
 
 
 def accrue_and_tax(st, d, prev_d):
@@ -204,6 +239,7 @@ def save(st):
 def live_update(st, prices, nifty, session_date, benches=None):
     """Process each completed session once: execute the pending rebalance at the open, mark, accrue, and
     on the first session of a new month queue the next rebalance."""
+    st["_new_signal"] = False
     close, opn, turn = panels(prices)
     sc = scores(close, turn)
     dates = [d for d in close.index if str(d.date()) <= session_date]
@@ -227,11 +263,12 @@ def live_update(st, prices, nifty, session_date, benches=None):
         if d in sig or first_run:
             is_bear = bear(nifty["Close"], d)
             tg, rank = targets(sc.loc[d], list(st["pos"]))
-            st["pending"] = {"signal_date": str(d.date()), "targets": tg, "invest": C.ROT_BEAR_INVEST if is_bear else 1.0,
-                             "bear": is_bear}
+            inv = C.ROT_BEAR_INVEST if is_bear else 1.0
+            st["pending"] = {"signal_date": str(d.date()), "targets": tg, "invest": inv, "bear": is_bear, "first": first_run,
+                             "orders": plan_orders(st, tg, inv, close.loc[d])}
+            st["_new_signal"] = True
             st["last_signal"] = str(d.date())
         prev = d
-    st["trades"] = st["trades"][-300:]
     row = sc.loc[dates[-1]].dropna().sort_values(ascending=False)
     return st, row
 

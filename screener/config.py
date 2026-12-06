@@ -82,7 +82,7 @@ CORE_POSITIONS = int(_f("CORE_POSITIONS", 10))   # equal weight, 10% each
 CORE_FAIL_SESSIONS = int(_f("CORE_FAIL_SESSIONS", 3))  # quality must fail on 3 consecutive sessions before exit (data noise guard)
 CORE_MAX_DD = _f("CORE_MAX_DD", 0.30)            # safety net: exit if 30% below the highest close since entry (0 = off)
 # ---- Monthly momentum rotation ----
-ROT_CAPITAL = _f("ROT_CAPITAL", 1000000)         # notional
+ROT_CAPITAL = _f("ROT_CAPITAL", 500000)          # the fixed kitty: Rs 5 lakh, no top-ups, gains reinvested
 ROT_N = int(_f("ROT_N", 20))                     # stocks held, equal weight
 ROT_BUFFER = _f("ROT_BUFFER", 2.0)               # keep a holding while it ranks inside 2 x N (cuts churn)
 ROT_BEAR_INVEST = _f("ROT_BEAR_INVEST", 0.5)     # invest 50% when Nifty 50 is below its 200-day average
