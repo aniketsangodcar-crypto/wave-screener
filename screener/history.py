@@ -102,6 +102,7 @@ def _news(item):
     rows = headlines(f'"{q}" share OR stock', days=45, limit=10)
     for x in rows:
         x["tag"] = tag(x["title"])
+    rows.sort(key=lambda x: x.get("iso") or "", reverse=True)       # newest first
     time.sleep(0.4)
     return sym, rows
 
