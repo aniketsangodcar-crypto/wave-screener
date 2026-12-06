@@ -174,6 +174,42 @@ def test_rotation():
         C.MIN_TURNOVER_CR = old
 
 
+def test_longterm_book():
+    from screener import longterm
+    from types import SimpleNamespace as NS
+    p, n50, _ = market(n=300, n_stocks=6, seed=7)
+    syms = list(p)
+    cal = [str(d.date()) for d in n50.index]
+    good = {"returnOnEquity": 0.25, "debtToEquity": 10, "earningsGrowth": 0.2, "revenueGrowth": 0.15,
+            "profitMargins": 0.15, "marketCap": 5e10, "trailingPE": 18, "heldPercentInsiders": 0.5}
+    funds = {s: dict(good) for s in syms}
+    funds[syms[1]]["trailingPE"] = 90                       # expensive -> not a buy
+    funds[syms[2]]["debtToEquity"] = 200                    # leveraged -> not a buy
+    meta = {s: NS(industry="Tools", name=s) for s in syms}
+    spe = {"Tools": 25}
+    rows = [{"symbol": s, "fund": funds[s], "industry": "Tools", "tech": {"close": 100, "s200": 95}} for s in syms]
+    cands = longterm.rank(rows, spe)
+    names = [c["symbol"] for c in cands]
+    assert syms[1] not in names and syms[2] not in names and len(names) == 4
+    st = longterm.R.new_state(500000) | {"strikes": {}}
+    sub = {k: v[v.index <= n50.index[-3]] for k, v in p.items()}
+    st = longterm.live_update(st, sub, n50[n50.index <= n50.index[-3]], cal[-3], cands, funds, meta, spe)
+    assert st["_new_signal"] and len(st["pending"]["orders"]["buy"]) == 4 and not st["pos"]
+    st = longterm.live_update(st, p, n50[n50.index <= n50.index[-2]], cal[-2], cands, funds, meta, spe)
+    assert len(st["pos"]) == 4 and st["pending"] is None    # bought at the next open, no refill outside a review
+    assert all(x["side"] == "BUY" for x in st["ledger"])
+    victim = names[0]
+    funds[victim]["returnOnEquity"] = 0.05                  # thesis breaks; needs repeated sessions, not one bad read
+    st = longterm.live_update(st, p, n50, cal[-1], cands, funds, meta, spe)
+    assert st["strikes"][victim] == 1 and not st.get("pending")
+    old = C.LT_FAIL_SESSIONS; C.LT_FAIL_SESSIONS = 1
+    try:
+        st["history"].pop(); st = longterm.live_update(st, p, n50, cal[-1], cands, funds, meta, spe)
+        assert st["pending"] and st["pending"]["orders"]["sell"][0]["symbol"] == victim
+    finally:
+        C.LT_FAIL_SESSIONS = old
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
