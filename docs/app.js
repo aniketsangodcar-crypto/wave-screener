@@ -292,7 +292,7 @@ function openDetail(sym) {
   </div>
   <div class="d-body">
     <div>
-      <div class="card"><div class="range">${['3M', '6M', '1Y'].map(x => `<span class="chip${x === '6M' ? ' on' : ''}" data-r="${x}">${x}</span>`).join('')}
+      <div class="card"><div class="range">${['3M', '6M', '1Y', '3Y', '5Y'].map(x => `<span class="chip${x === '1Y' ? ' on' : ''}" data-r="${x}">${x}</span>`).join('')}
         <span class="dim" style="margin-left:auto;font-size:11px"><i style="display:inline-block;width:10px;height:2px;background:#5aa9ff;vertical-align:middle"></i> 50 DMA &nbsp;<i style="display:inline-block;width:10px;height:2px;background:#8a9099;vertical-align:middle"></i> 200 DMA</span></div>
         <div class="chart-lg" id="d-chart"></div></div>
       <div class="grid g3" style="margin-top:10px">
@@ -301,7 +301,8 @@ function openDetail(sym) {
         <div class="card"><div class="mut">ROCE (%)</div>${bars(fin.roce, fin.years, x => num(x, 1))}</div>
       </div>
       ${r.ai ? `<div class="card" style="margin-top:10px"><div class="mut">AI read</div><div style="margin-top:4px">${r.ai.red_flag ? '<span class="neg">⚠ ' + esc(r.ai.flag_reason) + '</span><br>' : ''}${esc(r.ai.one_line || '')}</div>${r.ai.catalyst ? `<div class="dim" style="margin-top:4px">Catalyst: ${esc(r.ai.catalyst)}</div>` : ''}</div>` : ''}
-      <div class="card" style="margin-top:10px"><div class="mut">News</div><ul class="news">${(r.news || []).map(x => `<li><span class="d">${esc(x.date)}</span><a href="${esc(x.link || '#')}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') || '<li>No recent headlines.</li>'}</ul></div>
+      <div class="card" style="margin-top:10px" id="d-actions"><div class="mut">Dividends, splits &amp; events</div><div class="dim" style="margin-top:4px">Loading…</div></div>
+      <div class="card" style="margin-top:10px" id="d-news"><div class="mut">News</div><ul class="news">${newsList(r.news)}</ul></div>
     </div>
     <div class="grid" style="align-content:start">
       ${window.WSX ? WSX.detail(r.symbol) : ''}
@@ -324,18 +325,71 @@ function openDetail(sym) {
       ${closedTrades.length ? `<div class="card"><div class="mut">Past paper trades</div>${kv(closedTrades.map(p => [esc(p.exit_date), `${pct(p.pnl_pct, 2)} · ${esc(p.reason)}`]))}</div>` : ''}
     </div>
   </div>`;
-  drawDetailChart(sym, r, pos, '6M');
+  drawDetailChart(sym, r, pos, '1Y');
+  fillActions(sym, r);
   document.querySelectorAll('#drawer-panel .range .chip').forEach(c => c.onclick = () => {
     document.querySelectorAll('#drawer-panel .range .chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); drawDetailChart(sym, r, pos, c.dataset.r); });
   $('#drawer-panel').scrollTop = 0;
 }
-function drawDetailChart(sym, r, pos, range) {
+/* 5-year daily history, dividends, splits and news per stock: served from the repo's `history` branch */
+const HIST_BASE = (() => { const h = location.hostname, r = location.pathname.split('/').filter(Boolean)[0];
+  return h.endsWith('github.io') && r ? `https://raw.githubusercontent.com/${h.split('.')[0]}/${r}/history/h/` : 'h/'; })();
+const HIST = {};
+function loadHist(sym) {
+  if (!HIST[sym]) HIST[sym] = fetch(HIST_BASE + encodeURIComponent(sym) + '.json?d=' + new Date().toISOString().slice(0, 10))
+    .then(r => r.ok ? r.json() : null).catch(() => null);
+  return HIST[sym];
+}
+const dayOf = t => Math.floor((t + 19800) / 86400);            // works for UTC- or IST-midnight timestamps
+function mergedSeries(sym, h) {
+  const s = S[sym], out = {t: [], o: [], h: [], l: [], c: [], v: []};
+  const push = (d, o, hi, lo, c, v) => { out.t.push(d * 86400); out.o.push(o); out.h.push(hi); out.l.push(lo); out.c.push(c); out.v.push(v); };
+  if (h) h.t.forEach((d, i) => push(d, h.o[i], h.h[i], h.l[i], h.c[i], h.v[i]));
+  const last = h && h.t.length ? h.t[h.t.length - 1] : -1;
+  if (s) s.t.forEach((t, i) => { const d = dayOf(t); if (d > last) push(d, s.o[i], s.h[i], s.l[i], s.c[i], s.v[i]); });
+  return out.t.length ? out : null;
+}
+function weekly(s) {                                        // daily -> weekly candles for the 3Y / 5Y views
+  const w = {t: [], o: [], h: [], l: [], c: [], v: [], idx: []};
+  s.t.forEach((t, i) => { const wk = Math.floor((t / 86400 + 3) / 7);
+    if (w.idx.length && w.idx[w.idx.length - 1] === wk) { const j = w.t.length - 1; w.h[j] = Math.max(w.h[j], s.h[i]); w.l[j] = Math.min(w.l[j], s.l[i]); w.c[j] = s.c[i]; w.v[j] += s.v[i]; w.last[j] = i; }
+    else { w.idx.push(wk); w.t.push(t); w.o.push(s.o[i]); w.h.push(s.h[i]); w.l.push(s.l[i]); w.c.push(s.c[i]); w.v.push(s.v[i]); (w.last = w.last || []).push(i); } });
+  return w;
+}
+const newsList = arr => (arr || []).map(x => `<li><span class="d">${esc(x.date)}</span>${x.tag ? `<span class="tag t-watch" style="margin-right:6px">${esc(x.tag)}</span>` : ''}<a href="${esc(x.link || '#')}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') || '<li>No recent headlines.</li>';
+async function fillActions(sym, r) {
+  const h = await loadHist(sym), el = $('#d-actions'), ne = $('#d-news');
+  if (!el || bySym(sym) !== r) return;
+  if (!h) { el.innerHTML = '<div class="mut">Dividends, splits &amp; events</div><div class="dim" style="margin-top:4px">History for this stock appears after the next market-close run.</div>'; return; }
+  const div = h.div || [], spl = h.spl || [], ev = h.ev || {}, today = new Date().toISOString().slice(0, 10);
+  const yr = {}; div.forEach(([d, a]) => { const y = d.slice(0, 4); yr[y] = (yr[y] || 0) + a; });
+  const years = Object.keys(yr).sort().slice(-6), last = r.t?.close || (h.c || []).slice(-1)[0];
+  const ago = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10), ttm = div.filter(([d]) => d >= ago).reduce((a, [, x]) => a + x, 0);
+  const up = [ev.ex_div && ev.ex_div >= today ? `Ex-dividend <b>${esc(ev.ex_div)}</b>` : '', ev.results && ev.results >= today ? `Results <b>${esc(ev.results)}</b>` : ''].filter(Boolean);
+  el.innerHTML = `<div class="mut">Dividends, splits &amp; events <span class="dim">· 5 years</span></div>
+    ${up.length ? `<div class="amb" style="margin-top:6px">Coming up: ${up.join(' · ')}</div>` : ''}
+    <div class="kv" style="margin-top:6px"><span>Dividend, last 12 months</span><span>${ttm ? `₹${num(ttm, 2)} / share · ${num(ttm / last * 100, 2)}% yield` : 'none'}</span>
+      <span>Payouts in 5 years</span><span>${div.length}</span>
+      <span>Splits / bonus</span><span>${spl.length ? spl.map(([d, x]) => `${esc(d)} (×${+x.toFixed(2)})`).join(', ') : 'none'}</span></div>
+    ${years.length ? `<div class="mut" style="margin-top:8px;font-size:11px">Dividend per share by calendar year (₹)</div>${bars(years.map(y => yr[y]), years, x => num(x, 2))}` : ''}
+    ${div.length ? `<div class="tbl" style="margin-top:6px"><table><thead><tr><th class="l">Ex-date</th><th>₹ / share</th></tr></thead><tbody>${div.slice(-8).reverse().map(([d, a]) => `<tr><td class="l">${esc(d)}</td><td>${num(a, 2)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    <div class="dim" style="font-size:11px;margin-top:6px">Chart prices are split-adjusted, not dividend-adjusted. Markers: D = dividend, ×N = split or bonus.</div>`;
+  if (ne && (h.news || []).length) ne.innerHTML = `<div class="mut">News <span class="dim">· last 45 days · tagged: results, dividends, bonus/split, buybacks, orders, M&amp;A, regulator…</span></div><ul class="news">${newsList(h.news)}</ul>`;
+}
+async function drawDetailChart(sym, r, pos, range) {
   const el = $('#d-chart'); if (detailChart) { try { detailChart.remove(); } catch (e) {} detailChart = null; }
-  const s = S[sym];
-  if (!s || !LC()) { el.innerHTML = '<div class="empty">Price chart is available for shortlisted and paper-traded stocks.</div>'; return; }
-  el.innerHTML = '';
-  const n = {['3M']: 63, ['6M']: 126, ['1Y']: 250}[range] || 126;
-  const s50 = sma(s.c, 50), s200 = sma(s.c, 200), start = Math.max(0, s.t.length - n);
+  if (!LC()) return;
+  if (!S[sym]) el.innerHTML = '<div class="empty">Loading 5-year history…</div>';
+  const hist = await loadHist(sym);
+  if ($('#d-chart') !== el) return;                          // drawer moved on to another stock
+  const d = mergedSeries(sym, hist);
+  if (!d) { el.innerHTML = '<div class="empty">No price history available for this stock yet (history refreshes after each market close).</div>'; return; }
+  el.innerHTML = ''; if (detailChart) { try { detailChart.remove(); } catch (e) {} detailChart = null; }
+  const n = {['3M']: 63, ['6M']: 126, ['1Y']: 250, ['3Y']: 750, ['5Y']: 1e9}[range] || 250;
+  const wk = n > 300, d50 = sma(d.c, 50), d200 = sma(d.c, 200);
+  let s = d, s50 = d50, s200 = d200;
+  if (wk) { const w = weekly(d); s = w; s50 = w.last.map(i => d50[i]); s200 = w.last.map(i => d200[i]); }
+  const start = Math.max(0, s.t.length - (wk ? Math.ceil(n / 5) : n));
   const ch = LC().createChart(el, Object.assign(chartOpts(400), {handleScroll: true, handleScale: true})); detailChart = ch;
   const cs = ch.addCandlestickSeries({upColor: '#3ccf91', downColor: '#ff5d5d', borderVisible: false, wickUpColor: '#3ccf91', wickDownColor: '#ff5d5d'});
   cs.setData(s.t.slice(start).map((t, i) => ({time: t, open: s.o[start + i], high: s.h[start + i], low: s.l[start + i], close: s.c[start + i]})));
@@ -344,11 +398,16 @@ function drawDetailChart(sym, r, pos, range) {
   vs.setData(s.t.slice(start).map((t, i) => ({time: t, value: s.v[start + i], color: s.c[start + i] >= s.o[start + i] ? 'rgba(60,207,145,.35)' : 'rgba(255,93,93,.35)'})));
   [[s50, '#5aa9ff'], [s200, '#8a9099']].forEach(([arr, col]) => { const ls = ch.addLineSeries({color: col, lineWidth: 1, priceLineVisible: false, lastValueVisible: false});
     ls.setData(s.t.slice(start).map((t, i) => arr[start + i] == null ? null : {time: t, value: +arr[start + i].toFixed(2)}).filter(Boolean)); });
+  if (hist) {                                                // dividend and split markers on the bar they happened
+    const t0 = s.t[start], snap = iso => { const x = Date.parse(iso + 'T00:00:00Z') / 1000; let k = s.t.length - 1; while (k > 0 && s.t[k] > x) k--; return s.t[k]; };
+    const mk = [...(hist.div || []).map(([dt, a]) => ({time: snap(dt), position: 'aboveBar', color: '#f5a524', shape: 'circle', text: 'D ₹' + a})),
+      ...(hist.spl || []).map(([dt, x]) => ({time: snap(dt), position: 'belowBar', color: '#5aa9ff', shape: 'arrowUp', text: 'Split/bonus ×' + +x.toFixed(2)}))]
+      .filter(m => m.time >= t0).sort((a, b) => a.time - b.time);
+    cs.setMarkers(mk);
+  }
   const line = (price, color, title) => isNum(price) && cs.createPriceLine({price, color, lineWidth: 1, lineStyle: 2, axisLabelVisible: true, title});
   const v2p = window.WSX && WSX.plan(sym);
   if (v2p) { line(v2p.entry, '#f5a524', 'Entry'); line(v2p.target, '#3ccf91', 'Target'); line(v2p.stop, '#ff5d5d', 'Stop'); }
-  else if (pos) { line(pos.entry_price, '#f5a524', 'Entry'); line(pos.target, '#3ccf91', 'Target'); line(pos.stop, '#ff5d5d', 'Stop'); }
-  else if (r.plan) { line(r.plan.entry, '#f5a524', 'Entry'); line(r.plan.target_2r, '#3ccf91', '2R'); line(r.plan.stop, '#ff5d5d', 'Stop'); }
   ch.timeScale().fitContent();
 }
 
