@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'rot', 'lt', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
@@ -288,6 +288,7 @@ function openDetail(sym) {
     <div><div><span class="sym" style="font-size:22px">${esc(r.symbol)}</span> ${window.WSX ? WSX.rotStatus(r.symbol) : ''}</div>
       <div class="mut">${esc(r.name)} · ${esc(r.industry)}</div></div>
     <div style="text-align:right"><div class="d-price">${num(t.close, 2)}</div><div>${pct(t.chg_1d, 2)} today</div></div>
+    <button class="rpt cmpbtn" data-s="${esc(r.symbol)}" onclick="window.WSR && WSR.cmpToggle('${esc(r.symbol)}')">${window.WSR && WSR.cmpList().includes(r.symbol) ? '✓ In compare' : '+ Compare'}</button>
     <button class="rpt" onclick="window.WSR && WSR.print('${esc(r.symbol)}')" title="Plain-language report: why this stock, fundamentals, technicals, 5-year chart">⎙ PDF report</button>
     <button class="close" data-close>✕</button>
   </div>
@@ -296,11 +297,7 @@ function openDetail(sym) {
       <div class="card"><div class="range">${['3M', '6M', '1Y', '3Y', '5Y'].map(x => `<span class="chip${x === '1Y' ? ' on' : ''}" data-r="${x}">${x}</span>`).join('')}
         <span class="dim" style="margin-left:auto;font-size:11px"><i style="display:inline-block;width:10px;height:2px;background:#5aa9ff;vertical-align:middle"></i> 50 DMA &nbsp;<i style="display:inline-block;width:10px;height:2px;background:#8a9099;vertical-align:middle"></i> 200 DMA</span></div>
         <div class="chart-lg" id="d-chart"></div></div>
-      <div class="grid g3" style="margin-top:10px">
-        <div class="card"><div class="mut">Revenue (₹ Cr)</div>${bars((fin.revenue || []).map(x => isNum(x) ? x / 1e7 : null), fin.years, x => Math.round(x).toLocaleString('en-IN'))}</div>
-        <div class="card"><div class="mut">Net profit (₹ Cr)</div>${bars((fin.profit || []).map(x => isNum(x) ? x / 1e7 : null), fin.years, x => Math.round(x).toLocaleString('en-IN'))}</div>
-        <div class="card"><div class="mut">ROCE (%)</div>${bars(fin.roce, fin.years, x => num(x, 1))}</div>
-      </div>
+      <div class="grid g3" style="margin-top:10px" id="d-fin">${finCards(fin)}</div>
       ${r.ai ? `<div class="card" style="margin-top:10px"><div class="mut">AI read</div><div style="margin-top:4px">${r.ai.red_flag ? '<span class="neg">⚠ ' + esc(r.ai.flag_reason) + '</span><br>' : ''}${esc(r.ai.one_line || '')}</div>${r.ai.catalyst ? `<div class="dim" style="margin-top:4px">Catalyst: ${esc(r.ai.catalyst)}</div>` : ''}</div>` : ''}
       <div class="card" style="margin-top:10px" id="d-actions"><div class="mut">Dividends, splits &amp; events</div><div class="dim" style="margin-top:4px">Loading…</div></div>
       <div class="card" style="margin-top:10px" id="d-news"><div class="mut">News</div><ul class="news">${newsList(r.news)}</ul></div>
@@ -357,11 +354,15 @@ function weekly(s) {                                        // daily -> weekly c
     else { w.idx.push(wk); w.t.push(t); w.o.push(s.o[i]); w.h.push(s.h[i]); w.l.push(s.l[i]); w.c.push(s.c[i]); w.v.push(s.v[i]); (w.last = w.last || []).push(i); } });
   return w;
 }
+const finCards = fin => `<div class="card"><div class="mut">Revenue (₹ Cr)</div>${bars((fin.revenue || []).map(x => isNum(x) ? x / 1e7 : null), fin.years, x => Math.round(x).toLocaleString('en-IN'))}</div>
+        <div class="card"><div class="mut">Net profit (₹ Cr)</div>${bars((fin.profit || []).map(x => isNum(x) ? x / 1e7 : null), fin.years, x => Math.round(x).toLocaleString('en-IN'))}</div>
+        <div class="card"><div class="mut">ROCE (%)</div>${bars(fin.roce, fin.years, x => num(x, 1))}</div>`;
 const newsList = arr => (arr || []).map(x => `<li><span class="d">${esc(x.date)}</span>${x.tag ? `<span class="tag t-watch" style="margin-right:6px">${esc(x.tag)}</span>` : ''}<a href="${esc(x.link || '#')}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') || '<li>No recent headlines.</li>';
 async function fillActions(sym, r) {
   const h = await loadHist(sym), el = $('#d-actions'), ne = $('#d-news');
   if (!el || bySym(sym) !== r) return;
   if (!h) { el.innerHTML = '<div class="mut">Dividends, splits &amp; events</div><div class="dim" style="margin-top:4px">History for this stock appears after the next market-close run.</div>'; return; }
+  if (!(r.fin && (r.fin.years || []).length) && h.fin && (h.fin.years || []).length && $('#d-fin')) $('#d-fin').innerHTML = finCards(h.fin);
   const div = h.div || [], spl = h.spl || [], ev = h.ev || {}, today = new Date().toISOString().slice(0, 10);
   const yr = {}; div.forEach(([d, a]) => { const y = d.slice(0, 4); yr[y] = (yr[y] || 0) + a; });
   const years = Object.keys(yr).sort().slice(-6), last = r.t?.close || (h.c || []).slice(-1)[0];

@@ -227,6 +227,7 @@ async function rot() {
     <div><b class="pos">BUY</b><ul class="ord">${li(o.buy, x => `<li>${esc(x.symbol)} × ${x.qty} <span class="dim">≈ ${inr(x.amount)}</span></li>`)}</ul></div>
     <div><b>KEEP</b><ul class="ord">${li(o.keep, x => `<li>${esc(x)}</li>`)}</ul></div></div>
     <div class="dim" style="font-size:11px">Quantities are estimated at the signal-day close; the paper book fills at the next open and records the actual prices below.</div></div>`; })() : ''}
+  ${riskPanel(L)}
   <div class="grid g2" style="margin-top:0"><div><h2>Holdings</h2><div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Bought</th><th>Entry</th><th>Now</th><th>Value</th><th>P&amp;L %</th><th>Rank</th></tr></thead><tbody>
     ${(L.holdings || []).map(h => `<tr class="click" onclick="WS.showStock('${esc(h.symbol)}')"><td class="l"><span class="sym">${esc(h.symbol)}</span><div class="c-name">${esc((h.industry || '').slice(0, 22))}</div></td><td>${esc(h.entry_date)}</td><td>${num(h.entry_price, 2)}</td><td>${num(h.last, 2)}</td><td>${inr(h.value)}</td><td data-v="${h.pnl_pct}">${pct(h.pnl_pct, 2)}</td><td>${h.rank ?? '–'}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Buys at the next open.</td></tr>'}</tbody></table></div></div>
     <div><h2>Current ranking <span class="hint">top 40 by momentum score</span></h2><div class="tbl"><table class="sortable"><thead><tr><th>#</th><th class="l">Stock</th><th>Score</th><th>Close</th><th>Held</th></tr></thead><tbody>
@@ -264,7 +265,8 @@ function kitty() {
   return `<div class="card kitty">
     <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH MOMENTUM ROTATION</span>
       <div class="mut" style="font-size:12px">Live paper book · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · gains reinvested · top 20 Nifty 500 stocks by 6/12-month momentum, checked monthly</div></div>
-      <a class="lnk" onclick="location.hash='rot'">Full details, backtest and trade history →</a></div>
+      <div style="text-align:right"><a class="lnk" onclick="location.hash='rot'">Full details, backtest and trade history →</a><br>
+      <a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF, both books)</a></div></div>
     <div class="grid g6 kgrid">
       ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
       ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}
@@ -281,6 +283,23 @@ function kitty() {
       ${hold.map(x => `<tr class="click" onclick="WS.showStock('${esc(x.symbol)}')"><td class="l"><span class="sym">${esc(x.symbol)}</span><div class="c-name">${esc((x.industry || '').slice(0, 24))}</div></td><td>${x.qty}</td><td>${esc(x.entry_date)}</td><td>${num(x.entry_price, 2)}</td><td>${num(x.last, 2)}</td><td>${inr(x.value)}</td><td data-v="${x.pnl}">${sinr(x.pnl)}</td><td data-v="${x.pnl_pct}">${pct(x.pnl_pct, 2)}</td><td>${x.rank ?? '–'}</td></tr>`).join('')
         || `<tr><td colspan="9" class="empty">Nothing held yet. ${nx ? `The first ${(o.buy || []).length} buys fill at the next market open; the order list is on the Rotation tab.` : ''}</td></tr>`}
     </tbody></table></div></div>`;
+}
+
+function riskPanel(L) {
+  const hold = L.holdings || [], s = L.summary || {};
+  if (!hold.length) return '';
+  const tot = hold.reduce((a, x) => a + (x.value || 0), 0) || 1, mix = {};
+  hold.forEach(x => { const k = x.industry || 'Other'; mix[k] = (mix[k] || 0) + (x.value || 0) / tot; });
+  const rows = Object.entries(mix).sort((a, b) => b[1] - a[1]);
+  const big = [...hold].sort((a, b) => b.value - a.value)[0];
+  const st = W.D().stocks || [], beta = hold.reduce((a, x) => { const b = (st.find(z => z.symbol === x.symbol) || {}).f?.beta; return isNum(b) ? a + b * x.value / tot : a; }, 0);
+  const warn = rows[0][1] > 0.3 ? `<div class="neg" style="margin-top:6px">⚠ ${esc(rows[0][0])} is ${num(rows[0][1] * 100, 0)}% of the book: one bad sector week would hurt.</div>` : '';
+  return `<div class="card" style="margin-top:10px"><div class="mut">Risk view</div>
+    <div class="grid g3" style="margin-top:6px">
+      <div><div class="mut" style="font-size:11px">Biggest holding</div><b>${esc(big.symbol)}</b> ${num(big.value / tot * 100, 1)}% of stocks</div>
+      <div><div class="mut" style="font-size:11px">Swings vs the market (beta)</div><b>${beta ? num(beta, 2) + 'x' : '–'}</b> ${beta > 1.2 ? '<span class="amb">more volatile than the Nifty</span>' : beta ? '<span class="dim">about market-like or calmer</span>' : ''}</div>
+      <div><div class="mut" style="font-size:11px">Worst fall so far · cash</div><b>${num(s.max_dd, 1)}%</b> · ${inr(s.cash)}</div></div>
+    <div style="margin-top:8px">${rows.map(([k, v]) => `<div style="display:flex;align-items:center;gap:8px;margin:2px 0"><span style="width:200px" class="mut">${esc(k.slice(0, 28))}</span><div style="flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:${v * 100}%;background:${v > 0.3 ? '#ff5d5d' : '#5aa9ff'}"></i></div><span style="width:44px;text-align:right">${num(v * 100, 0)}%</span></div>`).join('')}</div>${warn}</div>`;
 }
 
 function kittyChart() {
@@ -322,7 +341,8 @@ function lt() {
   const q = new Date(); const nm = [1, 4, 7, 10].map(m => new Date(q.getFullYear() + (m <= q.getMonth() + 1 ? 1 : 0), m - 1, 1)).sort((a, b) => a - b)[0];
   el.innerHTML = `<div class="card kitty">
     <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH LONG-TERM BOOK</span>
-      <div class="mut" style="font-size:12px">Great businesses bought cheap, held for years · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · ${R.slots} slots of ${inr(cap / R.slots)} · winners are never trimmed</div></div></div>
+      <div class="mut" style="font-size:12px">Great businesses bought cheap, held for years · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · ${R.slots} slots of ${inr(cap / R.slots)} · winners are never trimmed</div></div>
+      <a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF)</a></div>
     <div class="grid g6 kgrid">
       ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
       ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}
@@ -338,6 +358,7 @@ function lt() {
   ${nx ? `<div class="card" style="margin-top:10px;border-color:#3a3320"><div class="amb">Orders for the next open · signal ${esc(nx.signal_date)} · about ${inr(cap / R.slots)} per new stock</div>
     <div class="grid g2" style="margin-top:6px"><div><b class="neg">SELL</b><ul class="ord">${(o.sell || []).map(x => `<li>${esc(x.symbol)} <span class="dim">${esc(x.why)}</span></li>`).join('') || '<li class="dim">none</li>'}</ul></div>
     <div><b class="pos">BUY</b><ul class="ord">${(o.buy || []).map(x => `<li>${esc(x.symbol)} <span class="dim">${esc(x.why)}</span></li>`).join('') || '<li class="dim">none</li>'}</ul></div></div></div>` : ''}
+  ${riskPanel(L)}
   <h2>Holdings <span class="hint">sold only if the business weakens, gets wildly expensive, or falls ${fr(R.stop)} below cost</span></h2>
   <div class="tbl"><table class="sortable"><thead><tr><th class="l">Business</th><th>Qty</th><th>Bought</th><th>Buy price</th><th>Now</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>P/E</th><th>ROE</th><th class="l">Thesis</th></tr></thead><tbody>
     ${hold.map(x => `<tr class="click" onclick="WS.showStock('${esc(x.symbol)}')"><td class="l"><span class="sym">${esc(x.symbol)}</span><div class="c-name">${esc((x.name || x.industry || '').slice(0, 28))}</div></td><td>${x.qty}</td><td>${esc(x.entry_date)}</td><td>${num(x.entry_price, 2)}</td><td>${num(x.last, 2)}</td><td>${inr(x.value)}</td><td data-v="${x.pnl}">${sinr(x.pnl)}</td><td data-v="${x.pnl_pct}">${pct(x.pnl_pct, 2)}</td><td>${x1(x.pe)}</td><td>${fr(x.roe)}</td><td class="l ${x.strikes ? 'amb' : 'mut'}">${esc(x.note)}${x.strikes ? ` (${x.strikes}/${R.fail_sessions})` : ''}</td></tr>`).join('')
