@@ -1,8 +1,8 @@
 """Per-stock history for the stock page: 5 years of daily candles, dividends, splits and recent news.
 
-    python -m screener.history OUT_DIR
+    python -m screener.history OUT_DIR [PREV_DIR]
 
-writes OUT_DIR/h/<SYMBOL>.json for every Nifty 500 stock (plus anything the paper books hold) and
+writes OUT_DIR/h/<SYMBOL>.json for every stock in the universe (all NSE EQ stocks) and
 OUT_DIR/h/_index.json. The workflow force-pushes OUT_DIR to the orphan `history` branch, so the files
 are served from raw.githubusercontent.com without growing the main branch's history every day.
 
@@ -96,6 +96,46 @@ def pack(sym, df, fund=None, news=None):
     return rec
 
 
+def _load_prev(prev_dir, sym):
+    p = os.path.join(prev_dir or "", "h", f"{sym}.json")
+    if prev_dir and os.path.exists(p):
+        try:
+            with open(p) as fh:
+                return json.load(fh)
+        except Exception:  # noqa: BLE001
+            return None
+    return None
+
+
+def _fin(sym):
+    from .market import _one_fin
+    _, row = _one_fin(sym)
+    return sym, row
+
+
+def _priority():
+    """Stocks the books hold, are about to buy, or rank highly: their news and financials refresh first."""
+    out = []
+    for f in ("rotation_book.json", "longterm_book.json"):
+        p = os.path.join(C.DATA_DIR, f)
+        if os.path.exists(p):
+            with open(p) as fh:
+                st = json.load(fh)
+            out += list(st.get("pos", {}))
+            pend = st.get("pending") or {}
+            out += list(pend.get("targets") or []) + [x["symbol"] for x in (pend.get("orders") or {}).get("buy", [])]
+    p = os.path.join(C.DOCS_DIR, "data.json")
+    if os.path.exists(p):
+        try:
+            with open(p) as fh:
+                v2 = json.load(fh).get("v2") or {}
+            out += [x["symbol"] for x in (v2.get("rotation") or {}).get("ranking", [])[:60]]
+            out += [x["symbol"] for x in (v2.get("longterm") or {}).get("candidates", [])]
+        except Exception:  # noqa: BLE001
+            pass
+    return list(dict.fromkeys(out))
+
+
 def _news(item):
     sym, name = item
     q = (name or sym).replace("Limited", "").replace("Ltd.", "").replace("Ltd", "").strip()
@@ -107,7 +147,7 @@ def _news(item):
     return sym, rows
 
 
-def build(out_dir, symbols=None, with_news=True):
+def build(out_dir, symbols=None, with_news=True, prev_dir=None):
     os.makedirs(os.path.join(out_dir, "h"), exist_ok=True)
     if symbols is None:
         uni = data.load_universe()
@@ -126,17 +166,41 @@ def build(out_dir, symbols=None, with_news=True):
         with open(fp) as fh:
             funds = json.load(fh)
     prices = _prices_5y(symbols)
+    prev = {s: _load_prev(prev_dir, s) for s in prices}
+    first = _priority()
+    today = datetime.now(timezone.utc)
+    # news: priority stocks every day, the rest in a 4-day rotation (yesterday's headlines carry over in between)
+    rest = sorted(s for s in prices if s not in first)
+    slice_ = [s for i, s in enumerate(rest) if i % C.HIST_NEWS_DAYS == today.timetuple().tm_yday % C.HIST_NEWS_DAYS]
+    news_todo = [s for s in first if s in prices] + slice_
     news = {}
     if with_news:
         with ThreadPoolExecutor(max_workers=4) as ex:
-            for sym, rows in ex.map(_news, [(s, (funds.get(s) or {}).get("longName") or names.get(s)) for s in prices]):
+            for sym, rows in ex.map(_news, [(s, (funds.get(s) or {}).get("longName") or names.get(s)) for s in news_todo]):
                 news[sym] = rows
+    cutoff = (today - timedelta(days=45)).strftime("%Y-%m-%d")
+    for s in prices:
+        if s not in news and prev.get(s):
+            news[s] = [x for x in prev[s].get("news", []) if (x.get("iso") or "9999") >= cutoff]
+    # yearly financials: change once a year per company, so refresh each one about monthly, oldest first
+    fins = {s: (prev.get(s) or {}).get("fin") for s in prices}
+    stale = [s for s in prices if not fins.get(s) or time.time() - (fins[s] or {}).get("_ts", 0) > 30 * 86400]
+    stale.sort(key=lambda s: (s not in first, (fins.get(s) or {}).get("_ts", 0)))
+    stale = stale[:C.HIST_FIN_PER_RUN]
+    if stale:
+        print(f"[history] financials for {len(stale)} stocks")
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            for sym, row in ex.map(_fin, stale):
+                fins[sym] = dict(row or {}, _ts=time.time())
     index = {}
     for sym, df in prices.items():
         rec = pack(sym, df, funds.get(sym), news.get(sym))
+        if fins.get(sym):
+            rec["fin"] = fins[sym]
         with open(os.path.join(out_dir, "h", f"{sym}.json"), "w") as fh:
             json.dump(rec, fh, separators=(",", ":"))
         index[sym] = {"bars": len(rec["t"]), "div": len(rec["div"]), "spl": len(rec["spl"]),
+                      "fin": bool((rec.get("fin") or {}).get("years")),
                       "special": sum(1 for x in rec["news"] if x.get("tag"))}
     with open(os.path.join(out_dir, "h", "_index.json"), "w") as fh:
         json.dump({"updated": datetime.now(timezone.utc).isoformat(), "stocks": index}, fh, separators=(",", ":"))
@@ -145,4 +209,4 @@ def build(out_dir, symbols=None, with_news=True):
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "history_out")
+    build(sys.argv[1] if len(sys.argv) > 1 else "history_out", prev_dir=sys.argv[2] if len(sys.argv) > 2 else None)

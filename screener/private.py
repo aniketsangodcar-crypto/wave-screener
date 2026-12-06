@@ -42,7 +42,7 @@ def _f(x, nd=1, pct=False):
     return f"{x * 100:.{nd}f}%" if pct else f"{x:,.{nd}f}"
 
 
-def analyse(port, by_sym, candidates, base_review):
+def analyse(port, by_sym, candidates, base_review, books=None):
     """port: DataFrame of holdings. candidates: buyable screener rows. base_review: holdings.review output."""
     rules = {h["symbol"]: h for h in base_review}
     owned = {str(s).strip().upper() for s in port.get("symbol", [])}
@@ -96,7 +96,7 @@ def analyse(port, by_sym, candidates, base_review):
             "div_rate": div, "div_yield": round(div / px * 100, 2) if div else None, "ex_div": exd,
             "gate": r["gate"], "gate_fails": r.get("gate_fails", []),
             "rule_action": rules.get(sym, {}).get("action"), "rule_why": rules.get(sym, {}).get("why"),
-            "news": r.get("news") or [], "alts": alts,
+            "news": r.get("news") or [], "alts": alts, "books": (books or {}).get(sym) or {},
         })
     return out
 
@@ -175,10 +175,36 @@ Analyst target <b style='color:#e6e6e6'>{_f(x['target'])}</b> ({_pc(x['upside'])
 {f"<br><span style='color:#8a9099'>Institutions:</span> {e(a['institutions'])}" if a.get('institutions') else ''}
 {f"<br><span style='color:#8a9099'>Risks:</span> {e(a['risks'])}" if a.get('risks') else ''}
 {f"<br><span style='color:#f5a524'>Switch idea:</span> {e(a['switch'])}" if a.get('switch') else (f"<br><span style='color:#8a9099'>Stronger alternatives:</span> {alts}" if alts else '')}</div>
+{_books_line(x.get('books') or {})}
 <ul style='margin:6px 0 0;padding-left:16px;color:#8a9099'>{news_li}</ul></div>"""
 
 
-def section_html(items, note, run_at):
+def _books_line(b):
+    """What the two paper books' rules say about a stock you own."""
+    if not b:
+        return ""
+    rk = b.get("rot_rank")
+    mom = (f"momentum rank <b>#{rk}</b> of {b.get('rot_eligible') or '?'}" + (" · held by the rotation" if b.get("in_rot") else
+           " (rotation buys the top 20)" if rk <= 20 else " (inside the top 40 the rotation keeps)" if rk <= 40 else " (too weak for the rotation)")) \
+        if rk else "not in the momentum ranking (below its 200-day average or illiquid)"
+    lt = ("<span style='color:#3ccf91'>passes</span> the long-term \"great business at a fair price\" screen" + (" · held by the long-term book" if b.get("in_lt") else "")) \
+        if b.get("lt_pass") else "long-term screen: <span style='color:#f5a524'>fails</span> (" + e(", ".join(b.get("lt_fails") or [])[:120]) + ")"
+    return f"<div style='margin-top:6px;color:#8a9099'>Paper books' view: {mom} · {lt}</div>"
+
+
+
+def _vs_html(vs):
+    if not vs:
+        return ""
+    rows = "".join(f"<tr><td style='padding:4px 12px 4px 0'>{e(v['book'])}</td><td>{e(v['since'])}</td>"
+                   f"<td style='padding:0 12px'>{_pc(v['yours_pct'])}</td><td style='padding:0 12px'>{_pc(v['book_pct'])}</td>"
+                   f"<td style='padding:0 12px'>{_pc(v['nifty_pct'])}</td></tr>" for v in vs)
+    return ("<div style='margin-top:12px'><b>Your holdings vs the paper books</b> <span style='color:#8a9099'>(same start date, your current quantities, "
+            "price change only)</span><table style='margin-top:6px;border-collapse:collapse'><tr style='color:#8a9099'><td>Compared with</td><td>Since</td>"
+            f"<td style='padding:0 12px'>Your holdings</td><td style='padding:0 12px'>Book</td><td style='padding:0 12px'>Nifty 50</td></tr>{rows}</table></div>")
+
+
+def section_html(items, note, run_at, vs=None):
     t = totals(items)
     if not items:
         return ("<div class='empty'>No holdings yet. Add them to the PORTFOLIO_CSV secret "
@@ -192,7 +218,7 @@ def section_html(items, note, run_at):
     order = {"EXIT": 0, "TRIM": 1, "ADD": 2, "HOLD": 3}
     body = "".join(holding_html(x) for x in sorted(
         items, key=lambda x: order.get((x.get("ai") or {}).get("verdict") or x.get("rule_action"), 4)))
-    return f"<div class='sub'>As of {e(run_at)}</div>{head}{note_html}<div style='margin-top:12px'>{body}</div>"
+    return f"<div class='sub'>As of {e(run_at)}</div>{head}{_vs_html(vs)}{note_html}<div style='margin-top:12px'>{body}</div>"
 
 
 # ---------- encryption (matches WebCrypto in the page) ----------
