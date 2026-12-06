@@ -1,0 +1,68 @@
+{
+ "capital": 500000.0,
+ "cash": 500000.0,
+ "pos": {},
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 500000.0,
+   "cash": 500000.0,
+   "n": 0,
+   "nifty": 25698.9
+  }
+ ],
+ "pending": {
+  "signal_date": "2026-12-04",
+  "review": true,
+  "orders": {
+   "sell": [],
+   "buy": [
+    {
+     "symbol": "EMMVEE",
+     "why": "quality 94/100 at P/E 13 vs sector 46"
+    },
+    {
+     "symbol": "KIRIINDUS",
+     "why": "quality 88/100 at P/E 1 vs sector 17"
+    },
+    {
+     "symbol": "BEPL",
+     "why": "quality 82/100 at P/E 12 vs sector 17"
+    },
+    {
+     "symbol": "OFSS",
+     "why": "quality 82/100 at P/E 23 vs sector 26"
+    },
+    {
+     "symbol": "ENGINERSIN",
+     "why": "quality 79/100 at P/E 19 vs sector 22"
+    },
+    {
+     "symbol": "AUTOAXLES",
+     "why": "quality 77/100 at P/E 13 vs sector 23"
+    },
+    {
+     "symbol": "CRAMC",
+     "why": "quality 76/100 at P/E 19 vs sector 17"
+    },
+    {
+     "symbol": "IIFLCAPS",
+     "why": "quality 74/100 at P/E 19 vs sector 17"
+    },
+    {
+     "symbol": "ALIVUS",
+     "why": "quality 71/100 at P/E 26 vs sector 43"
+    },
+    {
+     "symbol": "FIEMIND",
+     "why": "quality 71/100 at P/E 19 vs sector 23"
+    }
+   ]
+  }
+ },
+ "fy_gains": {},
+ "taxes": [],
+ "last_signal": "2026-12-04",
+ "strikes": {}
+}

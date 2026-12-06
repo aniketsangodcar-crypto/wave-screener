@@ -1,0 +1,175 @@
+{
+ "capital": 500000.0,
+ "cash": 500000.0,
+ "pos": {},
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 500000.0,
+   "cash": 500000.0,
+   "n": 0,
+   "nifty": 25698.9,
+   "mom30": 31.12
+  }
+ ],
+ "pending": {
+  "signal_date": "2026-12-04",
+  "targets": [
+   "CUPID",
+   "SIGMAADV",
+   "SBC",
+   "RATNAVEER",
+   "DIVISLAB",
+   "LAURUSLABS",
+   "SETL",
+   "SHREEJISPG",
+   "GCSL",
+   "RAYMOND",
+   "MACPOWER",
+   "SANSERA",
+   "TFCILTD",
+   "MBAPL",
+   "STLTECH",
+   "DIACABS",
+   "ATHERENERG",
+   "INDSWFTLAB",
+   "ANANDRATHI",
+   "FILATEX"
+  ],
+  "invest": 1.0,
+  "bear": false,
+  "first": true,
+  "orders": {
+   "sell": [],
+   "trim": [],
+   "buy": [
+    {
+     "symbol": "CUPID",
+     "qty": 57,
+     "est_price": 439.9,
+     "amount": 25074
+    },
+    {
+     "symbol": "SIGMAADV",
+     "qty": 24,
+     "est_price": 1058.55,
+     "amount": 25405
+    },
+    {
+     "symbol": "SBC",
+     "qty": 352,
+     "est_price": 71.06,
+     "amount": 25013
+    },
+    {
+     "symbol": "RATNAVEER",
+     "qty": 52,
+     "est_price": 480.05,
+     "amount": 24963
+    },
+    {
+     "symbol": "DIVISLAB",
+     "qty": 2,
+     "est_price": 12841.0,
+     "amount": 25682
+    },
+    {
+     "symbol": "LAURUSLABS",
+     "qty": 10,
+     "est_price": 2592.0,
+     "amount": 25920
+    },
+    {
+     "symbol": "SETL",
+     "qty": 60,
+     "est_price": 413.45,
+     "amount": 24807
+    },
+    {
+     "symbol": "SHREEJISPG",
+     "qty": 27,
+     "est_price": 929.7,
+     "amount": 25102
+    },
+    {
+     "symbol": "GCSL",
+     "qty": 29,
+     "est_price": 871.4,
+     "amount": 25271
+    },
+    {
+     "symbol": "RAYMOND",
+     "qty": 19,
+     "est_price": 1298.5,
+     "amount": 24672
+    },
+    {
+     "symbol": "MACPOWER",
+     "qty": 10,
+     "est_price": 2501.4,
+     "amount": 25014
+    },
+    {
+     "symbol": "SANSERA",
+     "qty": 5,
+     "est_price": 5100.1,
+     "amount": 25501
+    },
+    {
+     "symbol": "TFCILTD",
+     "qty": 143,
+     "est_price": 174.6,
+     "amount": 24968
+    },
+    {
+     "symbol": "MBAPL",
+     "qty": 128,
+     "est_price": 194.94,
+     "amount": 24952
+    },
+    {
+     "symbol": "STLTECH",
+     "qty": 39,
+     "est_price": 636.15,
+     "amount": 24810
+    },
+    {
+     "symbol": "DIACABS",
+     "qty": 65,
+     "est_price": 381.95,
+     "amount": 24827
+    },
+    {
+     "symbol": "ATHERENERG",
+     "qty": 13,
+     "est_price": 1947.0,
+     "amount": 25311
+    },
+    {
+     "symbol": "INDSWFTLAB",
+     "qty": 78,
+     "est_price": 321.7,
+     "amount": 25093
+    },
+    {
+     "symbol": "ANANDRATHI",
+     "qty": 10,
+     "est_price": 2436.0,
+     "amount": 24360
+    },
+    {
+     "symbol": "FILATEX",
+     "qty": 223,
+     "est_price": 112.2,
+     "amount": 25021
+    }
+   ],
+   "keep": [],
+   "slot": 25000
+  }
+ },
+ "fy_gains": {},
+ "taxes": [],
+ "last_signal": "2026-12-04"
+}
