@@ -77,3 +77,8 @@ before every scan and backtest.
   12.5% long-term above ₹1.25 lakh; July 2024 rates, configurable) is deducted each April in the backtest.
 - The backtest reports after-tax and pre-tax returns against the Nifty 50, year by year, both halves of the period,
   and 9 parameter variants, so a result that only works for one setting is visible.
+- Live book is a fixed ₹5 lakh kitty (`ROT_CAPITAL`): no top-ups, gains reinvested, tax paid from the kitty.
+- Every decision is recorded permanently in `data/rotation_book.json`: `ledger` (every BUY and SELL with fill price,
+  charges, P&L, reason and signal date) and `rebalances` (each month's sells, buys, regime and turnover).
+- On signal day the engine writes an explicit order list (sell / trim / buy with quantities) and emails it
+  (`screener/notify.py`, uses the same SMTP secrets as the portfolio email).

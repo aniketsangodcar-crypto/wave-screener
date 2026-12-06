@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, notify, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -259,6 +259,9 @@ def _core_book(v2, core, funds, meta):
 def _rotation(v2, meta, funds):
     """Monthly momentum rotation: live paper book (data/rotation_book.json)."""
     rb = rotation.load()
+    if rb["capital"] != C.ROT_CAPITAL and not rb.get("ledger") and not rb["pos"]:
+        print(f"[rotation] new kitty: Rs {C.ROT_CAPITAL:,.0f} (was {rb['capital']:,.0f}, no trades yet)")
+        rb = rotation.new_state(C.ROT_CAPITAL)
     keep = set(meta) | set(rb["pos"])
     px = {s: df for s, df in v2["comp"].items() if s in keep and df is not None and len(df) > 60}
     if not v2["session"]:
@@ -268,6 +271,7 @@ def _rotation(v2, meta, funds):
         m30, _ = quality.completed({"m": m30})
         m30 = m30.get("m")
     rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"], {"mom30": m30})
+    new_signal = rb.pop("_new_signal", False)
     rotation.save(rb)
     close, _, _ = rotation.panels(px)
     last = close.iloc[-1]
@@ -287,6 +291,12 @@ def _rotation(v2, meta, funds):
            "history": rb["history"][-400:], "trades": rb["trades"][-60:], "taxes": rb["taxes"],
            "rules": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "ROT_CAPITAL")},
            "mom30_source": tick or "unavailable (no free source responded this run)"}
+    out["ledger"] = list(reversed(rb.get("ledger", [])))
+    out["rebalances"] = list(reversed(rb.get("rebalances", [])))
+    out["realised"] = round(sum(t["pnl"] for t in rb["trades"]))
+    if new_signal and rb.get("pending"):
+        notify.rebalance_email(rb["pending"], out["summary"], {s: name(s) for s in rb["pending"]["targets"] + list(rb["pos"])},
+                               os.getenv("DASHBOARD_URL", ""))
     print(f"[rotation] {out['summary']}")
     return out
 
