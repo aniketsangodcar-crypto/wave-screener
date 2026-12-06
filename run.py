@@ -263,7 +263,11 @@ def _rotation(v2, meta, funds):
     px = {s: df for s, df in v2["comp"].items() if s in keep and df is not None and len(df) > 60}
     if not v2["session"]:
         return None
-    rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"])
+    tick, m30 = data.load_benchmark(C.MOM30_TICKERS)
+    if m30 is not None:
+        m30, _ = quality.completed({"m": m30})
+        m30 = m30.get("m")
+    rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"], {"mom30": m30})
     rotation.save(rb)
     close, _, _ = rotation.panels(px)
     last = close.iloc[-1]
@@ -281,7 +285,8 @@ def _rotation(v2, meta, funds):
             "close": round(float(last.get(s)), 2), "held": s in rb["pos"]} for s, v in ranking.head(40).items()]
     out = {"summary": rotation.summary(rb, last), "holdings": hold, "ranking": top, "pending": rb.get("pending"),
            "history": rb["history"][-400:], "trades": rb["trades"][-60:], "taxes": rb["taxes"],
-           "rules": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "ROT_CAPITAL")}}
+           "rules": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "ROT_CAPITAL")},
+           "mom30_source": tick or "unavailable (no free source responded this run)"}
     print(f"[rotation] {out['summary']}")
     return out
 
