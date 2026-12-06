@@ -303,9 +303,64 @@ function rankTable(n) {
 
 function rotStatus(sym) {
   const L = RL(), h = (L.holdings || []).find(x => x.symbol === sym), i = (L.ranking || []).findIndex(x => x.symbol === sym);
-  if (h) return `<span class="tag t-buy">In ₹5L book · rank ${h.rank ?? '–'}</span>`;
+  const lh = (V().longterm?.holdings || []).some(x => x.symbol === sym) ? ' <span class="tag t-buy">In long-term book</span>' : '';
+  if (h) return `<span class="tag t-buy">In ₹5L rotation · rank ${h.rank ?? '–'}</span>` + lh;
+  if (lh) return lh;
   if (L.pending && (L.pending.targets || []).includes(sym)) return '<span class="tag t-watch">Buying at next open</span>';
   return i >= 0 ? `<span class="tag t-core">Momentum rank ${i + 1}</span>` : '<span class="tag t-core">Not in the rotation</span>';
+}
+
+function lt() {
+  const L = V().longterm || {}, s = L.summary || {}, R = L.rules || {}, el = $('#p-lt');
+  if (!L.summary) { el.innerHTML = '<div class="empty">The ₹5L long-term book starts with the next run.</div>'; return; }
+  const cap = s.capital, val = s.equity, pnl = val - cap, hold = L.holdings || [], led = L.ledger || [];
+  const unreal = hold.reduce((a, x) => a + (x.pnl || 0), 0);
+  const nifV = isNum(s.nifty_pct) ? cap * (1 + s.nifty_pct / 100) : null;
+  const fr = x => isNum(x) ? num(x * 100, 0) + '%' : '–', x1 = x => isNum(x) ? num(x, 1) : '–';
+  const nx = L.pending, o = nx?.orders || {};
+  const big = (v, l, sub = '', cls = '') => `<div class="kpi"><div class="v ${cls}">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  const q = new Date(); const nm = [1, 4, 7, 10].map(m => new Date(q.getFullYear() + (m <= q.getMonth() + 1 ? 1 : 0), m - 1, 1)).sort((a, b) => a - b)[0];
+  el.innerHTML = `<div class="card kitty">
+    <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH LONG-TERM BOOK</span>
+      <div class="mut" style="font-size:12px">Great businesses bought cheap, held for years · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · ${R.slots} slots of ${inr(cap / R.slots)} · winners are never trimmed</div></div></div>
+    <div class="grid g6 kgrid">
+      ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
+      ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}
+      ${big(`${s.holdings} / ${R.slots}`, 'Businesses held', `${num(s.invested_pct, 0)}% invested`)}
+      ${big(inr(s.cash), 'Cash', 'earning ~6.5% until a slot fills')}
+      ${big(inr(L.charges || 0), 'Charges paid', `${led.length} orders · tax paid ${inr(L.taxes_paid || 0)}`)}
+      ${big(`${num(s.max_dd, 1)}%`, 'Worst fall so far', '')}
+    </div>
+    <div class="row" style="margin-top:8px">${nifV == null ? '<span class="dim">₹5L in the Nifty 50: tracking starts with the next session</span>' : `₹5L in the Nifty 50 would be <b>${inr(nifV)}</b> <span class="${val >= nifV ? 'pos' : 'neg'}">(${val >= nifV ? 'ahead by ' : 'behind by '}${inr(Math.abs(val - nifV))})</span>`}
+      &nbsp;·&nbsp; ${nx ? `<b class="amb">Next open:</b> sell ${(o.sell || []).length}, buy ${(o.buy || []).length} (signal ${esc(nx.signal_date)})` : `<b>Next review:</b> ${nm.toLocaleDateString('en-IN', {month: 'long', year: 'numeric'})} (empty slots fill only at quarterly reviews)`}</div>
+    ${(L.history || []).length >= 2 ? '<div class="chart" id="lt-chart" style="height:180px"></div><div class="legend"><span><i style="background:#3ccf91"></i>Long-term book ₹</span><span><i style="background:#8a9099"></i>₹5L in Nifty 50</span></div>' : ''}
+  </div>
+  ${nx ? `<div class="card" style="margin-top:10px;border-color:#3a3320"><div class="amb">Orders for the next open · signal ${esc(nx.signal_date)} · about ${inr(cap / R.slots)} per new stock</div>
+    <div class="grid g2" style="margin-top:6px"><div><b class="neg">SELL</b><ul class="ord">${(o.sell || []).map(x => `<li>${esc(x.symbol)} <span class="dim">${esc(x.why)}</span></li>`).join('') || '<li class="dim">none</li>'}</ul></div>
+    <div><b class="pos">BUY</b><ul class="ord">${(o.buy || []).map(x => `<li>${esc(x.symbol)} <span class="dim">${esc(x.why)}</span></li>`).join('') || '<li class="dim">none</li>'}</ul></div></div></div>` : ''}
+  <h2>Holdings <span class="hint">sold only if the business weakens, gets wildly expensive, or falls ${fr(R.stop)} below cost</span></h2>
+  <div class="tbl"><table class="sortable"><thead><tr><th class="l">Business</th><th>Qty</th><th>Bought</th><th>Buy price</th><th>Now</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>P/E</th><th>ROE</th><th class="l">Thesis</th></tr></thead><tbody>
+    ${hold.map(x => `<tr class="click" onclick="WS.showStock('${esc(x.symbol)}')"><td class="l"><span class="sym">${esc(x.symbol)}</span><div class="c-name">${esc((x.name || x.industry || '').slice(0, 28))}</div></td><td>${x.qty}</td><td>${esc(x.entry_date)}</td><td>${num(x.entry_price, 2)}</td><td>${num(x.last, 2)}</td><td>${inr(x.value)}</td><td data-v="${x.pnl}">${sinr(x.pnl)}</td><td data-v="${x.pnl_pct}">${pct(x.pnl_pct, 2)}</td><td>${x1(x.pe)}</td><td>${fr(x.roe)}</td><td class="l ${x.strikes ? 'amb' : 'mut'}">${esc(x.note)}${x.strikes ? ` (${x.strikes}/${R.fail_sessions})` : ''}</td></tr>`).join('')
+      || `<tr><td colspan="11" class="empty">Nothing held yet.${nx ? ' The first buys fill at the next market open.' : ''}</td></tr>`}</tbody></table></div>
+  <h2>Shortlist: great businesses that are cheap today <span class="hint">${L.eligible} pass · ranked by quality 50% + cheapness 35% + promoter holding 15%</span></h2>
+  <div class="tbl"><table class="sortable"><thead><tr><th>#</th><th class="l">Business</th><th>Score</th><th>P/E</th><th>Sector P/E</th><th>PEG</th><th>ROE</th><th>Debt/eq</th><th>Profit growth</th><th>Margin</th><th>Promoter</th><th>Mcap ₹ Cr</th><th>Held</th></tr></thead><tbody>
+    ${(L.candidates || []).map((c, i) => `<tr class="click" onclick="WS.showStock('${esc(c.symbol)}')"><td>${i + 1}</td><td class="l"><span class="sym">${esc(c.symbol)}</span><div class="c-name">${esc((c.name || '').slice(0, 28))}</div></td><td data-v="${c.score}">${num(c.score, 0)}</td><td>${x1(c.pe)}</td><td>${x1(c.sector_pe)}</td><td>${isNum(c.peg) ? num(c.peg, 2) : '–'}</td><td>${fr(c.roe)}</td><td>${isNum(c.de) ? num(c.de / 100, 2) + 'x' : '–'}</td><td>${fr(c.eg)}</td><td>${fr(c.pm)}</td><td>${fr(c.promoter)}</td><td data-v="${c.mcap || 0}">${isNum(c.mcap) ? num(c.mcap / 1e7, 0) : '–'}</td><td>${hold.some(h => h.symbol === c.symbol) ? '<span class="pos">✓</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="13" class="empty">Nothing passes the screen today.</td></tr>'}</tbody></table></div>
+  <div class="card note-card" style="margin-top:10px"><b>Rules</b><ul>
+    <li><b>Great business:</b> ROE ≥ ${fr(R.min_roe)} (banks ≥ 14%), debt ≤ ${num(R.max_de, 1)}x equity, profits growing ≥ 10% (or sales ≥ 12%), margin ≥ 8%, market cap ≥ ₹${num(R.min_mcap_cr, 0)} Cr.</li>
+    <li><b>Cheap:</b> P/E ≤ ${R.max_pe} and either at or below the sector's median P/E, or PEG ≤ 1. Not more than 15% under its 200-day average (no falling knives). AI news red flags are excluded.</li>
+    <li><b>Buying:</b> empty slots fill on the first run and then only at the quarterly review (first trading day of Jan, Apr, Jul, Oct), at the next open, with all charges.</li>
+    <li><b>Selling:</b> quality broken on ${R.fail_sessions} sessions in a row (ROE &lt; 12%, debt &gt; 1x, profits down &gt; 15%); P/E above max(60, 2.5× sector) on ${R.fail_sessions} sessions = take profit; or ${fr(R.stop)} below cost. No price targets, no time limit.</li>
+    <li class="dim">No backtest: free data only has today's fundamentals, so a back-test would cheat by using future knowledge. This book is judged on its live record. Research tool, not investment advice.</li></ul></div>
+  <h2>Trade history <span class="hint">every buy and sell, actual fill after slippage, charges included · kept permanently</span></h2>
+  <div class="tbl"><table class="sortable"><thead><tr><th>Date</th><th>Side</th><th class="l">Stock</th><th>Qty</th><th>Price</th><th>Value</th><th>Charges</th><th>P&amp;L</th><th class="l">Reason</th></tr></thead><tbody>
+    ${led.map(x => `<tr class="click" onclick="WS.showStock('${esc(x.symbol)}')"><td>${esc(x.date)}</td><td><span class="${x.side === 'BUY' ? 'pos' : 'neg'}">${x.side}</span></td><td class="l sym">${esc(x.symbol)}</td><td>${x.qty}</td><td>${num(x.price, 2)}</td><td>${inr(x.value)}</td><td>${inr(x.costs)}</td><td data-v="${x.pnl ?? 0}">${x.pnl == null ? '–' : sinr(x.pnl)}</td><td class="l mut">${esc(x.reason)}</td></tr>`).join('') || '<tr><td colspan="9" class="empty">No trades yet.</td></tr>'}</tbody></table></div>`;
+  const h = (L.history || []).filter(x => isNum(x.equity)), n0 = h.find(x => isNum(x.nifty))?.nifty;
+  if (h.length >= 2) {
+    const ser = [{data: h.map(x => ({time: toT(x.date), value: x.equity})), color: '#3ccf91', last: true}];
+    if (n0) ser.push({data: h.filter(x => isNum(x.nifty)).map(x => ({time: toT(x.date), value: Math.round(cap * x.nifty / n0)})), color: '#8a9099', w: 1, last: true});
+    W.lineChart($('#lt-chart'), ser, 180);
+  }
+  W.makeSortable(el);
 }
 
 function detail(sym) {
@@ -326,5 +381,5 @@ function plan(sym) {
   const hp = (RL().holdings || []).find(p => p.symbol === sym);
   return hp ? {entry: hp.entry_price} : null;
 }
-window.WSX = {rot, mom, book, bt, core, strip, kitty, kittyChart, rankTable, rotStatus, detail, plan};
+window.WSX = {rot, lt, mom, book, bt, core, strip, kitty, kittyChart, rankTable, rotStatus, detail, plan};
 })();
