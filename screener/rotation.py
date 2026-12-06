@@ -116,13 +116,13 @@ def _sell(st, sym, px, d, why, qty=None, sig=None):
 
 def _buy(st, sym, px, d, amount, why="entered the top ranks", sig=None):
     fp = fill_price(px, "buy")
-    qty = math.floor(amount / (fp * 1.0015))
-    if qty < 1:
+    qty = max(1, round(amount / fp))                 # nearest whole share (small slots + pricey shares)
+    while qty >= 1 and qty * fp * 1.0015 > st["cash"]:
+        qty -= 1
+    if qty < 1 or qty * fp > amount * 1.6:           # never put more than ~1.6x a slot into one stock
         return
     val = qty * fp
     cost = order_cost(val, "buy")
-    if val + cost > st["cash"]:
-        return
     st["cash"] -= val + cost
     st["pos"][sym] = {"qty": qty, "price": fp, "date": str(pd.Timestamp(d).date()), "cost_basis": val + cost}
     st.setdefault("bought", 0.0)
@@ -192,8 +192,8 @@ def plan_orders(st, targets, invest, close_row):
     for s in targets:
         if s in st["pos"] or not px(s):
             continue
-        q = math.floor(slot / (px(s) * 1.0015))
-        if q >= 1:
+        q = max(1, round(slot / px(s)))
+        if q * px(s) <= slot * 1.6:
             buys.append({"symbol": s, "qty": q, "est_price": round(px(s), 2), "amount": round(q * px(s))})
     trims = []
     if invest < 1:
@@ -269,6 +269,9 @@ def live_update(st, prices, nifty, session_date, benches=None):
             st["_new_signal"] = True
             st["last_signal"] = str(d.date())
         prev = d
+    if st.get("pending"):                            # keep the order list current until it executes
+        pnd = st["pending"]
+        pnd["orders"] = plan_orders(st, pnd["targets"], pnd["invest"], close.loc[dates[-1]])
     row = sc.loc[dates[-1]].dropna().sort_values(ascending=False)
     return st, row
 
