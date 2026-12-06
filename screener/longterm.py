@@ -2,7 +2,8 @@
 
 Pick   : quality gate (high ROE, low debt, growing, decent margins) AND cheap (P/E at or below its sector's
          median, or PEG <= 1) AND not a falling knife (within 15% of its 200-day average).
-         Ranked by quality 50% + cheapness 35% + promoter holding 15%.
+         Ranked by quality 50% + cheapness 35% + promoter holding 15%. Skips cyclicals (metals, mining,
+         oil & gas, power, shipping) and state-run lenders; at most 2 holdings per industry.
 Size   : LT_N equal slots (Rs 50,000 each on Rs 5 lakh). Winners are never trimmed: multibaggers are allowed to grow.
 Review : slots are filled on the first run and then only at the quarterly review (first trading day of
          Jan / Apr / Jul / Oct). Cash waiting for a slot earns the liquid-fund rate.
@@ -23,6 +24,10 @@ from .signals import _is_fin, quality_score
 
 PATH = lambda: os.path.join(C.DATA_DIR, "longterm_book.json")  # noqa: E731
 REVIEW_MONTHS = (1, 4, 7, 10)
+# Low P/E here usually means peak-cycle earnings, not a bargain: skip commodity and shipping businesses
+CYCLICAL_INDUSTRIES = ("Metals & Mining", "Oil Gas & Consumable Fuels", "Power")
+CYCLICAL_WORDS = ("shipping", "steel", "mining", "coal", "sugar")
+MAX_PER_INDUSTRY = 2
 
 
 def load():
@@ -40,8 +45,16 @@ def save(st):
 
 # ---------------------------------------------------------------- screen
 def _peg(f):
+    """P/E divided by growth, with growth capped at 30%: one quarter's jump off a low base is not a trend."""
     pe, eg = f.get("trailingPE"), f.get("earningsGrowth")
-    return pe / (eg * 100) if pe and eg and eg > 0 else None
+    return pe / (min(eg, 0.30) * 100) if pe and eg and eg > 0 else None
+
+
+def _psu_fin(f, industry):
+    """State-run banks / insurers: Yahoo reports the government stake as insider holding."""
+    name = (f.get("longName") or "").lower()
+    return (_is_fin(f, industry) and (f.get("heldPercentInsiders") or 0) >= 0.50
+            and any(w in name for w in ("bank", "insurance", "life")))
 
 
 def entry_check(f, industry, tech, sector_pe):
@@ -53,6 +66,11 @@ def entry_check(f, industry, tech, sector_pe):
     pm, pe, mcap = f.get("profitMargins"), f.get("trailingPE"), f.get("marketCap")
     spe, peg = sector_pe.get(industry or "Other"), _peg(f)
     bad = []
+    name = (f.get("longName") or "").lower()
+    if industry in CYCLICAL_INDUSTRIES or any(w in name for w in CYCLICAL_WORDS):
+        bad.append("cyclical: low P/E is usually peak earnings")
+    if _psu_fin(f, industry):
+        bad.append("state-run lender")
     if roe is None or roe < (C.LT_MIN_ROE_FIN if fin else C.LT_MIN_ROE):
         bad.append("ROE too low")
     if not fin and de is not None and de > C.LT_MAX_DE:
@@ -187,11 +205,17 @@ def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
     if review:
         free = C.LT_N - (len(st["pos"]) - len(sells))
         held = set(st["pos"])
+        gone = {x["symbol"] for x in sells}
+        ind = {}
+        for s in held - gone:
+            i = getattr(meta.get(s), "industry", "")
+            ind[i] = ind.get(i, 0) + 1
         for c in cands:
             if free <= 0:
                 break
-            if c["symbol"] in held:
+            if c["symbol"] in held or ind.get(c["industry"], 0) >= MAX_PER_INDUSTRY:
                 continue
+            ind[c["industry"]] = ind.get(c["industry"], 0) + 1
             buys.append({"symbol": c["symbol"], "why": f"quality {c['score']:.0f}/100 at P/E {c['pe']:.0f}"
                          + (f" vs sector {c['sector_pe']:.0f}" if c.get("sector_pe") else "")})
             free -= 1
