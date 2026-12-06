@@ -106,3 +106,8 @@ LT_MIN_MCAP = _f("LT_MIN_MCAP", 1.5e10)            # Rs 1,500 cr: small enough t
 LT_MAX_PE = _f("LT_MAX_PE", 45)
 LT_FAIL_SESSIONS = int(_f("LT_FAIL_SESSIONS", 3))
 LT_STOP = _f("LT_STOP", 0.40)
+# Universe: "all" = every NSE EQ-series stock (about 2,000+), "nifty500" = the index only
+UNIVERSE = os.getenv("UNIVERSE", "all")
+FUND_MAX_PER_RUN = int(_f("FUND_MAX_PER_RUN", 900))   # Yahoo fundamentals fetched per run; the rest fill on later runs
+HIST_NEWS_DAYS = int(_f("HIST_NEWS_DAYS", 4))       # non-priority stocks get fresh headlines every N days
+HIST_FIN_PER_RUN = int(_f("HIST_FIN_PER_RUN", 700))  # yearly financials fetched per history run (oldest first)

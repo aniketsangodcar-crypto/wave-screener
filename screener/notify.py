@@ -22,7 +22,7 @@ def send(subject, html):
         s.login(user, pw)
         s.sendmail(user, [to], msg.as_string())
         s.quit()
-        print("[notify] rebalance email sent")
+        print(f"[notify] email sent: {subject}")
         return True
     except Exception as ex:  # noqa: BLE001
         print(f"[notify] failed: {ex}")

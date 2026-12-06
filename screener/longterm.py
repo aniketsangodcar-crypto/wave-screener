@@ -25,8 +25,8 @@ from .signals import _is_fin, quality_score
 PATH = lambda: os.path.join(C.DATA_DIR, "longterm_book.json")  # noqa: E731
 REVIEW_MONTHS = (1, 4, 7, 10)
 # Low P/E here usually means peak-cycle earnings, not a bargain: skip commodity and shipping businesses
-CYCLICAL_INDUSTRIES = ("Metals & Mining", "Oil Gas & Consumable Fuels", "Power")
-CYCLICAL_WORDS = ("shipping", "steel", "mining", "coal", "sugar")
+CYCLICAL_INDUSTRIES = ("Metals & Mining", "Oil Gas & Consumable Fuels", "Power", "Energy", "Utilities")
+CYCLICAL_WORDS = ("shipping", "steel", "mining", "coal", "sugar", "aluminum", "copper", "oil & gas", "metals")
 MAX_PER_INDUSTRY = 2
 
 
@@ -66,7 +66,7 @@ def entry_check(f, industry, tech, sector_pe):
     pm, pe, mcap = f.get("profitMargins"), f.get("trailingPE"), f.get("marketCap")
     spe, peg = sector_pe.get(industry or "Other"), _peg(f)
     bad = []
-    name = (f.get("longName") or "").lower()
+    name = f"{f.get('longName') or ''} {f.get('industry') or ''}".lower()       # Yahoo's finer industry label too
     if industry in CYCLICAL_INDUSTRIES or any(w in name for w in CYCLICAL_WORDS):
         bad.append("cyclical: low P/E is usually peak earnings")
     if _psu_fin(f, industry):
