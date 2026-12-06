@@ -89,11 +89,14 @@ def yearly(e, b):
 
 def main(out_path=None, loaded=None, period="10y"):
     if loaded:
-        prices, n50, n500 = loaded
+        prices, n50, n500 = loaded[:3]
     else:
         uni = data.load_universe()
         prices = data.load_prices(list(uni["symbol"]), period=period)
         n50, n500 = prices.pop(C.INDEX_TICKER, None), prices.pop(C.NIFTY500_TICKER, None)
+        mom30_t, mom30 = data.load_benchmark(C.MOM30_TICKERS, period=period)
+    if loaded:
+        mom30_t, mom30 = (loaded[3] if len(loaded) > 3 else (None, None))
     prices = {s: df for s, df in prices.items() if df is not None and len(df) > 260}
     close, opn, turn = R.panels(prices)
     sc = R.scores(close, turn)
@@ -116,12 +119,31 @@ def main(out_path=None, loaded=None, period="10y"):
         se, sn = e.loc[a:b], nifty_eq["equity"].loc[a:b]
         halves.append({"from": str(a.date()), "to": str(b.date()),
                        "strategy": stats(pd.DataFrame({"equity": se}))["cagr"], "nifty": stats(pd.DataFrame({"equity": sn}))["cagr"]})
+    m30 = None
+    if mom30 is not None and len(mom30) > 120:
+        mc = mom30["Close"].reindex(e.index).ffill().dropna()
+        if len(mc) > 120:
+            a = mc.index[0]
+            m30 = {"source": mom30_t, "from": str(a.date()),
+                   "rotation": stats(pd.DataFrame({"equity": e.loc[a:]}))["cagr"],
+                   "mom30": stats(pd.DataFrame({"equity": mc}))["cagr"],
+                   "nifty": stats(pd.DataFrame({"equity": nifty_eq["equity"].loc[a:]}))["cagr"],
+                   "rotation_dd": stats(pd.DataFrame({"equity": e.loc[a:]}))["max_dd"],
+                   "mom30_dd": stats(pd.DataFrame({"equity": mc}))["max_dd"],
+                   "yearly": {r["year"]: r["strategy"] for r in yearly(mc, mc)}}
     w = e.resample("W").last()
     nw = nifty_eq["equity"].resample("W").last().reindex(w.index).ffill()
     n5 = n500["Close"].reindex(w.index).ffill() if n500 is not None and len(n500) else None
     curve = [{"d": str(d.date()), "s": round(float(v / w.iloc[0] - 1) * 100, 1), "n": round(float(nw[d] / nw.iloc[0] - 1) * 100, 1),
               "n5": round(float(n5[d] / n5.dropna().iloc[0] - 1) * 100, 1) if n5 is not None and pd.notna(n5[d]) and n5.notna().any() else None}
              for d, v in w.items()]
+    if m30:                                       # Momentum 30 line, started level with the rotation line on its first date
+        mw = mom30["Close"].resample("W").last().reindex(w.index)
+        first = mw.dropna().index[0]
+        anchor = 1 + next(c["s"] for c in curve if c["d"] >= str(first.date())) / 100
+        for c in curve:
+            v = mw.get(pd.Timestamp(c["d"]))
+            c["m"] = round(float(anchor * v / mw[first] - 1) * 100, 1) if v is not None and pd.notna(v) else None
     tr = base["trades"]
     out = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="minutes"),
            "range": [str(e.index[0].date()), str(e.index[-1].date())], "universe": int(close.shape[1]),
@@ -129,7 +151,7 @@ def main(out_path=None, loaded=None, period="10y"):
            "config": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "MIN_TURNOVER_CR",
                                                  "TAX_STCG", "TAX_LTCG", "TAX_LTCG_EXEMPT", "ROT_CAPITAL")},
            "strategy": stats(base["equity"], nb, base["bought"]), "strategy_pretax": stats(pre["equity"], nb, pre["bought"]),
-           "nifty": bench, "yearly": yearly(e, nb), "halves": halves, "variants": variants, "curve": curve,
+           "nifty": bench, "yearly": yearly(e, nb), "mom30": m30 or {"source": None, "note": "no free Nifty200 Momentum 30 data source responded"}, "halves": halves, "variants": variants, "curve": curve,
            "taxes": base["taxes"],
            "trades": {"count": len(tr), "win_rate": round(float(np.mean([t["pnl"] > 0 for t in tr])) * 100, 1) if tr else None,
                       "avg_days": round(float(np.mean([t["days"] for t in tr])), 0) if tr else None,
