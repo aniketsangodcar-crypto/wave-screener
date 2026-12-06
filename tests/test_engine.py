@@ -186,11 +186,15 @@ def test_longterm_book():
     funds[syms[1]]["trailingPE"] = 90                       # expensive -> not a buy
     funds[syms[2]]["debtToEquity"] = 200                    # leveraged -> not a buy
     meta = {s: NS(industry="Tools", name=s) for s in syms}
+    old_cap = longterm.MAX_PER_INDUSTRY; longterm.MAX_PER_INDUSTRY = 99
     spe = {"Tools": 25}
     rows = [{"symbol": s, "fund": funds[s], "industry": "Tools", "tech": {"close": 100, "s200": 95}} for s in syms]
     cands = longterm.rank(rows, spe)
     names = [c["symbol"] for c in cands]
     assert syms[1] not in names and syms[2] not in names and len(names) == 4
+    cyc = [{**rows[0], "industry": "Metals & Mining"}, {**rows[0], "symbol": "PSB", "industry": "Financial Services",
+           "fund": {**good, "heldPercentInsiders": 0.8, "longName": "Some State Bank"}}]
+    assert longterm.rank(cyc, {"Metals & Mining": 25, "Financial Services": 25}) == []   # cyclicals and state-run lenders skipped
     st = longterm.R.new_state(500000) | {"strikes": {}}
     sub = {k: v[v.index <= n50.index[-3]] for k, v in p.items()}
     st = longterm.live_update(st, sub, n50[n50.index <= n50.index[-3]], cal[-3], cands, funds, meta, spe)
@@ -208,6 +212,7 @@ def test_longterm_book():
         assert st["pending"] and st["pending"]["orders"]["sell"][0]["symbol"] == victim
     finally:
         C.LT_FAIL_SESSIONS = old
+        longterm.MAX_PER_INDUSTRY = old_cap
 
 
 if __name__ == "__main__":
