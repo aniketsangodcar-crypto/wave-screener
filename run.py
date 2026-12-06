@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, notify, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, longterm, notify, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -72,8 +72,8 @@ def main(refresh=False):
         if s not in meta:
             syms.append(s)
 
-    b2, cb, rb = book.load(), corebook.load(), rotation.load()
-    for p in b2["open"] + b2["pending"] + cb["open"] + cb["pending"] + [{"symbol": s} for s in rb["pos"]]:
+    b2, cb, rb, lt = book.load(), corebook.load(), rotation.load(), longterm.load()
+    for p in b2["open"] + b2["pending"] + cb["open"] + cb["pending"] + [{"symbol": s} for s in list(rb["pos"]) + list(lt["pos"])]:
         if p["symbol"] not in syms:                # paper positions must keep getting candles
             syms.append(p["symbol"])
 
@@ -135,6 +135,7 @@ def main(refresh=False):
         if C.CORE_BOOK:
             v2_out["core"] = _core_book(v2, core, funds, meta)
         v2_out["rotation"] = _rotation(v2, meta, funds)
+        v2_out["longterm"] = _longterm(v2, rows, meta, funds)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
     hold_review = holdings.review(port, by_sym)
 
@@ -157,6 +158,7 @@ def main(refresh=False):
     detail = list(dict.fromkeys(r["symbol"] for r in mom + core + watch))
     paper_syms = [p["symbol"] for p in (v2_out or {}).get("core", {}).get("book", {}).get("open", [])]
     paper_syms += [h["symbol"] for h in (v2_out or {}).get("rotation", {}).get("holdings", [])]
+    paper_syms += [h["symbol"] for h in ((v2_out or {}).get("longterm") or {}).get("holdings", [])]
     mkt_ctx = market.context(rows, idx)
     spe = market.sector_pe(rows)
     fins = market.financials(detail)
@@ -260,6 +262,61 @@ def _core_book(v2, core, funds, meta):
                                           "closed": cb["closed"][-100:], "history": cb["history"]},
             "rules": {k: getattr(C, k) for k in ("CORE_CAPITAL", "CORE_POSITIONS", "CORE_FAIL_SESSIONS", "CORE_MAX_DD",
                                                  "CORE_MIN_ROE", "CORE_MAX_DE")}}
+
+
+def _longterm(v2, rows, meta, funds):
+    """Rs 5L long-term book: great businesses bought cheap (data/longterm_book.json)."""
+    if not v2["session"]:
+        return None
+    st = longterm.load()
+    if st["capital"] != C.LT_CAPITAL and not st.get("ledger") and not st["pos"]:
+        st = longterm.R.new_state(C.LT_CAPITAL) | {"strikes": {}}
+    spe = market.sector_pe(rows)
+    okd = {s for s, v in v2["dq"]["per"].items() if v["status"] == "ok"}
+    flagged = {r["symbol"] for r in rows if (r.get("ai") or {}).get("red_flag")}
+    cands = [c for c in longterm.rank(rows, spe) if c["symbol"] in okd and c["symbol"] not in flagged]
+    st = longterm.live_update(st, v2["comp"], v2["n50"], v2["session"], cands, funds, meta, spe)
+    new_signal = st.pop("_new_signal", False)
+    longterm.save(st)
+    name = lambda s: (funds.get(s) or {}).get("longName") or getattr(meta.get(s), "name", s)  # noqa: E731
+    last = {}
+    for s in st["pos"]:
+        df = v2["comp"].get(s)
+        if df is not None and len(df):
+            last[s] = float(df["Close"].dropna().iloc[-1])
+    hold = []
+    for s, p in st["pos"].items():
+        c = last.get(s, p["price"])
+        v = p["qty"] * c
+        f = funds.get(s) or {}
+        hold.append({"symbol": s, "name": name(s), "industry": getattr(meta.get(s), "industry", ""), "qty": p["qty"],
+                     "entry_price": round(p["price"], 2), "entry_date": p["date"], "last": round(c, 2), "value": round(v),
+                     "pnl": round(v - p["cost_basis"]), "pnl_pct": round((v / p["cost_basis"] - 1) * 100, 2),
+                     "pe": f.get("trailingPE"), "roe": f.get("returnOnEquity"), "note": p.get("note", "thesis intact"),
+                     "strikes": st["strikes"].get(s, 0)})
+    hold.sort(key=lambda h: -h["value"])
+    led = st.get("ledger", [])
+    out = {"summary": longterm.summary(st, pd.Series(last)), "holdings": hold, "candidates": cands[:30],
+           "eligible": len(cands), "pending": st.get("pending"), "history": st["history"][-1500:],
+           "ledger": list(reversed(led))[:300], "rebalances": list(reversed(st.get("rebalances", [])))[:40],
+           "taxes": st["taxes"], "realised": round(sum(t["pnl"] for t in st["trades"])),
+           "charges": round(sum(x["costs"] for x in led)), "taxes_paid": round(sum(t["tax"] for t in st["taxes"])),
+           "rules": {"capital": C.LT_CAPITAL, "slots": C.LT_N, "min_roe": C.LT_MIN_ROE, "max_de": C.LT_MAX_DE / 100,
+                     "max_pe": C.LT_MAX_PE, "min_mcap_cr": C.LT_MIN_MCAP / 1e7, "stop": C.LT_STOP,
+                     "fail_sessions": C.LT_FAIL_SESSIONS}}
+    if new_signal and st.get("pending"):
+        o = st["pending"]["orders"]
+        print(f"[longterm] orders for next open: sell {[x['symbol'] for x in o['sell']]} buy {[x['symbol'] for x in o['buy']]}")
+        try:
+            rows_html = "".join(f"<li><b>SELL {x['symbol']}</b> — {x['why']}</li>" for x in o["sell"]) + \
+                        "".join(f"<li><b>BUY {x['symbol']}</b> (~Rs {C.LT_CAPITAL / C.LT_N:,.0f}) — {x['why']}</li>" for x in o["buy"])
+            notify.send(f"Long-term book: sell {len(o['sell'])}, buy {len(o['buy'])} at next open",
+                        f"<p>Rs 5L long-term book — orders for the next market open (paper):</p><ul>{rows_html}</ul>"
+                        f"<p>{os.getenv('DASHBOARD_URL', '')}#lt</p>")
+        except Exception as e:                    # email is best-effort
+            print("[longterm] email skipped:", e)
+    print(f"[longterm] {out['summary']} | eligible {len(cands)}")
+    return out
 
 
 def _rotation(v2, meta, funds):
