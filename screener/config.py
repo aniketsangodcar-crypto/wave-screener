@@ -93,3 +93,6 @@ TAX_LTCG = _f("TAX_LTCG", 0.125)                 # held > 12 months
 TAX_LTCG_EXEMPT = _f("TAX_LTCG_EXEMPT", 125000)  # yearly LTCG exemption
 # Off-the-shelf benchmark: Nifty200 Momentum 30. Tried in order; the first with data is used (ETFs have shorter history).
 MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM30.NS,^NIFTY200MOMENTM30,MOM30IETF.NS,MOMENTUM.NS,MOMENTUM50.NS").split(",") if t.strip()]
+# The site runs ONE strategy: the Rs 5 lakh monthly rotation. The older 10-lakh swing and core paper books are off.
+SWING_BOOK = os.getenv("SWING_BOOK", "0") == "1"
+CORE_BOOK = os.getenv("CORE_BOOK", "0") == "1"
