@@ -161,8 +161,12 @@ def test_rotation():
         sub = {k: v[v.index <= n50.index[-3]] for k, v in p.items()}
         st, _ = rotation.live_update(st, sub, n50, cal[-3])
         assert st["pending"] and not st["pos"]                 # queued at the close, nothing bought yet
+        assert st["_new_signal"] and st["pending"]["orders"]["buy"]   # explicit order list for the email
         st, _ = rotation.live_update(st, p, n50, cal[-1])
         assert st["pos"] and st["pending"] is None and all(v["date"] == cal[-2] for v in st["pos"].values())
+        led = st["ledger"]
+        assert led and all(x["side"] == "BUY" and x["signal_date"] == cal[-3] and x["date"] == cal[-2] for x in led)
+        assert len(st["rebalances"]) == 1 and st["rebalances"][0]["bought"]
         h = len(st["history"])
         st, _ = rotation.live_update(st, p, n50, cal[-1])     # idempotent re-run
         assert len(st["history"]) == h
