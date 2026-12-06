@@ -71,7 +71,7 @@ function route() {
   if (tab === 'stock' && arg) openDetail(decodeURIComponent(arg)); else closeDetail(true);
 }
 function showStock(sym) { location.hash = 'stock/' + encodeURIComponent(sym); }
-window.WS = {showStock, D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, isNum, frac, cr}, lineChart, makeSortable, spark};
+window.WS = {showStock, bySym: s => bySym(s), loadHist: s => loadHist(s), D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, isNum, frac, cr}, lineChart, makeSortable, spark};
 
 /* ---------- overview ---------- */
 function overview() {
@@ -288,6 +288,7 @@ function openDetail(sym) {
     <div><div><span class="sym" style="font-size:22px">${esc(r.symbol)}</span> ${window.WSX ? WSX.rotStatus(r.symbol) : ''}</div>
       <div class="mut">${esc(r.name)} · ${esc(r.industry)}</div></div>
     <div style="text-align:right"><div class="d-price">${num(t.close, 2)}</div><div>${pct(t.chg_1d, 2)} today</div></div>
+    <button class="rpt" onclick="window.WSR && WSR.print('${esc(r.symbol)}')" title="Plain-language report: why this stock, fundamentals, technicals, 5-year chart">⎙ PDF report</button>
     <button class="close" data-close>✕</button>
   </div>
   <div class="d-body">
