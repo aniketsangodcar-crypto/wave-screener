@@ -113,7 +113,7 @@ FIELDS = ["longName", "sector", "returnOnEquity", "debtToEquity", "earningsGrowt
           "trailingEps", "bookValue", "targetMeanPrice", "targetHighPrice", "targetLowPrice",
           "numberOfAnalystOpinions", "recommendationKey", "dividendRate", "exDividendDate",
           "forwardPE", "priceToBook", "operatingMargins", "returnOnAssets", "beta", "enterpriseToEbitda",
-          "currentRatio", "totalRevenue", "freeCashflow"]
+          "currentRatio", "totalRevenue", "freeCashflow", "earningsTimestamp"]
 FIELDS_VERSION = 3
 
 

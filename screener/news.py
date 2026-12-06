@@ -31,7 +31,7 @@ def headlines(query, days=4, limit=6):
         if dt and dt < cutoff:
             continue
         out.append({"title": title, "link": item.findtext("link"),
-                    "date": dt.strftime("%d %b") if dt else ""})
+                    "date": dt.strftime("%d %b") if dt else "", "iso": dt.strftime("%Y-%m-%d") if dt else ""})
         if len(out) >= limit:
             break
     return out
