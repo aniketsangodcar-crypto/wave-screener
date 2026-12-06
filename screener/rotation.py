@@ -201,7 +201,7 @@ def save(st):
         json.dump(st, f, indent=1, default=str)
 
 
-def live_update(st, prices, nifty, session_date):
+def live_update(st, prices, nifty, session_date, benches=None):
     """Process each completed session once: execute the pending rebalance at the open, mark, accrue, and
     on the first session of a new month queue the next rebalance."""
     close, opn, turn = panels(prices)
@@ -218,9 +218,11 @@ def live_update(st, prices, nifty, session_date):
         accrue_and_tax(st, d, prev)
         execute(st, opn.loc[d], str(d.date()), prev_close)
         eq = equity(st, close.loc[d])
-        st["history"].append({"date": str(d.date()), "equity": round(eq, 2), "cash": round(st["cash"], 2),
-                              "n": len(st["pos"]), "nifty": round(float(nifty["Close"].reindex([d]).ffill().iloc[0]), 2)
-                              if d in nifty.index else None})
+        rec = {"date": str(d.date()), "equity": round(eq, 2), "cash": round(st["cash"], 2), "n": len(st["pos"]),
+               "nifty": round(float(nifty.loc[d, "Close"]), 2) if d in nifty.index else None}
+        for name, bdf in (benches or {}).items():
+            rec[name] = round(float(bdf.loc[d, "Close"]), 2) if bdf is not None and d in bdf.index else None
+        st["history"].append(rec)
         first_run = st["last_signal"] is None
         if d in sig or first_run:
             is_bear = bear(nifty["Close"], d)
@@ -238,11 +240,13 @@ def summary(st, close_row):
     eq = equity(st, close_row)
     h = pd.Series({x["date"]: x["equity"] for x in st["history"]})
     dd = float((h / h.cummax() - 1).min() * 100) if len(h) else 0.0
-    n0 = next((x["nifty"] for x in st["history"] if x.get("nifty")), None)
-    n1 = next((x["nifty"] for x in reversed(st["history"]) if x.get("nifty")), None)
-    return {"capital": st["capital"], "equity": round(eq), "cash": round(st["cash"]),
+    def chg(key):
+        a = next((x[key] for x in st["history"] if x.get(key)), None)
+        b = next((x[key] for x in reversed(st["history"]) if x.get(key)), None)
+        return round((b / a - 1) * 100, 2) if a and b else None
+    return {"mom30_pct": chg("mom30"),"capital": st["capital"], "equity": round(eq), "cash": round(st["cash"]),
             "return_pct": round((eq / st["capital"] - 1) * 100, 2),
-            "nifty_pct": round((n1 / n0 - 1) * 100, 2) if n0 and n1 else None,
+            "nifty_pct": chg("nifty"),
             "invested_pct": round((eq - st["cash"]) / eq * 100, 1) if eq else 0, "holdings": len(st["pos"]),
             "max_dd": round(dd, 2), "since": st["history"][0]["date"] if st["history"] else None,
             "trades": len(st["trades"]), "next": st.get("pending")}

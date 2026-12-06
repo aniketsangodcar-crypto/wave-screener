@@ -34,6 +34,21 @@ LAST_FETCH = {}
 UNIVERSE_SOURCE = {"source": "unknown"}
 
 
+def load_benchmark(tickers, period="14mo"):
+    """First ticker that returns >= 60 daily bars. Returns (ticker, DataFrame) or (None, None); never fabricates data."""
+    for t in tickers:
+        try:
+            df = load_prices([], period=period, extra=[t]).get(t.replace(".NS", ""))
+        except Exception as e:  # noqa: BLE001
+            print(f"[bench] {t}: {e}")
+            df = None
+        if df is not None and len(df) >= 60:
+            print(f"[bench] using {t} ({len(df)} bars from {df.index[0].date()})")
+            return t, df
+        print(f"[bench] {t}: no data")
+    return None, None
+
+
 def load_universe():
     """Returns DataFrame[symbol, name, industry]. Tries NSE, then cache, then fallback list."""
     cache = _path("universe.csv")

@@ -91,3 +91,5 @@ ROT_APPLY_TAX = os.getenv("ROT_APPLY_TAX", "1") == "1"
 TAX_STCG = _f("TAX_STCG", 0.20)                  # listed equity, held <= 12 months (rates as of the July 2024 budget)
 TAX_LTCG = _f("TAX_LTCG", 0.125)                 # held > 12 months
 TAX_LTCG_EXEMPT = _f("TAX_LTCG_EXEMPT", 125000)  # yearly LTCG exemption
+# Off-the-shelf benchmark: Nifty200 Momentum 30. Tried in order; the first with data is used (ETFs have shorter history).
+MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM30.NS,^NIFTY200MOMENTM30,MOM30IETF.NS,MOMENTUM.NS,MOMENTUM50.NS").split(",") if t.strip()]
