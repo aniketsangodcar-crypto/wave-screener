@@ -189,7 +189,12 @@ async function rot() {
   const st = B?.strategy || {}, nf = B?.nifty || {}, pre = B?.strategy_pretax || {};
   const beat = B && st.cagr > nf.cagr;
   const row = (l, a, b, fm) => `<tr><td class="l">${l}</td><td>${fm(a)}</td><td>${fm(b)}</td></tr>`;
-  const next = L.pending;
+  const next = L.pending, M = B?.mom30 || {};
+  const vsM = !B ? '' : M.source ? `<div class="card" style="margin-top:10px"><b>vs the off-the-shelf fund (Nifty200 Momentum 30, via ${esc(M.source)}, from ${esc(M.from)}):</b>
+    rotation ${pct(M.rotation, 1)} a year · Momentum 30 ${pct(M.mom30, 1)} · Nifty 50 ${pct(M.nifty, 1)} · worst fall ${pct(M.rotation_dd, 1)} vs ${pct(M.mom30_dd, 1)}.
+    ${M.rotation > M.mom30 ? '<span class="pos">Rotation ahead of the fund on this window.</span>' : '<span class="neg">The fund did better on this window: buying it would have been simpler.</span>'}
+    <span class="dim">Momentum 30 is the price index (an index fund also earns dividends, minus about 0.3-1% a year in fees) and is not taxed here, so treat this as indicative.</span></div>`
+    : `<div class="note">${esc(M.note || 'Nifty200 Momentum 30 data unavailable this week.')}</div>`;
   el.innerHTML = `<h2>Momentum rotation <span class="hint">top ${Rr.ROT_N} Nifty 500 stocks by 6- and 12-month risk-adjusted strength · rebalanced monthly · fully invested · half in cash when the Nifty is below its 200-day average</span></h2>
   ${B ? `<div class="card note-card"><b>Backtest verdict (${esc(B.range[0])} → ${esc(B.range[1])}):</b> ${beat ? `<span class="pos">beat the Nifty 50 by ${num(st.cagr - nf.cagr, 1)} points a year after costs and tax</span>` : `<span class="neg">did not beat the Nifty 50 after costs and tax</span>`} · ${esc(B.variants_beating_nifty)} parameter variants beat it.
     <ul>${(B.caveats || []).map(c => `<li class="dim">${esc(c)}</li>`).join('')}</ul></div>
@@ -201,10 +206,11 @@ async function rot() {
       ${row('Beat Nifty over rolling 12 months', st.beat_12m_pct, null, x => x == null ? '–' : num(x, 0) + '% of the time')}
       ${row('Turnover a year', st.turnover, null, x => x == null ? '–' : num(x, 1) + 'x')}</tbody></table></div>
     <div class="card"><div class="mut">Growth, % (rotation after tax vs Nifty 50, weekly)</div><div class="chart" id="rot-chart"></div>
-      <div class="legend"><span><i style="background:#3ccf91"></i>Rotation</span><span><i style="background:#8a9099"></i>Nifty 50</span></div></div></div>
+      <div class="legend"><span><i style="background:#3ccf91"></i>Rotation</span><span><i style="background:#8a9099"></i>Nifty 50</span>${M.source ? '<span><i style="background:#f5a524"></i>Momentum 30</span>' : ''}</div></div></div>
+  ${vsM}
   <div class="grid g2" style="margin-top:0">
-    <div><h2>Year by year</h2><div class="tbl"><table><thead><tr><th>Year</th><th>Rotation</th><th>Nifty 50</th><th>Edge</th></tr></thead><tbody>
-      ${[...(B.yearly || [])].reverse().map(y => `<tr><td>${y.year}</td><td>${pct(y.strategy, 1)}</td><td>${pct(y.nifty, 1)}</td><td>${pct(y.edge, 1)}</td></tr>`).join('')}</tbody></table></div>
+    <div><h2>Year by year</h2><div class="tbl"><table><thead><tr><th>Year</th><th>Rotation</th><th>Nifty 50</th><th>Momentum 30</th><th>Edge vs Nifty</th></tr></thead><tbody>
+      ${[...(B.yearly || [])].reverse().map(y => `<tr><td>${y.year}</td><td>${pct(y.strategy, 1)}</td><td>${pct(y.nifty, 1)}</td><td>${M.yearly && isNum(M.yearly[y.year]) ? pct(M.yearly[y.year], 1) : '–'}</td><td>${pct(y.edge, 1)}</td></tr>`).join('')}</tbody></table></div>
       <h2>Consistency</h2><div class="tbl"><table><thead><tr><th class="l">Half</th><th>Rotation</th><th>Nifty 50</th></tr></thead><tbody>
       ${(B.halves || []).map(h => `<tr><td class="l">${esc(h.from)} → ${esc(h.to)}</td><td>${pct(h.strategy, 1)}</td><td>${pct(h.nifty, 1)}</td></tr>`).join('')}</tbody></table></div></div>
     <div><h2>Parameter sensitivity <span class="hint">after tax</span></h2><div class="tbl"><table><thead><tr><th class="l">Variant</th><th>Yearly</th><th>Worst fall</th><th>Turnover</th><th>Beats Nifty</th></tr></thead><tbody>
@@ -213,8 +219,8 @@ async function rot() {
       ${(B.taxes || []).map(t => `<tr><td>${esc(t.fy)}</td><td>${sinr(t.stcg)}</td><td>${sinr(t.ltcg)}</td><td>${inr(t.tax)}</td></tr>`).join('')}</tbody></table></div></div></div>`
   : '<div class="empty">The rotation backtest runs with the weekly Backtest workflow (or start it from GitHub → Actions → Backtest).</div>'}
   <h2>Live paper book <span class="hint">₹${num(s.capital, 0)} notional · since ${esc(s.since || '–')}</span></h2>
-  ${L.summary ? `<div class="grid g6">${k(inr(s.equity), 'Value', pct(s.return_pct, 2))}${k(pct(s.nifty_pct, 2), 'Nifty 50 same period', '')}${k(`${s.holdings}`, 'Holdings', `${num(s.invested_pct, 0)}% invested`)}
-    ${k(inr(s.cash), 'Cash (earns 6.5%)', '')}${k(`${num(s.max_dd, 1)}%`, 'Max drawdown', '')}${k(`${s.trades}`, 'Trades', '')}</div>
+  ${L.summary ? `<div class="grid g6">${k(inr(s.equity), 'Value', pct(s.return_pct, 2))}${k(pct(s.nifty_pct, 2), 'Nifty 50 same period', '')}${k(pct(s.mom30_pct, 2), 'Momentum 30 same period', esc((L.mom30_source || '').slice(0, 40)))}
+    ${k(`${s.holdings}`, 'Holdings', `${num(s.invested_pct, 0)}% invested`)}${k(inr(s.cash), 'Cash (earns 6.5%)', '')}${k(`${num(s.max_dd, 1)}%`, 'Max drawdown', `${s.trades} trades`)}</div>
   ${next ? `<div class="note">Next rebalance at the open after ${esc(next.signal_date)}: hold ${next.targets.length} stocks, ${num(next.invest * 100, 0)}% invested${next.bear ? ' (Nifty below its 200-day average)' : ''}.</div>` : ''}
   <div class="grid g2" style="margin-top:0"><div><h2>Holdings</h2><div class="tbl"><table class="sortable"><thead><tr><th class="l">Stock</th><th>Bought</th><th>Entry</th><th>Now</th><th>Value</th><th>P&amp;L %</th><th>Rank</th></tr></thead><tbody>
     ${(L.holdings || []).map(h => `<tr class="click" onclick="WS.showStock('${esc(h.symbol)}')"><td class="l"><span class="sym">${esc(h.symbol)}</span><div class="c-name">${esc((h.industry || '').slice(0, 22))}</div></td><td>${esc(h.entry_date)}</td><td>${num(h.entry_price, 2)}</td><td>${num(h.last, 2)}</td><td>${inr(h.value)}</td><td data-v="${h.pnl_pct}">${pct(h.pnl_pct, 2)}</td><td>${h.rank ?? '–'}</td></tr>`).join('') || '<tr><td colspan="7" class="empty">Buys at the next open.</td></tr>'}</tbody></table></div></div>
@@ -222,7 +228,9 @@ async function rot() {
     ${(L.ranking || []).map((r, i) => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')"><td>${i + 1}</td><td class="l"><span class="sym">${esc(r.symbol)}</span><div class="c-name">${esc((r.industry || '').slice(0, 22))}</div></td><td data-v="${r.score}">${num(r.score, 2)}</td><td>${num(r.close, 2)}</td><td>${r.held ? '✓' : ''}</td></tr>`).join('')}</tbody></table></div></div></div>`
   : '<div class="empty">The live book starts with the next run.</div>'}`;
   const c = B?.curve || [];
-  if (c.length > 2) W.lineChart($('#rot-chart'), [{data: c.map(p => ({time: toT(p.d), value: p.s})), color: '#3ccf91', last: true}, {data: c.map(p => ({time: toT(p.d), value: p.n})), color: '#8a9099', w: 1, last: true}], 260);
+  const ser = [{data: c.map(p => ({time: toT(p.d), value: p.s})), color: '#3ccf91', last: true}, {data: c.map(p => ({time: toT(p.d), value: p.n})), color: '#8a9099', w: 1, last: true}];
+  if (c.some(p => isNum(p.m))) ser.push({data: c.filter(p => isNum(p.m)).map(p => ({time: toT(p.d), value: p.m})), color: '#f5a524', w: 1, last: true});
+  if (c.length > 2) W.lineChart($('#rot-chart'), ser, 260);
   W.makeSortable(el);
 }
 
