@@ -245,17 +245,75 @@ async function rot() {
   W.makeSortable(el);
 }
 
+const RL = () => V().rotation || {};
+const mon = d => { const x = new Date(d + 'T00:00:00'); return x.toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}); };
+function nextMonthLabel() { const n = new Date(); const x = new Date(n.getFullYear(), n.getMonth() + 1, 1); return x.toLocaleDateString('en-IN', {month: 'long', year: 'numeric'}); }
+
+function kitty() {
+  const L = RL(), s = L.summary || {}, h = L.history || [], hold = L.holdings || [], led = L.ledger || [];
+  if (!L.summary) return '<div class="empty">The ₹5L rotation book starts with the next run.</div>';
+  const cap = s.capital, val = s.equity, pnl = val - cap;
+  const nifV = isNum(s.nifty_pct) ? cap * (1 + s.nifty_pct / 100) : null, momV = isNum(s.mom30_pct) ? cap * (1 + s.mom30_pct / 100) : null;
+  const unreal = hold.reduce((a, x) => a + (x.pnl || 0), 0);
+  const nx = L.pending, last = (L.rebalances || [])[0], o = nx?.orders || {};
+  const action = nx ? `<b class="amb">Next open:</b> sell ${(o.sell || []).length}${(o.trim || []).length ? `, trim ${o.trim.length}` : ''}, buy ${(o.buy || []).length} (signal ${esc(nx.signal_date)})`
+    : `<b>Next rebalance:</b> first trading day of ${nextMonthLabel()}`;
+  const big = (v, l, sub = '', cls = '') => `<div class="kpi"><div class="v ${cls}">${v}</div><div class="l">${l}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>`;
+  const vsTxt = (x, name) => x == null ? `<span class="dim">${name}: tracking starts with the next session</span>` :
+    `${name} would be <b>${inr(x)}</b> <span class="${val >= x ? 'pos' : 'neg'}">(${val >= x ? 'you are ahead by ' : 'you trail by '}${inr(Math.abs(val - x))})</span>`;
+  return `<div class="card kitty">
+    <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH MOMENTUM ROTATION</span>
+      <div class="mut" style="font-size:12px">Live paper book · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · gains reinvested · top 20 Nifty 500 stocks by 6/12-month momentum, checked monthly</div></div>
+      <a class="lnk" onclick="location.hash='rot'">Full details, backtest and trade history →</a></div>
+    <div class="grid g6 kgrid">
+      ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
+      ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}
+      ${big(`${s.holdings}`, 'Stocks held', `${num(s.invested_pct, 0)}% invested`)}
+      ${big(inr(s.cash), 'Cash', 'earning ~6.5% in a liquid fund')}
+      ${big(inr(L.charges || 0), 'Charges paid', `${led.length} orders · tax paid ${inr(L.taxes_paid || 0)}`)}
+      ${big(`${num(s.max_dd, 1)}%`, 'Worst fall so far', '')}
+    </div>
+    <div class="row" style="margin-top:8px">${vsTxt(nifV, '₹5L in the Nifty 50')} &nbsp;·&nbsp; ${vsTxt(momV, 'in the Momentum 30 fund')}</div>
+    <div class="row">${action}${last ? ` &nbsp;·&nbsp; <span class="dim">last rebalance ${esc(last.executed)}: sold ${last.sold.length}, bought ${last.bought.length}</span>` : ''}
+      &nbsp;·&nbsp; ${nx?.bear ? '<span class="neg">Market switch: Nifty below 200-day average → 50% invested</span>' : '<span class="pos">Market switch: Nifty above 200-day average → fully invested</span>'}</div>
+    ${h.length >= 2 ? '<div class="chart" id="kitty-chart" style="height:180px"></div><div class="legend"><span><i style="background:#3ccf91"></i>Rotation ₹</span><span><i style="background:#8a9099"></i>₹5L in Nifty 50</span></div>' : ''}
+    <div class="tbl" style="margin-top:8px"><table class="sortable"><thead><tr><th class="l">Holding</th><th>Qty</th><th>Bought</th><th>Buy price</th><th>Now</th><th>Value</th><th>P&amp;L ₹</th><th>P&amp;L %</th><th>Rank</th></tr></thead><tbody>
+      ${hold.map(x => `<tr class="click" onclick="WS.showStock('${esc(x.symbol)}')"><td class="l"><span class="sym">${esc(x.symbol)}</span><div class="c-name">${esc((x.industry || '').slice(0, 24))}</div></td><td>${x.qty}</td><td>${esc(x.entry_date)}</td><td>${num(x.entry_price, 2)}</td><td>${num(x.last, 2)}</td><td>${inr(x.value)}</td><td data-v="${x.pnl}">${sinr(x.pnl)}</td><td data-v="${x.pnl_pct}">${pct(x.pnl_pct, 2)}</td><td>${x.rank ?? '–'}</td></tr>`).join('')
+        || `<tr><td colspan="9" class="empty">Nothing held yet. ${nx ? `The first ${(o.buy || []).length} buys fill at the next market open; the order list is on the Rotation tab.` : ''}</td></tr>`}
+    </tbody></table></div></div>`;
+}
+
+function kittyChart() {
+  const L = RL(), h = (L.history || []).filter(x => isNum(x.equity));
+  const el = document.getElementById('kitty-chart');
+  if (!el || h.length < 2) return;
+  const n0 = h.find(x => isNum(x.nifty))?.nifty, cap = L.summary?.capital || 500000;
+  const ser = [{data: h.map(x => ({time: toT(x.date), value: x.equity})), color: '#3ccf91', last: true}];
+  if (n0) ser.push({data: h.filter(x => isNum(x.nifty)).map(x => ({time: toT(x.date), value: Math.round(cap * x.nifty / n0)})), color: '#8a9099', w: 1, last: true});
+  W.lineChart(el, ser, 180);
+}
+
+function rankTable(n) {
+  const L = RL(), rk = (L.ranking || []).slice(0, n || 12);
+  return `<h2>Strongest stocks right now <span class="hint">rotation ranking · ${L.eligible || '–'} eligible · held = in the ₹5L book</span></h2>
+    <div class="tbl"><table><thead><tr><th>#</th><th class="l">Stock</th><th>Momentum score</th><th>Close</th><th>Held</th></tr></thead><tbody>
+    ${rk.map((r, i) => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')"><td>${i + 1}</td><td class="l"><span class="sym">${esc(r.symbol)}</span><div class="c-name">${esc((r.industry || '').slice(0, 26))}</div></td><td>${num(r.score, 2)}</td><td>${num(r.close, 2)}</td><td>${r.held ? '<span class="pos">✓</span>' : ''}</td></tr>`).join('') || '<tr><td colspan="5" class="empty">Ranking appears after the next run.</td></tr>'}
+    </tbody></table></div>`;
+}
+
+function rotStatus(sym) {
+  const L = RL(), h = (L.holdings || []).find(x => x.symbol === sym), i = (L.ranking || []).findIndex(x => x.symbol === sym);
+  if (h) return `<span class="tag t-buy">In ₹5L book · rank ${h.rank ?? '–'}</span>`;
+  if (L.pending && (L.pending.targets || []).includes(sym)) return '<span class="tag t-watch">Buying at next open</span>';
+  return i >= 0 ? `<span class="tag t-core">Momentum rank ${i + 1}</span>` : '<span class="tag t-core">Not in the rotation</span>';
+}
+
 function detail(sym) {
-  const v = V(), it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
-  const pos = ((v.book || {}).open || []).find(p => p.symbol === sym);
+  const L = RL(), hp = (L.holdings || []).find(p => p.symbol === sym);
   const r = W.D().stocks?.find(s => s.symbol === sym) || {}, f = r.f || {}, dq = r.dq;
   let h = '';
-  const cp = ((v.core || {}).book?.open || []).find(p => p.symbol === sym);
-  if (cp) h += `<div class="card" style="border-color:#3a3320"><div class="amb">Core holding</div><div class="kv"><span>Bought</span><span>${cp.qty} @ ${num(cp.entry_price, 2)} on ${esc(cp.entry_date)}</span><span>P&amp;L</span><span>${sinr(cp.pnl)} ${pct(cp.pnl_pct, 2)}</span><span>Quality</span><span>${esc(cp.quality_note || 'intact')}${cp.fails ? ` (failed ${cp.fails}×)` : ''}</span></div></div>`;
-  if (pos) h += `<div class="card" style="border-color:#3a3320"><div class="amb">Paper position (v2)</div><div class="kv"><span>Bought</span><span>${pos.qty_open}/${pos.qty} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}</span>
-    <span>Stop</span><span>${num(pos.stop, 2)} (${esc(pos.stop_kind)})</span><span>Target</span><span>${num(pos.target, 2)}</span><span>P&amp;L</span><span>${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}</span><span>Sessions</span><span>${pos.sessions}</span></div></div>`;
-  if (it) h += `<div class="card"><div class="amb">Momentum score ${num(it.score, 1)} · ${esc(it.setup || it.band)}</div><div class="kv"><span>Entry / stop / objective</span><span>${num(it.plan.entry, 2)} / ${num(it.plan.stop, 2)} / ${num(it.plan.target, 2)}</span>
-    <span>R:R</span><span>${num(it.plan.rr, 2)}</span><span>RSI · ADX · Vol</span><span>${num(it.rsi, 0)} · ${num(it.adx, 0)} · ${num(it.vol_x, 1)}x</span>${it.reason ? `<span>Not a BUY because</span><span class="mut">${esc(it.reason)}</span>` : ''}</div>${explain(it)}</div>`;
+  if (hp) h += `<div class="card" style="border-color:#3a3320"><div class="amb">In the ₹5L rotation book</div><div class="kv"><span>Bought</span><span>${hp.qty} @ ${num(hp.entry_price, 2)} on ${esc(hp.entry_date)}</span>
+    <span>Value</span><span>${inr(hp.value)}</span><span>P&amp;L</span><span>${sinr(hp.pnl)} ${pct(hp.pnl_pct, 2)}</span><span>Momentum rank</span><span>${hp.rank ?? '–'} (sold if it drops below 40 at a monthly check)</span></div></div>`;
   const na = '<span class="dim">not in free data</span>';
   h += `<div class="card"><div class="mut">Stock research</div><div class="kv"><span>Fundamental quality</span><span>${r.gate ? '<span class="pos">passes gate</span>' : '<span class="dim">fails gate</span>'}</span>
     <span>Sales growth (yoy)</span><span>${H.frac(f.rev_g, 1)}</span><span>Profit growth (yoy)</span><span>${H.frac(f.eps_g, 1)}</span><span>Quarterly growth trend</span><span>${na}</span>
@@ -265,10 +323,8 @@ function detail(sym) {
   return h;
 }
 function plan(sym) {
-  const v = V(), pos = ((v.book || {}).open || []).find(p => p.symbol === sym);
-  if (pos) return {entry: pos.entry_price, target: pos.target, stop: pos.stop};
-  const it = [...(v.signals || []), ...(v.watchlist || [])].find(x => x.symbol === sym);
-  return it ? it.plan : null;
+  const hp = (RL().holdings || []).find(p => p.symbol === sym);
+  return hp ? {entry: hp.entry_price} : null;
 }
-window.WSX = {rot, mom, book, bt, core, strip, detail, plan};
+window.WSX = {rot, mom, book, bt, core, strip, kitty, kittyChart, rankTable, rotStatus, detail, plan};
 })();

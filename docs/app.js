@@ -49,9 +49,9 @@ async function boot() {
   try { D = await fetch('data.json?' + Date.now()).then(r => r.json()); }
   catch (e) { $('#p-overview').innerHTML = '<div class="empty">No data yet. Run the workflow once.</div>'; $('#p-overview').classList.add('on'); return; }
   try { S = await fetch('series.json?' + Date.now()).then(r => r.json()); } catch (e) { S = {}; }
-  $('#updated').textContent = `Momentum score → regime → risk plan → AI veto · updated ${D.run_at}`;
+  $('#updated').textContent = `₹5L monthly momentum rotation · paper book · updated ${D.run_at}`;
   $('#mood').textContent = D.market_mood || '';
-  $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · AI: ${esc(D.ai_model || 'off')} (explains, can only veto) · Signals use completed daily candles; paper fills at next open with costs · Rules-based screen, not investment advice.`;
+  $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · One strategy: top 20 Nifty 500 stocks by 6/12-month momentum, rebalanced monthly, ₹5L paper kitty · fills at next open with all charges · Rules-based, not investment advice.`;
   document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => go(a.dataset.t));
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDetail(); });
   $('#drawer').addEventListener('click', e => { if (e.target.dataset.close !== undefined) closeDetail(); });
@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'rot', 'mom', 'book', 'bt', 'core', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'stocks', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
@@ -80,7 +80,8 @@ function overview() {
   const shortlist = [...D.momentum, ...D.core, ...D.watch.filter(w => (w.signal || '').startsWith('WATCH'))];
   const seen = new Set(), sl = shortlist.filter(r => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 12);
   const advPct = b.n ? b.adv / (b.adv + b.dec || 1) * 100 : 0;
-  $('#p-overview').innerHTML = `${window.WSX ? WSX.strip() : ''}
+  $('#p-overview').innerHTML = `${window.WSX ? WSX.kitty() : ''}
+  <h2>Market <span class="hint">what the Nifty is doing · the rotation goes 50% cash when the Nifty is below its 200-day average</span></h2>
   <div class="split">
     <div class="card">
       <div class="c-top"><div><span class="sym">NIFTY 50</span> <span class="tag ${n.trend === 'Uptrend' ? 't-buy' : n.trend === 'Downtrend' ? 't-avoid' : 't-watch'}">${esc(n.trend || '–')}</span></div>
@@ -98,24 +99,15 @@ function overview() {
       <div class="card kpi"><div class="l">Near 52-week high / at 52-week low</div><div class="v"><span class="pos">${b.highs ?? 0}</span> <span class="dim">/</span> <span class="neg">${b.lows ?? 0}</span></div></div>
     </div>
   </div>
-  <div class="grid g6" style="margin-top:10px">
-    ${[['Scanned', st.universe], ['Pass quality gate', st.gate], ['Gate + uptrend', st.trend], ['Breakouts today', D.momentum.length],
-       ['Core picks', D.core.length], ['Momentum book', isNum(ps.return_pct) ? `${ps.return_pct >= 0 ? '+' : ''}${num(ps.return_pct, 2)}%` : '–']]
-      .map(([l, v]) => `<div class="card kpi"><div class="v">${v ?? '–'}</div><div class="l">${l}</div></div>`).join('')}
-  </div>
   <div class="split" style="margin-top:0">
-    <div><h2>Today's shortlist <span class="hint">click a row for the full stock page</span></h2>
-      <div class="tbl"><table><thead><tr><th>Stock</th><th>Signal</th><th>Trend (60d)</th><th>Price</th><th>1M</th><th>RS</th><th>PE / sector</th></tr></thead><tbody>
-      ${sl.map(r => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')"><td><span class="sym">${esc(r.symbol)}</span><div class="c-name">${esc(r.industry)}</div></td>
-        <td><span class="tag ${tagCls(r.signal)}">${esc(shortSig(r.signal))}</span></td><td>${spark(r.symbol, 100, 26)}</td><td>${num(r.t.close, 2)}</td>
-        <td>${pct(r.t.ret_1m)}</td><td>${r.t.rs ?? '–'}</td><td>${num(r.f.pe, 0)} <span class="dim">/ ${num(r.f.sector_pe, 0)}</span></td></tr>`).join('') || '<tr><td colspan="7" class="empty">Nothing today.</td></tr>'}
-      </tbody></table></div></div>
+    <div>${window.WSX ? WSX.rankTable(12) : ''}</div>
     <div><h2>FII / DII flows <span class="hint">headlines</span></h2>
       <div class="card"><ul class="news">${(m.flows || []).map(x => `<li><span class="d">${esc(x.date)}</span><a href="${esc(x.link || '#')}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('') || '<li>No fresh flow headlines.</li>'}</ul></div></div>
   </div>
   <h2>Sector heatmap <span class="hint">colour = 1-month return · ${(m.sectors || []).length} sectors</span></h2>
   <div class="heat">${(m.sectors || []).map(s => `<div class="tile" style="background:${heatCol(s.m1)}"><b title="${esc(s.name)}">${esc(s.name)}</b>
     <div class="big">${s.m1 > 0 ? '+' : ''}${num(s.m1)}%</div><div class="sm">1D ${s.d1 > 0 ? '+' : ''}${num(s.d1, 2)}% · 3M ${s.m3 > 0 ? '+' : ''}${num(s.m3)}% · ${s.up200}% &gt;200D · ${s.n}</div></div>`).join('')}</div>`;
+  if (window.WSX) WSX.kittyChart();
   const ns = S.NIFTY;
   if (ns && LC()) {
     const t = ns.t, c = ns.c, s50 = sma(c, 50), s200 = sma(c, 200);
@@ -293,7 +285,7 @@ function openDetail(sym) {
   const kv = rows => `<div class="kv">${rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('')}</div>`;
   $('#drawer-panel').innerHTML = `
   <div class="d-head">
-    <div><div><span class="sym" style="font-size:22px">${esc(r.symbol)}</span> <span class="tag ${tagCls(r.signal)}">${esc(r.signal || 'Not shortlisted')}</span></div>
+    <div><div><span class="sym" style="font-size:22px">${esc(r.symbol)}</span> ${window.WSX ? WSX.rotStatus(r.symbol) : ''}</div>
       <div class="mut">${esc(r.name)} · ${esc(r.industry)}</div></div>
     <div style="text-align:right"><div class="d-price">${num(t.close, 2)}</div><div>${pct(t.chg_1d, 2)} today</div></div>
     <button class="close" data-close>✕</button>
@@ -313,7 +305,7 @@ function openDetail(sym) {
     </div>
     <div class="grid" style="align-content:start">
       ${window.WSX ? WSX.detail(r.symbol) : ''}
-      ${plan || pos ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Legacy paper ticket (archived)' : 'Legacy trade plan'}</div>${kv([
+      ${false ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Legacy paper ticket (archived)' : 'Legacy trade plan'}</div>${kv([
         ...(pos ? [['Bought', `${num(pos.qty, 0)} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}`], ['Invested', inr(pos.invested)], ['P&amp;L', `${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}`], ['Target (+5%)', num(pos.target, 2)], ['Stop', num(pos.stop, 2)]] : []),
         ...(plan && !pos ? [['Entry', num(plan.entry, 2)], ['Stop', `${num(plan.stop, 2)} <span class="neg">-${num(plan.stop_pct)}%</span>`], ['2R target', num(plan.target_2r, 2)], ['Qty (1% risk)', `${plan.qty} · ${inr(plan.value)}`], ['Max loss', inr(plan.max_loss)]] : [])])}</div>` : ''}
       <div class="card"><div class="mut">Valuation</div>${kv([['Market cap', cr(f.mcap)], ['PE (trailing)', num(f.pe, 1)], ['Sector median PE', num(f.sector_pe, 1)], ['Forward PE', num(f.fpe, 1)],
