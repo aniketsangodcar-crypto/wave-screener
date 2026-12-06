@@ -215,6 +215,22 @@ def test_longterm_book():
         longterm.MAX_PER_INDUSTRY = old_cap
 
 
+def test_history_pack():
+    import numpy as np
+    from screener import history
+    idx = pd.date_range("2021-12-01", periods=1250, freq="B", tz="Asia/Kolkata")
+    df = pd.DataFrame({"Open": 100.0, "High": 101.0, "Low": 99.0, "Close": 100.5, "Volume": 1000,
+                       "Dividends": 0.0, "Stock Splits": 0.0}, index=idx)
+    df.iloc[300, 5] = 4.5
+    df.iloc[800, 6] = 2.0
+    df.iloc[5, 0] = np.nan
+    r = history.pack("T", df, {"exDividendDate": 1767225600}, [])
+    assert len(r["t"]) == 1250 and r["t"][0] == 18962          # IST-midnight bars keep their own calendar day
+    assert r["div"] == [[str(idx[300].date()), 4.5]] and r["spl"] == [[str(idx[800].date()), 2.0]]
+    assert r["o"][5] == 100.5 and r["ev"]["ex_div"] == "2026-01-01"
+    assert history.tag("XYZ declares 1:1 bonus issue") == "Bonus" and history.tag("Nothing here") is None
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
