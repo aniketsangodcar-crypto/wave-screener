@@ -32,8 +32,8 @@ function chartSvg(h) {
   </svg><div class="muted small">Green: share price (split-adjusted). Dashed grey: 200-day average, the long-term trend line. Orange dots: dividends paid.</div>`;
 }
 
-function build(sym, r, h) {
-  const f = r.f || {}, t = r.t || {}, fin = r.fin || {}, v2 = V();
+function assess(sym, r, h) {
+  const f = r.f || {}, t = r.t || {}, fin = (r.fin && (r.fin.years || []).length ? r.fin : (h && h.fin)) || {}, v2 = V();
   const rot = v2.rotation || {}, lt = v2.longterm || {};
   const rk = (rot.ranking || []).findIndex(x => x.symbol === sym), inRot = (rot.holdings || []).find(x => x.symbol === sym);
   const ltc = (lt.candidates || []).find(x => x.symbol === sym), inLt = (lt.holdings || []).find(x => x.symbol === sym);
@@ -89,6 +89,11 @@ function build(sym, r, h) {
     .forEach(x => risks.push(`<b>In the news (${esc(x.tag)}):</b> ${esc(x.title)} <span class="muted">(${esc(x.date)})</span>`));
   const news = ((h && h.news) || []).filter(x => x.tag).slice(0, 6);
   const yrsF = (fin.years || []).map(String);
+  return {f, t, fin, rot, lt, rk, inRot, inLt, ltc, spe, pe, peg, div, ttm, yld, yrsPaid, c1, c3, c5, r52, checks, tech, qs, vs, ts, ss, verdict, vcls, why, risks, news, yrsF};
+}
+
+function build(sym, r, h) {
+  const {f, t, fin, rot, lt, rk, inRot, inLt, ltc, spe, pe, peg, div, ttm, yld, yrsPaid, c1, c3, c5, r52, checks, tech, qs, vs, ts, ss, verdict, vcls, why, risks, news, yrsF} = assess(sym, r, h);
   const row = (k, ok, txt) => `<tr><td class="ic">${ok === true ? '<span class="g">✔</span>' : ok === false ? '<span class="b">✘</span>' : '<span class="muted">–</span>'}</td><td><b>${k}</b><div>${txt}</div></td></tr>`;
   const meter = (l, s) => `<div class="meter"><div class="ml">${l}</div><div class="bar"><i style="width:${(s ?? 0) * 10}%;background:${s == null ? '#ccc' : s >= 7 ? '#1a7f5a' : s >= 4 ? '#d4870b' : '#c0392b'}"></i></div><div class="mv">${s == null ? 'n/a' : s + '/10'}</div></div>`;
   const today = new Date().toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'});
@@ -157,5 +162,109 @@ async function printReport(sym) {
   setTimeout(() => { fr.contentWindow.focus(); fr.contentWindow.print(); setTimeout(() => fr.remove(), 2000); }, 500);
 }
 
-window.WSR = {print: printReport, build};
+
+/* ---------------- monthly scorecard for both paper books ---------------- */
+function sectorMix(hold) {
+  const tot = hold.reduce((a, x) => a + (x.value || 0), 0) || 1, m = {};
+  hold.forEach(x => { const k = x.industry || 'Other'; m[k] = (m[k] || 0) + (x.value || 0); });
+  return Object.entries(m).map(([k, v]) => [k, v / tot]).sort((a, b) => b[1] - a[1]);
+}
+function bookCard(name, L, mom30) {
+  const s = L.summary || {}, hold = L.holdings || [], led = L.ledger || [];
+  if (!L.summary) return `<section><h2>${esc(name)}</h2><div class="muted">Starts with the next run.</div></section>`;
+  const cap = s.capital, val = s.equity, pnl = val - cap, mo = new Date().toISOString().slice(0, 7);
+  const nif = isNum(s.nifty_pct) ? cap * (1 + s.nifty_pct / 100) : null, m30 = mom30 && isNum(s.mom30_pct) ? cap * (1 + s.mom30_pct / 100) : null;
+  const unreal = hold.reduce((a, x) => a + (x.pnl || 0), 0), month = led.filter(x => (x.date || '').startsWith(mo));
+  const srt = [...hold].sort((a, b) => b.pnl_pct - a.pnl_pct), mix = sectorMix(hold).slice(0, 6);
+  const nx = L.pending, o = nx?.orders || {};
+  const sg = x => (x >= 0 ? '+' : '−') + R(Math.abs(x)).slice(1).replace(/^/, '₹');
+  return `<section><h2>${esc(name)}</h2>
+    <table class="kv"><tr><td>Started</td><td>${esc(s.since || '–')} with ${R(cap)}</td><td>Value today</td><td>${R(val)} (${num(s.return_pct, 2)}%)</td></tr>
+    <tr><td>Profit / loss</td><td>${sg(pnl)}</td><td>Realised · open</td><td>${sg(L.realised || 0)} · ${sg(unreal)}</td></tr>
+    <tr><td>₹5L in the Nifty 50</td><td>${nif == null ? 'n/a yet' : R(nif) + ` (${val >= nif ? 'ahead ' : 'behind '}${R(Math.abs(val - nif))})`}</td>
+      <td>${mom30 ? '₹5L in Momentum 30' : 'Cash'}</td><td>${mom30 ? (m30 == null ? 'n/a yet' : R(m30) + ` (${val >= m30 ? 'ahead ' : 'behind '}${R(Math.abs(val - m30))})`) : R(s.cash)}</td></tr>
+    <tr><td>Charges paid</td><td>${R(L.charges || 0)}</td><td>Tax paid</td><td>${R(L.taxes_paid || 0)}</td></tr>
+    <tr><td>Stocks held</td><td>${s.holdings} (${num(s.invested_pct, 0)}% invested)</td><td>Worst fall so far</td><td>${num(s.max_dd, 1)}%</td></tr></table>
+    <div class="two" style="margin-top:6px"><div><b>Best</b>: ${srt.slice(0, 3).map(x => `${esc(x.symbol)} ${num(x.pnl_pct, 1)}%`).join(', ') || '–'}<br>
+      <b>Worst</b>: ${srt.slice(-3).reverse().map(x => `${esc(x.symbol)} ${num(x.pnl_pct, 1)}%`).join(', ') || '–'}</div>
+      <div><b>Sector mix</b>: ${mix.map(([k, v]) => `${esc(k)} ${num(v * 100, 0)}%`).join(' · ') || '–'}${mix[0] && mix[0][1] > 0.3 ? ' <span class="b">(over 30% in one sector)</span>' : ''}</div></div>
+    <div style="margin-top:6px"><b>Trades this month</b> (${month.length}): ${month.slice(0, 30).map(x => `${x.side} ${esc(x.symbol)}`).join(', ') || 'none'}</div>
+    <div style="margin-top:4px"><b>Next</b>: ${nx ? `sell ${(o.sell || []).length}, buy ${(o.buy || []).length} at the next open (signal ${esc(nx.signal_date)})` : 'no orders queued'}</div>
+    <table style="margin-top:8px"><tr><th>Holding</th><th>Qty</th><th>Bought</th><th>Value</th><th>P&amp;L</th><th>%</th></tr>
+      ${srt.map(x => `<tr><td>${esc(x.symbol)}</td><td>${x.qty}</td><td>${esc(x.entry_date)}</td><td>${R(x.value)}</td><td>${sg(x.pnl)}</td><td>${num(x.pnl_pct, 1)}%</td></tr>`).join('') || '<tr><td colspan="6" class="muted">Nothing held yet.</td></tr>'}</table></section>`;
+}
+function scorecard() {
+  const v2 = V(), win = window.open('', '_blank');
+  const month = new Date().toLocaleDateString('en-IN', {month: 'long', year: 'numeric'});
+  const rot = v2.rotation || {}, lt = v2.longterm || {}, a = rot.summary || {}, b = lt.summary || {};
+  const tot = (a.equity || 0) + (b.equity || 0), cap = (a.capital || 0) + (b.capital || 0);
+  const html = `<!doctype html><html><head><meta charset="utf-8"><title>Wave Screener scorecard ${new Date().toISOString().slice(0, 7)}</title><style>
+  @page{size:A4;margin:14mm}body{font:12px/1.5 -apple-system,Segoe UI,Roboto,Arial,sans-serif;color:#1d1d1f;margin:0;padding:18px;max-width:820px}
+  h1{font-size:22px;margin:0}h2{font-size:14px;margin:18px 0 6px;padding-bottom:3px;border-bottom:2px solid #1d1d1f;text-transform:uppercase;letter-spacing:.06em}
+  table{width:100%;border-collapse:collapse}td,th{padding:4px 6px;border-bottom:1px solid #eee;text-align:left}.kv td:nth-child(odd){color:#666}.kv td:nth-child(even){font-weight:600}
+  .muted{color:#777}.b{color:#c0392b}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}.big{font-size:20px;font-weight:700}
+  section{break-inside:avoid}.noprint{margin-bottom:10px}@media print{.noprint{display:none}body{padding:0}}</style></head><body>
+  <div class="noprint"><button onclick="print()" style="padding:6px 14px">Save as PDF / Print</button></div>
+  <div class="muted">WAVE SCREENER · MONTHLY SCORECARD</div><h1>${esc(month)}</h1>
+  <p class="big">${R(tot)} <span class="muted" style="font-size:13px;font-weight:400">across both paper books (started with ${R(cap)}) · ${tot >= cap ? '+' : '−'}${R(Math.abs(tot - cap))}</span></p>
+  ${bookCard('₹5L momentum rotation · monthly', rot, true)}${bookCard('₹5L long-term book · great businesses bought cheap', lt, false)}
+  <div class="muted" style="margin-top:16px;font-size:10px">Paper portfolios: no real money. Fills at the next open with all charges and tax. Research, not investment advice.</div>
+  <script>setTimeout(() => { try { print(); } catch (e) {} }, 600);<\/script></body></html>`;
+  if (win) { win.document.open(); win.document.write(html); win.document.close(); }
+}
+
+/* ---------------- compare up to 3 stocks ---------------- */
+const CK = 'ws_compare';
+const cmpList = () => { try { return JSON.parse(localStorage.getItem(CK) || '[]'); } catch (e) { return []; } };
+function cmpToggle(sym) {
+  let l = cmpList();
+  l = l.includes(sym) ? l.filter(x => x !== sym) : [...l, sym].slice(-3);
+  try { localStorage.setItem(CK, JSON.stringify(l)); } catch (e) {}
+  document.querySelectorAll('.cmpbtn').forEach(b => b.textContent = l.includes(b.dataset.s) ? '✓ In compare' : '+ Compare');
+  if (document.querySelector('#p-cmp')?.classList.contains('on') || document.querySelector('#p-cmp')?.innerHTML) cmp();
+  return l;
+}
+async function cmp() {
+  const el = document.querySelector('#p-cmp'), l = cmpList();
+  const all = W.D().stocks || [];
+  const pick = `<div class="card" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><b>Compare up to 3 stocks</b>
+    <input id="cmp-in" list="cmp-dl" placeholder="Type a symbol, e.g. ITC" style="background:var(--card2);color:inherit;border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;min-width:220px">
+    <datalist id="cmp-dl">${all.map(s => `<option value="${esc(s.symbol)}">${esc((s.name || '').slice(0, 40))}</option>`).join('')}</datalist>
+    <button class="rpt" id="cmp-add">Add</button><span class="dim">or use "+ Compare" on any stock page</span></div>`;
+  if (!l.length) { el.innerHTML = pick + '<div class="empty">Nothing to compare yet.</div>'; wire(); return; }
+  el.innerHTML = pick + '<div class="empty">Loading…</div>';
+  const H = await Promise.all(l.map(s => W.loadHist(s)));
+  const rows = l.map((s, i) => ({s, r: W.bySym(s), h: H[i]})).filter(x => x.r);
+  const A = rows.map(x => assess(x.s, x.r, x.h));
+  const sc = v => v == null ? '–' : `<span class="${v >= 7 ? 'pos' : v >= 4 ? 'amb' : 'neg'}">${v}/10</span>`;
+  const line = (label, fn) => `<tr><td class="l mut">${label}</td>${rows.map((x, i) => `<td>${fn(x, A[i])}</td>`).join('')}</tr>`;
+  const pc = v => isNum(v) ? num(v * 100, 1) + '%' : '–';
+  const rotRank = s => { const i = (V().rotation?.ranking || []).findIndex(z => z.symbol === s); return i >= 0 ? '#' + (i + 1) : '–'; };
+  el.innerHTML = pick + `<div class="tbl"><table><thead><tr><th class="l"></th>${rows.map(x => `<th><span class="sym click" onclick="WS.showStock('${esc(x.s)}')">${esc(x.s)}</span><div class="c-name">${esc((x.r.name || '').slice(0, 26))}</div><span class="chip" style="cursor:pointer" onclick="WSR.cmpToggle('${esc(x.s)}')">remove</span></th>`).join('')}</tr></thead><tbody>
+    ${line('Verdict', (x, a) => `<span class="${a.vcls === 'good' ? 'pos' : a.vcls === 'bad' ? 'neg' : 'amb'}" style="font-size:11px">${esc(a.verdict)}</span>`)}
+    ${line('Business quality', (x, a) => sc(a.qs))}${line('Price (value)', (x, a) => sc(a.vs))}${line('Share price trend', (x, a) => sc(a.ts))}${line('Safety', (x, a) => sc(a.ss))}
+    ${line('Price', x => num(x.r.t?.close, 2))}${line('Company value', x => isNum(x.r.f?.mcap) ? '₹' + Math.round(x.r.f.mcap / 1e7).toLocaleString('en-IN') + ' Cr' : '–')}
+    ${line('P/E · sector', x => `${num(x.r.f?.pe, 1)} · ${num(x.r.f?.sector_pe, 1)}`)}${line('ROE', x => pc(x.r.f?.roe))}
+    ${line('Debt / equity', x => isNum(x.r.f?.de) ? num(x.r.f.de / 100, 2) + 'x' : '–')}${line('Profit growth', x => pc(x.r.f?.eps_g))}${line('Sales growth', x => pc(x.r.f?.rev_g))}
+    ${line('Net margin', x => pc(x.r.f?.npm))}${line('Promoter holding', x => pc(x.r.f?.promoter))}${line('Dividend, 12 months', (x, a) => a.ttm ? '₹' + num(a.ttm, 2) + (a.yld ? ` (${num(a.yld * 100, 1)}%)` : '') : 'none')}
+    ${line('Return 1Y · 3Y/yr · 5Y/yr', (x, a) => [a.c1, a.c3, a.c5].map(v => v == null ? '–' : num(v * 100, 0) + '%').join(' · '))}
+    ${line('Relative strength', x => x.r.t?.rs ?? '–')}${line('Above 200-day average', x => isNum(x.r.t?.s200) ? (x.r.t.close > x.r.t.s200 ? '<span class="pos">yes</span>' : '<span class="neg">no</span>') : '–')}
+    ${line('Momentum rank (rotation)', x => rotRank(x.s))}${line('Long-term screen', (x, a) => a.ltc ? '<span class="pos">passes</span>' : '<span class="dim">no</span>')}
+    ${line('Report', x => `<span class="chip" style="cursor:pointer" onclick="WSR.print('${esc(x.s)}')">⎙ PDF</span>`)}
+    </tbody></table></div>
+    <div class="card" style="margin-top:10px"><div class="mut">Growth of ₹100 over 5 years (price only)</div><div class="chart" id="cmp-chart" style="height:260px"></div>
+      <div class="legend">${rows.map((x, i) => `<span><i style="background:${['#3ccf91', '#5aa9ff', '#f5a524'][i]}"></i>${esc(x.s)}</span>`).join('')}</div></div>`;
+  const start = Math.max(...rows.map(x => x.h && x.h.t.length ? x.h.t[0] : 0));
+  const ser = rows.map((x, i) => { const h = x.h; if (!h) return null; const k = h.t.findIndex(d => d >= start); if (k < 0) return null; const b = h.c[k];
+    return {data: h.t.slice(k).filter((_, j) => j % 5 === 0).map((d, j) => ({time: d * 86400, value: +(h.c[k + j * 5] / b * 100).toFixed(2)})), color: ['#3ccf91', '#5aa9ff', '#f5a524'][i], last: true}; }).filter(Boolean);
+  if (ser.length) W.lineChart(document.querySelector('#cmp-chart'), ser, 260);
+  wire();
+  function wire() {}
+}
+document.addEventListener('click', e => {
+  if (e.target && e.target.id === 'cmp-add') { const v = (document.querySelector('#cmp-in').value || '').trim().toUpperCase(); if (v && W.bySym(v)) cmpToggle(v); }
+});
+
+if (window.WSX) WSX.cmp = cmp;
+window.WSR = {print: printReport, build, assess, scorecard, cmp, cmpToggle, cmpList, sectorMix};
 })();
