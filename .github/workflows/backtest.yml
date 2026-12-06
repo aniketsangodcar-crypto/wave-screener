@@ -25,14 +25,12 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Unit tests
         run: python -m tests.test_engine
-      - name: Walk-forward backtest (about 6 years, Nifty 500)
-        run: python -m backtest.run_backtest
       - name: Momentum rotation vs Nifty (about 10 years)
         run: python -m backtest.rotation_bt
       - name: Save results
         run: |
           git config user.name "wave-bot"
           git config user.email "wave-bot@users.noreply.github.com"
-          git add docs/backtest.json docs/rotation.json
+          git add docs/rotation.json
           git diff --cached --quiet || git commit -m "backtest $(date -u +%F)"
           git pull --rebase -X ours && git push
