@@ -3,7 +3,7 @@
  "regime": {
   "state": "Bullish",
   "score": 8,
-  "breadth": 57.1,
+  "breadth": 57.0,
   "date": "2026-12-04",
   "source": "Nifty 50 + Nifty 500",
   "allow_new": true,
@@ -423,7 +423,16 @@
     }
    ],
    "ai_flag": {},
-   "explain": null
+   "explain": {
+    "why": "Ranked with an 84.7/100 score, RS rank 88/99 beating Nifty50, dual 20d and 55d breakouts, trading 0.4% below 52-week high in a bullish regime.",
+    "setup": "Entry ~5180.3, target 5679.64 (+9.64%), stop 4930.63 (4.82%), R:R 2.0, positioned 7.6% above 20EMA with both 20d and 55d breakouts active.",
+    "momentum": "RSI at 66.8, ADX at 19.7, MACD histogram positive at 18.824, and RS rank 88/99 outperforming Nifty50.",
+    "volume": "Strong volume expansion at 3.33x the 20-day average, scoring 15.0 on the volume factor.",
+    "fundamentals": "PE ratio is 84.41, ROE is 0.08299, D/E is 26.223, revenue growth is 0.455, and EPS growth is 0.356.",
+    "news": "Headlines highlight an analyst plant visit for battery chemicals, stock trading near peak zone, analyst reviews, and chart pattern upside signals.",
+    "risks": "High valuation with PE of 84.41, elevated D/E of 26.223, and ADX under 20 (19.7) showing nascent trend strength.",
+    "invalidation": "Invalidated if price breaches below the stop price of 4930.63."
+   }
   },
   {
    "symbol": "PETRONET",
@@ -466,11 +475,6 @@
    "regime": "Bullish",
    "news": [
     {
-     "title": "Petronet LNG Incorporates MC2 Foundation as Wholly-Owned Subsidiary for Energy Sector Innovation - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQSHMzSHZSVGU3QjV2czd2MnBnUElIa0tnbGttaTIzNHZoNXZNQVNtbi13dUE2NmJNbHVsQ3haMjFXUDNSSzUyY0FnX0c1TExRT05GcUk2S3haQVpGd3Z6XzZoOHlaSllySjh3YURLLUhOZnRncC0wTzFpLVVsZjRtWFl0NEkwUTBSV3ZtcERNVmRxcC0xVEFHTDY1TkdwaGQwLV9pc1ZUU2ZlVEtMdXlBcWFITVhxZ3VBQnpPdGxwT1VoZ3RBRm9LRW1HUWFMRnVBb1RUSllteUdOUVV0ajJLSXplRHJiTHEt?oc=5",
-     "date": "01 Dec"
-    },
-    {
      "title": "Petronet LNG Limited (PETRONET/INR) Stock Price Prediction for 2027, 2030-2040 - Traders Union",
      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9Gd0lBQVkxMnYwMXJtcUpVVmlBLV9PdFdWODhydmpSSDd0NTVBa05PTDNZVjhKWVlSZ2RwZVEwTk45OXJmOFhZWFRjZFY0eU1vNDNKYzYwc19CZ0YzdjVYQW9OQmtUaXlWdmc?oc=5",
      "date": "03 Dec"
@@ -482,7 +486,16 @@
     }
    ],
    "ai_flag": {},
-   "explain": null
+   "explain": {
+    "why": "Screener score 81.5/100, RS rank 83/99 beating Nifty50, trading at 52-week high (0.0% away), and confirmed 20d and 55d breakouts in a bullish regime.",
+    "setup": "Entry ~345.0, target 367.44 (+6.5%), stop 333.78 (3.25%), R:R 2.0, trading 6.3% above its 20EMA with successful breakouts.",
+    "momentum": "Strong trend with ADX at 36.0, RSI at 71.2, positive MACD histogram at 0.057, and RS rank at 83/99.",
+    "volume": "Volume is 1.25x the 20-day average, with a volume factor score of 2.5.",
+    "fundamentals": "PE ratio of 11.17, ROE of 0.20446, D/E of 8.733, EPS growth of 0.513, and revenue growth of -0.346.",
+    "news": "Headlines cover long-term price predictions for 2027 to 2040 and live price chart coverage from Traders Union.",
+    "risks": "Revenue growth contracted by -0.346, RSI is slightly overbought at 71.2, and volume factor score is low at 2.5.",
+    "invalidation": "Invalidated if price falls below the stop price of 333.78."
+   }
   },
   {
    "symbol": "RBLBANK",
@@ -541,7 +554,16 @@
     }
    ],
    "ai_flag": {},
-   "explain": null
+   "explain": {
+    "why": "Score 80.3/100, confirmed 20d breakout, RS rank 76/99 beating Nifty50, backed by strong volume 2.7x average in a bullish market regime.",
+    "setup": "Entry ~408.9, target 444.96 (+8.82%), stop 390.87 (4.41%), R:R 2.0, and price is 5.1% above its 20EMA.",
+    "momentum": "RSI stands at 65.2, ADX at 20.9, MACD histogram is positive at 1.701, and RS rank is 76/99.",
+    "volume": "High volume at 2.7x the 20-day average, receiving a volume factor score of 15.0.",
+    "fundamentals": "PE is 29.52, ROE is 0.04045, revenue growth is 0.231, EPS growth is 0.026; D/E is not available.",
+    "news": "Headlines report an investor meet with Groww AMC, seeking Sebi nod for investment banking, and RBI rate hike bank impacts.",
+    "risks": "55d breakout is False, stock is -4.8% below 52-week high, EPS growth is minimal at 0.026, and ROE is low at 0.04045.",
+    "invalidation": "Invalidated if price drops below the stop price of 390.87."
+   }
   }
  ],
  "watchlist": [
@@ -559,7 +581,7 @@
    },
    "factors": {
     "momentum": 22.2,
-    "rs": 16.6,
+    "rs": 16.7,
     "volume": 0.0,
     "trend": 15.0,
     "rsi_macd": 10.0,
@@ -600,7 +622,7 @@
   },
   {
    "symbol": "PNBHOUSING",
-   "score": 69.0,
+   "score": 69.1,
    "band": "WATCH",
    "plan": {
     "entry": 1162.8,
@@ -715,7 +737,7 @@
   },
   {
    "symbol": "BALRAMCHIN",
-   "score": 74.1,
+   "score": 74.2,
    "band": "WATCH",
    "plan": {
     "entry": 697.2,
@@ -735,7 +757,7 @@
     "fundamental": 0.5
    },
    "close": 697.2000122070312,
-   "atr": 27.438306170112547,
+   "atr": 27.438306170112575,
    "rsi": 60.3,
    "adx": 17.1,
    "vol_x": 11.5,
@@ -878,7 +900,7 @@
   },
   {
    "symbol": "UNIONBANK",
-   "score": 81.5,
+   "score": 81.6,
    "band": "BUY",
    "plan": {
     "entry": 208.97,
@@ -902,7 +924,7 @@
    "rsi": 57.9,
    "adx": 44.7,
    "vol_x": 2.44,
-   "rs": 78,
+   "rs": 79,
    "beats_n50": true,
    "beats_n500": true,
    "bo20": false,
@@ -920,7 +942,7 @@
   },
   {
    "symbol": "BANKINDIA",
-   "score": 80.4,
+   "score": 80.5,
    "band": "BUY",
    "plan": {
     "entry": 168.59,
@@ -1011,13 +1033,13 @@
      "date": "04 Dec"
     },
     {
-     "title": "Billionbrains Garage Ventures Ltd Sees Technical Momentum Shift Amid Strong Returns - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOakthRmpaTHlxalJpSFJhNERsTGdrNC1mZF9meEM2clJDZE1rcEJSaDdUMFlYVFpxaThPaVhieUtRcUpBUGhzLVpVc2RFYlRocnczOTlnOUY1OTRiVkwxRjN0OHR4VXdGcUJVaHl2dzluNTdwamlJSDdUVnlaSGkwQmZTVHNWZU9ySUxOVV9LZGhjcjNvVlRMTXhFTHR3aTNZeEtDVmp1V09mZkoxdVE0SXpKNm5JNFlQSWNoeFZEeXlpVmY5LXRoS3lUZ0JwWG9wM2FMV2VQbzA?oc=5",
+     "title": "Billionbrains Garage Ventures Ltd is Rated Buy - MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSXU3ek1XRzMtbnJNUWxRRmtvVHh4QkU3NW55R2hPTWM0NEVuZXVCU3JUaHFUT0dDMWJxQkRWZzBxTnNNOEl1ZndyS1ZEU1B5dXpiMUVfMUN1bXFRdmxYMEkyN2tfNWtuMlcwSlZiYjVVTlFtc1o0UE5SZzJ4SjhnZ3p4U3RGVzZQSEwxZUJ1RnI4Nnc2UjRUTHQ1ZEFxVUwxZ2JxR3ZRUnZyT0lY?oc=5",
      "date": "04 Dec"
     },
     {
-     "title": "Billionbrains Garage Ventures Ltd is Rated Buy - MarketsMojo",
-     "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPSXU3ek1XRzMtbnJNUWxRRmtvVHh4QkU3NW55R2hPTWM0NEVuZXVCU3JUaHFUT0dDMWJxQkRWZzBxTnNNOEl1ZndyS1ZEU1B5dXpiMUVfMUN1bXFRdmxYMEkyN2tfNWtuMlcwSlZiYjVVTlFtc1o0UE5SZzJ4SjhnZ3p4U3RGVzZQSEwxZUJ1RnI4Nnc2UjRUTHQ1ZEFxVUwxZ2JxR3ZRUnZyT0lY?oc=5",
+     "title": "Billionbrains Garage Ventures Ltd Sees Technical Momentum Shift Amid Strong Returns - MarketsMojo",
+     "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOakthRmpaTHlxalJpSFJhNERsTGdrNC1mZF9meEM2clJDZE1rcEJSaDdUMFlYVFpxaThPaVhieUtRcUpBUGhzLVpVc2RFYlRocnczOTlnOUY1OTRiVkwxRjN0OHR4VXdGcUJVaHl2dzluNTdwamlJSDdUVnlaSGkwQmZTVHNWZU9ySUxOVV9LZGhjcjNvVlRMTXhFTHR3aTNZeEtDVmp1V09mZkoxdVE0SXpKNm5JNFlQSWNoeFZEeXlpVmY5LXRoS3lUZ0JwWG9wM2FMV2VQbzA?oc=5",
      "date": "04 Dec"
     },
     {
@@ -1126,14 +1148,14 @@
      "date": "04 Dec"
     },
     {
-     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
-     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
+     "title": "Inox India inks \u20b9500 crore investment MoU with Gujarat government; shares rally 102% year-to-date - Upstox",
+     "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNVEcxQnhYenlnZGdFN3dBa2pyWUIxcmp5NkFITTE3SmxId0M2UDRfQkpGNVRBRVB5dXU4VHROVFBFd25aVURPdVhTWFp2dkZSU2RXTDJueVpUUG9LT3oxREh2ZnhzdHJ2QjMzUGI2UFRIczZzQnNqV0VxRG95V2FNRnVfQWRFVDM3aEpsZ1RMZzZqNXU5Rld1TzBCV3BwVVkxQ3o2QnNmYWNvZTA5SUFnaWZFUjk5UnBHSkVod19NdHZlNWQ2ckZudUhFUGZrampMS1ZBVm52VEp0RWNmQmJvRl9ZaFFmQzI1QVE?oc=5",
      "date": "03 Dec"
     },
     {
-     "title": "NIFTY above 25,650, SENSEX climbs over 500 pts; rate-sensitive shares, Paras Defence, Inox India among buzzing stocks - Upstox",
-     "link": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNNElsWkhWckduNUU1cHdtRlF2SVVHZFl0R1F3Z1lVV21kaUdZbnp4aWdrQS1Ed05ZdzZhV2NXQVg1bldfOURhdDBJUFlXSkJBd0t1bDVDcGlSX1VXdG0wVWlwdjdJeTZyQmN2RzBCR2w2V2U2V29uZ2tMNzB0ellRRC1QX0lqdXd4Sy02MG1iY2xYbmpmX3M2ZVBmTk5nT0VzNHBWRnRMUjcwZzFDdGxGM1dTM0QzRTJaeXJSSndkWlhxQUREMjdPaWpaRGVJX2JGRTZULXZEeDhacjI3dzROYmFiSEc0a2l4Y21jclFhLTdINWdPS1lsUzlNZjhscFBUdlE?oc=5",
-     "date": "04 Dec"
+     "title": "Inox India promoter member disposes shares for \u20b99.30 lakh - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQRTV2b0dCem9UV3hnR2VNN2ZiY3ZBYnh2V2U2bkJOMEV2OHFfTmpfZHk3eTFtbGRVcGY4Z1BBR2pNYVdmTGNhQzZVSFJQNG8tSDVQUEFidktZcFRRQjAxXzQzSklySUVVek04cURTMWswWV9HbS05enJpVExNdjhHNVVabEZhblB5d3c3M3JKUkJqZF80TGRldWx5WnhxbnItbHk4emdacDB3Wnhfb0FfZFdB?oc=5",
+     "date": "03 Dec"
     },
     {
      "title": "INOX India signs \u20b9500 crore MoU with Gujarat, plans 1,200 jobs in space-sector manufacturing - CNBC TV18",
@@ -1491,7 +1513,7 @@
     "fundamental": 4.0
    },
    "close": 389.45001220703125,
-   "atr": 14.588786555037982,
+   "atr": 14.588786557045362,
    "rsi": 72.1,
    "adx": 47.4,
    "vol_x": 0.55,
@@ -1614,7 +1636,7 @@
     "rr": 2.0
    },
    "factors": {
-    "momentum": 22.0,
+    "momentum": 22.1,
     "rs": 15.3,
     "volume": 6.0,
     "trend": 15.0,
@@ -1683,6 +1705,11 @@
    "industry": "Healthcare",
    "regime": "Bullish",
    "news": [
+    {
+     "title": "Sai Life Sciences Q2FY27 Results: Revenue up 23% YoY, capex plan intact - scanx.trade",
+     "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRmtNa1Z3U0VNMDBLbUtRbEhWb0ZKdTNiXy12Mmh1TlM5NjBVR0YtcWtoVnhJNmd0a2FEUVYzM2lCQzYyTHp2YVFaWlRkZF9GYTkzWi1QVWNXRkcySGotaEdwc1dfLTNlc0hKY0lmOTZiRldyazJPUmpncVdySndLRDZZRVdRTm1BbXNLWjBhOU9iUDFLR1JibDgyZUh6SUQ0M3dFME5aUUJ2cU12QkZ4bGlMRUhweGJveGVTbzg1NDJiSzg?oc=5",
+     "date": "04 Dec"
+    },
     {
      "title": "Divi's Labs gains 2%, hits record high; Laurus Labs, Sai Life also shine - Business Standard",
      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMWVlc21kM3Fvbms4SjNSY2VnQVAxRnBvQUZIY2wxbG42MjQzdks2ZGswQTNaSEFFSzlMeTgzek9yZnJySEM1TGxBNFpQY2xfdlBxaGFYcS11NzlvSERqZXdQTmkxNVNfRlVyWWktbHZVaWdjcGtJeVUwLWFuajRGWUh6RTB6VHdzcDFPSlZCaThUWktZZExGTWRZdHVPbVZPSUJvWkVham9QYkZvWm5IZXU1TTdLS3hNZlhCdXdpRGJidXN6WUZKT0hManJRbEE10gHWAUFVX3lxTE40eHI2d0xrWFJmWXFaX1VKYnlEYUR4aWR3LVhKS3A4MmxnWXo3QTZKVWFxY2pkMlpfeG9oMW5OMUl2dEZvZFdJNG9WOWlzVzh1Mnd5OXFrQXhfV0xQclRDMDliZFYybU9DZXFfUjRBTzh6T2R2NnRVSGJzeEpQUV92elRlUFpUOXJQcGVvb2NMOENDbnR2UVpWanpDWGpZTDI0aWRrQXM0WXJXZXRvWC00QzlHbjhuTV91dDEwdDB1ekJXR0FLVmJkOEtTVXJlcGF3dGVEVmc?oc=5",
@@ -1934,7 +1961,7 @@
     "fundamental": 4.2
    },
    "close": 2592.0,
-   "atr": 80.77642423770904,
+   "atr": 80.77642423770907,
    "rsi": 67.0,
    "adx": 22.8,
    "vol_x": 0.65,
@@ -1952,6 +1979,11 @@
    "industry": "Healthcare",
    "regime": "Bullish",
    "news": [
+    {
+     "title": "Dr Reddys vs Laurus Labs: Which Pharma Stock is Better in 2027? - Equitymaster",
+     "link": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxPazBqT3NlMTZJVjJ5TkxUTzc0WDF5ZmNJTGZacWMwcmZlRThjdnh6bnhHODFpcnJaZVV1aHFvbkwyNnhXMDRabV8zYmNLTlpCVFdKZzRSMEZXYUNWbmZZSTdjVzRDc0pqbWRyblpFaFhYYXBSMGFiWnJ4S0xsRGJzMi1QaUJCSHJBZWdtYWwzeVlXSEIwdDZ1WndleHJmbnBjSmZxdWliTGNKT0pkeVAtWU1aT013UXQ4TDBORF9CSHRaYTBqNlhaaXk3ck40alBZOC00UFVLV0k1bEpTV2VKYm1US1hBbHdGUjlsTmo4YVBEbGFuNjdRVWxPZlprMnJnSi0tSlBTVng2SUxjYktXb0lZV0cxeHJTd0JtbTQ3bVZYckdNQmsybVNGb3VkVF9ZV1hncko4VHk?oc=5",
+     "date": "06 Dec"
+    },
     {
      "title": "Divi's Labs gains 2%, hits record high; Laurus Labs, Sai Life also shine - Business Standard",
      "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOMWVlc21kM3Fvbms4SjNSY2VnQVAxRnBvQUZIY2wxbG42MjQzdks2ZGswQTNaSEFFSzlMeTgzek9yZnJySEM1TGxBNFpQY2xfdlBxaGFYcS11NzlvSERqZXdQTmkxNVNfRlVyWWktbHZVaWdjcGtJeVUwLWFuajRGWUh6RTB6VHdzcDFPSlZCaThUWktZZExGTWRZdHVPbVZPSUJvWkVham9QYkZvWm5IZXU1TTdLS3hNZlhCdXdpRGJidXN6WUZKT0hManJRbEE10gHWAUFVX3lxTE40eHI2d0xrWFJmWXFaX1VKYnlEYUR4aWR3LVhKS3A4MmxnWXo3QTZKVWFxY2pkMlpfeG9oMW5OMUl2dEZvZFdJNG9WOWlzVzh1Mnd5OXFrQXhfV0xQclRDMDliZFYybU9DZXFfUjRBTzh6T2R2NnRVSGJzeEpQUV92elRlUFpUOXJQcGVvb2NMOENDbnR2UVpWanpDWGpZTDI0aWRrQXM0WXJXZXRvWC00QzlHbjhuTV91dDEwdDB1ekJXR0FLVmJkOEtTVXJlcGF3dGVEVmc?oc=5",
@@ -2036,9 +2068,9 @@
  },
  "data_quality": {
   "session_date": "2026-12-04",
-  "checked_at": "2026-12-05 21:34 IST",
+  "checked_at": "2026-12-06 08:59 IST",
   "counts": {
-   "ok": 490,
+   "ok": 491,
    "incomplete": 7,
    "suspect": 1
   },
@@ -2053,9 +2085,8 @@
   "fetch": {
    "requested": 502,
    "failed_chunks": 0,
-   "received": 500,
+   "received": 501,
    "missing": [
-    "ACC",
     "BAGMANE"
    ]
   },
