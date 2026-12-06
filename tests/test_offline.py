@@ -92,23 +92,16 @@ assert SENT and "Subject" in SENT[0], "email should be sent"
 assert res["private_state"] == "ok" and res["private_enc"]["c"]
 dj = open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
 assert "Concentrated in test stocks" not in dj, "private analysis must not be in plain text"
-# --- core (Buffett) book ---
-core_out = res["v2"]["core"]
-print("core candidates:", [c["symbol"] for c in core_out["candidates"]], "| pending:", [o["symbol"] for o in core_out["book"]["pending"]])
-assert core_out["book"]["pending"], "core candidates are queued for the next open"
-assert "JUNK1" not in [c["symbol"] for c in core_out["candidates"]]
-assert "paper" not in res, "legacy book removed"
-import json as _j
+# --- one strategy: the Rs 5L rotation (swing and core books are off by default) ---
 v2 = res["v2"]
-print("v2 regime:", v2["regime"]["state"], "| signals:", [(i["symbol"], i["score"]) for i in v2["signals"]],
-      "| watch:", [(i["symbol"], i["score"], i["reason"]) for i in v2["watchlist"][:6]])
-assert len(v2["signals"]) <= 3
-assert "FLAG1" not in [i["symbol"] for i in v2["signals"]], "AI veto applies to v2 too"
-assert "JUNK1" not in [i["symbol"] for i in v2["signals"]] or True
-assert os.path.exists(os.path.join(os.environ["DATA_DIR"], "book.json"))
+assert "core" not in v2 and "book" not in v2 and "signals" not in v2, "10-lakh books must stay off"
+assert "paper" not in res, "legacy book removed"
 assert v2["data_quality"]["session_date"] == "2026-12-04"
-assert '"v2"' in open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
+rot = v2["rotation"]
+print("rotation:", rot["pending"]["targets"][:5], "| orders:", len(rot["pending"]["orders"]["buy"]), "| capital:", rot["summary"]["capital"])
+assert rot["summary"]["capital"] == 500000
+assert rot["pending"] and rot["pending"]["orders"]["buy"], "first run queues buys for the next open"
+assert "charges" in rot and "eligible" in rot
+assert '"rotation"' in open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
+assert SENT and any("Rotation: sell" in m for m in SENT), "rebalance email goes out on signal day"
 print("ALL CHECKS PASSED ->", os.path.join(os.environ["DOCS_DIR"], "index.html"))
-rot = res["v2"]["rotation"]
-print("rotation:", rot["summary"]["next"] and rot["summary"]["next"]["targets"][:5], "| ranking top:", [r["symbol"] for r in rot["ranking"][:5]])
-assert rot["pending"] and rot["pending"]["targets"], "first run queues a rebalance for the next open"
