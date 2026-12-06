@@ -2,6 +2,7 @@
 Run: python -m tests.test_engine"""
 import os
 import tempfile
+from datetime import datetime, timezone
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 import numpy as np  # noqa: E402
@@ -229,6 +230,53 @@ def test_history_pack():
     assert r["div"] == [[str(idx[300].date()), 4.5]] and r["spl"] == [[str(idx[800].date()), 2.0]]
     assert r["o"][5] == 100.5 and r["ev"]["ex_div"] == "2026-01-01"
     assert history.tag("XYZ declares 1:1 bonus issue") == "Bonus" and history.tag("Nothing here") is None
+
+
+def test_history_build_carryover():
+    import json as _json
+    from screener import history
+    idx = pd.date_range("2025-01-01", periods=30, freq="B", tz="Asia/Kolkata")
+    df = pd.DataFrame({"Open": 10.0, "High": 11.0, "Low": 9.0, "Close": 10.5, "Volume": 5,
+                       "Dividends": 0.0, "Stock Splits": 0.0}, index=idx)
+    with tempfile.TemporaryDirectory() as td:
+        prev, out = os.path.join(td, "prev"), os.path.join(td, "out")
+        os.makedirs(os.path.join(prev, "h"))
+        old_news = [{"title": "Old but recent", "iso": "2999-01-01", "date": "x"}, {"title": "Stale", "iso": "2000-01-01"}]
+        with open(os.path.join(prev, "h", "BBB.json"), "w") as fh:
+            _json.dump({"news": old_news, "fin": {"years": ["2025"], "revenue": [1], "_ts": 9e18}}, fh)
+        saved = (history._prices_5y, history._news, history._fin, history._priority, C.HIST_NEWS_DAYS)
+        history._prices_5y = lambda syms: {s: df for s in syms}
+        history._news = lambda item: (item[0], [{"title": item[0] + " fresh", "iso": "2999-01-02"}])
+        history._fin = lambda sym: (sym, {"years": ["2026"], "revenue": [2]})
+        history._priority = lambda: ["AAA"]
+        C.HIST_NEWS_DAYS = 10 ** 6                       # only priority stocks get fresh news today
+        try:
+            idx_ = history.build(out, symbols=["AAA", "BBB"], prev_dir=prev)
+        finally:
+            history._prices_5y, history._news, history._fin, history._priority, C.HIST_NEWS_DAYS = saved
+        a = _json.load(open(os.path.join(out, "h", "AAA.json")))
+        b = _json.load(open(os.path.join(out, "h", "BBB.json")))
+        assert a["news"][0]["title"] == "AAA fresh" and a["fin"]["years"] == ["2026"]
+        titles = [x["title"] for x in b["news"]]
+        assert len(titles) <= 1 and "Stale" not in titles     # carried over yesterday's headlines, dropped old ones
+        assert b["fin"]["years"] == ["2025"]                   # recent financials reused, not refetched
+        assert idx_["AAA"]["fin"] and idx_["BBB"]["fin"]
+
+
+def test_watch_alerts():
+    from datetime import date
+    from screener import watch
+    v2 = {"rotation": {"holdings": [{"symbol": "AAA"}], "ranking": [{"symbol": "ZZZ"}] * 45 + [{"symbol": "AAA"}]},
+          "longterm": {"holdings": [{"symbol": "BBB", "strikes": 1, "note": "ROE fell to 9%", "pnl_pct": -32}],
+                       "rules": {"fail_sessions": 3}, "pending": {"orders": {"buy": [{"symbol": "CCC"}]}}}}
+    res_ts = datetime(2026, 12, 9, 10, tzinfo=timezone.utc).timestamp()
+    rows = [{"symbol": "AAA", "fund": {"earningsTimestamp": res_ts}, "tech": {"close": 100, "hi52": 100, "lo52": 50, "chg_1d": 6}},
+            {"symbol": "BBB", "fund": {}, "tech": {"close": 60, "hi52": 100, "lo52": 60, "chg_1d": -1}},
+            {"symbol": "CCC", "fund": {}, "tech": {"close": 10, "hi52": 20, "lo52": 5, "chg_1d": 0}}]
+    kinds = {(a["symbol"], a["kind"]) for a in watch.collect(v2, rows, today=date(2026, 12, 7))}
+    assert {("AAA", "Results soon"), ("AAA", "New 52-week high"), ("AAA", "Big move"), ("AAA", "Rotation will sell"),
+            ("BBB", "New 52-week low"), ("BBB", "Long-term thesis weakening"), ("BBB", "Near the long-term safety net")} <= kinds
+    assert not any(s == "CCC" for s, _ in kinds)
 
 
 if __name__ == "__main__":

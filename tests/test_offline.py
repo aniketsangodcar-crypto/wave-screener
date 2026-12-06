@@ -24,6 +24,7 @@ class FakeSMTP:
     def sendmail(self, f, t, m): SENT.append(m)
     def quit(self): pass
 smtplib.SMTP = FakeSMTP
+os.environ["ALERTS"] = "1"
 os.environ["PORTFOLIO_CSV"] = ("symbol,qty,buy_price,bucket,buy_date\n"
                               "WAVE1,100,50,momentum,2026-10-01\nFALL1,50,900,momentum,2026-09-01\n"
                               "QUAL1,40,90,core,2026-01-15\n")
@@ -104,4 +105,8 @@ assert rot["pending"] and rot["pending"]["orders"]["buy"], "first run queues buy
 assert "charges" in rot and "eligible" in rot
 assert '"rotation"' in open(os.path.join(os.environ["DOCS_DIR"], "data.json")).read()
 assert SENT and any("Rotation: sell" in m for m in SENT), "rebalance email goes out on signal day"
+assert any("Wave alerts" in m for m in SENT), "daily alert email for holdings / queued buys"
+from screener import private as _pv
+_html = _pv.section_html([{"symbol": "X", "missing": True}], "", "now", [{"book": "Rs 5L long-term book", "since": "2026-12-04", "book_pct": 1.0, "nifty_pct": 0.5, "yours_pct": 2.0}])
+assert "Your holdings vs the paper books" in _html
 print("ALL CHECKS PASSED ->", os.path.join(os.environ["DOCS_DIR"], "index.html"))
