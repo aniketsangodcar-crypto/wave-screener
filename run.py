@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, longterm, notify, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, longterm, notify, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -79,6 +79,10 @@ def main(refresh=False):
 
     prices = data.load_prices(syms)
     funds = data.load_fundamentals(syms, force=refresh)
+    for s_, m_ in list(meta.items()):          # stocks outside the Nifty 500: Yahoo's sector as the industry label
+        if (getattr(m_, "industry", "") in ("", "Other") or getattr(m_, "industry", "") != getattr(m_, "industry", "")) \
+                and (funds.get(s_) or {}).get("sector"):
+            meta[s_] = m_._replace(industry=funds[s_]["sector"])
     idx = prices.pop("^NSEI", None)
     n500 = prices.pop(C.NIFTY500_TICKER, None)
     now = datetime.now(IST)
@@ -136,6 +140,10 @@ def main(refresh=False):
             v2_out["core"] = _core_book(v2, core, funds, meta)
         v2_out["rotation"] = _rotation(v2, meta, funds)
         v2_out["longterm"] = _longterm(v2, rows, meta, funds)
+        try:
+            alertwatch.run(v2_out, rows, os.getenv("DASHBOARD_URL", ""))
+        except Exception as ex:                    # alerts must never break the scan
+            print("[alerts] skipped:", ex)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
     hold_review = holdings.review(port, by_sym)
 
@@ -143,9 +151,10 @@ def main(refresh=False):
     priv_enc, priv_state = None, "no_password"
     if len(port):
         cands = mom + core + [w for w in watch if w["signal"].startswith("WATCH")]
-        items = private.analyse(port, by_sym, cands, hold_review)
+        books_view, vs = _books_view(port, v2_out, by_sym, v2, funds, meta)
+        items = private.analyse(port, by_sym, cands, hold_review, books_view)
         note = private.ai_review(items)
-        priv_html = private.section_html(items, note, run_at)
+        priv_html = private.section_html(items, note, run_at, vs)
         pw = os.getenv("PRIVATE_PASSWORD")
         if pw:
             priv_enc, priv_state = private.encrypt(priv_html, pw), "ok"
@@ -262,6 +271,42 @@ def _core_book(v2, core, funds, meta):
                                           "closed": cb["closed"][-100:], "history": cb["history"]},
             "rules": {k: getattr(C, k) for k in ("CORE_CAPITAL", "CORE_POSITIONS", "CORE_FAIL_SESSIONS", "CORE_MAX_DD",
                                                  "CORE_MIN_ROE", "CORE_MAX_DE")}}
+
+
+def _books_view(port, v2_out, by_sym, v2, funds, meta):
+    """For the Private tab: what each paper book thinks of every stock you own, and your holdings' return over the
+    same period as each book (same start date, today's quantities)."""
+    v2_out = v2_out or {}
+    rot, lt = v2_out.get("rotation") or {}, v2_out.get("longterm") or {}
+    rank = {x["symbol"]: i + 1 for i, x in enumerate(rot.get("ranking", []))}
+    rot_h, lt_h = {x["symbol"] for x in rot.get("holdings", [])}, {x["symbol"] for x in lt.get("holdings", [])}
+    spe = market.sector_pe(list(by_sym.values()))
+    view = {}
+    for s in [str(x).strip().upper() for x in port.get("symbol", [])]:
+        r = by_sym.get(s) or {}
+        ok, bad, _ = longterm.entry_check(r.get("fund"), r.get("industry", ""), r.get("tech"), spe)
+        view[s] = {"rot_rank": rank.get(s), "rot_eligible": rot.get("eligible"), "lt_pass": ok, "lt_fails": bad,
+                   "in_rot": s in rot_h, "in_lt": s in lt_h}
+    vs = []
+    comp = (v2 or {}).get("comp") or {}
+    for name, L in (("Rs 5L momentum rotation", rot), ("Rs 5L long-term book", lt)):
+        sm = L.get("summary") or {}
+        if not sm.get("since"):
+            continue
+        start, then, now_ = pd.Timestamp(sm["since"]), 0.0, 0.0
+        for _, h in port.iterrows():
+            df = comp.get(str(h["symbol"]).strip().upper())
+            if df is None or not len(df):
+                continue
+            c = df["Close"].dropna()
+            before = c[c.index <= start]
+            if not len(before):
+                continue
+            then += float(h["qty"]) * float(before.iloc[-1])
+            now_ += float(h["qty"]) * float(c.iloc[-1])
+        vs.append({"book": name, "since": sm["since"], "book_pct": sm.get("return_pct"), "nifty_pct": sm.get("nifty_pct"),
+                   "yours_pct": round((now_ / then - 1) * 100, 2) if then else None})
+    return view, vs
 
 
 def _longterm(v2, rows, meta, funds):
