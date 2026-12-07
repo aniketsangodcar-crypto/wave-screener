@@ -301,6 +301,56 @@ def test_telegram_messages():
                 os.environ[k] = v
 
 
+def test_tgbot_commands():
+    """/status, /holdings, /warnings answered only for the owner's chat; messages acknowledged afterwards."""
+    import requests
+    from screener import tgbot
+    sent, acks = [], []
+
+    class R:
+        def __init__(self, body):
+            self.status_code, self._b, self.text = 200, body, "ok"
+
+        def json(self):
+            return self._b
+    ups = [{"update_id": 7, "message": {"chat": {"id": 42}, "text": "/status"}},
+           {"update_id": 8, "message": {"chat": {"id": 99}, "text": "/holdings"}},       # stranger: ignored
+           {"update_id": 9, "message": {"chat": {"id": 42}, "text": "/warnings@WaveBot"}}]
+
+    def get(url, params=None, timeout=None):
+        if params and "offset" in params:
+            acks.append(params["offset"])
+            return R({"result": []})
+        return R({"result": ups})
+    real_get, real_post = requests.get, requests.post
+    requests.get = get
+    requests.post = lambda url, json=None, timeout=None: (sent.append(json["text"]), R({}))[1]
+    env = {k: os.environ.get(k) for k in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID")}
+    old_docs = C.DOCS_DIR
+    d = tempfile.mkdtemp()
+    try:
+        C.DOCS_DIR = d
+        import json as _j
+        _j.dump({"run_at": "Mon", "v2": {"rotation": {"summary": {"equity": 5e5, "return_pct": 1, "holdings": 1},
+                 "holdings": [{"symbol": "AAA", "qty": 1, "entry_price": 1, "last": 2, "value": 2, "pnl_pct": 100, "rank": 3}]},
+                 "longterm": {"summary": {}, "holdings": []}}}, open(os.path.join(d, "data.json"), "w"))
+        _j.dump({"generated_at": "now", "holdings": [{"symbol": "AAA", "book": "rotation", "status": "RED",
+                 "warnings": [{"code": "rank_exit", "text": "rank 45", "source": "ranking"}]}]}, open(os.path.join(d, "intel.json"), "w"))
+        os.environ.update(TELEGRAM_TOKEN="t", TELEGRAM_CHAT_ID="42")
+        assert tgbot.poll() == 2 and acks == [10]
+        assert "Rotation Rs 500,000" in sent[0] and "rank 45" in sent[1] and len(sent) == 2
+        assert "AAA" in tgbot.reply_for("/holdings", _j.load(open(os.path.join(d, "data.json"))), None)
+        assert "/status" in tgbot.reply_for("hello", None, None)
+    finally:
+        requests.get, requests.post = real_get, real_post
+        C.DOCS_DIR = old_docs
+        for k, v in env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
