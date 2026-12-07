@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, intel, longterm, notify, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, intel, longterm, notify, telegram, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -140,11 +140,20 @@ def main(refresh=False):
             v2_out["core"] = _core_book(v2, core, funds, meta)
         v2_out["rotation"] = _rotation(v2, meta, funds)
         v2_out["longterm"] = _longterm(v2, rows, meta, funds)
+        intel_out = None
         try:                                       # read-only portfolio intelligence + early warnings (docs/intel.json)
-            intel.build(v2_out, v2["comp"], v2["n50"], funds, meta, v2["dq"]["per"], rotation.load(), longterm.load(),
-                        v2["session"])
+            intel_out = intel.build(v2_out, v2["comp"], v2["n50"], funds, meta, v2["dq"]["per"], rotation.load(),
+                                    longterm.load(), v2["session"])
         except Exception as ex:                    # never breaks the scan
             print("[intel] skipped:", ex)
+        try:                                       # Telegram: ledger failures, new warnings, daily summary
+            url = os.getenv("DASHBOARD_URL", "")
+            for bk, b in ((intel_out or {}).get("books") or {}).items():
+                telegram.integrity_failure(bk, ((b or {}).get("integrity") or {}).get("errors"))
+            telegram.warnings(intel_out, url)
+            telegram.daily_summary(v2_out, intel_out, url)
+        except Exception as ex:
+            print("[telegram] skipped:", type(ex).__name__)
         try:
             alertwatch.run(v2_out, rows, os.getenv("DASHBOARD_URL", ""))
         except Exception as ex:                    # alerts must never break the scan
@@ -370,6 +379,10 @@ def _longterm(v2, rows, meta, funds):
                         f"<p>{os.getenv('DASHBOARD_URL', '')}#lt</p>")
         except Exception as e:                    # email is best-effort
             print("[longterm] email skipped:", e)
+        try:
+            telegram.longterm_orders(st["pending"], os.getenv("DASHBOARD_URL", ""))
+        except Exception as e:
+            print("[longterm] telegram skipped:", type(e).__name__)
     print(f"[longterm] {out['summary']} | eligible {len(cands)}")
     return out
 
@@ -420,8 +433,12 @@ def _rotation(v2, meta, funds):
     out["taxes_paid"] = round(sum(t["tax"] for t in rb.get("taxes", [])))
     out["eligible"] = int(len(ranking))
     if new_signal and rb.get("pending"):
-        notify.rebalance_email(rb["pending"], out["summary"], {s: name(s) for s in rb["pending"]["targets"] + list(rb["pos"])},
-                               os.getenv("DASHBOARD_URL", ""))
+        names = {s: name(s) for s in rb["pending"]["targets"] + list(rb["pos"])}
+        notify.rebalance_email(rb["pending"], out["summary"], names, os.getenv("DASHBOARD_URL", ""))
+        try:
+            telegram.rotation_orders(rb["pending"], out["summary"], names, os.getenv("DASHBOARD_URL", ""))
+        except Exception as e:
+            print("[rotation] telegram skipped:", type(e).__name__)
     print(f"[rotation] {out['summary']}")
     return out
 
