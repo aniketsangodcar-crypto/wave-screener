@@ -251,6 +251,56 @@ def test_lab_control_matches_production():
         C.MIN_TURNOVER_CR = old
 
 
+def test_telegram_messages():
+    """Telegram: orders, warnings and the daily summary are sent once each; silent without secrets; long text split."""
+    import requests
+    from screener import telegram
+    sent = []
+
+    class R:
+        status_code = 200
+        text = "ok"
+
+        def json(self):
+            return {}
+    real = requests.post
+    requests.post = lambda url, json=None, timeout=None: (sent.append(json["text"]), R())[1]
+    env = {k: os.environ.get(k) for k in ("TELEGRAM_TOKEN", "TELEGRAM_CHAT_ID", "ALERTS", "DATA_DIR")}
+    d = tempfile.mkdtemp()
+    old_dir = C.DATA_DIR
+    try:
+        C.DATA_DIR = d
+        os.environ.pop("TELEGRAM_TOKEN", None)
+        assert not telegram.send("x") and not sent                       # no secrets -> silent
+        os.environ.update(TELEGRAM_TOKEN="t", TELEGRAM_CHAT_ID="1", ALERTS="1")
+        pend = {"signal_date": "2027-01-01", "invest": 1.0, "orders": {"sell": [{"symbol": "AAA", "qty": 3, "why": "dropped"}],
+                "buy": [{"symbol": "BBB", "qty": 5, "amount": 25000}], "trim": [], "keep": ["CCC"]}}
+        assert telegram.rotation_orders(pend, {"equity": 510000, "return_pct": 2.0}, {"BBB": "Bee & Co <Ltd>"})
+        assert not telegram.rotation_orders(pend, {}, {})                # same signal: not repeated
+        assert "SELL AAA x3" in sent[0] and "BUY BBB x5" in sent[0] and "&lt;Ltd&gt;" in sent[0]
+        intel = {"session": "2027-01-04", "counts": {"RED": 1, "AMBER": 0, "GREEN": 0}, "combined": {"equity": 1e6, "return_pct": 0},
+                 "holdings": [{"symbol": "AAA", "book": "longterm", "pnl_pct": -31, "warnings": [
+                     {"level": "RED", "code": "near_stop", "text": "-31% from purchase", "source": "Yahoo", "as_of": "2027-01-04"},
+                     {"level": "AMBER", "code": "stale_fundamentals", "text": "zzstale", "source": "Yahoo", "as_of": None}]}]}
+        assert telegram.warnings(intel) == 1 and telegram.warnings(intel) == 0
+        assert "near_stop" not in sent[-1] and "-31% from purchase" in sent[-1] and "zzstale" not in sent[-1]
+        v2 = {"session_date": "2027-01-04", "rotation": {"summary": {"equity": 5e5, "return_pct": 0, "holdings": 20, "cash": 100}},
+              "longterm": {"summary": {"equity": 5e5, "return_pct": 0, "holdings": 10, "cash": 100}}}
+        assert telegram.daily_summary(v2, intel) and not telegram.daily_summary(v2, intel)
+        n = len(sent)
+        assert telegram.send("line\n" * 2000) and len(sent) - n >= 2 and all(len(x) <= 4096 for x in sent[n:])
+        os.environ["ALERTS"] = "0"
+        assert not telegram.daily_summary({**v2, "session_date": "2027-01-05"}, intel)   # only on the after-close run
+    finally:
+        requests.post = real
+        C.DATA_DIR = old_dir
+        for k, v in env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
