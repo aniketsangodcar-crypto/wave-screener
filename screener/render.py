@@ -15,7 +15,7 @@ FUND_KEYS = {"pe": "trailingPE", "fpe": "forwardPE", "pb": "priceToBook", "roe":
              "target_lo": "targetLowPrice", "analysts": "numberOfAnalystOpinions", "rating": "recommendationKey",
              "beta": "beta", "ev_ebitda": "enterpriseToEbitda", "current_ratio": "currentRatio",
              "revenue": "totalRevenue", "fcf": "freeCashflow", "div": "dividendRate", "eps": "trailingEps",
-             "bv": "bookValue"}
+             "bv": "bookValue", "res": "earningsTimestamp", "exd": "exDividendDate"}
 TECH_KEYS = ("close", "chg_1d", "ret_1w", "ret_1m", "ret_3m", "rs", "from_high", "ext50", "vol_x", "trend_ok",
              "breakout", "extended", "s50", "s150", "s200", "hi52", "lo52", "atr")
 
