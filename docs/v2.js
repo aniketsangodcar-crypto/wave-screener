@@ -266,7 +266,8 @@ function kitty() {
     <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH MOMENTUM ROTATION</span>
       <div class="mut" style="font-size:12px">Live paper book · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · gains reinvested · top 20 Nifty 500 stocks by 6/12-month momentum, checked monthly</div></div>
       <div style="text-align:right"><a class="lnk" onclick="location.hash='rot'">Full details, backtest and trade history →</a><br>
-      <a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF, both books)</a></div></div>
+      <a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF, both books)</a><br>
+      <a class="lnk" onclick="window.WSE && WSE.taxReport()">⎙ Tax summary by year (PDF)</a></div></div>
     <div class="grid g6 kgrid">
       ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
       ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}
@@ -342,7 +343,8 @@ function lt() {
   el.innerHTML = `<div class="card kitty">
     <div class="c-top"><div><span class="amb" style="font-size:15px;letter-spacing:.05em">₹5 LAKH LONG-TERM BOOK</span>
       <div class="mut" style="font-size:12px">Great businesses bought cheap, held for years · started ${esc(s.since ? mon(s.since) : '–')} with ${inr(cap)} · no top-ups · ${R.slots} slots of ${inr(cap / R.slots)} · winners are never trimmed</div></div>
-      <a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF)</a></div>
+      <div style="text-align:right"><a class="lnk" onclick="window.WSR && WSR.scorecard()">⎙ Monthly scorecard (PDF)</a><br>
+      <a class="lnk" onclick="window.WSE && WSE.taxReport()">⎙ Tax summary by year (PDF)</a></div></div>
     <div class="grid g6 kgrid">
       ${big(inr(val), 'Portfolio value today', pct(s.return_pct, 2) + ' since start')}
       ${big(sinr(pnl), 'Total profit / loss', `realised ${sinr(L.realised || 0)} · open ${sinr(unreal)}`, pnl >= 0 ? 'pos' : 'neg')}

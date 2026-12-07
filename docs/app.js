@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'cal', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
@@ -213,34 +213,97 @@ const COLS = [
   ['ROE', r => r.f.roe, r => frac(r.f.roe)],
   ['D/E', r => r.f.de, r => isNum(r.f.de) ? num(r.f.de / 100, 2) : '–'],
   ['Rev g', r => r.f.rev_g, r => frac(r.f.rev_g)],
+  ['Profit g', r => r.f.eps_g, r => frac(r.f.eps_g)],
+  ['Div %', r => r.f.div_yield, r => isNum(r.f.div_yield) ? num(r.f.div_yield, 1) : '–'],
   ['Gate', r => r.gate ? 1 : 0, r => r.gate ? '<span class="pos">✓</span>' : '<span class="dim">✗</span>'],
   ['Trend', r => r.t.trend_ok ? 1 : 0, r => r.t.trend_ok ? '<span class="pos">✓</span>' : '<span class="dim">·</span>'],
   ['Signal', r => r.signal, r => `<span class="${tagCls(r.signal)}">${esc(shortSig(r.signal))}</span>`, 'l'],
   ['Data', r => r.dq?.status, r => !r.dq ? '<span class="dim">–</span>' : r.dq.status === 'ok' ? `<span class="dim" title="last candle ${esc(r.dq.last_bar)}">✓</span>` : `<span class="neg" title="${esc(r.dq.note)}">${esc(r.dq.status)}</span>`],
 ];
-const ST = {q: '', chip: 'all', sector: '', sort: 1, dir: -1};
+const ST = {q: '', chip: 'all', sector: '', sort: 1, dir: -1, f: {}};
+/* advanced filters: [key, label, unit, test(row, value)] — value is what the user typed */
+const FILT = [
+  ['pe_max', 'P/E at most', '', (r, v) => isNum(r.f.pe) && r.f.pe > 0 && r.f.pe <= v],
+  ['pe_sec', 'P/E ≤ sector', 'tick', r => isNum(r.f.pe) && isNum(r.f.sector_pe) && r.f.pe > 0 && r.f.pe <= r.f.sector_pe],
+  ['roe_min', 'ROE at least', '%', (r, v) => isNum(r.f.roe) && r.f.roe * 100 >= v],
+  ['de_max', 'Debt/equity at most', 'x', (r, v) => !isNum(r.f.de) || r.f.de / 100 <= v],
+  ['epsg_min', 'Profit growth at least', '%', (r, v) => isNum(r.f.eps_g) && r.f.eps_g * 100 >= v],
+  ['revg_min', 'Sales growth at least', '%', (r, v) => isNum(r.f.rev_g) && r.f.rev_g * 100 >= v],
+  ['npm_min', 'Net margin at least', '%', (r, v) => isNum(r.f.npm) && r.f.npm * 100 >= v],
+  ['mcap_min', 'Company value at least', '₹Cr', (r, v) => isNum(r.f.mcap) && r.f.mcap / 1e7 >= v],
+  ['mcap_max', 'Company value at most', '₹Cr', (r, v) => isNum(r.f.mcap) && r.f.mcap / 1e7 <= v],
+  ['dy_min', 'Dividend yield at least', '%', (r, v) => isNum(r.f.div_yield) && r.f.div_yield >= v],
+  ['prom_min', 'Promoter holding at least', '%', (r, v) => isNum(r.f.promoter) && r.f.promoter * 100 >= v],
+  ['rs_min', 'Relative strength at least', '/99', (r, v) => isNum(r.t.rs) && r.t.rs >= v],
+  ['hi_within', 'Within % of 52w high', '%', (r, v) => isNum(r.t.from_high) && r.t.from_high >= -v],
+  ['up200', 'Above 200-day average', 'tick', r => isNum(r.t.s200) && r.t.close > r.t.s200],
+];
+const PRESETS = {
+  'Buffett-style': {roe_min: 15, de_max: 0.5, epsg_min: 10, npm_min: 10, pe_sec: true},
+  'Cheap & growing': {pe_max: 20, epsg_min: 20, revg_min: 15},
+  'High dividend': {dy_min: 3, roe_min: 12, de_max: 1},
+  'Breakouts': {hi_within: 3, up200: true, rs_min: 80},
+  'Momentum leaders': {rs_min: 85, up200: true},
+  'Small-cap quality': {mcap_min: 500, mcap_max: 5000, roe_min: 18, de_max: 0.5},
+};
+const SV = 'ws_views';
+const views = () => { try { return JSON.parse(localStorage.getItem(SV) || '{}'); } catch (e) { return {}; } };
 function stocks() {
   const sectors = [...new Set(allStocks().map(r => r.industry).filter(Boolean))].sort();
   $('#p-stocks').innerHTML = `<div class="controls">
     <input class="search" id="st-q" placeholder="Search symbol or name…">
     ${[['all', 'All'], ['score', 'Score ≥ 60'], ['gate', 'Pass gate'], ['trend', 'Uptrend'], ['breakout', 'Breakout'], ['near', 'Near 52w high']].map(([k, l]) => `<span class="chip${k === 'all' ? ' on' : ''}" data-chip="${k}">${l}</span>`).join('')}
     <select id="st-sec"><option value="">All sectors</option>${sectors.map(s => `<option>${esc(s)}</option>`).join('')}</select>
-    <span class="dim" id="st-n"></span></div><div class="tbl" id="st-tbl"></div>`;
+    <span class="chip" id="st-adv">⚙ Filters</span><span class="chip" id="st-csv">⤓ CSV</span>
+    <span class="dim" id="st-n"></span></div>
+    <div class="card" id="st-panel" hidden style="margin-bottom:10px">
+      <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><b>Presets:</b>${Object.keys(PRESETS).map(k => `<span class="chip st-pre" data-k="${esc(k)}">${esc(k)}</span>`).join('')}
+        <span style="flex:1"></span><select id="st-views"><option value="">My saved views…</option></select>
+        <button class="rpt" id="st-save">Save view</button><button class="rpt" id="st-del">Delete view</button><button class="rpt" id="st-clear">Clear filters</button></div>
+      <div class="filtgrid">${FILT.map(([k, l, u]) => u === 'tick'
+        ? `<label class="fl"><input type="checkbox" data-k="${k}"> ${l}</label>`
+        : `<label class="fl">${l} <input type="number" step="any" data-k="${k}" style="width:76px"> <span class="dim">${u}</span></label>`).join('')}</div>
+      <div class="dim" style="font-size:11px;margin-top:6px">Company data comes from Yahoo Finance and can be missing for small stocks; a missing value fails the filter (except debt, which passes).</div></div>
+    <div class="tbl" id="st-tbl"></div>`;
   $('#st-q').oninput = e => { ST.q = e.target.value.toLowerCase(); drawStocks(); };
   $('#st-sec').onchange = e => { ST.sector = e.target.value; drawStocks(); };
-  document.querySelectorAll('#p-stocks .chip').forEach(c => c.onclick = () => {
-    document.querySelectorAll('#p-stocks .chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); ST.chip = c.dataset.chip; drawStocks(); });
+  document.querySelectorAll('#p-stocks .chip[data-chip]').forEach(c => c.onclick = () => {
+    document.querySelectorAll('#p-stocks .chip[data-chip]').forEach(x => x.classList.remove('on')); c.classList.add('on'); ST.chip = c.dataset.chip; drawStocks(); });
+  $('#st-adv').onclick = () => { $('#st-panel').hidden = !$('#st-panel').hidden; $('#st-adv').classList.toggle('on', !$('#st-panel').hidden); };
+  const fillViews = () => { const v = views(); $('#st-views').innerHTML = '<option value="">My saved views…</option>' + Object.keys(v).map(k => `<option>${esc(k)}</option>`).join(''); };
+  const setF = f => { ST.f = {...f}; document.querySelectorAll('#st-panel [data-k]').forEach(i => { const v = ST.f[i.dataset.k]; if (i.type === 'checkbox') i.checked = !!v; else i.value = v ?? ''; }); drawStocks(); };
+  document.querySelectorAll('#st-panel [data-k]').forEach(i => i.oninput = i.onchange = () => {
+    const k = i.dataset.k; if (i.type === 'checkbox') { if (i.checked) ST.f[k] = true; else delete ST.f[k]; }
+    else { if (i.value === '') delete ST.f[k]; else ST.f[k] = +i.value; }
+    document.querySelectorAll('.st-pre').forEach(x => x.classList.remove('on')); drawStocks(); });
+  document.querySelectorAll('.st-pre').forEach(c => c.onclick = () => { document.querySelectorAll('.st-pre').forEach(x => x.classList.remove('on')); c.classList.add('on'); setF(PRESETS[c.dataset.k]); });
+  $('#st-clear').onclick = () => { document.querySelectorAll('.st-pre').forEach(x => x.classList.remove('on')); setF({}); };
+  $('#st-save').onclick = () => { const n = prompt('Name this view'); if (!n) return; const v = views(); v[n] = {f: ST.f, sector: ST.sector, chip: ST.chip}; try { localStorage.setItem(SV, JSON.stringify(v)); } catch (e) {} fillViews(); $('#st-views').value = n; };
+  $('#st-del').onclick = () => { const n = $('#st-views').value; if (!n) return; const v = views(); delete v[n]; try { localStorage.setItem(SV, JSON.stringify(v)); } catch (e) {} fillViews(); };
+  $('#st-views').onchange = e => { const v = views()[e.target.value]; if (!v) return; ST.sector = v.sector || ''; $('#st-sec').value = ST.sector; setF(v.f || {}); };
+  $('#st-csv').onclick = () => {
+    const rows = filtered(), cols = ['symbol', 'name', 'industry', 'close', 'pe', 'sector_pe', 'roe', 'de', 'eps_g', 'rev_g', 'npm', 'mcap_cr', 'div_yield', 'promoter', 'rs', 'from_high'];
+    const val = (r, c) => ({symbol: r.symbol, name: r.name, industry: r.industry, close: r.t.close, pe: r.f.pe, sector_pe: r.f.sector_pe, roe: r.f.roe, de: isNum(r.f.de) ? r.f.de / 100 : '',
+      eps_g: r.f.eps_g, rev_g: r.f.rev_g, npm: r.f.npm, mcap_cr: isNum(r.f.mcap) ? Math.round(r.f.mcap / 1e7) : '', div_yield: r.f.div_yield, promoter: r.f.promoter, rs: r.t.rs, from_high: r.t.from_high})[c];
+    const csv = [cols.join(',')].concat(rows.map(r => cols.map(c => { const v = val(r, c); return v == null ? '' : /[",]/.test(String(v)) ? `"${String(v).replace(/"/g, '""')}"` : v; }).join(','))).join('\n');
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = `stocks-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); };
+  fillViews();
   drawStocks();
 }
-function drawStocks() {
-  let rows = allStocks().filter(r => (!ST.q || r.symbol.toLowerCase().includes(ST.q) || (r.name || '').toLowerCase().includes(ST.q)) &&
+function filtered() {
+  const act = FILT.filter(([k]) => ST.f[k] !== undefined);
+  return allStocks().filter(r => (!ST.q || r.symbol.toLowerCase().includes(ST.q) || (r.name || '').toLowerCase().includes(ST.q)) &&
     (!ST.sector || r.industry === ST.sector) &&
-    (ST.chip === 'all' || (ST.chip === 'score' && (r.m?.score || 0) >= 60) || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)));
+    (ST.chip === 'all' || (ST.chip === 'score' && (r.m?.score || 0) >= 60) || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)) &&
+    act.every(([k, , , fn]) => fn(r, ST.f[k])));
+}
+function drawStocks() {
+  let rows = filtered();
   const key = COLS[ST.sort][1];
   rows.sort((a, b) => { const x = key(a), y = key(b); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ST.dir; });
-  $('#st-n').textContent = `${rows.length} stocks`;
+  $('#st-n').textContent = `${rows.length} stocks${Object.keys(ST.f).length ? ` · ${Object.keys(ST.f).length} filter${Object.keys(ST.f).length > 1 ? 's' : ''}` : ''}`;
   $('#st-tbl').innerHTML = `<table><thead><tr>${COLS.map((c, i) => `<th class="${c[3] || ''}${i === ST.sort ? ' sorted' : ''}" data-i="${i}">${c[0]}${i === ST.sort ? (ST.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
-    <tbody>${rows.map(r => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')">${COLS.map(c => `<td class="${c[3] || ''}">${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    <tbody>${rows.slice(0, 600).map(r => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')">${COLS.map(c => `<td class="${c[3] || ''}">${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length > 600 ? `<div class="dim" style="padding:8px">Showing the first 600 of ${rows.length}; narrow with filters or use ⤓ CSV for all.</div>` : ''}`;
   document.querySelectorAll('#st-tbl th').forEach(th => th.onclick = () => { const i = +th.dataset.i; ST.dir = ST.sort === i ? -ST.dir : -1; ST.sort = i; drawStocks(); });
 }
 function makeSortable(root) {
