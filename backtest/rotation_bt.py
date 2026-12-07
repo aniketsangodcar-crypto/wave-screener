@@ -19,7 +19,7 @@ from screener import data, rotation as R  # noqa: E402
 VARIANTS = [{"ROT_N": n, "ROT_BEAR_INVEST": b} for n in (15, 20, 30) for b in (1.0, 0.5, 0.0)]
 CAVEATS = [
     "Universe is today's Nifty 500: stocks that left the index or delisted are missing (survivorship bias, flatters results).",
-    "Nifty 50 benchmark is the price index; dividends would add roughly 1-1.5% a year to it (the strategy also ignores dividends).",
+    "Nifty 50 benchmark is the price index (no dividends), while the strategy's prices are dividend-adjusted, so the strategy's edge is flattered by roughly 1-1.5% a year. The Strategy Lab adds a total-return proxy to the benchmark.",
     "Fills at the next open after the signal + 0.1% slippage; STT, exchange, SEBI, stamp duty, GST, DP and brokerage included.",
     "Tax: 20% on short-term and 12.5% on long-term gains above Rs 1.25 lakh a year (rates as of the July 2024 budget), paid each April.",
     "Idle cash earns 6.5% a year (liquid fund). Results are a simulation, not a promise of future returns.",
