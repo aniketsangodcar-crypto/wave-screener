@@ -273,6 +273,10 @@ def _core_book(v2, core, funds, meta):
                                                  "CORE_MIN_ROE", "CORE_MAX_DE")}}
 
 
+def _tax_rules():
+    return {"stcg": C.TAX_STCG, "ltcg": C.TAX_LTCG, "ltcg_exempt": C.TAX_LTCG_EXEMPT}
+
+
 def _books_view(port, v2_out, by_sym, v2, funds, meta):
     """For the Private tab: what each paper book thinks of every stock you own, and your holdings' return over the
     same period as each book (same start date, today's quantities)."""
@@ -345,6 +349,7 @@ def _longterm(v2, rows, meta, funds):
            "eligible": len(cands), "pending": st.get("pending"), "history": st["history"][-1500:],
            "ledger": list(reversed(led))[:300], "rebalances": list(reversed(st.get("rebalances", [])))[:40],
            "taxes": st["taxes"], "realised": round(sum(t["pnl"] for t in st["trades"])),
+           "trades": st["trades"][-500:], "fy_gains": st.get("fy_gains", {}), "tax_rules": _tax_rules(),
            "charges": round(sum(x["costs"] for x in led)), "taxes_paid": round(sum(t["tax"] for t in st["taxes"])),
            "rules": {"capital": C.LT_CAPITAL, "slots": C.LT_N, "min_roe": C.LT_MIN_ROE, "max_de": C.LT_MAX_DE / 100,
                      "max_pe": C.LT_MAX_PE, "min_mcap_cr": C.LT_MIN_MCAP / 1e7, "stop": C.LT_STOP,
@@ -402,6 +407,9 @@ def _rotation(v2, meta, funds):
     out["ledger"] = list(reversed(rb.get("ledger", [])))
     out["rebalances"] = list(reversed(rb.get("rebalances", [])))
     out["realised"] = round(sum(t["pnl"] for t in rb["trades"]))
+    out["trades_all"] = rb["trades"][-1000:]
+    out["fy_gains"] = rb.get("fy_gains", {})
+    out["tax_rules"] = _tax_rules()
     out["charges"] = round(sum(x["costs"] for x in rb.get("ledger", [])))
     out["taxes_paid"] = round(sum(t["tax"] for t in rb.get("taxes", [])))
     out["eligible"] = int(len(ranking))
