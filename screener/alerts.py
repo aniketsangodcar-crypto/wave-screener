@@ -5,8 +5,9 @@ import requests
 
 
 def send(result, dashboard_url=""):
+    from . import config as C
     token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
-    if not token or not chat:
+    if not token or not chat or not C.SWING_BOOK:   # old swing-breakout alerts; the live books use screener/telegram.py
         return
     lines = [f"<b>Wave Screener</b> - {result['run_at_ist']}"]
     if result.get("market_mood"):

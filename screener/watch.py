@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from html import escape as e
 
 from . import config as C
-from . import notify
+from . import notify, telegram
 
 PATH = lambda: os.path.join(C.DATA_DIR, "alerts_sent.json")  # noqa: E731
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -92,7 +92,9 @@ def run(v2_out, rows, url=""):
     html = (f"<div style='font-family:Arial,sans-serif;font-size:14px'><p>{len(items)} new alert{'s' if len(items) > 1 else ''} for the Rs 5L paper books:</p>"
             f"<table style='border-collapse:collapse'>{rows_html}</table>"
             f"<p style='color:#888;font-size:12px'>Paper portfolios, research only, not advice. Open the dashboard: {e(url)}</p></div>")
-    if notify.send(f"Wave alerts: {len(items)} new ({datetime.now(IST):%d %b})", html):
+    mailed = notify.send(f"Wave alerts: {len(items)} new ({datetime.now(IST):%d %b})", html)
+    pinged = telegram.holding_alerts(items, url)
+    if mailed or pinged:
         now = datetime.now(timezone.utc).isoformat()
         for a in items:
             sent[f"{a['symbol']}|{a['kind']}|{a['key']}"] = now
