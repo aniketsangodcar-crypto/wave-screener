@@ -91,6 +91,15 @@ ROT_APPLY_TAX = os.getenv("ROT_APPLY_TAX", "1") == "1"
 TAX_STCG = _f("TAX_STCG", 0.20)                  # listed equity, held <= 12 months (rates as of the July 2024 budget)
 TAX_LTCG = _f("TAX_LTCG", 0.125)                 # held > 12 months
 TAX_LTCG_EXEMPT = _f("TAX_LTCG_EXEMPT", 125000)  # yearly LTCG exemption
+# Audit fixes that would change future book decisions: OFF until approved (see AUDIT.md "Gated fixes")
+_on = lambda k: os.getenv(k, "0") == "1"  # noqa: E731
+ROT_DQ_GATE = _on("ROT_DQ_GATE")                  # A-02 rotation never newly buys a stock whose data failed checks
+ROT_STRICT_FILLS = _on("ROT_STRICT_FILLS")        # A-05 no sell at an unavailable price; retry next open
+TAX_CARRY_FORWARD = _on("TAX_CARRY_FORWARD")      # A-08 capital losses carried forward 8 years
+LT_STRIKE_ON_NEW_DATA = _on("LT_STRIKE_ON_NEW_DATA")  # B-01 a thesis strike needs fresh fundamentals
+LT_PROMOTER_NEUTRAL = _on("LT_PROMOTER_NEUTRAL")  # B-03 missing promoter holding scores neutral, not zero
+ROT_INDEX_CALENDAR = _on("ROT_INDEX_CALENDAR")    # D-03 lookbacks on the exchange calendar
+MARK_FFILL_DAYS = int(_f("MARK_FFILL_DAYS", 5))   # A-04 value a holding at its last close up to N sessions old
 # Off-the-shelf benchmark: Nifty200 Momentum 30. Tried in order; the first with data is used (ETFs have shorter history).
 MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM30.NS,^NIFTY200MOMENTM30,MOM30IETF.NS,MOMENTUM.NS,MOMENTUM50.NS").split(",") if t.strip()]
 # The site runs ONE strategy: the Rs 5 lakh monthly rotation. The older 10-lakh swing and core paper books are off.

@@ -19,6 +19,7 @@ import os
 import pandas as pd
 
 from . import config as C
+from . import corpactions, integrity
 from . import rotation as R
 from .signals import _is_fin, quality_score
 
@@ -33,14 +34,13 @@ MAX_PER_INDUSTRY = 2
 def load():
     if os.path.exists(PATH()):
         with open(PATH()) as f:
-            return json.load(f)
+            return integrity.backfill_interest(json.load(f))
     return R.new_state(C.LT_CAPITAL) | {"strikes": {}}
 
 
 def save(st):
-    os.makedirs(C.DATA_DIR, exist_ok=True)
-    with open(PATH(), "w") as f:
-        json.dump(st, f, indent=1, default=str)
+    """Validated save with a dated backup (audit D-04)."""
+    return integrity.safe_save(st, PATH())
 
 
 # ---------------------------------------------------------------- screen
@@ -120,7 +120,10 @@ def rank(rows, sector_pe):
         q = quality_score(r["fund"]) / 100
         ey = 1 / facts["pe"]                                           # earnings yield
         val = min(ey / 0.08, 1) * 0.6 + (min(max(1.5 - facts["peg"], 0) / 1.5, 1) * 0.4 if facts["peg"] else 0.2)
-        prom = min((facts["promoter"] or 0) / 0.60, 1)
+        if facts["promoter"] is None and C.LT_PROMOTER_NEUTRAL:      # audit B-03: missing is not zero
+            prom = 0.5
+        else:
+            prom = min((facts["promoter"] or 0) / 0.60, 1)
         out.append({"symbol": r["symbol"], "name": r.get("name", r["symbol"]), "industry": r.get("industry", ""),
                     "close": r["tech"]["close"], "score": round(100 * (0.5 * q + 0.35 * val + 0.15 * prom), 1),
                     **{k: (round(v, 4) if isinstance(v, float) else v) for k, v in facts.items()}})
@@ -161,8 +164,18 @@ def _execute(st, prices, d):
     st["pending"] = None
 
 
-def _close_row(prices, d):
-    return pd.Series({s: float(b["Close"]) for s in prices if (b := _bar(prices.get(s), d)) is not None})
+def _close_row(prices, d, ffill=0):
+    """Closes on day d; with ffill > 0 a missing bar falls back to the last close up to ffill sessions old (audit A-04)."""
+    out = {}
+    for s in prices:
+        b = _bar(prices.get(s), d)
+        if b is not None:
+            out[s] = float(b["Close"])
+        elif ffill and prices.get(s) is not None:
+            c = prices[s]["Close"].loc[:pd.Timestamp(d)].dropna()
+            if len(c) and len(prices[s].loc[c.index[-1]:pd.Timestamp(d)]) <= ffill + 1:
+                out[s] = float(c.iloc[-1])
+    return pd.Series(out, dtype=float)
 
 
 def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
@@ -174,14 +187,16 @@ def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
     if last is None:
         new = new[-1:]
     prev = pd.Timestamp(last) if last else None
+    corpactions.adjust(st, corpactions.from_frames(prices)[0], session_date)    # audit A-01
     for d in new:
         R.accrue_and_tax(st, d, prev)
         _execute(st, prices, d)
-        row = _close_row({s: prices.get(s) for s in st["pos"]}, d)
+        row = _close_row({s: prices.get(s) for s in st["pos"]}, d, C.MARK_FFILL_DAYS)
         st["history"].append({"date": str(d.date()), "equity": round(R.equity(st, row), 2), "cash": round(st["cash"], 2),
                               "n": len(st["pos"]), "nifty": round(float(nifty.loc[d, "Close"]), 2)})
         prev = d
     if not new:
+        corpactions.set_refs(st, corpactions.from_frames(prices)[1])
         return st
     d = new[-1]
     ds = str(d.date())
@@ -195,7 +210,17 @@ def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
             sells.append({"symbol": s, "why": f"safety net: {C.LT_STOP:.0%} below purchase price"}); continue
         if brk is None:
             continue
-        st["strikes"][s] = st["strikes"].get(s, 0) + 1 if brk else 0
+        if C.LT_STRIKE_ON_NEW_DATA:                 # audit B-01: one fundamentals snapshot = one strike at most
+            t = (funds.get(s) or {}).get("_t")
+            seen = st.setdefault("strike_t", {})
+            if brk and t is not None and seen.get(s) == t:
+                brk_new = False
+            else:
+                brk_new = True
+                seen[s] = t
+            st["strikes"][s] = (st["strikes"].get(s, 0) + (1 if brk_new else 0)) if brk else 0
+        else:
+            st["strikes"][s] = st["strikes"].get(s, 0) + 1 if brk else 0
         p["note"] = "thesis intact" if not brk else "; ".join(brk)
         if st["strikes"][s] >= C.LT_FAIL_SESSIONS:
             tag = "take profit: " if all(b.startswith("very expensive") for b in brk) else "thesis broken: "
@@ -223,6 +248,7 @@ def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
     if sells or buys:
         st["pending"] = {"signal_date": ds, "review": review, "orders": {"sell": sells, "buy": buys}}
         st["_new_signal"] = True
+    corpactions.set_refs(st, corpactions.from_frames(prices)[1])
     return st
 
 
