@@ -63,7 +63,7 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'cal', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'cal', 'lab', 'risk', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
@@ -71,7 +71,7 @@ function route() {
   if (tab === 'stock' && arg) openDetail(decodeURIComponent(arg)); else closeDetail(true);
 }
 function showStock(sym) { location.hash = 'stock/' + encodeURIComponent(sym); }
-window.WS = {showStock, bySym: s => bySym(s), loadHist: s => loadHist(s), D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, isNum, frac, cr}, lineChart, makeSortable, spark};
+window.WS = {showStock, bySym: s => bySym(s), loadHist: s => loadHist(s), merged: (s, h) => mergedSeries(s, h), D: () => D, S: () => S, h: {esc, num, pct, inr, sinr, isNum, frac, cr}, lineChart, makeSortable, spark};
 
 /* ---------- overview ---------- */
 function overview() {
@@ -366,11 +366,12 @@ function openDetail(sym) {
       <div class="card" style="margin-top:10px" id="d-news"><div class="mut">News</div><ul class="news">${newsList(r.news)}</ul></div>
     </div>
     <div class="grid" style="align-content:start">
+      <div class="card" id="d-ind"><div class="mut">Research verdict</div><div class="dim" style="margin-top:4px">Calculating…</div></div>
       ${window.WSX ? WSX.detail(r.symbol) : ''}
       ${false ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Legacy paper ticket (archived)' : 'Legacy trade plan'}</div>${kv([
         ...(pos ? [['Bought', `${num(pos.qty, 0)} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}`], ['Invested', inr(pos.invested)], ['P&amp;L', `${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}`], ['Target (+5%)', num(pos.target, 2)], ['Stop', num(pos.stop, 2)]] : []),
         ...(plan && !pos ? [['Entry', num(plan.entry, 2)], ['Stop', `${num(plan.stop, 2)} <span class="neg">-${num(plan.stop_pct)}%</span>`], ['2R target', num(plan.target_2r, 2)], ['Qty (1% risk)', `${plan.qty} · ${inr(plan.value)}`], ['Max loss', inr(plan.max_loss)]] : [])])}</div>` : ''}
-      <div class="card"><div class="mut">Valuation</div>${kv([['Market cap', cr(f.mcap)], ['PE (trailing)', num(f.pe, 1)], ['Sector median PE', num(f.sector_pe, 1)], ['Forward PE', num(f.fpe, 1)],
+      <div class="card"><div class="mut">Valuation <span class="dim">· fundamentals ${isNum(f.asof) ? 'fetched ' + new Date(f.asof * 1000).toISOString().slice(0, 10) : 'undated'}</span></div>${kv([['Market cap', cr(f.mcap)], ['PE (trailing)', num(f.pe, 1)], ['Sector median PE', num(f.sector_pe, 1)], ['Forward PE', num(f.fpe, 1)],
         ['Price / book', num(f.pb, 1)], ['EV / EBITDA', num(f.ev_ebitda, 1)], ['Graham value', `${num(f.graham, 0)} ${gv == null ? '' : `<span class="dim">(price ${gv >= 0 ? '+' : ''}${num(gv, 0)}%)</span>`}`],
         ['Analyst target', `${num(f.target, 0)} ${pct(up, 1)}`], ['Analysts · rating', `${f.analysts ?? '–'} · ${esc((f.rating || '–').replace('_', ' '))}`]])}</div>
       <div class="card"><div class="mut">Quality &amp; growth</div>${kv([['ROE', frac(f.roe, 1)], ['ROA', frac(f.roa, 1)], ['ROCE (latest FY)', isNum(roceLast) ? num(roceLast, 1) + '%' : '–'],
@@ -388,6 +389,7 @@ function openDetail(sym) {
   </div>`;
   drawDetailChart(sym, r, pos, '1Y');
   fillActions(sym, r);
+  if (window.WSL) WSL.stockExtra(sym, r);
   document.querySelectorAll('#drawer-panel .range .chip').forEach(c => c.onclick = () => {
     document.querySelectorAll('#drawer-panel .range .chip').forEach(x => x.classList.remove('on')); c.classList.add('on'); drawDetailChart(sym, r, pos, c.dataset.r); });
   $('#drawer-panel').scrollTop = 0;
