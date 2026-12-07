@@ -109,4 +109,9 @@ assert any("Wave alerts" in m for m in SENT), "daily alert email for holdings / 
 from screener import private as _pv
 _html = _pv.section_html([{"symbol": "X", "missing": True}], "", "now", [{"book": "Rs 5L long-term book", "since": "2026-12-04", "book_pct": 1.0, "nifty_pct": 0.5, "yours_pct": 2.0}])
 assert "Your holdings vs the paper books" in _html
+intel = json.load(open(os.path.join(os.environ["DOCS_DIR"], "intel.json")))
+assert "holdings" in intel and all(h["status"] in ("RED", "AMBER", "GREEN") for h in intel["holdings"])
+assert all(w["source"] and "as_of" in w for h in intel["holdings"] for w in h["warnings"])   # every warning is sourced
+assert intel["combined"]["capital"] > 0 and "risk" in intel
+print("intel:", intel["counts"], "| risk:", {k: intel["risk"].get(k) for k in ("vol_pct", "beta", "avg_corr")})
 print("ALL CHECKS PASSED ->", os.path.join(os.environ["DOCS_DIR"], "index.html"))
