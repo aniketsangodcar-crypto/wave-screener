@@ -1,12 +1,13 @@
 name: Wave Screener
 
 on:
-  schedule:
-    - cron: "0 4 * * 1-5"    # 09:30 IST - after the opening noise
-    - cron: "0 7 * * 1-5"    # 12:30 IST - midday check
-    - cron: "15 10 * * 1-5"  # 15:45 IST - after close (main signal run)
-    - cron: "0 3 * * 0"      # Sunday 08:30 IST - refresh fundamentals
-    - cron: "30 10 * * 1,3,5" # Mon/Wed/Fri 16:00 IST - private portfolio email
+  schedule:                   # off the hour: GitHub delays or drops jobs set for :00
+    - cron: "7 4 * * 1-5"    # 09:37 IST - after the opening noise
+    - cron: "13 7 * * 1-5"   # 12:43 IST - midday check
+    - cron: "17 10 * * 1-5"  # 15:47 IST - after close (main signal run)
+    - cron: "23 14 * * 1-5"  # 19:53 IST - backup in case GitHub skipped the after-close run (repeats are harmless)
+    - cron: "11 3 * * 0"     # Sunday 08:41 IST - refresh fundamentals
+    - cron: "37 10 * * 1,3,5" # Mon/Wed/Fri 16:07 IST - private portfolio email
   workflow_dispatch:          # "Run workflow" button for a manual run
     inputs:
       refresh:
@@ -54,10 +55,10 @@ jobs:
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
-          SEND_EMAIL: ${{ (github.event.schedule == '30 10 * * 1,3,5' || inputs.send_email) && '1' || '0' }}
-          ALERTS: ${{ (github.event.schedule == '15 10 * * 1-5' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
+          SEND_EMAIL: ${{ (github.event.schedule == '37 10 * * 1,3,5' || inputs.send_email) && '1' || '0' }}
+          ALERTS: ${{ (github.event.schedule == '17 10 * * 1-5' || github.event.schedule == '23 14 * * 1-5' || github.event_name == 'workflow_dispatch') && '1' || '0' }}
         run: |
-          if [ "${{ github.event.schedule }}" = "0 3 * * 0" ] || [ "${{ inputs.refresh }}" = "true" ]; then
+          if [ "${{ github.event.schedule }}" = "11 3 * * 0" ] || [ "${{ inputs.refresh }}" = "true" ]; then
             python run.py --refresh-fundamentals
           else
             python run.py
@@ -72,7 +73,7 @@ jobs:
           git pull --rebase -X ours && git push
       - name: Stock history (5 years of candles, dividends, splits, news)
         # once a day after the close, on Sundays and on manual runs; never blocks the scan
-        if: github.event.schedule == '15 10 * * 1-5' || github.event.schedule == '0 3 * * 0' || github.event_name == 'workflow_dispatch'
+        if: github.event.schedule == '17 10 * * 1-5' || github.event.schedule == '23 14 * * 1-5' || github.event.schedule == '11 3 * * 0' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
