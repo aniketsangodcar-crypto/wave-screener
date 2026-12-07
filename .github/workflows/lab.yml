@@ -1,0 +1,57 @@
+name: Strategy Lab
+
+# Research only: runs the production rotation (control) and its variants, walk-forward and regime tests.
+# Never reads or writes the live books. Writes docs/lab.json, or docs/lab/exp_<id>.json for a custom experiment.
+on:
+  schedule:
+    - cron: "41 2 * * 0"     # Sunday 08:11 IST
+  workflow_dispatch:
+    inputs:
+      params:
+        description: 'Custom experiment parameters as JSON (copy from the Strategy Lab tab). Leave empty for the full grid.'
+        required: false
+        default: ""
+      name:
+        description: "Name for the custom experiment"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screener
+  cancel-in-progress: false
+
+jobs:
+  lab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Tests
+        run: |
+          python -m tests.test_engine
+          python -m tests.test_audit
+      - name: Research
+        env:
+          EXP_PARAMS: ${{ inputs.params }}
+          EXP_NAME: ${{ inputs.name }}
+        run: |
+          if [ -n "$EXP_PARAMS" ]; then
+            python -m research.lab --exp "$EXP_PARAMS" --name "$EXP_NAME"
+          else
+            python -m research.lab
+          fi
+      - name: Save results
+        run: |
+          git config user.name "wave-bot"
+          git config user.email "wave-bot@users.noreply.github.com"
+          git add docs
+          git diff --cached --quiet || git commit -m "lab $(date -u +%F_%H%M)"
+          git pull --rebase -X ours && git push

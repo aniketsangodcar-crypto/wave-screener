@@ -40,6 +40,7 @@ jobs:
       - name: Tests
         run: |
           python -m tests.test_engine
+          python -m tests.test_audit
           python -m tests.test_offline
       - name: Run screener
         env:
@@ -63,6 +64,8 @@ jobs:
           else
             python run.py
           fi
+      - name: Book integrity (cash vs ledger, positions vs orders)
+        run: python -m screener.integrity || echo "::warning::book integrity check reported errors (the save was refused; see log)"
       - name: Save results
         run: |
           mkdir -p data docs
