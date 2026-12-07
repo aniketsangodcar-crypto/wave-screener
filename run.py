@@ -11,7 +11,7 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, longterm, notify, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import ai, alerts, book, corebook, data, intel, longterm, notify, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -140,6 +140,11 @@ def main(refresh=False):
             v2_out["core"] = _core_book(v2, core, funds, meta)
         v2_out["rotation"] = _rotation(v2, meta, funds)
         v2_out["longterm"] = _longterm(v2, rows, meta, funds)
+        try:                                       # read-only portfolio intelligence + early warnings (docs/intel.json)
+            intel.build(v2_out, v2["comp"], v2["n50"], funds, meta, v2["dq"]["per"], rotation.load(), longterm.load(),
+                        v2["session"])
+        except Exception as ex:                    # never breaks the scan
+            print("[intel] skipped:", ex)
         try:
             alertwatch.run(v2_out, rows, os.getenv("DASHBOARD_URL", ""))
         except Exception as ex:                    # alerts must never break the scan
@@ -383,7 +388,8 @@ def _rotation(v2, meta, funds):
     if m30 is not None:
         m30, _ = quality.completed({"m": m30})
         m30 = m30.get("m")
-    rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"], {"mom30": m30})
+    okd = {s for s, v in v2["dq"]["per"].items() if v["status"] == "ok"}
+    rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"], {"mom30": m30}, buyable=okd)
     new_signal = rb.pop("_new_signal", False)
     rotation.save(rb)
     close, _, _ = rotation.panels(px)
