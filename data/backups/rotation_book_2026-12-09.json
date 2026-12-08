@@ -1,0 +1,523 @@
+{
+ "capital": 500000.0,
+ "cash": 103.12471671491515,
+ "pos": {
+  "CUPID": {
+   "qty": 57,
+   "price": 442.5921438903808,
+   "date": "2026-12-07",
+   "cost_basis": 25266.612201751705,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 443.5
+   }
+  },
+  "SIGMAADV": {
+   "qty": 23,
+   "price": 1064.6635755615234,
+   "date": "2026-12-07",
+   "cost_basis": 24524.98223791504,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 1050.2
+   }
+  },
+  "SBC": {
+   "qty": 350,
+   "price": 71.37130305480956,
+   "date": "2026-12-07",
+   "cost_basis": 25018.426069183348,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 73.56
+   }
+  },
+  "RATNAVEER": {
+   "qty": 52,
+   "price": 482.83235610961907,
+   "date": "2026-12-07",
+   "cost_basis": 25145.95251770019,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 475.35
+   }
+  },
+  "DIVISLAB": {
+   "qty": 2,
+   "price": 12862.849999999999,
+   "date": "2026-12-07",
+   "cost_basis": 25765.319999999996,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 12705.0
+   }
+  },
+  "LAURUSLABS": {
+   "qty": 10,
+   "price": 2597.695197753906,
+   "date": "2026-12-07",
+   "cost_basis": 26016.96197753906,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 2750.0
+   }
+  },
+  "SETL": {
+   "qty": 60,
+   "price": 416.1157122192382,
+   "date": "2026-12-07",
+   "cost_basis": 25005.392733154295,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 397.3
+   }
+  },
+  "SHREEJISPG": {
+   "qty": 27,
+   "price": 934.9339999999999,
+   "date": "2026-12-07",
+   "cost_basis": 25282.097999999998,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 925.9
+   }
+  },
+  "GCSL": {
+   "qty": 29,
+   "price": 873.8729999999999,
+   "date": "2026-12-07",
+   "cost_basis": 25381.346999999998,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 886.75
+   }
+  },
+  "RAYMOND": {
+   "qty": 19,
+   "price": 1305.103848876953,
+   "date": "2026-12-07",
+   "cost_basis": 24835.163128662105,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 1403.7
+   }
+  },
+  "MACPOWER": {
+   "qty": 10,
+   "price": 2543.4408022460934,
+   "date": "2026-12-07",
+   "cost_basis": 25473.578022460933,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 2597.6001
+   }
+  },
+  "SANSERA": {
+   "qty": 5,
+   "price": 5135.129999999999,
+   "date": "2026-12-07",
+   "cost_basis": 25715.199999999993,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 5187.7998
+   }
+  },
+  "TFCILTD": {
+   "qty": 143,
+   "price": 175.17499999999998,
+   "date": "2026-12-07",
+   "cost_basis": 25088.605,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 176.52
+   }
+  },
+  "MBAPL": {
+   "qty": 127,
+   "price": 196.1859954986572,
+   "date": "2026-12-07",
+   "cost_basis": 24954.001428329466,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 193.78
+   }
+  },
+  "STLTECH": {
+   "qty": 41,
+   "price": 613.6129999999999,
+   "date": "2026-12-07",
+   "cost_basis": 25196.882999999998,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 588.9
+   }
+  },
+  "DIACABS": {
+   "qty": 65,
+   "price": 383.08271221923826,
+   "date": "2026-12-07",
+   "cost_basis": 24938.726294250486,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 383.0
+   }
+  },
+  "ATHERENERG": {
+   "qty": 13,
+   "price": 1948.947,
+   "date": "2026-12-07",
+   "cost_basis": 25375.331,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 2032.9
+   }
+  },
+  "INDSWFTLAB": {
+   "qty": 78,
+   "price": 319.56924999999995,
+   "date": "2026-12-07",
+   "cost_basis": 24964.791499999996,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 316.95
+   }
+  },
+  "ANANDRATHI": {
+   "qty": 10,
+   "price": 2442.3398022460933,
+   "date": "2026-12-07",
+   "cost_basis": 24461.018022460932,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 2443.0
+   }
+  },
+  "FILATEX": {
+   "qty": 192,
+   "price": 113.08297122192381,
+   "date": "2026-12-07",
+   "cost_basis": 21745.37047460937,
+   "ref": {
+    "date": "2026-12-08",
+    "close": 115.22
+   }
+  }
+ },
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 500000.0,
+   "cash": 500000.0,
+   "n": 0,
+   "nifty": 25698.9,
+   "mom30": 31.12
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 503387.38,
+   "cash": 103.11,
+   "n": 20,
+   "nifty": 25921.2,
+   "mom30": 31.07
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 502644.14,
+   "cash": 103.12,
+   "n": 20,
+   "nifty": 25935.35,
+   "mom30": 31.25
+  }
+ ],
+ "pending": null,
+ "fy_gains": {},
+ "taxes": [],
+ "last_signal": "2026-12-04",
+ "bought": 499386.61060801684,
+ "ledger": [
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "CUPID",
+   "qty": 57,
+   "price": 442.59,
+   "value": 25227.75,
+   "costs": 38.86,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "SIGMAADV",
+   "qty": 23,
+   "price": 1064.66,
+   "value": 24487.26,
+   "costs": 37.72,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "SBC",
+   "qty": 350,
+   "price": 71.37,
+   "value": 24979.96,
+   "costs": 38.47,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "RATNAVEER",
+   "qty": 52,
+   "price": 482.83,
+   "value": 25107.28,
+   "costs": 38.67,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "DIVISLAB",
+   "qty": 2,
+   "price": 12862.85,
+   "value": 25725.7,
+   "costs": 39.62,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "LAURUSLABS",
+   "qty": 10,
+   "price": 2597.7,
+   "value": 25976.95,
+   "costs": 40.01,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "SETL",
+   "qty": 60,
+   "price": 416.12,
+   "value": 24966.94,
+   "costs": 38.45,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "SHREEJISPG",
+   "qty": 27,
+   "price": 934.93,
+   "value": 25243.22,
+   "costs": 38.88,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "GCSL",
+   "qty": 29,
+   "price": 873.87,
+   "value": 25342.32,
+   "costs": 39.03,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "RAYMOND",
+   "qty": 19,
+   "price": 1305.1,
+   "value": 24796.97,
+   "costs": 38.19,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "MACPOWER",
+   "qty": 10,
+   "price": 2543.44,
+   "value": 25434.41,
+   "costs": 39.17,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "SANSERA",
+   "qty": 5,
+   "price": 5135.13,
+   "value": 25675.65,
+   "costs": 39.55,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "TFCILTD",
+   "qty": 143,
+   "price": 175.17,
+   "value": 25050.02,
+   "costs": 38.58,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "MBAPL",
+   "qty": 127,
+   "price": 196.19,
+   "value": 24915.62,
+   "costs": 38.38,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "STLTECH",
+   "qty": 41,
+   "price": 613.61,
+   "value": 25158.13,
+   "costs": 38.75,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "DIACABS",
+   "qty": 65,
+   "price": 383.08,
+   "value": 24900.38,
+   "costs": 38.35,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "ATHERENERG",
+   "qty": 13,
+   "price": 1948.95,
+   "value": 25336.31,
+   "costs": 39.02,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "INDSWFTLAB",
+   "qty": 78,
+   "price": 319.57,
+   "value": 24926.4,
+   "costs": 38.39,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "ANANDRATHI",
+   "qty": 10,
+   "price": 2442.34,
+   "value": 24423.4,
+   "costs": 37.62,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "FILATEX",
+   "qty": 192,
+   "price": 113.08,
+   "value": 21711.93,
+   "costs": 33.44,
+   "pnl": null,
+   "reason": "first build",
+   "signal_date": "2026-12-04"
+  }
+ ],
+ "rebalances": [
+  {
+   "signal_date": "2026-12-04",
+   "executed": "2026-12-07",
+   "bear": false,
+   "invest": 1.0,
+   "sold": [],
+   "bought": [
+    "CUPID",
+    "SIGMAADV",
+    "SBC",
+    "RATNAVEER",
+    "DIVISLAB",
+    "LAURUSLABS",
+    "SETL",
+    "SHREEJISPG",
+    "GCSL",
+    "RAYMOND",
+    "MACPOWER",
+    "SANSERA",
+    "TFCILTD",
+    "MBAPL",
+    "STLTECH",
+    "DIACABS",
+    "ATHERENERG",
+    "INDSWFTLAB",
+    "ANANDRATHI",
+    "FILATEX"
+   ],
+   "held": 20,
+   "turnover": 499386.6
+  }
+ ],
+ "interest": 258.87471695374444,
+ "interest_note": "interest before 2026-12-08 back-filled from cash minus ledger (audit A-03)",
+ "interest_log": {
+  "2026-12": 0.02
+ },
+ "integrity": {
+  "checked_at": "2026-12-08 20:56 IST",
+  "errors": [],
+  "warnings": []
+ }
+}
