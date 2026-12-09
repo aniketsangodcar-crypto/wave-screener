@@ -351,6 +351,16 @@ def test_tgbot_commands():
                 os.environ[k] = v
 
 
+def test_json_never_has_nan():
+    """Site outage 2026-12-08: Yahoo's empty pre-open row put NaN into data.json; browsers then reject the file."""
+    import json as _j
+    from screener.render import no_nan
+    import numpy as _np
+    x = {"a": float("nan"), "b": [1.0, float("inf"), _np.float64("nan"), _np.int64(3)], "c": {"d": -float("inf")}}
+    s = _j.dumps(no_nan(x), allow_nan=False)
+    assert "NaN" not in s and "Infinity" not in s and _j.loads(s) == {"a": None, "b": [1.0, None, None, 3], "c": {"d": None}}
+
+
 if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
