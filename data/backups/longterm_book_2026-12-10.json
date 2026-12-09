@@ -1,0 +1,315 @@
+{
+ "capital": 500000.0,
+ "cash": 1214.6769699752851,
+ "pos": {
+  "EMMVEE": {
+   "qty": 187,
+   "price": 267.21696221923827,
+   "date": "2026-12-07",
+   "cost_basis": 50046.531934997554,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 261.25
+   }
+  },
+  "KIRIINDUS": {
+   "qty": 102,
+   "price": 488.98849999999993,
+   "date": "2026-12-07",
+   "cost_basis": 49953.64699999999,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 487.45
+   }
+  },
+  "BEPL": {
+   "qty": 457,
+   "price": 109.34923786163328,
+   "date": "2026-12-07",
+   "cost_basis": 50049.571702766414,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 111.8
+   }
+  },
+  "OFSS": {
+   "qty": 5,
+   "price": 9494.484999999999,
+   "date": "2026-12-07",
+   "cost_basis": 47545.545,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 9800.0
+   }
+  },
+  "ENGINERSIN": {
+   "qty": 167,
+   "price": 300.04974999999996,
+   "date": "2026-12-07",
+   "cost_basis": 50185.488249999995,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 318.15
+   }
+  },
+  "AUTOAXLES": {
+   "qty": 29,
+   "price": 1754.1524244384764,
+   "date": "2026-12-07",
+   "cost_basis": 50948.770308715815,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 1740.9
+   }
+  },
+  "CRAMC": {
+   "qty": 228,
+   "price": 219.21899999999997,
+   "date": "2026-12-07",
+   "cost_basis": 50058.912,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 217.25
+   }
+  },
+  "IIFLCAPS": {
+   "qty": 144,
+   "price": 347.347,
+   "date": "2026-12-07",
+   "cost_basis": 50095.007999999994,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 327.6
+   }
+  },
+  "ALIVUS": {
+   "qty": 36,
+   "price": 1406.6051511230467,
+   "date": "2026-12-07",
+   "cost_basis": 50715.77544042968,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 1399.6
+   }
+  },
+  "FIEMIND": {
+   "qty": 24,
+   "price": 2057.055,
+   "date": "2026-12-07",
+   "cost_basis": 49445.35999999999,
+   "note": "thesis intact",
+   "ref": {
+    "date": "2026-12-09",
+    "close": 2051.8
+   }
+  }
+ },
+ "trades": [],
+ "history": [
+  {
+   "date": "2026-12-04",
+   "equity": 500000.0,
+   "cash": 500000.0,
+   "n": 0,
+   "nifty": 25698.9
+  },
+  {
+   "date": "2026-12-07",
+   "equity": 497263.81,
+   "cash": 1214.26,
+   "n": 10,
+   "nifty": 25921.2
+  },
+  {
+   "date": "2026-12-08",
+   "equity": 498095.51,
+   "cash": 1214.47,
+   "n": 10,
+   "nifty": 25935.35
+  },
+  {
+   "date": "2026-12-09",
+   "equity": 499834.28,
+   "cash": 1214.68,
+   "n": 10,
+   "nifty": 25963.35
+  }
+ ],
+ "pending": null,
+ "fy_gains": {},
+ "taxes": [],
+ "last_signal": "2026-12-04",
+ "strikes": {
+  "EMMVEE": 0,
+  "KIRIINDUS": 0,
+  "BEPL": 0,
+  "OFSS": 0,
+  "ENGINERSIN": 0,
+  "AUTOAXLES": 0,
+  "CRAMC": 0,
+  "IIFLCAPS": 0,
+  "ALIVUS": 0,
+  "FIEMIND": 0
+ },
+ "bought": 498277.15963690943,
+ "ledger": [
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "EMMVEE",
+   "qty": 187,
+   "price": 267.22,
+   "value": 49969.57,
+   "costs": 76.96,
+   "pnl": null,
+   "reason": "quality 94/100 at P/E 13 vs sector 46",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "KIRIINDUS",
+   "qty": 102,
+   "price": 488.99,
+   "value": 49876.83,
+   "costs": 76.82,
+   "pnl": null,
+   "reason": "quality 88/100 at P/E 1 vs sector 17",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "BEPL",
+   "qty": 457,
+   "price": 109.35,
+   "value": 49972.6,
+   "costs": 76.97,
+   "pnl": null,
+   "reason": "quality 82/100 at P/E 12 vs sector 17",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "OFSS",
+   "qty": 5,
+   "price": 9494.48,
+   "value": 47472.42,
+   "costs": 73.12,
+   "pnl": null,
+   "reason": "quality 82/100 at P/E 23 vs sector 26",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "ENGINERSIN",
+   "qty": 167,
+   "price": 300.05,
+   "value": 50108.31,
+   "costs": 77.18,
+   "pnl": null,
+   "reason": "quality 79/100 at P/E 19 vs sector 22",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "AUTOAXLES",
+   "qty": 29,
+   "price": 1754.15,
+   "value": 50870.42,
+   "costs": 78.35,
+   "pnl": null,
+   "reason": "quality 77/100 at P/E 13 vs sector 23",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "CRAMC",
+   "qty": 228,
+   "price": 219.22,
+   "value": 49981.93,
+   "costs": 76.98,
+   "pnl": null,
+   "reason": "quality 76/100 at P/E 19 vs sector 17",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "IIFLCAPS",
+   "qty": 144,
+   "price": 347.35,
+   "value": 50017.97,
+   "costs": 77.04,
+   "pnl": null,
+   "reason": "quality 74/100 at P/E 19 vs sector 17",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "ALIVUS",
+   "qty": 36,
+   "price": 1406.61,
+   "value": 50637.79,
+   "costs": 77.99,
+   "pnl": null,
+   "reason": "quality 71/100 at P/E 26 vs sector 43",
+   "signal_date": "2026-12-04"
+  },
+  {
+   "date": "2026-12-07",
+   "side": "BUY",
+   "symbol": "FIEMIND",
+   "qty": 24,
+   "price": 2057.05,
+   "value": 49369.32,
+   "costs": 76.04,
+   "pnl": null,
+   "reason": "quality 71/100 at P/E 19 vs sector 23",
+   "signal_date": "2026-12-04"
+  }
+ ],
+ "rebalances": [
+  {
+   "signal_date": "2026-12-04",
+   "executed": "2026-12-07",
+   "sold": [],
+   "bought": [
+    "EMMVEE",
+    "KIRIINDUS",
+    "BEPL",
+    "OFSS",
+    "ENGINERSIN",
+    "AUTOAXLES",
+    "CRAMC",
+    "IIFLCAPS",
+    "ALIVUS",
+    "FIEMIND"
+   ]
+  }
+ ],
+ "interest": 259.2869701065694,
+ "interest_note": "interest before 2026-12-08 back-filled from cash minus ledger (audit A-03)",
+ "interest_log": {
+  "2026-12": 0.42
+ },
+ "integrity": {
+  "checked_at": "2026-12-09 23:23 IST",
+  "errors": [],
+  "warnings": []
+ }
+}
