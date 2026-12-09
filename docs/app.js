@@ -46,9 +46,10 @@ function lineChart(el, seriesList, h = 220) {
 
 /* ---------- boot / routing ---------- */
 async function boot() {
-  try { D = await fetch('data.json?' + Date.now()).then(r => r.json()); }
+  const getJson = u => fetch(u + '?' + Date.now()).then(r => r.text()).then(t => JSON.parse(t.replace(/\bNaN\b|-?Infinity\b/g, 'null')));
+  try { D = await getJson('data.json'); }
   catch (e) { $('#p-overview').innerHTML = '<div class="empty">No data yet. Run the workflow once.</div>'; $('#p-overview').classList.add('on'); return; }
-  try { S = await fetch('series.json?' + Date.now()).then(r => r.json()); } catch (e) { S = {}; }
+  try { S = await getJson('series.json'); } catch (e) { S = {}; }
   $('#updated').textContent = `₹5L momentum rotation + ₹5L long-term book · paper · updated ${D.run_at}`;
   $('#mood').textContent = D.market_mood || '';
   $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · Two ₹5L paper books: monthly momentum rotation and long-term quality-at-a-fair-price · fills at next open with all charges · Rules-based, not investment advice.`;
