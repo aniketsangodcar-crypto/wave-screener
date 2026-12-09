@@ -19,6 +19,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from screener import config as C  # noqa: E402
 from screener import rotation as R  # noqa: E402
 from research import engine as E, metrics as M  # noqa: E402
+from screener.render import no_nan  # noqa: E402
 
 VARIANTS = [
     ("Lookback", "3-month momentum", {"lookbacks": [3]}),
@@ -271,7 +272,7 @@ def build(loaded, out_dir=None, variants=VARIANTS):
     out_dir = out_dir or C.DOCS_DIR
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "lab.json"), "w") as f:
-        json.dump(out, f, default=str, separators=(",", ":"))
+        json.dump(no_nan(out), f, default=str, separators=(",", ":"), allow_nan=False)
     wf = out["walk_forward"] or {}
     print(f"[lab] control CAGR {ctrl.get('cagr')}% | {len(rows)} variants | walk-forward OOS {wf.get('oos', {}).get('cagr')}% "
           f"vs control {wf.get('control_same_period', {}).get('cagr')}% | cutoff {cutoff}")
@@ -296,7 +297,7 @@ def experiment(loaded, params, name, out_dir=None):
     d = os.path.join(out_dir or C.DOCS_DIR, "lab")
     os.makedirs(d, exist_ok=True)
     with open(os.path.join(d, f"exp_{eid}.json"), "w") as f:
-        json.dump(rec, f, default=str, separators=(",", ":"))
+        json.dump(no_nan(rec), f, default=str, separators=(",", ":"), allow_nan=False)
     idx_p = os.path.join(d, "index.json")
     idx = json.load(open(idx_p)) if os.path.exists(idx_p) else []
     idx = [x for x in idx if x["id"] != eid] + [{"id": eid, "name": rec["name"], "params": params, "data_cutoff": cutoff,
