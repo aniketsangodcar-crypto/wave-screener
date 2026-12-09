@@ -26,6 +26,25 @@ def _clean(v):
     return v
 
 
+def no_nan(x):
+    """NaN/Infinity are not valid JSON (browsers refuse the whole file): turn them into null."""
+    if isinstance(x, float):
+        return None if math.isnan(x) or math.isinf(x) else x
+    if isinstance(x, dict):
+        return {k: no_nan(v) for k, v in x.items()}
+    if isinstance(x, (list, tuple)):
+        return [no_nan(v) for v in x]
+    try:
+        import numpy as np
+        if isinstance(x, np.floating):
+            return no_nan(float(x))
+        if isinstance(x, np.integer):
+            return int(x)
+    except ImportError:
+        pass
+    return x
+
+
 def slim(r, sector_pe=None, fin=None):
     f, t = r.get("fund") or {}, r.get("tech") or {}
     out = {"symbol": r["symbol"], "name": r.get("name") or r["symbol"], "industry": r.get("industry") or "",
@@ -33,7 +52,7 @@ def slim(r, sector_pe=None, fin=None):
            "f": {k: _clean(f.get(v)) for k, v in FUND_KEYS.items()},
            "t": {k: _clean(t.get(k)) for k in TECH_KEYS}}
     px = t.get("close")
-    if f.get("dividendRate") and px:
+    if f.get("dividendRate") and px and px == px:
         out["f"]["div_yield"] = round(f["dividendRate"] / px * 100, 2)
     eps, bv = f.get("trailingEps"), f.get("bookValue")
     if eps and bv and eps > 0 and bv > 0:
@@ -82,6 +101,6 @@ def write(result, all_rows, price_series=None):
     if C.PUBLISH_HOLDINGS:
         data["holdings"] = result.get("holdings")
     with open(os.path.join(C.DOCS_DIR, "data.json"), "w") as f:
-        json.dump(data, f, default=str, separators=(",", ":"))
+        json.dump(no_nan(data), f, default=str, separators=(",", ":"), allow_nan=False)
     with open(os.path.join(C.DOCS_DIR, "series.json"), "w") as f:
-        json.dump(price_series or {}, f, separators=(",", ":"))
+        json.dump(no_nan(price_series or {}), f, separators=(",", ":"), allow_nan=False)

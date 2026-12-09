@@ -156,7 +156,7 @@ def load_prices(symbols, period="14mo", extra=None):
             continue
         for t in chunk:
             try:
-                df = raw[t].dropna(how="all")
+                df = raw[t].dropna(how="all").dropna(subset=["Close"])   # Yahoo adds an empty pre-open row
             except KeyError:
                 continue
             if len(df) > 0:

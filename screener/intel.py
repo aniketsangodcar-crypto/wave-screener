@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
+from .render import no_nan as render_no_nan
 
 IST = timezone(timedelta(hours=5, minutes=30))
 FUND_STALE_DAYS = 10
@@ -296,6 +297,6 @@ def build(v2_out, comp, n50, funds, meta, dq_per, rot_state, lt_state, session, 
     os.makedirs(out_dir or C.DOCS_DIR, exist_ok=True)
     path = os.path.join(out_dir or C.DOCS_DIR, "intel.json")
     with open(path, "w") as f:
-        json.dump(out, f, default=str, separators=(",", ":"))
+        json.dump(render_no_nan(out), f, default=str, separators=(",", ":"), allow_nan=False)
     print(f"[intel] {len(rows)} holdings | RED {out['counts']['RED']} AMBER {out['counts']['AMBER']} GREEN {out['counts']['GREEN']}")
     return out
