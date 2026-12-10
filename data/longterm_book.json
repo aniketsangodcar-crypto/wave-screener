@@ -9,8 +9,8 @@
    "cost_basis": 50046.531934997554,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-08",
-    "close": 266.45
+    "date": "2026-12-09",
+    "close": 261.25
    }
   },
   "KIRIINDUS": {
@@ -53,8 +53,8 @@
    "cost_basis": 50185.488249999995,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-08",
-    "close": 302.85
+    "date": "2026-12-09",
+    "close": 318.15
    }
   },
   "AUTOAXLES": {
@@ -86,8 +86,8 @@
    "cost_basis": 50095.007999999994,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-08",
-    "close": 335.4
+    "date": "2026-12-09",
+    "close": 327.6
    }
   },
   "ALIVUS": {
@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-08",
-    "close": 1399.1
+    "date": "2026-12-09",
+    "close": 1399.6
    }
   },
   "FIEMIND": {
@@ -308,7 +308,7 @@
   "2026-12": 0.42
  },
  "integrity": {
-  "checked_at": "2026-12-10 06:39 IST",
+  "checked_at": "2026-12-10 10:41 IST",
   "errors": [],
   "warnings": []
  }
