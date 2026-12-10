@@ -9,8 +9,8 @@
    "cost_basis": 50046.531934997554,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 261.25
+    "date": "2026-12-08",
+    "close": 266.45
    }
   },
   "KIRIINDUS": {
@@ -20,8 +20,8 @@
    "cost_basis": 49953.64699999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 487.45
+    "date": "2026-12-08",
+    "close": 484.85
    }
   },
   "BEPL": {
@@ -31,8 +31,8 @@
    "cost_basis": 50049.571702766414,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 111.8
+    "date": "2026-12-08",
+    "close": 111.6
    }
   },
   "OFSS": {
@@ -42,8 +42,8 @@
    "cost_basis": 47545.545,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 9800.0
+    "date": "2026-12-08",
+    "close": 9700.0
    }
   },
   "ENGINERSIN": {
@@ -53,8 +53,8 @@
    "cost_basis": 50185.488249999995,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 318.15
+    "date": "2026-12-08",
+    "close": 302.85
    }
   },
   "AUTOAXLES": {
@@ -64,8 +64,8 @@
    "cost_basis": 50948.770308715815,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 1740.9
+    "date": "2026-12-08",
+    "close": 1755.6
    }
   },
   "CRAMC": {
@@ -75,8 +75,8 @@
    "cost_basis": 50058.912,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 217.25
+    "date": "2026-12-08",
+    "close": 216.68
    }
   },
   "IIFLCAPS": {
@@ -86,8 +86,8 @@
    "cost_basis": 50095.007999999994,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 327.6
+    "date": "2026-12-08",
+    "close": 335.4
    }
   },
   "ALIVUS": {
@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 1399.6
+    "date": "2026-12-08",
+    "close": 1399.1
    }
   },
   "FIEMIND": {
@@ -108,8 +108,8 @@
    "cost_basis": 49445.35999999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 2051.8
+    "date": "2026-12-08",
+    "close": 2022.6
    }
   }
  },
@@ -308,7 +308,7 @@
   "2026-12": 0.42
  },
  "integrity": {
-  "checked_at": "2026-12-09 23:23 IST",
+  "checked_at": "2026-12-10 04:02 IST",
   "errors": [],
   "warnings": []
  }
