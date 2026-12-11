@@ -21,7 +21,7 @@ const bySym = sym => allStocks().find(s => s.symbol === sym) || [...D.momentum, 
 const LC = () => window.LightweightCharts;
 const chartOpts = (h) => ({height: h, layout: {background: {type: 'solid', color: 'transparent'}, textColor: '#8a9099', fontFamily: 'JetBrains Mono', attributionLogo: false},
   localization: {priceFormatter: p => p.toLocaleString('en-IN', {maximumFractionDigits: Math.abs(p) >= 1000 ? 0 : 2})},
-  grid: {vertLines: {color: '#1b1e23'}, horzLines: {color: '#1b1e23'}}, rightPriceScale: {borderColor: '#262a30'},
+  grid: {vertLines: {color: '#eeece7'}, horzLines: {color: '#1b1e23'}}, rightPriceScale: {borderColor: '#e7e4de'},
   timeScale: {borderColor: '#262a30'}, crosshair: {mode: 0}, autoSize: true, handleScroll: false, handleScale: false});
 const sma = (c, n) => c.map((_, i) => i < n - 1 ? null : c.slice(i - n + 1, i + 1).reduce((a, b) => a + b, 0) / n);
 const charts = [];
