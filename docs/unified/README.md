@@ -8,7 +8,7 @@ A single front-end workspace combining three existing Indian-equity research eng
 
 ## Current deployment architecture
 
-The application is a static GitHub Pages front-end in the wave-screener repository at docs/unified/. It reads the published Wave, Darvas and Daily JSON feeds. The original Daily Scanner HTML dashboard remains available as a fallback. The three original repositories and their scheduled workflows remain unchanged.
+The application is a static GitHub Pages front-end in the wave-screener repository at docs/unified/. It reads the published Wave, Darvas and Daily JSON feeds. The original Daily Scanner HTML dashboard remains available as a fallback. The original scoring pipelines and schedules remain intact. The Daily Scanner publisher has been extended to emit the additional JSON feed.
 
 ## Data sources
 
