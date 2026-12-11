@@ -3,10 +3,10 @@
 const WAVE='../data.json', DARVAS='https://aniketsangodcar-crypto.github.io/darvas-scanner/data/latest.json', DAILY='https://aniketsangodcar-crypto.github.io/Daily-Scanner/';
 let wave=null,darvas=null,active='overview'; const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const n=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
-const inr=v=>Number.isFinite(Number(v))?'₹'+Math.round(Number(v)).toLocaleString('en-IN'):'—';
+const n=(v,d=1)=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?Number(v).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'—';
+const inr=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?'₹'+Math.round(Number(v)).toLocaleString('en-IN'):'—';
 const sign=v=>Number(v)>=0?'pos':'neg';
-const pct=v=>Number.isFinite(Number(v))?'<span class="'+sign(v)+'">'+(v>0?'+':'')+n(v)+'%</span>':'—';
+const pct=v=>v!==null&&v!==undefined&&v!==''&&Number.isFinite(Number(v))?'<span class="'+sign(v)+'">'+(v>0?'+':'')+n(v)+'%</span>':'—';
 const stamp=v=>v?esc(v):'not available';
 async function get(url){const r=await fetch(url+'?v='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}
 function sourceState(id,state,ok){$('#'+id+'-state').textContent=state;$('#'+id+'-dot').className=ok?'ok':'bad'}
