@@ -8,15 +8,15 @@ A single front-end workspace combining three existing Indian-equity research eng
 
 ## Current deployment architecture
 
-The application is a static GitHub Pages front-end in the wave-screener repository at docs/unified/. It reads the published Wave and Darvas JSON feeds and embeds the existing Daily Scanner HTML dashboard. The three original repositories and their scheduled workflows remain unchanged.
+The application is a static GitHub Pages front-end in the wave-screener repository at docs/unified/. It reads the published Wave, Darvas and Daily JSON feeds. The original Daily Scanner HTML dashboard remains available as a fallback. The three original repositories and their scheduled workflows remain unchanged.
 
 ## Data sources
 
 - Wave: ../data.json (relative to this application).
 - Darvas: https://aniketsangodcar-crypto.github.io/darvas-scanner/data/latest.json.
-- Daily: https://aniketsangodcar-crypto.github.io/Daily-Scanner/ (HTML embed; no structured JSON export is currently published).
+- Daily: https://aniketsangodcar-crypto.github.io/Daily-Scanner/daily.json (versioned JSON feed); the HTML dashboard remains the fallback while the first feed deployment is pending.
 
-The Daily Scanner publisher currently copies final_trader.html, optional approval HTML and CSV/PDF exports to Pages. It does not currently publish a stable machine-readable JSON contract. The unified terminal therefore embeds the published dashboard rather than pretending its internal tables are structured data.
+The Daily Scanner now publishes a versioned daily.json export built from the same scored rows used by its full CSV. The unified terminal consumes this structured feed for searchable stock-level data, conviction, dual-approval status, technical scores and trade-plan levels. It falls back to the published HTML dashboard until the first successful feed deployment.
 
 ## Run locally
 
