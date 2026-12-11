@@ -1,6 +1,6 @@
 {
  "capital": 500000.0,
- "cash": 1214.6769699752851,
+ "cash": 1214.8865607629818,
  "pos": {
   "EMMVEE": {
    "qty": 187,
@@ -42,8 +42,8 @@
    "cost_basis": 47545.545,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 9800.0
+    "date": "2026-12-10",
+    "close": 9630.0
    }
   },
   "ENGINERSIN": {
@@ -64,8 +64,8 @@
    "cost_basis": 50948.770308715815,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 1740.9
+    "date": "2026-12-10",
+    "close": 1737.8
    }
   },
   "CRAMC": {
@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-09",
-    "close": 1399.6
+    "date": "2026-12-10",
+    "close": 1413.8
    }
   },
   "FIEMIND": {
@@ -142,6 +142,13 @@
    "cash": 1214.68,
    "n": 10,
    "nifty": 25963.35
+  },
+  {
+   "date": "2026-12-10",
+   "equity": 496122.15,
+   "cash": 1214.89,
+   "n": 10,
+   "nifty": 25719.45
   }
  ],
  "pending": null,
@@ -302,13 +309,13 @@
    ]
   }
  ],
- "interest": 259.2869701065694,
+ "interest": 259.4965608942661,
  "interest_note": "interest before 2026-12-08 back-filled from cash minus ledger (audit A-03)",
  "interest_log": {
-  "2026-12": 0.42
+  "2026-12": 0.63
  },
  "integrity": {
-  "checked_at": "2026-12-11 12:45 IST",
+  "checked_at": "2026-12-12 02:14 IST",
   "errors": [],
   "warnings": []
  }
