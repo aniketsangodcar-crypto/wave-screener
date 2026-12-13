@@ -1,6 +1,6 @@
 {
  "capital": 500000.0,
- "cash": 1214.8865607629818,
+ "cash": 1215.0961877152715,
  "pos": {
   "EMMVEE": {
    "qty": 187,
@@ -9,8 +9,8 @@
    "cost_basis": 50046.531934997554,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 257.7
+    "date": "2026-12-11",
+    "close": 260.8
    }
   },
   "KIRIINDUS": {
@@ -20,8 +20,8 @@
    "cost_basis": 49953.64699999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 478.6
+    "date": "2026-12-11",
+    "close": 485.9
    }
   },
   "BEPL": {
@@ -31,8 +31,8 @@
    "cost_basis": 50049.571702766414,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 111.25
+    "date": "2026-12-11",
+    "close": 110.41
    }
   },
   "OFSS": {
@@ -42,8 +42,8 @@
    "cost_basis": 47545.545,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 9630.0
+    "date": "2026-12-11",
+    "close": 9444.5
    }
   },
   "ENGINERSIN": {
@@ -53,8 +53,8 @@
    "cost_basis": 50185.488249999995,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 311.25
+    "date": "2026-12-11",
+    "close": 307.1
    }
   },
   "AUTOAXLES": {
@@ -64,8 +64,8 @@
    "cost_basis": 50948.770308715815,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 1737.8
+    "date": "2026-12-11",
+    "close": 1761.9
    }
   },
   "CRAMC": {
@@ -75,8 +75,8 @@
    "cost_basis": 50058.912,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 214.97
+    "date": "2026-12-11",
+    "close": 220.32
    }
   },
   "IIFLCAPS": {
@@ -86,8 +86,8 @@
    "cost_basis": 50095.007999999994,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 315.15
+    "date": "2026-12-11",
+    "close": 317.15
    }
   },
   "ALIVUS": {
@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 1413.8
+    "date": "2026-12-11",
+    "close": 1390.7
    }
   },
   "FIEMIND": {
@@ -108,8 +108,8 @@
    "cost_basis": 49445.35999999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-10",
-    "close": 2135.1001
+    "date": "2026-12-11",
+    "close": 2107.2
    }
   }
  },
@@ -149,6 +149,13 @@
    "cash": 1214.89,
    "n": 10,
    "nifty": 25719.45
+  },
+  {
+   "date": "2026-12-11",
+   "equity": 496147.72,
+   "cash": 1215.1,
+   "n": 10,
+   "nifty": 25921.8
   }
  ],
  "pending": null,
@@ -309,13 +316,13 @@
    ]
   }
  ],
- "interest": 259.4965608942661,
+ "interest": 259.7061878465558,
  "interest_note": "interest before 2026-12-08 back-filled from cash minus ledger (audit A-03)",
  "interest_log": {
-  "2026-12": 0.63
+  "2026-12": 0.84
  },
  "integrity": {
-  "checked_at": "2026-12-12 12:42 IST",
+  "checked_at": "2026-12-13 23:04 IST",
   "errors": [],
   "warnings": []
  }
