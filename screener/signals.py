@@ -30,7 +30,18 @@ def buffett_gate(fund, industry=""):
         fails.append("no profit/revenue growth")
     if mcap is None or mcap < C.MIN_MCAP:
         fails.append("too small / illiquid")
+    cp = cfo_pat(fund)
+    if not _is_fin(fund, industry) and cp is not None and cp < C.MIN_CFO_PAT:
+        fails.append(f"cash conversion {cp:.2f}x < {C.MIN_CFO_PAT:.1f}x (profit not turning into cash)")
     return len(fails) == 0, fails
+
+
+def cfo_pat(fund):
+    """Trailing operating cash flow / net profit. None when unknown or profit <= 0 (not judged here)."""
+    ocf, ni = fund.get("operatingCashflow"), fund.get("netIncomeToCommon")
+    if ocf is None or ni is None or ni <= 0:
+        return None
+    return ocf / ni
 
 
 def is_core_quality(fund, industry=""):

@@ -21,6 +21,7 @@ MIN_ROE = _f("MIN_ROE", 0.15)
 MAX_DE = _f("MAX_DE", 100)               # Yahoo reports debt/equity in %, so 100 = 1.0x
 MIN_MCAP = _f("MIN_MCAP", 2e10)          # Rs 2,000 cr
 MIN_REV_GROWTH = _f("MIN_REV_GROWTH", 0.08)
+MIN_CFO_PAT = _f("MIN_CFO_PAT", 0.7)    # trailing operating cash flow / net profit; profits must turn into cash
 
 # ---- Core (stricter quality) ----
 CORE_MIN_ROE = _f("CORE_MIN_ROE", 0.20)

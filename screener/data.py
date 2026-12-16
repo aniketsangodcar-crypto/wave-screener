@@ -172,8 +172,9 @@ FIELDS = ["longName", "sector", "returnOnEquity", "debtToEquity", "earningsGrowt
           "trailingEps", "bookValue", "targetMeanPrice", "targetHighPrice", "targetLowPrice",
           "numberOfAnalystOpinions", "recommendationKey", "dividendRate", "exDividendDate",
           "forwardPE", "priceToBook", "operatingMargins", "returnOnAssets", "beta", "enterpriseToEbitda",
-          "currentRatio", "totalRevenue", "freeCashflow", "earningsTimestamp", "industry"]
-FIELDS_VERSION = 3
+          "currentRatio", "totalRevenue", "freeCashflow", "earningsTimestamp", "industry",
+          "operatingCashflow", "netIncomeToCommon"]
+FIELDS_VERSION = 4   # v4 adds operating cash flow + net income (cash-conversion check)
 
 
 def _one_fund(sym):
