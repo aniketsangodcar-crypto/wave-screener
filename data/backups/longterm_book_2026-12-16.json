@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-14",
-    "close": 1430.5
+    "date": "2026-12-15",
+    "close": 1399.9
    }
   },
   "FIEMIND": {
@@ -336,7 +336,7 @@
   "2026-12": 1.68
  },
  "integrity": {
-  "checked_at": "2026-12-16 05:45 IST",
+  "checked_at": "2026-12-16 08:30 IST",
   "errors": [],
   "warnings": []
  }
