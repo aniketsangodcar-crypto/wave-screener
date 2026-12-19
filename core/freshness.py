@@ -11,6 +11,11 @@ from core import calendar as cal
 FRESH_SHARE = 0.90       # >= 90% of stocks on the expected session = fresh
 PARTIAL_SHARE = 0.50     # 50-90% = partial (some stocks lag); below = stale
 BHAV_URL = "https://nsearchives.nseindia.com/content/cm/BhavCopy_NSE_CM_0_0_0_{d:%Y%m%d}_F_0000.csv.zip"
+SEC_URL = "https://nsearchives.nseindia.com/products/content/sec_bhavdata_full_{d:%d%m%Y}.csv"   # reachable from GitHub
+HEADERS = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
+                         "Chrome/124.0 Safari/537.36", "Accept": "text/csv,application/zip,*/*",
+           "Referer": "https://www.nseindia.com/"}
+LAST_FETCH = {}
 BHAV_SERIES = ("EQ", "BE", "BZ")
 
 
@@ -57,19 +62,42 @@ def parse_bhavcopy(raw_csv):
     return out[~out.index.duplicated()]
 
 
+def parse_sec_bhavdata(text):
+    """NSE sec_bhavdata_full CSV -> same shape as parse_bhavcopy (columns arrive with stray spaces)."""
+    df = pd.read_csv(io.StringIO(text))
+    df.columns = [c.strip().upper() for c in df.columns]
+    for c in ("SYMBOL", "SERIES"):
+        df[c] = df[c].astype(str).str.strip()
+    df = df[df["SERIES"].isin(BHAV_SERIES)]
+    num = lambda c: pd.to_numeric(df[c].astype(str).str.strip().replace({"-": None, "": None}), errors="coerce")  # noqa: E731
+    out = pd.DataFrame({"Open": num("OPEN_PRICE").values, "High": num("HIGH_PRICE").values,
+                        "Low": num("LOW_PRICE").values, "Close": num("CLOSE_PRICE").values,
+                        "Volume": num("TTL_TRD_QNTY").values}, index=df["SYMBOL"].values)
+    return out[~out.index.duplicated()]
+
+
 def fetch_bhavcopy(d: date, session=None):
-    """Download one day's bhavcopy; None if NSE has not published it or blocks the request."""
+    """One day's NSE end-of-day prices; None if NSE has not published them or blocks the request.
+    Tries the UDiFF bhavcopy, then sec_bhavdata_full. LAST_FETCH records what each attempt returned."""
     import requests
     s = session or requests.Session()
-    s.headers.setdefault("User-Agent", "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36")
-    try:
-        r = s.get(BHAV_URL.format(d=d), timeout=30)
-    except Exception:  # noqa: BLE001
-        return None
-    if not r.ok or not r.content.startswith(b"PK"):
-        return None
-    with zipfile.ZipFile(io.BytesIO(r.content)) as z:
-        return parse_bhavcopy(z.read(z.namelist()[0]))
+    LAST_FETCH.clear()
+    for name, url in (("udiff", BHAV_URL.format(d=d)), ("sec_bhavdata_full", SEC_URL.format(d=d))):
+        try:
+            r = s.get(url, headers=HEADERS, timeout=30)
+        except Exception as e:  # noqa: BLE001
+            LAST_FETCH[name] = f"error: {type(e).__name__}"
+            continue
+        LAST_FETCH[name] = r.status_code
+        try:
+            if name == "udiff" and r.ok and r.content.startswith(b"PK"):
+                with zipfile.ZipFile(io.BytesIO(r.content)) as z:
+                    return parse_bhavcopy(z.read(z.namelist()[0]))
+            if name == "sec_bhavdata_full" and r.ok and "CLOSE_PRICE" in r.text[:600].upper():
+                return parse_sec_bhavdata(r.text)
+        except Exception as e:  # noqa: BLE001
+            LAST_FETCH[name] = f"unreadable: {type(e).__name__}"
+    return None
 
 
 def patch_from_bhavcopy(prices, bhav, session_date):

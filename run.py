@@ -260,7 +260,7 @@ def _freshness(prices, now):
         fr = freshness.check(prices, now)
     fr.update(patched=len(patched), patch_source="NSE bhavcopy" if patched else None, price_mismatch=mismatch,
               nse_crosscheck="done" if bhav is not None else "NSE bhavcopy unavailable: prices UNVERIFIED against NSE")
-    print(f"[freshness] {fr['message']} | bhavcopy {'ok' if bhav is not None else 'unavailable'} | "
+    print(f"[freshness] {fr['message']} | NSE {'ok' if bhav is not None else 'unavailable'} {freshness.LAST_FETCH} | "
           f"patched {len(patched)} | price mismatches {len(mismatch)}")
     return fr
 

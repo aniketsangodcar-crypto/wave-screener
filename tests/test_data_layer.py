@@ -53,6 +53,17 @@ def test_partial_day_and_patch_from_bhavcopy():
     assert freshness.patch_from_bhavcopy(prices, bhav, date(2026, 12, 18)) == []   # idempotent
 
 
+def test_sec_bhavdata_fallback_parses():
+    txt = (" SYMBOL, SERIES, DATE1, PREV_CLOSE, OPEN_PRICE, HIGH_PRICE, LOW_PRICE, LAST_PRICE, CLOSE_PRICE, AVG_PRICE,"
+           " TTL_TRD_QNTY, TURNOVER_LACS, NO_OF_TRADES, DELIV_QTY, DELIV_PER\n"
+           "BBB, EQ, 18-Dec-2026, 100, 100.5, 104, 99, 103, 103.5, 102, 12345, 10, 5, 100, 50\n"
+           "ZZZ, SM, 18-Dec-2026, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -, -\n")
+    b = freshness.parse_sec_bhavdata(txt)
+    assert list(b.index) == ["BBB"] and b.loc["BBB", "Close"] == 103.5 and b.loc["BBB", "Volume"] == 12345
+    prices = {"BBB": _df("2026-12-17")}
+    assert freshness.patch_from_bhavcopy(prices, b, date(2026, 12, 18)) == ["BBB"]
+
+
 def test_price_cross_check_against_nse():
     prices = {"AAA": _df("2026-12-18", px=100.0), "BBB": _df("2026-12-18", px=200.0)}
     bhav = freshness.parse_bhavcopy("TckrSymb,SctySrs,OpnPric,HghPric,LwPric,ClsPric,TtlTradgVol\n"
