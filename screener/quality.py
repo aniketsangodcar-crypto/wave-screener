@@ -30,6 +30,9 @@ def check(prices, now=None):
     now = now or datetime.now(IST)
     lasts = {s: df.index[-1].date() for s, df in prices.items() if df is not None and len(df)}
     session = Counter(lasts.values()).most_common(1)[0][0] if lasts else None
+    from core import calendar as xcal                       # defect 1: a market-wide missing day is still stale
+    expected = xcal.expected_session(now)
+    ref = max(session, expected) if session else expected
     per = {}
     for s, df in prices.items():
         if df is None or not len(df):
@@ -38,9 +41,9 @@ def check(prices, now=None):
         tail = df.tail(60)
         last = df.index[-1].date()
         st, note = "ok", ""
-        if session and last < session:
-            lag = int(np.busday_count(last, session))
-            st, note = "stale", f"last candle {last} ({lag} sessions behind)"
+        if last < ref:
+            lag = xcal.sessions_between(last, ref)
+            st, note = "stale", f"last candle {last} ({lag} session{'s' if lag != 1 else ''} behind {ref})"
         elif tail[["Open", "High", "Low", "Close"]].isna().any().any() or (tail["Volume"].fillna(0) <= 0).sum() > 3:
             st, note = "incomplete", "missing prices or zero-volume days in the last 60 sessions"
         elif len(df) < 210:
@@ -51,5 +54,5 @@ def check(prices, now=None):
                 st, note = "suspect", "a >35% one-day move in the last 60 sessions (possible unadjusted corporate action)"
         per[s] = {"status": st, "last_bar": str(last), "note": note}
     counts = Counter(v["status"] for v in per.values())
-    return {"session_date": str(session) if session else None, "checked_at": now.strftime("%Y-%m-%d %H:%M IST"),
+    return {"session_date": str(session) if session else None, "expected_session": str(expected), "checked_at": now.strftime("%Y-%m-%d %H:%M IST"),
             "counts": dict(counts), "per": per, "source": "Yahoo Finance (yfinance), daily, split/bonus adjusted"}

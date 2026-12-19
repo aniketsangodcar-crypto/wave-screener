@@ -49,6 +49,7 @@ def slim(r, sector_pe=None, fin=None):
     f, t = r.get("fund") or {}, r.get("tech") or {}
     out = {"symbol": r["symbol"], "name": r.get("name") or r["symbol"], "industry": r.get("industry") or "",
            "signal": r.get("signal", ""), "gate": r.get("gate"), "gate_fails": r.get("gate_fails", []),
+           "gate_status": r.get("gate_status"), "coverage": r.get("coverage"), "unverified": r.get("unverified") or {},
            "f": {k: _clean(f.get(v)) for k, v in FUND_KEYS.items()},
            "t": {k: _clean(t.get(k)) for k in TECH_KEYS}}
     px = t.get("close")
@@ -88,7 +89,7 @@ def write(result, all_rows, price_series=None):
     v2 = result.get("v2") or {}
     detail |= {i["symbol"] for i in v2.get("signals", []) + v2.get("watchlist", [])}
     data = {
-        "run_at": result["run_at_ist"], "market_mood": result.get("market_mood", ""),
+        "run_at": result["run_at_ist"], "freshness": result.get("freshness"), "market_mood": result.get("market_mood", ""),
         "ai_model": result.get("ai_model"), "stats": result["stats"], "market": result.get("market", {}),
         "config": {"ticket": 10000, "target_pct": 5, "risk_pct": C.RISK_PCT * 100, "max_stop": C.MAX_STOP * 100},
         "momentum": [slim(r, spe, fins.get(r["symbol"])) for r in result["momentum"]],

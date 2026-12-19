@@ -13,6 +13,7 @@ import pandas as pd
 
 from screener import ai, alerts, book, corebook, data, intel, longterm, notify, telegram, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
+from core import freshness, reconcile, sanity
 
 IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -85,7 +86,9 @@ def main(refresh=False):
             meta[s_] = m_._replace(industry=funds[s_]["sector"])
     idx = prices.pop("^NSEI", None)
     n500 = prices.pop(C.NIFTY500_TICKER, None)
-    now = datetime.now(IST)
+    now = datetime.fromisoformat(os.environ["AS_OF"]).astimezone(IST) if os.getenv("AS_OF") else datetime.now(IST)
+    fresh = _freshness(prices, now)   # AS_OF: replay a past session (tests, reruns)
+    prev_funds = _load_json(os.path.join(C.DATA_DIR, "fund_prev.json"))
 
     rows = []
     for s in syms:
@@ -93,16 +96,32 @@ def main(refresh=False):
         if not t:
             continue
         m = meta.get(s)
-        f = funds.get(s)
         industry = getattr(m, "industry", "") if m is not None else ""
-        ok, fails = signals.buffett_gate(f, industry)
+        chk = sanity.check(funds.get(s), price=t["close"], prev=prev_funds.get(s),
+                           financial=signals._is_fin(funds.get(s), industry))
+        f = chk["clean"] if funds.get(s) else None        # suspect Yahoo fields never reach the gate or score
+        if s in fresh["price_mismatch"]:
+            mm = fresh["price_mismatch"][s]
+            chk["unverified"]["price"] = f"Yahoo close {mm['yahoo']} vs NSE {mm['nse']} ({mm['diff_pct']:+.1f}%)"
+        gstat, fails = signals.gate_status(f, industry)
         rows.append({"symbol": s, "name": (f or {}).get("longName") or getattr(m, "name", s),
-                     "industry": industry, "fund": f or {}, "tech": t, "gate": ok, "gate_fails": fails,
+                     "industry": industry, "fund": f or {}, "tech": t, "gate": gstat == "pass", "gate_status": gstat,
+                     "gate_fails": fails, "unverified": chk["unverified"], "coverage": chk["coverage"],
                      "signal": ""})
+    _save_prev_funds(funds, rows)
     signals.add_rs_rating(rows, idx)
     for r in rows:
-        r["signal"] = r["signal"] or ("PASS gate" if r["gate"] else "fails gate")
+        r["signal"] = r["signal"] or {"pass": "PASS gate", "fail": "fails gate",
+                                      "insufficient": "insufficient data"}[r["gate_status"]]
     mom, core, watch = signals.classify(rows)
+    if fresh["block_buy"]:                       # defect 1: no BUY on stale prices
+        for r in mom:
+            r["signal"] = "WATCH - BUY blocked: prices not from the latest session"
+        watch, mom = mom + watch, []
+    blocked = [r for r in mom if "price" in r.get("unverified", {})]   # defect 3: price disagrees with NSE
+    for r in blocked:
+        r["signal"] = "WATCH - BUY blocked: price differs from NSE"
+    watch, mom = blocked + watch, [r for r in mom if r not in blocked]
     v2 = v2_engine(prices, idx, n500, meta, funds, now)
 
     # News + AI only for the shortlist (keeps free-tier usage tiny)
@@ -194,6 +213,7 @@ def main(refresh=False):
     result = {
         "market": mkt_ctx, "sector_pe": spe, "financials": fins,
         "run_at_ist": run_at,
+        "freshness": {k: v for k, v in fresh.items() if k != "behind"} | {"behind_count": len(fresh["behind"])},
         "private_enc": priv_enc, "private_state": priv_state,
         "is_close_run": now.hour >= 15,
         "market_mood": review.get("market_mood", ""),
@@ -210,6 +230,39 @@ def main(refresh=False):
     alerts.send(result, os.getenv("DASHBOARD_URL", ""))
     print(f"[done] {result['stats']} | breakouts {len(mom)} | core {len(core)} | on deck {len(watch)}")
     return result
+
+
+def _load_json(path):
+    try:
+        with open(path) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def _save_prev_funds(funds, rows):
+    """Market cap + price per stock from this run, so the next run can spot a share-count jump."""
+    px = {r["symbol"]: r["tech"]["close"] for r in rows}
+    keep = {s: {"marketCap": (f or {}).get("marketCap"), "_price": px.get(s)} for s, f in funds.items()
+            if (f or {}).get("marketCap") and px.get(s)}
+    with open(os.path.join(C.DATA_DIR, "fund_prev.json"), "w") as f:
+        json.dump(keep, f)
+
+
+def _freshness(prices, now):
+    """Check the last candle against the exchange calendar; fill a missing session from NSE's bhavcopy."""
+    fr = freshness.check(prices, now)
+    exp = datetime.fromisoformat(fr["expected_session"]).date()
+    bhav = freshness.fetch_bhavcopy(exp)              # one small zip; also the price cross-check (defect 3)
+    mismatch = freshness.cross_check(prices, bhav, exp) if bhav is not None else {}
+    patched = freshness.patch_from_bhavcopy(prices, bhav, exp) if fr["status"] != "fresh" else []
+    if patched:
+        fr = freshness.check(prices, now)
+    fr.update(patched=len(patched), patch_source="NSE bhavcopy" if patched else None, price_mismatch=mismatch,
+              nse_crosscheck="done" if bhav is not None else "NSE bhavcopy unavailable: prices UNVERIFIED against NSE")
+    print(f"[freshness] {fr['message']} | bhavcopy {'ok' if bhav is not None else 'unavailable'} | "
+          f"patched {len(patched)} | price mismatches {len(mismatch)}")
+    return fr
 
 
 def _finish_v2(v2, by_sym):
@@ -359,7 +412,12 @@ def _longterm(v2, rows, meta, funds):
                      "strikes": st["strikes"].get(s, 0)})
     hold.sort(key=lambda h: -h["value"])
     led = st.get("ledger", [])
-    out = {"summary": longterm.summary(st, pd.Series(last)), "holdings": hold, "candidates": cands[:30],
+    summ = longterm.summary(st, pd.Series(last))
+    reconcile.assert_balanced(rotation.equity(st, pd.Series(last)), {s: p["qty"] for s, p in st["pos"].items()},
+                              pd.Series(last), st["cash"], "long-term book")
+    if abs(sum(h["value"] for h in hold) + st["cash"] - summ["equity"]) > len(hold) + 1:
+        raise reconcile.BookMismatch("long-term book: holdings table does not add up to the stated value")
+    out = {"summary": summ, "holdings": hold, "candidates": cands[:30],
            "eligible": len(cands), "pending": st.get("pending"), "history": st["history"][-1500:],
            "ledger": list(reversed(led))[:300], "rebalances": list(reversed(st.get("rebalances", [])))[:40],
            "taxes": st["taxes"], "realised": round(sum(t["pnl"] for t in st["trades"])),
@@ -406,7 +464,7 @@ def _rotation(v2, meta, funds):
     new_signal = rb.pop("_new_signal", False)
     rotation.save(rb)
     close, _, _ = rotation.panels(px)
-    last = close.iloc[-1]
+    last = reconcile.marks(close, C.MARK_FFILL_DAYS)   # defect 1: the raw last row is mostly NaN on partial days
     name = lambda s: (funds.get(s) or {}).get("longName") or getattr(meta.get(s), "name", s)  # noqa: E731
     hold = []
     for s, p in rb["pos"].items():
@@ -419,7 +477,12 @@ def _rotation(v2, meta, funds):
     hold.sort(key=lambda h: -h["value"])
     top = [{"symbol": s, "name": name(s), "industry": getattr(meta.get(s), "industry", ""), "score": round(float(v), 2),
             "close": round(float(last.get(s)), 2), "held": s in rb["pos"]} for s, v in ranking.head(40).items()]
-    out = {"summary": rotation.summary(rb, last), "holdings": hold, "ranking": top, "pending": rb.get("pending"),
+    summ = rotation.summary(rb, last)
+    reconcile.assert_balanced(rotation.equity(rb, last), {s: p["qty"] for s, p in rb["pos"].items()}, last,
+                              rb["cash"], "rotation book")
+    if abs(sum(h["value"] for h in hold) + rb["cash"] - summ["equity"]) > len(hold) + 1:   # rounding only
+        raise reconcile.BookMismatch("rotation book: holdings table does not add up to the stated value")
+    out = {"summary": summ, "holdings": hold, "ranking": top, "pending": rb.get("pending"),
            "history": rb["history"][-400:], "trades": rb["trades"][-60:], "taxes": rb["taxes"],
            "rules": {k: getattr(C, k) for k in ("ROT_N", "ROT_BUFFER", "ROT_BEAR_INVEST", "ROT_CASH_RATE", "ROT_CAPITAL")},
            "mom30_source": tick or "unavailable (no free source responded this run)"}

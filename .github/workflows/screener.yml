@@ -41,6 +41,7 @@ jobs:
         run: |
           python -m tests.test_engine
           python -m tests.test_audit
+          python -m tests.test_data_layer
           python -m tests.test_offline
       - name: Run screener
         env:

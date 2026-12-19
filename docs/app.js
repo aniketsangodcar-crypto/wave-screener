@@ -44,6 +44,18 @@ function lineChart(el, seriesList, h = 220) {
   return ch;
 }
 
+/* ---------- data freshness banner (shown on every tab when prices are not from the latest session) ---------- */
+function staleBanner(fr) {
+  if (!fr || fr.status === 'fresh') return;
+  const b = document.createElement('div');
+  b.id = 'stale-banner';
+  b.setAttribute('role', 'alert');
+  b.style.cssText = 'background:#fff4e5;border:1px solid #f0b35a;color:#6b3d00;padding:10px 14px;margin:8px 0;border-radius:8px;font-size:14px';
+  b.textContent = `⚠ ${fr.message} Expected session: ${fr.expected_session}. Checked ${fr.checked_at}.`;
+  const host = document.querySelector('#updated');
+  (host && host.parentNode ? host.parentNode : document.body).insertAdjacentElement('afterend', b);
+}
+
 /* ---------- boot / routing ---------- */
 async function boot() {
   const getJson = u => fetch(u + '?' + Date.now()).then(r => r.text()).then(t => JSON.parse(t.replace(/\bNaN\b|-?Infinity\b/g, 'null')));
@@ -51,6 +63,7 @@ async function boot() {
   catch (e) { $('#p-overview').innerHTML = '<div class="empty">No data yet. Run the workflow once.</div>'; $('#p-overview').classList.add('on'); return; }
   try { S = await getJson('series.json'); } catch (e) { S = {}; }
   $('#updated').textContent = `₹5L momentum rotation + ₹5L long-term book · paper · updated ${D.run_at}`;
+  staleBanner(D.freshness);
   $('#mood').textContent = D.market_mood || '';
   $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · Two ₹5L paper books: monthly momentum rotation and long-term quality-at-a-fair-price · fills at next open with all charges · Rules-based, not investment advice.`;
   document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => go(a.dataset.t));
