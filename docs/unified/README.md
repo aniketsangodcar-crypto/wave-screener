@@ -1,4 +1,4 @@
-# Quant / India — Unified Research Terminal
+# Wave Desk — India equity research
 
 A single front-end workspace combining three existing Indian-equity research engines:
 
