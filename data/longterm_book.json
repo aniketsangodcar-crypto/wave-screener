@@ -20,8 +20,8 @@
    "cost_basis": 49953.64699999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 474.55
+    "date": "2026-12-18",
+    "close": 473.75
    }
   },
   "BEPL": {
@@ -42,8 +42,8 @@
    "cost_basis": 47545.545,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 9270.0
+    "date": "2026-12-18",
+    "close": 9378.0
    }
   },
   "ENGINERSIN": {
@@ -64,8 +64,8 @@
    "cost_basis": 50948.770308715815,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 1742.9
+    "date": "2026-12-18",
+    "close": 1720.5
    }
   },
   "CRAMC": {
@@ -75,8 +75,8 @@
    "cost_basis": 50058.912,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 212.46
+    "date": "2026-12-18",
+    "close": 211.89
    }
   },
   "IIFLCAPS": {
@@ -86,8 +86,8 @@
    "cost_basis": 50095.007999999994,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 321.6
+    "date": "2026-12-18",
+    "close": 333.35
    }
   },
   "ALIVUS": {
@@ -108,8 +108,8 @@
    "cost_basis": 49445.35999999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-17",
-    "close": 2003.9
+    "date": "2026-12-18",
+    "close": 2028.8
    }
   }
  },
@@ -357,7 +357,7 @@
   "2026-12": 2.31
  },
  "integrity": {
-  "checked_at": "2026-12-19 11:45 IST",
+  "checked_at": "2026-12-19 11:53 IST",
   "errors": [],
   "warnings": []
  }
