@@ -14,25 +14,47 @@ def _is_fin(fund, industry=""):
     return any(w in text for w in FINANCIAL_WORDS)
 
 
+INSUFFICIENT = "insufficient data"
+
+
+def gate_status(fund, industry=""):
+    """'pass' | 'fail' | 'insufficient' plus reasons. A missing field is never counted as a failure:
+    a small cap with no Yahoo data gets 'insufficient', not 'fails gate' (defect 4)."""
+    ok, fails = buffett_gate(fund, industry)
+    if ok:
+        return "pass", []
+    real = [f for f in fails if not f.startswith(INSUFFICIENT)]
+    return ("fail", real) if real else ("insufficient", fails)
+
+
 def buffett_gate(fund, industry=""):
-    """Pass/fail on business quality. Returns (passed, reasons_failed)."""
+    """Pass/fail on business quality. Returns (passed, reasons_failed).
+    Missing inputs are reported as 'insufficient data: ...' rather than as a failed check."""
     if not fund:
-        return False, ["no fundamentals"]
-    fails = []
+        return False, [f"{INSUFFICIENT}: no fundamentals"]
+    fails, gaps = [], []
     roe, de = fund.get("returnOnEquity"), fund.get("debtToEquity")
     eg, rg, mcap = fund.get("earningsGrowth"), fund.get("revenueGrowth"), fund.get("marketCap")
-    if roe is None or roe < C.MIN_ROE:
+    if roe is None:
+        gaps.append("ROE")
+    elif roe < C.MIN_ROE:
         fails.append(f"ROE {_pct(roe)} < {C.MIN_ROE:.0%}")
     # Debt/equity is meaningless for banks/NBFCs (deposits & borrowings are their raw material)
     if not _is_fin(fund, industry) and de is not None and de > C.MAX_DE:
         fails.append(f"D/E {de / 100:.1f}x too high")
-    if not ((eg is not None and eg > 0) or (rg is not None and rg >= C.MIN_REV_GROWTH)):
+    if eg is None and rg is None:
+        gaps.append("growth")
+    elif not ((eg is not None and eg > 0) or (rg is not None and rg >= C.MIN_REV_GROWTH)):
         fails.append("no profit/revenue growth")
-    if mcap is None or mcap < C.MIN_MCAP:
+    if mcap is None:
+        gaps.append("market cap")
+    elif mcap < C.MIN_MCAP:
         fails.append("too small / illiquid")
     cp = cfo_pat(fund)
     if not _is_fin(fund, industry) and cp is not None and cp < C.MIN_CFO_PAT:
         fails.append(f"cash conversion {cp:.2f}x < {C.MIN_CFO_PAT:.1f}x (profit not turning into cash)")
+    if gaps:
+        fails.append(f"{INSUFFICIENT}: {', '.join(gaps)} unavailable")
     return len(fails) == 0, fails
 
 

@@ -9,6 +9,7 @@ import pandas as pd
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 os.environ["DOCS_DIR"] = os.path.join(os.environ["DATA_DIR"], "docs")
 os.environ["PUBLISH_HOLDINGS"] = "true"
+os.environ["AS_OF"] = "2026-12-04T18:00:00+05:30"   # the synthetic market ends on this session
 os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
 os.environ["MIN_TURNOVER_CR"] = "0"
 os.environ["PRIVATE_PASSWORD"] = "test-pass-123"
