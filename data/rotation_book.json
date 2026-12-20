@@ -119,7 +119,7 @@
    "cost_basis": 25715.199999999993,
    "ref": {
     "date": "2026-12-18",
-    "close": 5263.6
+    "close": 5263.6001
    }
   },
   "TFCILTD": {
@@ -580,7 +580,7 @@
   "2026-12": 0.21
  },
  "integrity": {
-  "checked_at": "2026-12-19 11:53 IST",
+  "checked_at": "2026-12-20 12:46 IST",
   "errors": [],
   "warnings": []
  }
