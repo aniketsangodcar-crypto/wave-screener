@@ -38,6 +38,9 @@ NEWS_TOP_N = int(_f("NEWS_TOP_N", 15))   # how many shortlisted stocks get news 
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "")  # blank = try the defaults in ai.py
 PUBLISH_HOLDINGS = os.getenv("PUBLISH_HOLDINGS", "false").lower() == "true"
 
+# Phase 6: Telegram sends only the four verdict alerts (screener/verdict_alerts.py). Set LEGACY_ALERTS=1 to bring
+# back the old daily summary / warnings / signal alerts. Ledger-integrity failures are always sent.
+LEGACY_ALERTS = os.getenv("LEGACY_ALERTS", "0") == "1"
 DATA_DIR = os.getenv("DATA_DIR", "data")
 DOCS_DIR = os.getenv("DOCS_DIR", "docs")
 INDEX_TICKER = "^NSEI"

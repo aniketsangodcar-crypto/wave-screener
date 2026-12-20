@@ -208,7 +208,8 @@ def live_update(st, prices, nifty, session_date, cands, funds, meta, sector_pe):
         px = row.get(s)
         if px is not None and px <= p["price"] * (1 - C.LT_STOP):
             sells.append({"symbol": s, "why": f"safety net: {C.LT_STOP:.0%} below purchase price"}); continue
-        if brk is None:
+        if brk is None:                             # defect 5: no data is never "thesis intact" (no strike either)
+            p["note"] = "UNVERIFIED: fundamentals missing or implausible - thesis cannot be checked"
             continue
         if C.LT_STRIKE_ON_NEW_DATA:                 # audit B-01: one fundamentals snapshot = one strike at most
             t = (funds.get(s) or {}).get("_t")

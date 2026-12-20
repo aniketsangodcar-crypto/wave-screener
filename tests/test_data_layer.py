@@ -99,7 +99,10 @@ def test_implausible_margin_is_unverified_not_used():          # Kiri Industries
     c = sanity.check({"profitMargins": 5.61, "returnOnEquity": 0.12, "marketCap": 3e10, "totalRevenue": 4e10,
                       "debtToEquity": 20, "earningsGrowth": 0.1})
     assert "profitMargins" in c["unverified"] and c["clean"]["profitMargins"] is None
-    assert c["clean"]["returnOnEquity"] == 0.12
+    # Phase 1 (20 Dec): figures built on the same distorted profit go too - KIRIINDUS's ROE 115% and P/E 0.5 were
+    # still displayed on LT/Risk because only the margin was removed.
+    assert c["clean"]["returnOnEquity"] is None and "distorted" in c["unverified"]["returnOnEquity"]
+    assert c["clean"]["debtToEquity"] == 20 and c["clean"]["marketCap"] == 3e10   # unrelated fields survive
 
 
 def test_wrong_market_cap_takes_pe_and_pb_with_it():          # Cupid: P/E 365, mcap Rs 57,948 Cr

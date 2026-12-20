@@ -8,17 +8,18 @@ RANGES = {
     "operatingMargins": (-1.0, 0.75, "operating margin"),
     "returnOnEquity": (-1.0, 1.0, "ROE"),
     "returnOnAssets": (-0.5, 0.5, "ROA"),
-    "trailingPE": (0.0, 300.0, "P/E"),
+    "trailingPE": (2.0, 300.0, "P/E"),            # P/E below 2 = a one-off gain or a wrong share count
     "forwardPE": (0.0, 300.0, "forward P/E"),
     "priceToBook": (0.0, 100.0, "P/B"),
     "debtToEquity": (0.0, 1000.0, "debt/equity (%)"),
-    "earningsGrowth": (-1.0, 10.0, "profit growth"),
-    "revenueGrowth": (-0.95, 5.0, "revenue growth"),
+    "earningsGrowth": (-1.0, 3.0, "profit growth"),   # > +300%: off a tiny/negative base = not meaningful
+    "revenueGrowth": (-0.95, 3.0, "revenue growth"),
 }
 MAX_PRICE_TO_SALES = 100      # market cap above 100x revenue: almost always a wrong share count
 MCAP_JUMP = 0.40              # implied share count moving > 40% between fetches without a corporate action
 PE_MISMATCH = 0.25            # stated P/E vs price / EPS
 DEPENDS_ON_MCAP = ("marketCap", "trailingPE", "priceToBook")
+EARNINGS_DERIVED = ("trailingPE", "returnOnEquity", "returnOnAssets", "profitMargins", "earningsGrowth", "trailingEps")
 
 # Fields the quality gate needs; coverage % is measured over these.
 GATE_FIELDS = ("returnOnEquity", "debtToEquity", "growth", "marketCap", "cash_conversion")
@@ -51,6 +52,14 @@ def check(fund, price=None, prev=None, financial=False):
     if ni is not None and rev and rev > 0 and fund.get("profitMargins") is not None and "profitMargins" not in bad:
         if abs(fund["profitMargins"] - ni / rev) > 0.10:
             bad["profitMargins"] = f"net margin {fund['profitMargins']:.0%} does not match profit / revenue = {ni / rev:.0%}"
+    for k in ("earningsGrowth", "revenueGrowth"):
+        if k in bad and (fund.get(k) or 0) > 0:
+            bad[k] = f"{RANGES[k][2]} {_fmt(k, fund[k])} is not meaningful (off a tiny or negative base)"
+    if "profitMargins" in bad or ("trailingPE" in bad and (fund.get("trailingPE") or 99) < 2):
+        why = "profit looks distorted (one-off gain or inconsistent figure): " + (bad.get("profitMargins") or bad["trailingPE"])
+        for k in EARNINGS_DERIVED:                  # every figure built on that profit is unreliable too
+            if fund.get(k) is not None:
+                bad.setdefault(k, why)
     clean = {k: (None if k in bad else v) for k, v in fund.items()}
     missing = missing_gate_fields(clean, financial)
     need = [f for f in GATE_FIELDS if not (financial and f in ("debtToEquity", "cash_conversion"))]

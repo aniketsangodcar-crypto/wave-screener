@@ -76,6 +76,12 @@ function assess(sym, r, h) {
   else if (great) { verdict = 'A strong business, but the price already reflects it. Worth watching for a better entry.'; vcls = 'ok'; }
   else if (up) { verdict = 'The price trend is strong, but the business fundamentals are only average. A momentum idea, not a buy-and-forget one.'; vcls = 'ok'; }
   else { verdict = 'Does not pass enough quality or trend checks right now.'; vcls = 'bad'; }
+  // Phase 5: the engine's single verdict leads; the sentence above only describes the business in plain words
+  const V = r.verdict;
+  if (V) {
+    verdict = `Verdict: ${V.verdict} (${V.positive}/5 pillars positive). ${V.reason}. ` + verdict;
+    vcls = {BUY: 'good', ACCUMULATE: 'good', 'CORE-HOLD': 'ok', WATCH: 'ok', 'EXTENDED-WAIT': 'ok'}[V.verdict] || 'bad';
+  }
 
   const why = [];
   if (inRot || rk >= 0) why.push(`<b>Momentum:</b> ranks #${rk + 1} of ${rot.eligible || 'all eligible'} Nifty 500 stocks on 6- and 12-month strength${inRot ? `; the rotation bought it on ${esc(inRot.entry_date)} at ₹${num(inRot.entry_price, 2)} (now ${num(inRot.pnl_pct, 1)}%)` : ''}. The rotation keeps a stock while it stays in the top 40.`);

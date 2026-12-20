@@ -77,6 +77,8 @@ def load(period="11y"):
     funds = {}
     try:
         funds = data.load_fundamentals([], force=False)
+        from core import validate                  # defect 3: the quality screen sees the same cleaned figures
+        funds, _ = validate.clean_all(funds, industry_of=ind)
     except Exception:  # noqa: BLE001
         pass
     return prices, n50, n500, (m30t, m30), ind, funds

@@ -4,7 +4,8 @@ name: Strategy Lab
 # Never reads or writes the live books. Writes docs/lab.json, or docs/lab/exp_<id>.json for a custom experiment.
 on:
   schedule:
-    - cron: "41 2 * * 0"     # Sunday 08:11 IST
+    - cron: "41 14 * * 1-5"  # 20:11 IST trading days - keeps the Strategy Lab data-to date current (was weekly)
+    - cron: "41 2 * * 0"     # Sunday 08:11 IST - full grid + confluence-tier backtest
   workflow_dispatch:
     inputs:
       params:
@@ -35,9 +36,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Tests
-        run: |
-          python -m tests.test_engine
-          python -m tests.test_audit
+        run: python -m pytest -q -p no:cacheprovider
       - name: Research
         env:
           EXP_PARAMS: ${{ inputs.params }}
@@ -48,6 +47,10 @@ jobs:
           else
             python -m research.lab
           fi
+      - name: Confluence-tier backtest (Sundays and manual runs)
+        if: github.event.schedule == '41 2 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.params == '')
+        continue-on-error: true
+        run: python -m research.confluence_bt
       - name: Save results
         run: |
           git config user.name "wave-bot"

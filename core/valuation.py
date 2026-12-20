@@ -143,3 +143,168 @@ def _dcf(x):
     return _range(run(g * 0.6, DCF_DISCOUNT + 0.01)[0], base_v, run(min(g * 1.3, 0.20), DCF_DISCOUNT - 0.01)[0],
                   flags=flags, inputs={"base_fcf": round(base), "growth_pct": round(g * 100, 1),
                                        "discount_pct": DCF_DISCOUNT * 100, "terminal_pct": DCF_TERMINAL * 100})
+
+
+# ====================================================================================================================
+# Phase 2 (20 Dec 2026): sector-appropriate models for the confluence engine and Ticker Analyst.
+# fair_value() routes every stock to ONE model that fits how the business earns money, and always returns:
+# model + label, key assumptions, bear/base/bull, street consensus and the gap to it, and UNVERIFIED tags for any
+# proxy or stale input. Never a number the model cannot support: "not meaningful" + reason instead.
+# ====================================================================================================================
+_CYCLICAL = re.compile(r"\b(steel|metals?|mining|aluminium|aluminum|copper|zinc|cement|chemicals?|oil|gas|refin\w*|"
+                       r"petro\w*|coal|commodit\w*|paper|sugar|fertili[sz]er\w*|textiles?|auto(mobile|motive)?s?|"
+                       r"auto (parts|components)|basic materials|building materials|construction materials|energy|"
+                       r"shipping|airlines?|tyres?|tires?)\b", re.I)
+_PE_BAND = re.compile(r"\b(pharma\w*|drug\w*|healthcare|health care|biotech\w*|diagnostic\w*|hospitals?|fmcg|"
+                      r"consumer defensive|household|personal (care|products)|packaged foods|beverages?|tobacco|"
+                      r"confectioner\w*|software|information technology|it services|technology|telecom\w*|"
+                      r"communication services|defen[cs]e|aerospace)\b", re.I)
+LABELS_V2 = {"pb_roe": "P/B justified by ROE and credit cost (residual income)",
+             "pe_history": "P/E vs history on through-cycle earnings, adjusted for AUM/revenue growth",
+             "pe_band": "P/E band vs history/sector, adjusted for growth",
+             "mid_cycle": "Mid-cycle earnings x through-cycle sector P/E",
+             "fcf_dcf": "Free-cash-flow DCF (growth capped, faded)"}
+STALE_DAYS = 45
+
+
+def method_v2(sector="", industry="", name=""):
+    text = f"{sector or ''} | {industry or ''} | {name or ''}"
+    if _CAPMKT.search(text):
+        return "pe_history"
+    if _BANK.search(text):
+        return "pb_roe"
+    if _CYCLICAL.search(text):
+        return "mid_cycle"
+    if _PE_BAND.search(text):
+        return "pe_band"
+    return "fcf_dcf"
+
+
+def _clamp(x, lo, hi):
+    return max(lo, min(hi, x))
+
+
+def _growth_mult(g, centre, lo, hi):
+    return 1.0 if g is None else _clamp(1 + (g - centre), lo, hi)
+
+
+def fair_value(x):
+    """x keys (all optional except price): price, sector, industry, name, bvps, roe, roe_hist, beta, payout,
+    credit_cost, eps, fwd_eps, eps_hist, eps_growth, rev_growth, aum_growth, pe_hist_median, sector_pe, npm,
+    sector_npm, fcf_hist, shares, net_debt, rev_cagr, street {mean, lo, hi, n}, fund_age_days."""
+    px = x.get("price")
+    m = method_v2(x.get("sector"), x.get("industry"), x.get("name"))
+    unv = []
+    if m == "pb_roe":
+        roes = [r for r in (x.get("roe_hist") or []) if r is not None] or ([x["roe"]] if x.get("roe") is not None else [])
+        if len(roes) < 2 and roes:
+            unv.append("ROE from one snapshot, not a multi-year average")
+        cc = x.get("credit_cost")
+        if cc is None:
+            unv.append("credit cost not available on free data: bear case assumes 2 pts lower ROE")
+        roe_adj = None if not roes else (statistics.mean(roes[-3:]) - (max(cc - 0.015, 0) if cc else 0))
+        out = _pb_roe({**x, "roe_hist": [roe_adj] if roe_adj is not None else []})
+        if out.get("meaningful"):
+            out.setdefault("inputs", {})["credit_cost_pct"] = None if cc is None else round(cc * 100, 2)
+    elif m in ("pe_history", "pe_band", "mid_cycle"):
+        out = _pe_family(m, x, unv)
+    else:
+        fcf = [f for f in (x.get("fcf_hist") or []) if f is not None]
+        if len(fcf) >= 2 and x.get("shares"):
+            out = _dcf(x)
+        else:                                       # no cash-flow history (screener snapshot): P/E band fallback
+            unv.append("no multi-year free-cash-flow history: valued on a P/E band instead of a DCF")
+            out = _pe_family("pe_band", x, unv)
+            m = "pe_band"
+    out["method"], out["method_label"] = m, LABELS_V2[m]
+    if out.get("meaningful") and px:
+        out["upside_base_pct"] = round((out["fair"]["base"] / px - 1) * 100, 1)
+    st = x.get("street") or {}
+    if st.get("mean") and px:
+        out["street"] = {"mean": round(st["mean"], 1), "lo": st.get("lo"), "hi": st.get("hi"), "n": st.get("n"),
+                         "gap_pct": round((st["mean"] / px - 1) * 100, 1)}
+        if out.get("meaningful"):
+            out["street"]["model_vs_street_pct"] = round((out["fair"]["base"] / st["mean"] - 1) * 100, 1)
+        if (st.get("n") or 0) < 3:
+            unv.append(f"street consensus from only {st.get('n') or 0} analyst(s)")
+    else:
+        out["street"] = None
+    age = x.get("fund_age_days")
+    if age is not None and age > STALE_DAYS:
+        unv.append(f"fundamentals are {age:.0f} days old")
+    out["unverified"] = unv
+    return out
+
+
+def _pe_family(m, x, unv):
+    anchor, src = x.get("pe_hist_median"), "own 5-year median P/E"
+    if not anchor:
+        anchor, src = x.get("sector_pe"), "sector median P/E (own P/E history unavailable)"
+        unv.append("P/E anchor is the sector median, not the stock's own history")
+    if not anchor or anchor <= 0:
+        return _nm("no P/E anchor (neither own history nor a sector median)")
+    eps_hist = [e for e in (x.get("eps_hist") or []) if e is not None]
+    if m == "mid_cycle":
+        if len(eps_hist) >= 3:
+            eps, how = statistics.median(eps_hist[-5:]), f"median EPS of {len(eps_hist[-5:])} years"
+        elif x.get("eps") and x.get("npm") and x.get("sector_npm") and x["npm"] > 0:
+            ratio = _clamp(x["sector_npm"] / x["npm"], 0.5, 1.5)
+            eps, how = x["eps"] * ratio, f"trailing EPS x sector-median margin / own margin ({ratio:.2f})"
+            unv.append("mid-cycle margin proxied by the sector median margin")
+        else:
+            return _nm("need 3 years of EPS or a margin to estimate mid-cycle earnings")
+        pe = anchor * 0.9
+        bands, mult, g_used = (0.75, 1.0, 1.2), 1.0, None
+    else:
+        if m == "pe_history" and len(eps_hist) >= 3:
+            eps, how = statistics.median(eps_hist[-5:]), "through-cycle (median) EPS"
+        elif x.get("fwd_eps") and x["fwd_eps"] > 0:
+            eps, how = x["fwd_eps"], "forward EPS (street)"
+        else:
+            eps, how = x.get("eps"), "trailing EPS"
+        if m == "pe_history":
+            g_used = x.get("aum_growth")
+            if g_used is None:
+                g_used = x.get("rev_growth")
+                unv.append("AUM growth not available: revenue growth used as the proxy")
+            mult = _growth_mult(g_used, 0.12, 0.8, 1.2)
+        else:
+            g_used = x.get("eps_growth") if x.get("eps_growth") is not None else x.get("rev_growth")
+            mult = _growth_mult(g_used, 0.10, 0.75, 1.3)
+        pe, bands = anchor, (0.8, 1.0, 1.2)
+    if not eps or eps <= 0:
+        return _nm("earnings are not positive")
+    base = eps * pe * mult
+    return _range(base * bands[0], base, base * bands[2],
+                  inputs={"eps_used": round(eps, 2), "eps_basis": how, "pe_anchor": round(anchor, 1),
+                          "pe_anchor_source": src, "pe_applied": round(pe * mult, 1),
+                          "growth_used_pct": None if g_used is None else round(g_used * 100, 1),
+                          "bands": list(bands)})
+
+
+def pillar_score(v, price):
+    """Valuation pillar -2..+2 with a one-line reason. -2 is the 'extreme valuation' veto."""
+    st = v.get("street") or {}
+    if v.get("meaningful") and price:
+        up, bull = v["fair"]["base"] / price - 1, v["fair"]["bull"]
+        s = 2 if up > 0.25 else 1 if up > 0.10 else 0 if up >= -0.10 else -1
+        if up < -0.35 or price > bull * 1.15:
+            s = -2
+        gap = st.get("gap_pct")
+        if s > 0 and gap is not None and gap < -10 and (st.get("n") or 0) >= 3:
+            s -= 1                                          # model and street disagree: trust neither fully
+        mvs = st.get("model_vs_street_pct")
+        weak = v.get("unverified") and mvs is not None and abs(mvs) > 40 and (st.get("n") or 0) >= 5
+        if weak:                                            # unverified inputs vs a broad street view: no veto either way
+            s = _clamp(s, -1, 1)
+        why = f"{v['method_label'].split(' (')[0]}: base Rs {v['fair']['base']:,.0f} vs Rs {price:,.0f} ({up:+.0%})"
+        if weak:
+            why += f"; model is {mvs:+.0f}% vs street on unverified inputs, so it cannot veto"
+        if gap is not None:
+            why += f"; street {gap:+.0f}%"
+        return s, why
+    gap, n = st.get("gap_pct"), st.get("n") or 0
+    if gap is not None and n >= 5:
+        s = 1 if gap > 20 else -1 if gap < -10 else 0
+        return s, f"model not meaningful ({v.get('reason')}); street consensus {gap:+.0f}% from {n} analysts"
+    return 0, f"not valued: {v.get('reason') or 'no inputs'}"

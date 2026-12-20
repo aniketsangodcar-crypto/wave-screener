@@ -21,6 +21,8 @@ TECH_KEYS = ("close", "chg_1d", "ret_1w", "ret_1m", "ret_3m", "rs", "from_high",
 
 
 def _clean(v):
+    if hasattr(v, "item") and not isinstance(v, (list, dict, str)):   # numpy bool/float -> python (was "False")
+        v = v.item()
     if isinstance(v, float):
         return None if math.isnan(v) or math.isinf(v) else round(v, 4)
     return v
@@ -60,9 +62,16 @@ def slim(r, sector_pe=None, fin=None):
         out["f"]["graham"] = round(math.sqrt(22.5 * eps * bv), 1)
     if sector_pe:
         out["f"]["sector_pe"] = sector_pe.get(r.get("industry") or "Other")
-    for k in ("plan", "plan_core", "qscore", "ai", "news", "m", "dq"):
+    for k in ("plan", "plan_core", "qscore", "ai", "news", "m", "dq", "verdict"):
         if r.get(k):
             out[k] = r[k]
+    if out.get("m"):
+        out["m"] = {k: v for k, v in out["m"].items() if k != "band"}      # BAND retired (Phase 1)
+    v = r.get("verdict")
+    if v:                                          # one call per row: the old signal text becomes a setup note
+        note = (out["signal"] or "").split(" - ", 1)[-1] if " - " in (out["signal"] or "") else ""
+        out["setup"] = note or None
+        out["signal"] = v["verdict"] + (f" - {note}" if note and v["verdict"] not in ("AVOID", "INSUFFICIENT DATA") else "")
     if fin:
         out["fin"] = fin
     return out

@@ -93,7 +93,7 @@ def run(v2_out, rows, url=""):
             f"<table style='border-collapse:collapse'>{rows_html}</table>"
             f"<p style='color:#888;font-size:12px'>Paper portfolios, research only, not advice. Open the dashboard: {e(url)}</p></div>")
     mailed = notify.send(f"Wave alerts: {len(items)} new ({datetime.now(IST):%d %b})", html)
-    pinged = telegram.holding_alerts(items, url)
+    pinged = telegram.holding_alerts(items, url) if C.LEGACY_ALERTS else 0   # Phase 6: verdict_alerts owns Telegram
     if mailed or pinged:
         now = datetime.now(timezone.utc).isoformat()
         for a in items:

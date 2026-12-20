@@ -11,11 +11,15 @@ import json
 
 import pandas as pd
 
-from screener import ai, alerts, book, corebook, data, intel, longterm, notify, telegram, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
+from screener import verdicts as verdict_engine, verdict_alerts, ai, alerts, book, corebook, data, intel, longterm, notify, telegram, watch as alertwatch, rotation, holdings, market, news, private, quality, regime, render, scoring, signals, strategy
 from screener import config as C
-from core import freshness, reconcile, sanity
+from core import freshness, reconcile, sanity, validate
 
 IST = timezone(timedelta(hours=5, minutes=30))
+# always scored or explicitly explained (build-time coverage check, defect 4)
+COVERAGE_SYMBOLS = tuple(x.strip() for x in os.getenv(
+    "COVERAGE_SYMBOLS", "HDFCBANK,DATAPATTNS,GROWW,PETRONET,HFCL,ARIES,NESTLEIND,NUVAMA,BHARTIARTL,INFY,SUNPHARMA,"
+                        "MUTHOOTFIN").split(",") if x.strip())
 
 
 def _fund_quality(f, industry):
@@ -56,10 +60,25 @@ def v2_engine(prices, idx, n500, meta, funds, now):
             watch.insert(0, it)
         else:
             keep.append(it)
-    scores = {s: {"score": float(r["score"]), "band": scoring.band(r["score"]), "rsi": round(float(r["rsi"]), 1),
+    scores = {s: {"score": float(r["score"]), "rsi": round(float(r["rsi"]), 1),
                   "adx": round(float(r["adx"]), 1)} for s, r in scored.iterrows() if r["elig"]}
+    unscored = {}                                  # defect 4: every unscored stock says why
+    for s_, v_ in dq["per"].items():
+        if v_["status"] != "ok":
+            unscored[s_] = f"price data {v_['status']}" + (f" ({v_.get('note')})" if v_.get("note") else "")
+    for s_, r_ in scored.iterrows():
+        if not r_["elig"]:
+            why = []
+            if not (r_["close"] >= C.MIN_PRICE):
+                why.append(f"price below Rs {C.MIN_PRICE:.0f}")
+            if not (r_["turnover_cr"] >= C.MIN_TURNOVER_CR):
+                why.append(f"median turnover below Rs {C.MIN_TURNOVER_CR:.0f} Cr/day")
+            if r_["sma200"] != r_["sma200"] or r_["hi55"] != r_["hi55"]:
+                why.append("less than 200 days of history")
+            unscored[s_] = "not eligible for the momentum engine: " + (", ".join(why) or "filters")
     return {"buys": keep, "watch": watch, "regime": snap, "dq": dq, "comp": comp, "n50": n50c,
-            "session": dq["session_date"], "scores": scores}
+            "session": dq["session_date"], "scores": scores,
+            "unscored": unscored}
 
 
 def main(refresh=False):
@@ -71,6 +90,10 @@ def main(refresh=False):
     for s in port.get("symbol", []):          # always track what you own, even outside Nifty 500
         s = str(s).strip().upper()
         if s not in meta:
+            syms.append(s)
+
+    for s in list(COVERAGE_SYMBOLS) + verdict_engine.ta_symbols():       # Ticker Analyst's watchlist gets the same verdict engine
+        if s not in meta and s not in syms:
             syms.append(s)
 
     b2, cb, rb, lt = book.load(), corebook.load(), rotation.load(), longterm.load()
@@ -109,6 +132,13 @@ def main(refresh=False):
                      "gate_fails": fails, "unverified": chk["unverified"], "coverage": chk["coverage"],
                      "signal": ""})
     _save_prev_funds(funds, rows)
+    # defect 3: from here on EVERY consumer (momentum score, books, Risk, intel, Strategy Lab) sees cleaned figures
+    funds_raw = funds
+    funds, _ = validate.clean_all(funds_raw, {r["symbol"]: r["tech"]["close"] for r in rows}, prev_funds,
+                                  {s_: getattr(m_, "industry", "") for s_, m_ in meta.items()})
+    for s_, f_ in funds.items():                   # names/sectors are never "implausible": keep them for labels
+        if f_ is not None and funds_raw.get(s_):
+            f_.setdefault("longName", funds_raw[s_].get("longName"))
     signals.add_rs_rating(rows, idx)
     for r in rows:
         r["signal"] = r["signal"] or {"pass": "PASS gate", "fail": "fails gate",
@@ -169,12 +199,13 @@ def main(refresh=False):
             url = os.getenv("DASHBOARD_URL", "")
             for bk, b in ((intel_out or {}).get("books") or {}).items():
                 telegram.integrity_failure(bk, ((b or {}).get("integrity") or {}).get("errors"))
-            telegram.warnings(intel_out, url)
-            telegram.daily_summary(v2_out, intel_out, url)
+            if C.LEGACY_ALERTS:                        # Phase 6: off by default - verdict_alerts owns Telegram
+                telegram.warnings(intel_out, url)
+                telegram.daily_summary(v2_out, intel_out, url)
         except Exception as ex:
             print("[telegram] skipped:", type(ex).__name__)
         try:
-            alertwatch.run(v2_out, rows, os.getenv("DASHBOARD_URL", ""))
+            alertwatch.run(v2_out, rows, os.getenv("DASHBOARD_URL", ""))   # e-mail; its Telegram copy is gated
         except Exception as ex:                    # alerts must never break the scan
             print("[alerts] skipped:", ex)
     run_at = now.strftime("%a %d %b %Y, %H:%M IST")
@@ -226,8 +257,56 @@ def main(refresh=False):
     for r in rows:
         r["m"] = (v2 or {}).get("scores", {}).get(r["symbol"])
         r["dq"] = (v2 or {}).get("dq", {}).get("per", {}).get(r["symbol"])
+        r["unscored_reason"] = (v2 or {}).get("unscored", {}).get(r["symbol"])
+    # ONE verdict per stock (confluence engine). BAND is gone; SIGNAL becomes "<VERDICT> - <setup note>".
+    session = (v2 or {}).get("session") or fresh.get("expected_session")
+    pub = [render.slim(r, spe) for r in rows]
+    for p_, r_ in zip(pub, rows):
+        p_["unscored_reason"] = r_.get("unscored_reason")
+    ta = verdict_engine.ta_feed()
+    verdicts = verdict_engine.build(pub, prices, block_buy=fresh["block_buy"], session_date=session, sector_pe=spe,
+                                    ta=ta, now=now)
+    missing = [s_ for s_ in COVERAGE_SYMBOLS if s_ not in verdicts]
+    unexplained = [s_ for s_ in COVERAGE_SYMBOLS if s_ in verdicts and verdicts[s_]["verdict"] in
+                   ("AVOID", "INSUFFICIENT DATA") and not verdicts[s_]["caps"] and verdicts[s_]["total"] >= 0]
+    if missing or unexplained:                     # fail loudly rather than publish a silent gap
+        raise RuntimeError(f"coverage check failed: missing {missing}, unexplained {unexplained}")
+    prev_doc = verdict_engine.load_prev()
+    chg, _base = verdict_engine.changes(prev_doc, verdicts, session)
+    for r in rows:
+        v_ = verdicts.get(r["symbol"])
+        if v_:
+            v_["change"] = chg.get(r["symbol"])
+            r["verdict"] = verdict_engine.inline(v_)
+    # full wave/valuation detail only where someone will open it; everything else keeps the compact call
+    keep = {s_ for s_, v_ in verdicts.items() if v_["verdict"] in ("BUY", "ACCUMULATE", "CORE-HOLD", "WATCH",
+                                                                     "EXTENDED-WAIT")}
+    keep |= {str(x).strip().upper() for x in port.get("symbol", [])} | set(ta) | set(COVERAGE_SYMBOLS)
+    keep |= {h["symbol"] for b in ("rotation", "longterm") for h in ((v2_out or {}).get(b) or {}).get("holdings", [])}
+    for s_, v_ in verdicts.items():
+        if s_ not in keep:
+            if v_.get("wave"):
+                v_["wave"] = {k: v_["wave"].get(k) for k in ("status", "score", "label", "invalidation", "reason")}
+            if v_.get("valuation"):
+                v_["valuation"].pop("inputs", None)
+    extra_series = render.series(prices, sorted(keep - set(price_series)))
+    price_series.update(extra_series)
+    lab_to = (_load_json(os.path.join(C.DOCS_DIR, "lab.json")) or {}).get("data_cutoff")
+    vmeta = {"session_date": session, "built_at": now.isoformat(timespec="minutes"),
+             "fundamentals_date": max((v_.get("fund_asof") or "" for v_ in verdicts.values()), default=None) or None,
+             "stale": bool(fresh["block_buy"]), "freshness_message": fresh.get("message"), "lab_data_to": lab_to,
+             "engine": "confluence v1 (5 pillars, vetoes)", "ta_symbols": sorted(ta)}
+    result["verdict_meta"] = vmeta
+    verdict_engine.publish(verdicts, chg, vmeta)
+    verdict_engine.publish_detail(verdicts)
+    try:
+        verdict_alerts.run(verdicts, chg, prev_doc, port, session, vmeta, os.getenv("DASHBOARD_URL", ""))
+    except Exception as ex:                        # alerts must never break the scan
+        print("[verdict alerts] skipped:", ex)
+    verdict_engine.save_prev(verdicts, session, prev_doc)
     render.write(result, sorted(rows, key=lambda r: (-(r.get("m") or {}).get("score", 0), -r["tech"]["rs"])), price_series)
-    alerts.send(result, os.getenv("DASHBOARD_URL", ""))
+    if C.LEGACY_ALERTS:
+        alerts.send(result, os.getenv("DASHBOARD_URL", ""))
     print(f"[done] {result['stats']} | breakouts {len(mom)} | core {len(core)} | on deck {len(watch)}")
     return result
 
@@ -408,8 +487,13 @@ def _longterm(v2, rows, meta, funds):
         hold.append({"symbol": s, "name": name(s), "industry": getattr(meta.get(s), "industry", ""), "qty": p["qty"],
                      "entry_price": round(p["price"], 2), "entry_date": p["date"], "last": round(c, 2), "value": round(v),
                      "pnl": round(v - p["cost_basis"]), "pnl_pct": round((v / p["cost_basis"] - 1) * 100, 2),
-                     "pe": f.get("trailingPE"), "roe": f.get("returnOnEquity"), "note": p.get("note", "thesis intact"),
-                     "strikes": st["strikes"].get(s, 0)})
+                     "pe": f.get("trailingPE"), "roe": f.get("returnOnEquity"),
+                     "note": p.get("note") or "not checked yet",
+                     "strikes": st["strikes"].get(s, 0),
+                     # defect 5: missing fundamentals => AMBER at best, and the fetch date is always shown
+                     "status": "AMBER" if (not f or f.get("returnOnEquity") is None or str(p.get("note", "")).startswith(
+                         "UNVERIFIED")) else ("RED" if st["strikes"].get(s, 0) else "GREEN"),
+                     "fund_asof": (datetime.fromtimestamp(f["_t"], IST).strftime("%Y-%m-%d") if f.get("_t") else None)})
     hold.sort(key=lambda h: -h["value"])
     led = st.get("ledger", [])
     summ = longterm.summary(st, pd.Series(last))

@@ -260,3 +260,74 @@ details summary{color:var(--grn);font:650 12px Inter,sans-serif}
 @media(min-width:1500px){.wrap{max-width:1680px}.split{gap:16px}}
 @media(max-width:900px){.top-in{align-items:flex-start}.tabs{padding-bottom:12px}.split,.g2{grid-template-columns:1fr}.mood{display:none}.d-body{grid-template-columns:1fr}}
 @media(max-width:600px){.brand{font-size:29px!important}.sub{font-size:11px!important}.top-in{padding-top:18px}.tabs a{padding:7px 12px!important}.card{padding:14px!important}h2{font-size:17px!important}.wrap{padding-left:14px;padding-right:14px}.chart{height:210px}}
+
+/* ---------- Phase 5 (20 Dec 2026): one verdict per stock ---------- */
+.vbadge{display:inline-block;padding:2px 7px;border-radius:4px;font-weight:700;font-size:11px;letter-spacing:.4px;white-space:nowrap;border:1px solid transparent}
+.vbadge.big{font-size:16px;padding:4px 12px}
+.v-buy{background:rgba(60,207,145,.18);color:var(--grn);border-color:rgba(60,207,145,.45)}
+.v-acc{background:rgba(60,207,145,.10);color:#8fe3bd;border-color:rgba(60,207,145,.3)}
+.v-core{background:rgba(90,169,255,.14);color:var(--blu);border-color:rgba(90,169,255,.4)}
+.v-watch{background:rgba(245,210,74,.12);color:var(--yel);border-color:rgba(245,210,74,.35)}
+.v-ext{background:rgba(245,165,36,.14);color:var(--amb);border-color:rgba(245,165,36,.45)}
+.v-avoid{background:rgba(255,93,93,.12);color:var(--red);border-color:rgba(255,93,93,.35)}
+.v-na{background:#22252b;color:var(--mut);border-color:var(--line)}
+.vdots{display:inline-flex;gap:3px;vertical-align:middle}
+.vdots i{width:8px;height:8px;border-radius:50%;display:inline-block;border:1px solid var(--dim)}
+.vdots i.dp{background:rgba(60,207,145,.55);border-color:var(--grn)}.vdots i.dp2{background:var(--grn);border-color:var(--grn)}
+.vdots i.dn{background:rgba(255,93,93,.45);border-color:var(--red)}.vdots i.dn2{background:var(--red);border-color:var(--red)}
+.vdots i.dz{background:transparent}
+.vchg{font-size:11px;margin-left:4px;white-space:nowrap}
+.vcell{min-width:210px}.vwhy{color:var(--mut);font-size:11px;margin-top:2px;white-space:normal}.vwhy.big{font-size:13px;margin:6px 0 10px}
+td.vcol{white-space:normal}
+.sbar{display:inline-block;width:44px;height:5px;background:#262a30;border-radius:3px;vertical-align:middle;overflow:hidden}
+.sbar span{display:block;height:100%;background:var(--blu)}.sbar-n{color:var(--dim);font-size:10px;margin-left:4px}
+.fstrip{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:6px 0 8px;font-size:11px;color:var(--mut)}
+.fstrip .fs-i b{color:var(--dim);font-weight:500;margin-right:3px;text-transform:uppercase;letter-spacing:.6px;font-size:10px}
+.fstrip .amber{color:var(--amb)}.fstrip .red{color:var(--red)}
+.fstrip.red{border-top:2px solid var(--red)}.fstrip.amber{border-top:2px solid var(--amb)}
+.fs-msg{color:var(--red);font-weight:600}
+.vcard .vhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.vcard .vhead .rpt{margin-left:auto}
+.vpos{color:var(--mut);font-size:11px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 4px}
+.plan-grid div{background:var(--card2);border:1px solid var(--line);border-radius:6px;padding:6px 8px;display:flex;flex-direction:column}
+.plan-grid span{color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.6px}.plan-grid b{font-size:15px}
+.plan-grid em{color:var(--mut);font-style:normal;font-size:10px;line-height:1.3}
+.sect{margin-top:12px;margin-bottom:4px}
+.pils{display:grid;gap:4px}.pil{display:grid;grid-template-columns:78px 30px 1fr;gap:6px;align-items:baseline;font-size:12px}
+.pil-n{color:var(--mut)}.pil-s{font-weight:700;text-align:center;border-radius:4px}
+.pil-s.sp{color:var(--grn)}.pil-s.sn{color:var(--red)}.pil-s.sz{color:var(--dim)}.pil-w{color:var(--tx);font-size:11px}
+.wave-chart .wsvg{width:100%;height:auto;display:block;margin-bottom:6px;background:var(--card2);border-radius:6px}
+.wpx{fill:none;stroke:#8a9099;stroke-width:1.1}.wline{fill:none;stroke:var(--amb);stroke-width:1.6}
+.wpiv{fill:var(--dim)}.wnum{fill:var(--amb);font-size:11px;font-weight:700;text-anchor:middle}
+.winv{stroke:var(--red);stroke-dasharray:4 3}.wtgt{stroke:var(--grn);stroke-dasharray:4 3}.wlab{fill:var(--mut);font-size:9px}
+.wzone{fill:rgba(90,169,255,.10)}
+.pins .pin-row{display:grid;grid-template-columns:150px 1fr 80px 2fr 30px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.pin-sym{display:flex;gap:6px;align-items:center}.pin-px{text-align:right}.pin-plan{font-size:11px}
+.pin-add{display:flex;gap:6px;margin-top:8px}.pin-add input{flex:1;background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:6px;padding:5px 8px;font:inherit}
+.mcards{display:grid;gap:8px}.mcard{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.mc-top{display:flex;justify-content:space-between;align-items:center}.mc-mid{display:flex;align-items:center;gap:6px;margin-top:4px}
+.mc-px{margin-left:auto;font-weight:600}.mc-plan{font-size:11px;color:var(--tx);margin-top:4px}
+.method h3{font-size:13px;color:var(--amb);margin:14px 0 4px}.method li{margin:3px 0}
+@media (max-width:700px){
+  .plan-grid{grid-template-columns:repeat(2,1fr)}
+  .pins .pin-row{grid-template-columns:1fr auto;grid-template-areas:"s px" "v v" "p p"}
+  .pins .pin-row>div:nth-child(1){grid-area:s}.pins .pin-row>div:nth-child(2){grid-area:v}.pins .pin-row>div:nth-child(3){grid-area:px}
+  .pins .pin-row>div:nth-child(4){grid-area:p}.pins .pin-x{display:none}
+  .pil{grid-template-columns:70px 26px 1fr}
+  .drawer-panel{padding:14px 12px 40px!important;max-width:100vw;overflow-x:hidden}
+  .d-head{flex-wrap:wrap;gap:8px}.d-head .rpt{font-size:11px;padding:4px 8px}
+  .d-body,.d-body>*{min-width:0}.d-body .kv{word-break:break-word}
+}
+
+/* phones: every data table becomes stacked cards (no horizontal scrolling); labels come from the header row */
+@media (max-width:700px){
+  .tbl{overflow:visible}
+  .tbl table,.tbl tbody,.tbl tr,.tbl td{display:block;width:auto!important;min-width:0!important}
+  .tbl thead{display:none}
+  .tbl tr{border:1px solid var(--line);border-radius:8px;margin:0 0 8px;padding:6px 10px;background:var(--card)}
+  .tbl td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:2px 0!important;border:0!important;text-align:right!important;white-space:normal!important}
+  .tbl td[data-label]::before{content:attr(data-label);color:var(--mut);font-size:11px;text-align:left;flex:none}
+  .tbl td.l{text-align:left!important}
+  .tbl td .c-name{display:inline;margin-left:6px}
+  .top-in,.tabs{max-width:100vw}.tabs{overflow-x:auto}
+}

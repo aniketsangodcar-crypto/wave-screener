@@ -63,7 +63,7 @@ async function boot() {
   catch (e) { $('#p-overview').innerHTML = '<div class="empty">No data yet. Run the workflow once.</div>'; $('#p-overview').classList.add('on'); return; }
   try { S = await getJson('series.json'); } catch (e) { S = {}; }
   $('#updated').textContent = `₹5L momentum rotation + ₹5L long-term book · paper · updated ${D.run_at}`;
-  staleBanner(D.freshness);
+  if (window.WSV) WSV.strip(); else staleBanner(D.freshness);
   $('#mood').textContent = D.market_mood || '';
   $('#foot').innerHTML = `Free data: NSE constituents, Yahoo Finance, Google News · Two ₹5L paper books: monthly momentum rotation and long-term quality-at-a-fair-price · fills at next open with all charges · Rules-based, not investment advice.`;
   document.querySelectorAll('#tabs a').forEach(a => a.onclick = () => go(a.dataset.t));
@@ -77,11 +77,11 @@ function go(t) { location.hash = t; }
 function route() {
   const h = (location.hash || '#overview').slice(1);
   const [tab, arg] = h.split('/');
-  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'cal', 'lab', 'risk', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
+  const t = ['overview', 'rot', 'lt', 'stocks', 'cmp', 'cal', 'lab', 'risk', 'method', 'private'].includes(tab) ? tab : (tab === 'stock' ? (rendered.last || 'overview') : 'overview');
   if (tab !== 'stock') rendered.last = t;
   document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.t === t));
   document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'p-' + t));
-  if (!rendered[t]) { ({overview, signals, paper, stocks, private: priv, ...(window.WSX || {})})[t](); rendered[t] = true; }
+  if (!rendered[t]) { ({overview, signals, paper, stocks, private: priv, method: () => window.WSV && WSV.method(), ...(window.WSX || {})})[t](); rendered[t] = true; }
   if (tab === 'stock' && arg) openDetail(decodeURIComponent(arg)); else closeDetail(true);
 }
 function showStock(sym) { location.hash = 'stock/' + encodeURIComponent(sym); }
@@ -94,7 +94,7 @@ function overview() {
   const shortlist = [...D.momentum, ...D.core, ...D.watch.filter(w => (w.signal || '').startsWith('WATCH'))];
   const seen = new Set(), sl = shortlist.filter(r => !seen.has(r.symbol) && seen.add(r.symbol)).slice(0, 12);
   const advPct = b.n ? b.adv / (b.adv + b.dec || 1) * 100 : 0;
-  $('#p-overview').innerHTML = `${window.WSX ? WSX.kitty() : ''}
+  $('#p-overview').innerHTML = `<div id="pins-ov"></div>${window.WSX ? WSX.kitty() : ''}
   <h2>Market <span class="hint">what the Nifty is doing · the rotation goes 50% cash when the Nifty is below its 200-day average</span></h2>
   <div class="split">
     <div class="card">
@@ -122,6 +122,7 @@ function overview() {
   <div class="heat">${(m.sectors || []).map(s => `<div class="tile" style="background:${heatCol(s.m1)}"><b title="${esc(s.name)}">${esc(s.name)}</b>
     <div class="big">${s.m1 > 0 ? '+' : ''}${num(s.m1)}%</div><div class="sm">1D ${s.d1 > 0 ? '+' : ''}${num(s.d1, 2)}% · 3M ${s.m3 > 0 ? '+' : ''}${num(s.m3)}% · ${s.up200}% &gt;200D · ${s.n}</div></div>`).join('')}</div>`;
   if (window.WSX) WSX.kittyChart();
+  if (window.WSV) WSV.portfolio('pins-ov');
   const ns = S.NIFTY;
   if (ns && LC()) {
     const t = ns.t, c = ns.c, s50 = sma(c, 50), s200 = sma(c, 200);
@@ -209,8 +210,8 @@ function paper() {
 /* ---------- all stocks explorer ---------- */
 const COLS = [
   ['Stock', r => r.symbol, r => `<span class="sym">${esc(r.symbol)}</span>`, 'l'],
-  ['Score', r => r.m?.score, r => r.m ? `<b>${num(r.m.score, 0)}</b>` : '<span class="dim">–</span>'],
-  ['Band', r => r.m?.score, r => r.m && r.m.band !== 'REJECT' ? `<span class="${r.m.band === 'WATCH' ? 't-watch' : 't-buy'}">${esc(r.m.band)}</span>` : '<span class="dim">–</span>', 'l'],
+  ['Verdict', r => -(window.WSV ? WSV.rank(r.verdict?.verdict) * 100 - (r.verdict?.total || 0) : 0), r => window.WSV ? WSV.cell(r) : '', 'l vcol'],
+  ['Score', r => r.m?.score, r => window.WSV ? WSV.scoreBar(r) : num(r.m?.score, 0)],
   ['RSI', r => r.m?.rsi, r => num(r.m?.rsi, 0)],
   ['ADX', r => r.m?.adx, r => num(r.m?.adx, 0)],
   ['Sector', r => r.industry, r => `<span class="mut">${esc((r.industry || '').slice(0, 22))}</span>`, 'l'],
@@ -231,10 +232,9 @@ const COLS = [
   ['Div %', r => r.f.div_yield, r => isNum(r.f.div_yield) ? num(r.f.div_yield, 1) : '–'],
   ['Gate', r => r.gate ? 1 : 0, r => r.gate ? '<span class="pos">✓</span>' : '<span class="dim">✗</span>'],
   ['Trend', r => r.t.trend_ok ? 1 : 0, r => r.t.trend_ok ? '<span class="pos">✓</span>' : '<span class="dim">·</span>'],
-  ['Signal', r => r.signal, r => `<span class="${tagCls(r.signal)}">${esc(shortSig(r.signal))}</span>`, 'l'],
   ['Data', r => r.dq?.status, r => !r.dq ? '<span class="dim">–</span>' : r.dq.status === 'ok' ? `<span class="dim" title="last candle ${esc(r.dq.last_bar)}">✓</span>` : `<span class="neg" title="${esc(r.dq.note)}">${esc(r.dq.status)}</span>`],
 ];
-const ST = {q: '', chip: 'all', sector: '', sort: 1, dir: -1, f: {}};
+const ST = {q: '', chip: 'act', sector: '', sort: 1, dir: -1, f: {}};
 /* advanced filters: [key, label, unit, test(row, value)] — value is what the user typed */
 const FILT = [
   ['pe_max', 'P/E at most', '', (r, v) => isNum(r.f.pe) && r.f.pe > 0 && r.f.pe <= v],
@@ -264,9 +264,9 @@ const SV = 'ws_views';
 const views = () => { try { return JSON.parse(localStorage.getItem(SV) || '{}'); } catch (e) { return {}; } };
 function stocks() {
   const sectors = [...new Set(allStocks().map(r => r.industry).filter(Boolean))].sort();
-  $('#p-stocks').innerHTML = `<div class="controls">
+  $('#p-stocks').innerHTML = `<div id="pins-st"></div><div class="controls">
     <input class="search" id="st-q" placeholder="Search symbol or name…">
-    ${[['all', 'All'], ['score', 'Score ≥ 60'], ['gate', 'Pass gate'], ['trend', 'Uptrend'], ['breakout', 'Breakout'], ['near', 'Near 52w high']].map(([k, l]) => `<span class="chip${k === 'all' ? ' on' : ''}" data-chip="${k}">${l}</span>`).join('')}
+    ${[['act', 'Actionable'], ['all', 'Show all'], ['gate', 'Pass gate'], ['trend', 'Uptrend'], ['breakout', 'Breakout'], ['near', 'Near 52w high']].map(([k, l]) => `<span class="chip${k === 'act' ? ' on' : ''}" data-chip="${k}">${l}</span>`).join('')}
     <select id="st-sec"><option value="">All sectors</option>${sectors.map(s => `<option>${esc(s)}</option>`).join('')}</select>
     <span class="chip" id="st-adv">⚙ Filters</span><span class="chip" id="st-csv">⤓ CSV</span>
     <span class="dim" id="st-n"></span></div>
@@ -303,12 +303,13 @@ function stocks() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = `stocks-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); };
   fillViews();
   drawStocks();
+  if (window.WSV) WSV.portfolio('pins-st');
 }
 function filtered() {
   const act = FILT.filter(([k]) => ST.f[k] !== undefined);
   return allStocks().filter(r => (!ST.q || r.symbol.toLowerCase().includes(ST.q) || (r.name || '').toLowerCase().includes(ST.q)) &&
     (!ST.sector || r.industry === ST.sector) &&
-    (ST.chip === 'all' || (ST.chip === 'score' && (r.m?.score || 0) >= 60) || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)) &&
+    (ST.chip === 'all' || (ST.chip === 'act' && window.WSV && WSV.actionable(r)) || (ST.chip === 'gate' && r.gate) || (ST.chip === 'trend' && r.t.trend_ok) || (ST.chip === 'breakout' && r.t.breakout) || (ST.chip === 'near' && r.t.from_high >= -5)) &&
     act.every(([k, , , fn]) => fn(r, ST.f[k])));
 }
 function drawStocks() {
@@ -316,8 +317,13 @@ function drawStocks() {
   const key = COLS[ST.sort][1];
   rows.sort((a, b) => { const x = key(a), y = key(b); if (x == null) return 1; if (y == null) return -1; return (typeof x === 'string' ? x.localeCompare(y) : x - y) * ST.dir; });
   $('#st-n').textContent = `${rows.length} stocks${Object.keys(ST.f).length ? ` · ${Object.keys(ST.f).length} filter${Object.keys(ST.f).length > 1 ? 's' : ''}` : ''}`;
+  if (window.WSV && window.matchMedia('(max-width: 700px)').matches) {   // phones: cards, no horizontal scrolling
+    $('#st-tbl').innerHTML = WSV.cards(rows.slice(0, 200)) + (rows.length > 200 ? `<div class="dim" style="padding:8px">First 200 of ${rows.length}.</div>` : '') +
+      (!rows.length && ST.chip === 'act' ? '<div class="empty">Nothing actionable today. Tap “Show all”.</div>' : '');
+    return;
+  }
   $('#st-tbl').innerHTML = `<table><thead><tr>${COLS.map((c, i) => `<th class="${c[3] || ''}${i === ST.sort ? ' sorted' : ''}" data-i="${i}">${c[0]}${i === ST.sort ? (ST.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead>
-    <tbody>${rows.slice(0, 600).map(r => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')">${COLS.map(c => `<td class="${c[3] || ''}">${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length > 600 ? `<div class="dim" style="padding:8px">Showing the first 600 of ${rows.length}; narrow with filters or use ⤓ CSV for all.</div>` : ''}`;
+    <tbody>${!rows.length && ST.chip === 'act' ? `<tr><td colspan="${COLS.length}" class="empty">Nothing actionable today (gate pass + BUY / ACCUMULATE / CORE-HOLD). Choose “Show all”.</td></tr>` : ''}${rows.slice(0, 600).map(r => `<tr class="click" onclick="WS.showStock('${esc(r.symbol)}')">${COLS.map(c => `<td class="${c[3] || ''}">${c[2](r)}</td>`).join('')}</tr>`).join('')}</tbody></table>${rows.length > 600 ? `<div class="dim" style="padding:8px">Showing the first 600 of ${rows.length}; narrow with filters or use ⤓ CSV for all.</div>` : ''}`;
   document.querySelectorAll('#st-tbl th').forEach(th => th.onclick = () => { const i = +th.dataset.i; ST.dir = ST.sort === i ? -ST.dir : -1; ST.sort = i; drawStocks(); });
 }
 function makeSortable(root) {
@@ -380,7 +386,8 @@ function openDetail(sym) {
       <div class="card" style="margin-top:10px" id="d-news"><div class="mut">News</div><ul class="news">${newsList(r.news)}</ul></div>
     </div>
     <div class="grid" style="align-content:start">
-      <div class="card" id="d-ind"><div class="mut">Research verdict</div><div class="dim" style="margin-top:4px">Calculating…</div></div>
+      ${window.WSV ? WSV.detail(r) : ''}
+      <div class="card" id="d-ind"><div class="mut">Indicators</div><div class="dim" style="margin-top:4px">Calculating…</div></div>
       ${window.WSX ? WSX.detail(r.symbol) : ''}
       ${false ? `<div class="card" style="border-color:#3a3320"><div class="amb">${pos ? 'Legacy paper ticket (archived)' : 'Legacy trade plan'}</div>${kv([
         ...(pos ? [['Bought', `${num(pos.qty, 0)} @ ${num(pos.entry_price, 2)} on ${esc(pos.entry_date)}`], ['Invested', inr(pos.invested)], ['P&amp;L', `${sinr(pos.pnl)} ${pct(pos.pnl_pct, 2)}`], ['Target (+5%)', num(pos.target, 2)], ['Stop', num(pos.stop, 2)]] : []),
@@ -397,11 +404,11 @@ function openDetail(sym) {
       <div class="card"><div class="mut">Shareholding</div>
         <div class="split-bar" style="height:10px"><span style="width:${prom || 0}%;background:var(--amb)"></span><span style="width:${inst || 0}%;background:var(--blu)"></span><span style="flex:1;background:#3a3f47"></span></div>
         <div class="legend"><span><i style="background:var(--amb)"></i>Promoter/insider ${prom == null ? '–' : num(prom, 1) + '%'}</span><span><i style="background:var(--blu)"></i>Institutions ${inst == null ? '–' : num(inst, 1) + '%'}</span><span><i style="background:#3a3f47"></i>Public ${pub == null ? '–' : num(pub, 1) + '%'}</span></div></div>
-      <div class="card"><div class="mut">Checklist</div><ul class="checks">${checks.map(([l, ok]) => `<li>${ok ? '<span class="pos">✓</span>' : '<span class="dim">✗</span>'} ${l}</li>`).join('')}</ul></div>
       ${closedTrades.length ? `<div class="card"><div class="mut">Past paper trades</div>${kv(closedTrades.map(p => [esc(p.exit_date), `${pct(p.pnl_pct, 2)} · ${esc(p.reason)}`]))}</div>` : ''}
     </div>
   </div>`;
   drawDetailChart(sym, r, pos, '1Y');
+  /* wave chart is drawn once verdict_detail.json arrives (WSV.detail upgrades the card) */
   fillActions(sym, r);
   if (window.WSL) WSL.stockExtra(sym, r);
   document.querySelectorAll('#drawer-panel .range .chip').forEach(c => c.onclick = () => {

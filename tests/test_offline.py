@@ -8,7 +8,10 @@ import pandas as pd
 
 os.environ["DATA_DIR"] = tempfile.mkdtemp()
 os.environ["DOCS_DIR"] = os.path.join(os.environ["DATA_DIR"], "docs")
+os.makedirs(os.environ["DOCS_DIR"], exist_ok=True)
 os.environ["PUBLISH_HOLDINGS"] = "true"
+os.environ["COVERAGE_SYMBOLS"] = "WAVE1,FALL1"     # the synthetic universe's own coverage list
+os.environ["TA_WATCHLIST_URL"] = "http://127.0.0.1:9/none"   # offline: feed unavailable
 os.environ["AS_OF"] = "2026-12-04T18:00:00+05:30"   # the synthetic market ends on this session
 os.environ["GITHUB_EVENT_NAME"] = "workflow_dispatch"
 os.environ["MIN_TURNOVER_CR"] = "0"
@@ -30,6 +33,9 @@ os.environ["PORTFOLIO_CSV"] = ("symbol,qty,buy_price,bucket,buy_date\n"
                               "WAVE1,100,50,momentum,2026-10-01\nFALL1,50,900,momentum,2026-09-01\n"
                               "QUAL1,40,90,core,2026-01-15\n")
 
+import importlib  # noqa: E402
+from screener import config as _C  # noqa: E402
+importlib.reload(_C)   # conftest imported config before the env above was set; re-read it
 import run  # noqa: E402
 from screener import ai, data, market, news  # noqa: E402
 market.financials = lambda syms, max_age_days=14: {s: {"years": ["2023", "2024", "2025", "2026"], "revenue": [100e7, 120e7, 150e7, 180e7],
@@ -99,6 +105,18 @@ v2 = res["v2"]
 assert "core" not in v2 and "book" not in v2 and "signals" not in v2, "10-lakh books must stay off"
 assert "paper" not in res, "legacy book removed"
 assert v2["data_quality"]["session_date"] == "2026-12-04"
+# Phase 1/3: one verdict per row, BAND gone, verdicts.json published with run metadata
+_pub = json.load(open(os.path.join(os.environ["DOCS_DIR"], "data.json")))
+_vj = json.load(open(os.path.join(os.environ["DOCS_DIR"], "verdicts.json")))
+assert _vj["meta"]["session_date"] == "2026-12-04" and _vj["meta"]["built_at"]
+for _r in _pub["stocks"]:
+    assert "band" not in (_r.get("m") or {}), _r["symbol"]
+    assert _r["verdict"]["verdict"] in ("BUY", "ACCUMULATE", "CORE-HOLD", "WATCH", "EXTENDED-WAIT", "AVOID", "INSUFFICIENT DATA")
+    assert _r["signal"].split(" - ")[0] == _r["verdict"]["verdict"], (_r["symbol"], _r["signal"])
+    assert _vj["verdicts"][_r["symbol"]]["verdict"] == _r["verdict"]["verdict"]
+    assert not isinstance(_r["t"].get("extended"), str)
+assert _vj["verdicts"]["FLAG1"]["verdict"] not in ("BUY", "ACCUMULATE"), "AI red flag must cap the verdict"
+print("verdicts:", {k: v["verdict"] for k, v in _vj["verdicts"].items() if not k.startswith("FILL")})
 rot = v2["rotation"]
 print("rotation:", rot["pending"]["targets"][:5], "| orders:", len(rot["pending"]["orders"]["buy"]), "| capital:", rot["summary"]["capital"])
 assert rot["summary"]["capital"] == 500000

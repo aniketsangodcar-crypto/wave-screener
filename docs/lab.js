@@ -216,6 +216,8 @@ function indicators(s) {
   return {px, d20: smaL(c, 20), d50: smaL(c, 50), d100: smaL(c, 100), d200: smaL(c, 200), rsi: rsi(c), macd: m, macd_sig: sg, macd_hist: m != null && sg != null ? m - sg : null,
           adx: adx(h, l, s.c), vol: sd, off_hi: (px / hi - 1) * 100, mdd1y: mdd * 100, n: c.length, last: s.t[s.t.length - 1]};
 }
+/* DEPRECATED (20 Dec 2026): a second, client-side verdict that could disagree with the engine. Kept only for
+   reference by old bookmarks; nothing renders it. The verdict comes from data.json (core/confluence.py). */
 function verdict(r, I) {
   const f = r.f || {}, t = r.t || {}, why = [], warn = [];
   let pts = 0, used = 0;
@@ -251,10 +253,8 @@ async function stockExtra(sym, r) {
   if (!document.getElementById('d-ind')) return;
   const kv = rows => `<div class="kv">${rows.map(([a, b]) => `<span>${a}</span><span>${b}</span>`).join('')}</div>`;
   const vs = (x) => isNum(x) && I ? `${num(x, 1)} ${I.px >= x ? '<span class="pos">above</span>' : '<span class="neg">below</span>'}` : '<span class="dim">n/a</span>';
-  el.innerHTML = `<div class="mut">Research verdict <span class="dim">· rules over price, trend, valuation and quality · not a trade instruction</span></div>
-    <div class="verdict ${v.cls}">${v.label}</div>
-    ${v.why.length ? `<ul class="checks">${v.why.map(x => `<li><span class="pos">+</span> ${esc(x)}</li>`).join('')}</ul>` : ''}
-    ${v.warn.length ? `<ul class="checks">${v.warn.map(x => `<li><span class="neg">−</span> ${esc(x)}</li>`).join('')}</ul>` : ''}
+  // Phase 5: the only verdict is the engine's (card above). This panel shows indicator readings, no second call.
+  el.innerHTML = `<div class="mut">Indicators <span class="dim">· readings only; the verdict above is the single call</span></div>
     ${I ? kv([['20 / 50 DMA', `${vs(I.d20)} · ${vs(I.d50)}`], ['100 / 200 DMA', `${vs(I.d100)} · ${vs(I.d200)}`], ['RSI (14)', f2(I.rsi, 0)],
       ['MACD (12,26,9)', `${f2(I.macd, 2)} vs ${f2(I.macd_sig, 2)} ${I.macd_hist > 0 ? '<span class="pos">bullish</span>' : '<span class="neg">bearish</span>'}`],
       ['ADX (14)', I.adx ? `${num(I.adx.adx, 0)} <span class="dim">+DI ${num(I.adx.pdi, 0)} / −DI ${num(I.adx.mdi, 0)}</span>` : 'n/a'],
