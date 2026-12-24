@@ -102,7 +102,7 @@ ALERT_MEMORY_DAYS = 10
 
 # ---------- AI analyst ----------
 AI_MAX_STOCKS = 12             # summaries per end-of-day run
-GEMINI_MODEL = "gemini-2.5-flash"
+GEMINI_MODEL = "gemini-flash-latest"
 
 # ---------- Session (IST) ----------
 MARKET_OPEN = (9, 15)
