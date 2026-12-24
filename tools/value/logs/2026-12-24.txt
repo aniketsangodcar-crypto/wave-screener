@@ -56,3 +56,43 @@
 11:33:48 INFO Done in 2528s
 11:35:30 WARNING LLM call failed (HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)); using rule-based reasons
 11:35:32 INFO Telegram message sent (10 picks)
+22:16:58 INFO === Indian Stock Screener run 2026-12-24 ===
+22:16:59 INFO NSE universe: 2663
+22:16:59 INFO BSE universe: 5177
+22:16:59 INFO Universe after dedupe: 5305 stocks
+22:16:59 INFO Fetching 900 stale/missing stocks from Screener.in
+22:17:21 INFO   progress 50/900 (ok=0 fail=50)
+22:18:03 INFO   progress 100/900 (ok=0 fail=100)
+22:18:07 INFO   progress 150/900 (ok=0 fail=150)
+22:18:44 INFO   progress 200/900 (ok=0 fail=200)
+22:19:25 INFO   progress 250/900 (ok=0 fail=250)
+22:19:46 INFO   progress 300/900 (ok=1 fail=299)
+22:20:14 INFO   progress 350/900 (ok=51 fail=299)
+22:22:02 INFO   progress 400/900 (ok=101 fail=299)
+22:23:49 INFO   progress 450/900 (ok=151 fail=299)
+22:25:35 INFO   progress 500/900 (ok=201 fail=299)
+22:27:21 INFO   progress 550/900 (ok=251 fail=299)
+22:29:07 INFO   progress 600/900 (ok=301 fail=299)
+22:30:54 INFO   progress 650/900 (ok=351 fail=299)
+22:32:41 INFO   progress 700/900 (ok=401 fail=299)
+22:34:28 INFO   progress 750/900 (ok=451 fail=299)
+22:36:15 INFO   progress 800/900 (ok=501 fail=299)
+22:38:01 INFO   progress 850/900 (ok=551 fail=299)
+22:39:48 INFO   progress 900/900 (ok=601 fail=299)
+22:39:52 INFO Screener fetch done: ok=601 fail=299
+22:39:54 INFO 299 stocks not yet cached (picked up in later runs)
+22:39:54 INFO NSE bhavcopy 2026-12-24: 3464 prices
+22:39:55 INFO ASM/GSM symbols: 233
+22:39:57 INFO Screened 5006 | Green 0 | Yellow 183 | Red 4823 | flagged 1199
+22:39:57 INFO   T1_Profitability pass=216
+22:39:57 INFO   T2_Valuation     pass=1197
+22:39:57 INFO   T3_Moat          pass=1097
+22:39:57 INFO   T4_Growth        pass=1059
+22:39:57 INFO   T5_BalanceSheet  pass=2925
+22:39:57 INFO   T6_CashFlow      pass=497
+22:39:57 INFO   T7_Safety        pass=2331
+22:39:57 INFO Top picks: MUTHOOTFIN, CHOLAHLDNG, VEEDOL, ARIES, PETRONET, ABSLAMC, CAMS, HDFCAMC, NAM-INDIA, 512221
+22:39:57 WARNING Google Sheets skipped (set GOOGLE_CREDENTIALS and GSHEET_ID)
+22:39:57 INFO Done in 1379s
+22:40:58 WARNING LLM call failed (HTTPSConnectionPool(host='generativelanguage.googleapis.com', port=443): Read timed out. (read timeout=60)); using rule-based reasons
+22:40:58 WARNING TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; printing message
