@@ -18,9 +18,6 @@ on:
       only:
         description: "Tools to run now, comma separated (empty = whatever is due)"
         default: ""
-  push:
-    branches: [desk-merge]
-    paths: [".github/desk-test"]
 
 permissions:
   contents: write
@@ -90,7 +87,6 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           EMAIL_TO: ${{ secrets.EMAIL_TO }}
         run: |
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then ONLY="$(cat .github/desk-test)"; fi
           python -u -m hub.desk --only "$ONLY"
 
       - name: Save the shared data store
