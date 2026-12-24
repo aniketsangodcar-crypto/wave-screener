@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticker Analyst</title><link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="index.html">Ticker<span>Analyst</span></a>
+<nav class="nav"><a href="index.html">Watchlist</a></nav><span class="upd" id="upd"></span></div></header>
+<main id="m"><div class="empty">Loading…</div></main>
+<script src="app.js"></script>
+<script>
+const Q=["How does it make money?","What is its moat and pricing power?","Is its industry growing over the next 5 years?","Are 5-year revenue and EPS growing consistently?","Is ROIC beating its cost of capital?","How safe is the balance sheet?","Does net income turn into free cash flow?","Are executives aligned with shareholders?","How smartly does management spend excess cash?","Is the valuation cheap vs history? #1 bear risk?"];
+const SEG=["#257de0","#f47230","#00b894","#f2a600","#6a4ce2","#008a17","#ee7fac","#ec4647"];
+function wv(v){if(!v)return '<b>Verdict: INSUFFICIENT DATA</b> <span class="muted">(Wave verdict not loaded yet)</span>';
+ const c={BUY:"#1b8a5a",ACCUMULATE:"#2f9e6f","CORE-HOLD":"#2b6cb0",WATCH:"#b7791f","EXTENDED-WAIT":"#c05621",AVOID:"#c53030"}[v.verdict]||"#666";
+ const p=v.plan;return `<div><b style="color:${c};font-size:18px">${esc(v.verdict)}</b> <span class="muted">· one verdict from the Wave confluence engine${v.source?` (session ${esc(v.source.session_date)})`:""}</span></div>
+ <div class="muted">${esc(v.reason||"")}${(v.caps||[]).length?" · "+esc(v.caps.join("; ")):""}</div>
+ ${p?`<div style="margin-top:4px">Entry ₹${p.entry} (${esc(p.entry_type)}) · stop ₹${p.stop} · T1 ₹${p.target1} · T2 ₹${p.target2} · risk ${p.risk_pct}% · invalid below ₹${p.invalidation}</div>`:'<div style="margin-top:4px"><b>No buy plan</b> for this verdict.</div>'}`;}
+function pass(i,n){const m={4:n.q4.consistent,5:n.q5.beats,6:["net cash","safe"].includes(n.q6.verdict)?true:n.q6.verdict==="stretched"?false:null,
+ 7:n.q7.verdict==="strong"?true:n.q7.verdict==="weak"?false:null,8:n.q8.aligned,10:n.q10.verdict==="cheap vs history"?true:n.q10.verdict==="rich vs history"?false:null};
+ const v=m[i];return v===true?'<span class="tag t-good">Pass</span>':v===false?'<span class="tag t-bad">Fail</span>':'<span class="tag t-grey">Judge</span>'}
+const sym=new URLSearchParams(location.search).get("s");
+fetch(`data/stocks/${sym}.json?`+Date.now()).then(r=>{if(!r.ok)throw 0;return r.json()}).then(draw).catch(()=>document.getElementById("m").innerHTML='<div class="empty">Stock not found on watchlist.</div>');
+function draw(r){
+ const n=r.numbers,t=r.technicals||{},a=r.answers||{},i=r.info,sw=t.swing||{},d=t.darvas||{};document.title=`${i.name} — Ticker Analyst`;
+ document.getElementById("upd").textContent="Updated "+r.updated.replace("T"," ");
+ const c100=n.cost_per_100.items||[];
+ const uses=n.q9.uses_pct_of_cfo||{},usesLab={capex:"Reinvested (capex)",dividends:"Dividends",buybacks:"Buybacks",acquisitions:"Acquisitions",debt_repaid:"Debt repaid"};
+ document.getElementById("m").innerHTML=`
+ <div class="shead"><div><h1>${esc(i.name)}</h1><span class="muted">NSE: ${r.symbol} · ${esc(i.sector)} · ${esc(i.industry)}</span></div>
+  <div class="px">₹${fmt(t.close??i.price,1)}</div><div>${boxTag(d.status)} <span class="tag ${sw.setup==="ready"?"t-good":sw.setup==="avoid"?"t-bad":"t-grey"}">Swing: ${sw.setup||"–"}</span>
+  ${r.results_date?`<span class="tag t-warn">Results ${r.results_date.date}</span>`:""}</div></div>
+ <nav class="tabs">${[["ov","Overview"],["qs","10 Questions"],["unit","Cost per unit"],["val","Valuation"],["past","Past"],["health","Health"],["peers","Peers"],["tech","Breakout"],["reports","Reports"],["flags","Red flags"],["news","News"]].map(([k,l],j)=>`<a href="#${k}" class="${j?"":"on"}">${l}</a>`).join("")}</nav>
+
+ <section id="ov" class="card"><div class="verdict"><div>${bigFlake(n.snowflake)}</div>
+  <div class="bb"><div class="bull">🐂 <b>Bull case.</b> ${unv(a.bull)}</div><div class="bear">🐻 <b>Bear case.</b> ${unv(a.bear)}</div><div class="final">${wv(r.verdict)}<div class="muted" style="margin-top:4px">AI view (explanation only): ${unv(a.verdict)}</div></div></div></div></section>
+
+ <section id="qs"><h2>10 questions a skeptical investor asks</h2><p class="muted">Two sentences each, hard numbers. Pass/Fail is computed from the data, not the AI.</p>
+  <div class="card">${Q.map((q,j)=>`<div class="q"><div class="i">${j+1}</div><div><div class="t">${q}</div><div class="a">${unv(a["q"+(j+1)])}</div></div>${pass(j+1,n)}</div>`).join("")}</div></section>
+
+ <section id="unit"><h2>What it costs them to make one unit</h2><p class="muted">Industry yardstick: ${esc(a.industry_metric||"–")}</p>
+  <div class="grid2"><div>${(a.unit_economics||[]).map(u=>`<div class="unit"><div class="muted">${esc(u.metric)}</div><div class="v">${unv(u.value)}</div><div class="p">${unv(u.plain)}</div><span class="tag ${u.source==="UNVERIFIED"?"t-warn":"t-grey"}">${esc(u.source)}</span></div>`).join("")||'<p class="muted">Needs AI layer + investor presentation.</p>'}
+   ${a.peer_note?`<p class="muted">${unv(a.peer_note)}</p>`:""}</div>
+  <div class="card"><h3>Of every ₹100 they earn (FY${n.cost_per_100.year||""})</h3>
+   <div class="bar100">${c100.map((x,j)=>`<div style="width:${Math.max(x.per_100,0)}%;background:${SEG[j]}" title="${x.label}: ₹${x.per_100}"></div>`).join("")}</div>
+   <div class="legend">${c100.map((x,j)=>`<span><i style="background:${SEG[j]}"></i>${x.label} <b>₹${x.per_100}</b></span>`).join("")}</div>
+   ${(n.cost_per_100.flags||[]).map(f=>`<p class="muted">${esc(f)}</p>`).join("")}</div></div></section>
+
+ <section id="val"><h2>Valuation</h2><div class="grid2">
+  <div class="card"><h3>Fair-value range (${esc(n.dcf.method_label||"model")})</h3><div id="dcf" class="chart"></div><p class="muted">${n.dcf.inputs?esc(Object.entries(n.dcf.inputs).filter(([,x])=>x!=null).map(([k,x])=>k.replace(/_/g," ")+" "+(Array.isArray(x)?x.join("/"):x)).join(" · ")):""}${n.dcf.upside_base!=null?` · base case ${n.dcf.upside_base>0?"+":""}${n.dcf.upside_base}% vs price`:""}${n.dcf.street?` · street ₹${n.dcf.street.mean} (${n.dcf.street.gap_pct>0?"+":""}${n.dcf.street.gap_pct}%, ${n.dcf.street.n||0} analysts)`:""}</p></div>
+  <div class="card"><h3>P/E vs its own history</h3><div id="pe" class="chart"></div><div class="kv"><span>P/E now</span><span>${n.q10.pe??"–"}</span><span>5y median P/E</span><span>${n.q10.pe_hist_median??"–"}</span><span>EV / FCF now</span><span>${n.q10.ev_fcf??"–"}</span><span>Median EV / FCF</span><span>${n.q10.ev_fcf_hist_median??"–"}</span></div></div></div></section>
+
+ <section id="past"><h2>Past performance</h2><div class="grid2">
+  <div class="card"><h3>Revenue (₹ cr) — CAGR ${n.q4.revenue_cagr??"–"}%</h3><div id="rev" class="chart"></div></div>
+  <div class="card"><h3>EPS (₹) — CAGR ${n.q4.eps_cagr??"–"}%</h3><div id="eps" class="chart"></div></div>
+  <div class="card"><h3>${n.q5.roe!=null?"Return on equity (ROE)":"ROIC % vs cost of capital "+(n.q5.wacc??"–")+"%"}</h3><div id="roic" class="chart"></div><p class="muted">${n.q5.roe!=null?"ROE "+n.q5.roe+"% · financial-sector comparison; ROIC/WACC is not applied.":esc(n.q5.assumption)}</p></div>
+  <div class="card"><h3>Free cash flow (₹ cr) — ${n.q7.fcf_conversion??"–"}% of profit</h3><div id="fcf" class="chart"></div></div></div></section>
+
+ <section id="health"><h2>Financial health & capital use</h2><div class="grid3">
+  <div class="card"><h3>Balance sheet</h3><div class="kv"><span>Debt</span><span>₹${fmt(n.q6.debt_cr)} cr</span><span>Cash</span><span>₹${fmt(n.q6.cash_cr)} cr</span><span>Net debt</span><span>₹${fmt(n.q6.net_debt_cr)} cr</span><span>Net debt / EBITDA</span><span>${n.q6.net_debt_ebitda??"–"}x</span><span>Interest cover</span><span>${n.q6.interest_cover??"–"}x</span><span>Verdict</span><span>${n.q6.verdict??"–"}</span></div></div>
+  <div class="card"><h3>Where operating cash went (${n.q9.years}y)</h3><div class="kv"><span>Operating cash</span><span>₹${fmt(n.q9.cfo_total_cr)} cr</span>${Object.entries(uses).map(([k,v])=>`<span>${usesLab[k]}</span><span>${v??0}%</span>`).join("")}</div></div>
+  <div class="card"><h3>Ownership</h3><div class="kv"><span>Promoters / insiders</span><span>${n.q8.insider_pct??"–"}%</span><span>Institutions</span><span>${n.q8.institution_pct??"–"}%</span><span>Promoter pledge</span><span>${n.q8.pledge_pct??"not verified"}${n.q8.pledge_pct!=null?"%":""}</span>
+   ${r.insiders?`<span>Insider buys (90d)</span><span>₹${r.insiders.buy_cr} cr</span><span>Insider sells (90d)</span><span>₹${r.insiders.sell_cr} cr</span>`:""}</div></div></div></section>
+
+ <section id="peers"><h2>Peers</h2><div class="card" style="overflow-x:auto"><table><tr><th>Company</th><th>Revenue ₹cr</th><th>EBITDA margin</th><th>Direct cost / ₹100</th><th>Rev CAGR</th><th>ROIC</th><th>ND/EBITDA</th><th>P/E</th></tr>
+  <tr class="me"><td>${esc(i.name)}</td><td>${fmt(n.q4.revenue_series_cr.at(-1)?.[1])}</td><td>–</td><td>${c100.find(x=>x.label.startsWith("Raw"))?.per_100??"–"}</td><td>${n.q4.revenue_cagr??"–"}%</td><td>${n.q5.roic??"–"}%</td><td>${n.q6.net_debt_ebitda??"–"}</td><td>${n.q10.pe??"–"}</td></tr>
+  ${(r.peers||[]).map(p=>p.error?`<tr><td>${p.symbol}</td><td colspan="7" class="muted">${p.error}</td></tr>`:`<tr><td><a href="https://www.nseindia.com/get-quotes/equity?symbol=${encodeURIComponent(p.symbol)}">${esc(p.name)}</a></td><td>${fmt(p.revenue_cr)}</td><td>${p.ebitda_margin??"–"}%</td><td>${p.direct_cost_per_100??"–"}</td><td>${p.revenue_cagr??"–"}%</td><td>${p.roic??"–"}%</td><td>${p.net_debt_ebitda??"–"}</td><td>${p.pe??"–"}</td></tr>`).join("")}</table></div></section>
+
+ <section id="tech"><h2>Breakout zones & swing plan</h2>
+  <div class="plan"><div><span>Buy above</span><b>${sw.entry?"₹"+fmt(sw.entry,1):"–"}</b></div><div><span>Stop loss</span><b>${sw.stop?"₹"+fmt(sw.stop,1):"–"}</b></div><div><span>Target (2R)</span><b>${sw.target?"₹"+fmt(sw.target,1):"–"}</b></div><div><span>Risk</span><b>${sw.risk_pct??"–"}%</b></div></div>
+  <p class="muted">${esc(sw.note)} · Trend ${t.trend} · 50DMA ₹${fmt(t.dma50)} · 200DMA ₹${fmt(t.dma200)} · ATR ₹${t.atr} · volume ${t.volume_vs_avg}x avg${d.last_break?` · last ${d.last_break.type} ${d.last_break.date} at ₹${d.last_break.level}`:""}</p>
+  <div class="card"><div id="price" class="chart"></div></div></section>
+
+ <section id="reports"><h2>Investor reports — debriefs</h2>${(r.reports||[]).map(x=>{const b=x.debrief||{};return `<div class="report"><div class="muted">${esc(x.date)} · <a href="${esc(x.url)}">${esc(x.subject)}</a></div>
+  ${b.headline?`<h3 style="margin-top:6px">${unv(b.headline)} <span class="tag ${b.impact==="positive"?"t-good":b.impact==="negative"?"t-bad":"t-grey"}">${esc(b.impact)}</span></h3><ul>${[...(b.key_numbers||[]),...(b.unit_metrics||[])].map(k=>`<li>${unv(k)}</li>`).join("")}</ul><p class="muted">Guidance: ${unv(b.guidance)} · Changed: ${unv(b.changes)}</p><p><b>Action:</b> ${unv(b.action)}</p>`:'<p class="muted">PDF could not be read.</p>'}</div>`}).join("")||'<p class="muted">No new investor documents since this stock was added. New filings are checked 4× a day.</p>'}</section>
+
+ <section id="flags"><h2>Red flags</h2>${(r.red_flags||[]).map(f=>`<div class="flag ${f.severity}">🚩<div><b>${esc(f.type)}</b><br>${esc(f.detail)} ${f.date?`<span class="muted">· ${esc(f.date)}</span>`:""}</div></div>`).join("")||'<div class="flag" style="background:var(--good-soft)">✅ No red flags found in filings, pledges, insider trades or the numbers.</div>'}</section>
+
+ <section id="news"><h2>News</h2><div class="card news">${(r.news||[]).map(x=>`<a href="${esc(x.link)}" target="_blank" rel="noopener">${esc(x.title)} <span class="muted">· ${esc(x.date).slice(0,16)}</span></a>`).join("")||'<p class="muted">No recent headlines.</p>'}</div></section>
+
+ ${r.data_flags?.length?`<div class="dflags"><b>Could not verify:</b><ul>${r.data_flags.map(f=>`<li>${esc(f)}</li>`).join("")}</ul></div>`:""}
+ <p class="muted" style="margin-top:20px">Not investment advice. Figures from Yahoo Finance, NSE and company filings; text by Gemini.</p>`;
+ barChart("rev",n.q4.revenue_series_cr);barChart("eps",n.q4.eps_series.map(([y,v])=>[y,v]));
+ barChart("roic",n.q5.roic_series,{unit:"%"});barChart("fcf",n.q7.fcf_cr,{color:"#00b894"});
+ barChart("pe",n.q10.pe_history,{color:"#6a4ce2",h:150});dcfBar("dcf",n.dcf);priceChart("price",t);
+ const tabs=[...document.querySelectorAll(".tabs a")];addEventListener("scroll",()=>{let cur=tabs[0];tabs.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s&&s.getBoundingClientRect().top<140)cur=a});tabs.forEach(a=>a.classList.toggle("on",a===cur))});
+}
+</script>
+<script src="../desk-nav.js" defer></script>
+</body></html>

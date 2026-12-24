@@ -1,0 +1,1686 @@
+{
+ "symbol": "MOTILALOFS",
+ "updated": "2026-12-24T20:50+05:30",
+ "added": "2026-12-12",
+ "info": {
+  "name": "Motilal Oswal Financial Services Limited",
+  "sector": "Financial Services",
+  "industry": "Capital Markets",
+  "summary": "Motilal Oswal Financial Services Limited offers financial services in India. It operates through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments. The company offers wealth and asset management, private wealth management, and home finance; stock broking, securities brokerage, investment funds shares brokerage, and commodity contracts brokerage services; and financial and insurance services. It also offers institutional equities services, including cash and derivatives; private equity services; and investment banking services. It serves high net worth individuals; and mutual funds, foreign institutional investors, financial institutions, and corporate clients. Motilal Oswal Financial Services Limited was founded in 1987 and is headquartered in Mumbai, India.",
+  "price": 1306.9,
+  "market_cap": 788766130176.0,
+  "beta": 0.359,
+  "pe": 29.695526,
+  "forward_pe": 21.442165,
+  "yahoo_insiders_pct": 0.52656,
+  "promoter_pct": null,
+  "institutions_pct": 0.29518,
+  "dividend_yield": 0.0,
+  "shares_out": 603539748.0,
+  "employees": 12459,
+  "website": "https://www.motilaloswal.com",
+  "target_mean": 1197.2,
+  "target_low": 1100.0,
+  "target_high": 1326.0,
+  "analysts": 5
+ },
+ "numbers": {
+  "q4": {
+   "revenue_cagr": 30.9,
+   "eps_cagr": 24.8,
+   "revenue_up_years": "3/3",
+   "eps_up_years": "1/3",
+   "consistent": false,
+   "flags": [
+    "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable"
+   ],
+   "revenue_series_cr": [
+    [
+     2023,
+     4177.1
+    ],
+    [
+     2024,
+     7104.7
+    ],
+    [
+     2025,
+     8339.0
+    ],
+    [
+     2026,
+     9374.0
+    ]
+   ],
+   "eps_series": [
+    [
+     2023,
+     15.665
+    ],
+    [
+     2024,
+     10.1825
+    ],
+    [
+     2025,
+     41.0
+    ],
+    [
+     2026,
+     30.46
+    ]
+   ]
+  },
+  "q5": {
+   "roic": null,
+   "wacc": null,
+   "spread": null,
+   "beats": null,
+   "roe": 14.5,
+   "roic_series": [],
+   "assumption": "ROIC/WACC is not comparable for banks, NBFCs, insurers or capital-market firms.",
+   "flags": [
+    "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage."
+   ]
+  },
+  "q6": {
+   "net_debt_cr": 6801.9,
+   "cash_cr": 14453.2,
+   "debt_cr": 21255.1,
+   "net_debt_ebitda": 2.06,
+   "interest_cover": 2.9,
+   "verdict": "watch",
+   "flags": []
+  },
+  "q7": {
+   "fcf_conversion": -115.0,
+   "years": 4,
+   "fcf_cr": [
+    [
+     2023,
+     -3211.7
+    ],
+    [
+     2024,
+     -500.4
+    ],
+    [
+     2025,
+     930.5
+    ],
+    [
+     2026,
+     -6159.7
+    ]
+   ],
+   "net_income_cr": [
+    [
+     2023,
+     931.7
+    ],
+    [
+     2024,
+     2441.1
+    ],
+    [
+     2025,
+     2501.6
+    ],
+    [
+     2026,
+     1869.3
+    ]
+   ],
+   "verdict": "weak",
+   "flags": []
+  },
+  "q8": {
+   "insider_pct": null,
+   "institution_pct": 29.5,
+   "pledge_pct": 0.0,
+   "aligned": null,
+   "flags": [
+    "Promoter shareholding not verified from an NSE shareholding-pattern source",
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+   ]
+  },
+  "q9": {
+   "cfo_total_cr": -8263.5,
+   "uses_cr": {
+    "capex": 677.8,
+    "dividends": 1061.1,
+    "buybacks": 198.4,
+    "acquisitions": 0.0,
+    "debt_repaid": 2262.8
+   },
+   "uses_pct_of_cfo": {
+    "capex": null,
+    "dividends": null,
+    "buybacks": null,
+    "acquisitions": null,
+    "debt_repaid": null
+   },
+   "years": 4,
+   "flags": []
+  },
+  "q10": {
+   "pe": 29.7,
+   "pe_hist_median": 29.9,
+   "pe_history": [
+    [
+     2023,
+     39.0
+    ],
+    [
+     2024,
+     40.9
+    ],
+    [
+     2025,
+     15.0
+    ],
+    [
+     2026,
+     20.8
+    ]
+   ],
+   "ev_fcf": null,
+   "ev_fcf_hist_median": 43.3,
+   "ev_fcf_history": [
+    [
+     2025,
+     43.3
+    ]
+   ],
+   "verdict": "in line with history",
+   "flags": [
+    "EV/FCF n/a (free cash flow negative, near zero or missing)"
+   ]
+  },
+  "cost_per_100": {
+   "year": 2026,
+   "items": [
+    {
+     "label": "Raw material / direct cost",
+     "per_100": 48.6
+    },
+    {
+     "label": "Staff + other running costs",
+     "per_100": 10.1
+    },
+    {
+     "label": "Wear & tear (depreciation)",
+     "per_100": 1.2
+    },
+    {
+     "label": "Interest to lenders",
+     "per_100": 13.8
+    },
+    {
+     "label": "Tax",
+     "per_100": 6.4
+    },
+    {
+     "label": "Profit kept for owners",
+     "per_100": 19.9
+    }
+   ],
+   "flags": []
+  },
+  "dividend_yield": 0.0,
+  "dcf": {
+   "meaningful": true,
+   "fair": {
+    "bear": 656.0,
+    "base": 820.0,
+    "bull": 984.0
+   },
+   "reason": null,
+   "inputs": {
+    "eps_used": 23.06,
+    "eps_basis": "through-cycle (median) EPS",
+    "pe_anchor": 29.9,
+    "pe_anchor_source": "own 5-year median P/E",
+    "pe_applied": 35.6,
+    "growth_used_pct": 30.9,
+    "bands": [
+     0.8,
+     1.0,
+     1.2
+    ]
+   },
+   "method": "pe_history",
+   "method_label": "P/E vs history on through-cycle earnings, adjusted for AUM/revenue growth",
+   "upside_base_pct": -37.3,
+   "street": {
+    "mean": 1197.2,
+    "lo": 1100.0,
+    "hi": 1326.0,
+    "n": 5,
+    "gap_pct": -8.4,
+    "model_vs_street_pct": -31.5
+   },
+   "unverified": [
+    "AUM growth not available: revenue growth used as the proxy"
+   ],
+   "bear": 656.0,
+   "base": 820.0,
+   "bull": 984.0,
+   "upside_base": -37.3,
+   "price": 1306.9,
+   "flags": [
+    "UNVERIFIED: AUM growth not available: revenue growth used as the proxy"
+   ]
+  },
+  "checks": {
+   "items": {
+    "q4": true,
+    "q5": null,
+    "q6": null,
+    "q7": null,
+    "q8": true,
+    "q9": false,
+    "q10": true
+   },
+   "passed": 3,
+   "answered": 4
+  },
+  "snowflake": {
+   "value": 2,
+   "future": 5,
+   "past": 2,
+   "health": 2,
+   "dividend": 0
+  }
+ },
+ "technicals": {
+  "close": 1289.4,
+  "rsi14": 59.5,
+  "macd": 37.79,
+  "macd_signal": 42.32,
+  "macd_histogram": -4.53,
+  "atr": 41.46,
+  "dma50": 1160.08,
+  "dma200": 953.39,
+  "high_52w": 1330.0,
+  "pct_from_52w_high": -3.1,
+  "volume_vs_avg": 0.58,
+  "trend": "up",
+  "darvas": {
+   "status": "in box",
+   "top": 1330.0,
+   "bottom": 1236.9,
+   "days_in_box": 2,
+   "last_break": {
+    "date": "2026-12-09",
+    "type": "breakout",
+    "level": 1277.8,
+    "bars_ago": 11
+   }
+  },
+  "breakout_zones": [
+   1330.0
+  ],
+  "support_zones": [
+   1236.9,
+   1200.7,
+   1160.08
+  ],
+  "swing": {
+   "setup": "wait",
+   "note": "Trigger 3.1% away",
+   "entry": 1336.65,
+   "stop": 1236.9,
+   "target": 1536.15,
+   "risk_pct": 7.5,
+   "next_resistance": null
+  },
+  "chart": [
+   {
+    "d": "2025-12-19",
+    "c": 860.5
+   },
+   {
+    "d": "2025-12-22",
+    "c": 888.15
+   },
+   {
+    "d": "2025-12-23",
+    "c": 881.05
+   },
+   {
+    "d": "2025-12-24",
+    "c": 893.6
+   },
+   {
+    "d": "2025-12-26",
+    "c": 863.35
+   },
+   {
+    "d": "2025-12-29",
+    "c": 856.4
+   },
+   {
+    "d": "2025-12-30",
+    "c": 839.1
+   },
+   {
+    "d": "2025-12-31",
+    "c": 855.75
+   },
+   {
+    "d": "2026-01-01",
+    "c": 841.65
+   },
+   {
+    "d": "2026-01-02",
+    "c": 866.7
+   },
+   {
+    "d": "2026-01-05",
+    "c": 855.85
+   },
+   {
+    "d": "2026-01-06",
+    "c": 854.45
+   },
+   {
+    "d": "2026-01-07",
+    "c": 848.2
+   },
+   {
+    "d": "2026-01-08",
+    "c": 823.8
+   },
+   {
+    "d": "2026-01-09",
+    "c": 804.75
+   },
+   {
+    "d": "2026-01-12",
+    "c": 794.45
+   },
+   {
+    "d": "2026-01-13",
+    "c": 837.25
+   },
+   {
+    "d": "2026-01-14",
+    "c": 861.55
+   },
+   {
+    "d": "2026-01-15",
+    "c": 861.55
+   },
+   {
+    "d": "2026-01-16",
+    "c": 850.95
+   },
+   {
+    "d": "2026-01-19",
+    "c": 826.4
+   },
+   {
+    "d": "2026-01-20",
+    "c": 807.15
+   },
+   {
+    "d": "2026-01-21",
+    "c": 775.4
+   },
+   {
+    "d": "2026-01-22",
+    "c": 773.8
+   },
+   {
+    "d": "2026-01-23",
+    "c": 751.0
+   },
+   {
+    "d": "2026-01-27",
+    "c": 732.1
+   },
+   {
+    "d": "2026-01-28",
+    "c": 790.15
+   },
+   {
+    "d": "2026-01-29",
+    "c": 749.35
+   },
+   {
+    "d": "2026-01-30",
+    "c": 753.55
+   },
+   {
+    "d": "2026-02-02",
+    "c": 745.3
+   },
+   {
+    "d": "2026-02-03",
+    "c": 791.1
+   },
+   {
+    "d": "2026-02-04",
+    "c": 788.45
+   },
+   {
+    "d": "2026-02-05",
+    "c": 771.05
+   },
+   {
+    "d": "2026-02-06",
+    "c": 779.8
+   },
+   {
+    "d": "2026-02-09",
+    "c": 798.95
+   },
+   {
+    "d": "2026-02-10",
+    "c": 820.95
+   },
+   {
+    "d": "2026-02-11",
+    "c": 809.35
+   },
+   {
+    "d": "2026-02-12",
+    "c": 803.35
+   },
+   {
+    "d": "2026-02-13",
+    "c": 784.55
+   },
+   {
+    "d": "2026-02-16",
+    "c": 782.9
+   },
+   {
+    "d": "2026-02-17",
+    "c": 782.6
+   },
+   {
+    "d": "2026-02-18",
+    "c": 779.55
+   },
+   {
+    "d": "2026-02-19",
+    "c": 767.9
+   },
+   {
+    "d": "2026-02-20",
+    "c": 769.25
+   },
+   {
+    "d": "2026-02-23",
+    "c": 763.25
+   },
+   {
+    "d": "2026-02-24",
+    "c": 743.2
+   },
+   {
+    "d": "2026-02-25",
+    "c": 733.35
+   },
+   {
+    "d": "2026-02-26",
+    "c": 731.1
+   },
+   {
+    "d": "2026-02-27",
+    "c": 725.15
+   },
+   {
+    "d": "2026-03-02",
+    "c": 717.5
+   },
+   {
+    "d": "2026-03-04",
+    "c": 705.55
+   },
+   {
+    "d": "2026-03-05",
+    "c": 725.85
+   },
+   {
+    "d": "2026-03-06",
+    "c": 715.95
+   },
+   {
+    "d": "2026-03-09",
+    "c": 692.95
+   },
+   {
+    "d": "2026-03-10",
+    "c": 715.9
+   },
+   {
+    "d": "2026-03-11",
+    "c": 699.05
+   },
+   {
+    "d": "2026-03-12",
+    "c": 697.4
+   },
+   {
+    "d": "2026-03-13",
+    "c": 680.25
+   },
+   {
+    "d": "2026-03-16",
+    "c": 669.95
+   },
+   {
+    "d": "2026-03-17",
+    "c": 680.7
+   },
+   {
+    "d": "2026-03-18",
+    "c": 698.3
+   },
+   {
+    "d": "2026-03-19",
+    "c": 671.05
+   },
+   {
+    "d": "2026-03-20",
+    "c": 662.6
+   },
+   {
+    "d": "2026-03-23",
+    "c": 628.2
+   },
+   {
+    "d": "2026-03-24",
+    "c": 649.55
+   },
+   {
+    "d": "2026-03-25",
+    "c": 684.2
+   },
+   {
+    "d": "2026-03-27",
+    "c": 668.65
+   },
+   {
+    "d": "2026-03-30",
+    "c": 632.75
+   },
+   {
+    "d": "2026-04-01",
+    "c": 680.0
+   },
+   {
+    "d": "2026-04-02",
+    "c": 684.95
+   },
+   {
+    "d": "2026-04-06",
+    "c": 704.85
+   },
+   {
+    "d": "2026-04-07",
+    "c": 698.85
+   },
+   {
+    "d": "2026-04-08",
+    "c": 757.4
+   },
+   {
+    "d": "2026-04-09",
+    "c": 761.15
+   },
+   {
+    "d": "2026-04-10",
+    "c": 778.55
+   },
+   {
+    "d": "2026-04-13",
+    "c": 757.2
+   },
+   {
+    "d": "2026-04-15",
+    "c": 791.1
+   },
+   {
+    "d": "2026-04-16",
+    "c": 782.8
+   },
+   {
+    "d": "2026-04-17",
+    "c": 815.45
+   },
+   {
+    "d": "2026-04-20",
+    "c": 807.95
+   },
+   {
+    "d": "2026-04-21",
+    "c": 821.2
+   },
+   {
+    "d": "2026-04-22",
+    "c": 811.2
+   },
+   {
+    "d": "2026-04-23",
+    "c": 790.85
+   },
+   {
+    "d": "2026-04-24",
+    "c": 781.05
+   },
+   {
+    "d": "2026-04-27",
+    "c": 793.85
+   },
+   {
+    "d": "2026-04-28",
+    "c": 782.7
+   },
+   {
+    "d": "2026-04-29",
+    "c": 784.95
+   },
+   {
+    "d": "2026-04-30",
+    "c": 800.25
+   },
+   {
+    "d": "2026-05-04",
+    "c": 836.6
+   },
+   {
+    "d": "2026-05-05",
+    "c": 843.7
+   },
+   {
+    "d": "2026-05-06",
+    "c": 881.7
+   },
+   {
+    "d": "2026-05-07",
+    "c": 891.3
+   },
+   {
+    "d": "2026-05-08",
+    "c": 882.0
+   },
+   {
+    "d": "2026-05-11",
+    "c": 860.7
+   },
+   {
+    "d": "2026-05-12",
+    "c": 841.7
+   },
+   {
+    "d": "2026-05-13",
+    "c": 843.9
+   },
+   {
+    "d": "2026-05-14",
+    "c": 852.2
+   },
+   {
+    "d": "2026-05-15",
+    "c": 843.3
+   },
+   {
+    "d": "2026-05-18",
+    "c": 834.3
+   },
+   {
+    "d": "2026-05-19",
+    "c": 850.95
+   },
+   {
+    "d": "2026-05-20",
+    "c": 846.45
+   },
+   {
+    "d": "2026-05-21",
+    "c": 843.2
+   },
+   {
+    "d": "2026-05-22",
+    "c": 849.45
+   },
+   {
+    "d": "2026-05-25",
+    "c": 870.3
+   },
+   {
+    "d": "2026-05-26",
+    "c": 870.55
+   },
+   {
+    "d": "2026-05-27",
+    "c": 894.1
+   },
+   {
+    "d": "2026-05-29",
+    "c": 879.5
+   },
+   {
+    "d": "2026-06-01",
+    "c": 851.7
+   },
+   {
+    "d": "2026-06-02",
+    "c": 865.95
+   },
+   {
+    "d": "2026-06-03",
+    "c": 855.55
+   },
+   {
+    "d": "2026-06-04",
+    "c": 861.2
+   },
+   {
+    "d": "2026-06-05",
+    "c": 855.35
+   },
+   {
+    "d": "2026-06-08",
+    "c": 821.15
+   },
+   {
+    "d": "2026-06-09",
+    "c": 864.3
+   },
+   {
+    "d": "2026-06-10",
+    "c": 841.0
+   },
+   {
+    "d": "2026-06-11",
+    "c": 831.6
+   },
+   {
+    "d": "2026-06-12",
+    "c": 888.45
+   },
+   {
+    "d": "2026-06-15",
+    "c": 939.45
+   },
+   {
+    "d": "2026-06-16",
+    "c": 944.25
+   },
+   {
+    "d": "2026-06-17",
+    "c": 942.85
+   },
+   {
+    "d": "2026-06-18",
+    "c": 948.15
+   },
+   {
+    "d": "2026-06-19",
+    "c": 953.45
+   },
+   {
+    "d": "2026-06-22",
+    "c": 948.8
+   },
+   {
+    "d": "2026-06-23",
+    "c": 936.15
+   },
+   {
+    "d": "2026-06-24",
+    "c": 935.15
+   },
+   {
+    "d": "2026-06-25",
+    "c": 946.15
+   },
+   {
+    "d": "2026-06-29",
+    "c": 947.65
+   },
+   {
+    "d": "2026-06-30",
+    "c": 951.3
+   },
+   {
+    "d": "2026-07-01",
+    "c": 955.95
+   },
+   {
+    "d": "2026-07-02",
+    "c": 956.9
+   },
+   {
+    "d": "2026-07-03",
+    "c": 968.35
+   },
+   {
+    "d": "2026-07-06",
+    "c": 953.0
+   },
+   {
+    "d": "2026-07-07",
+    "c": 950.95
+   },
+   {
+    "d": "2026-07-08",
+    "c": 909.6
+   },
+   {
+    "d": "2026-07-09",
+    "c": 942.5
+   },
+   {
+    "d": "2026-07-10",
+    "c": 979.35
+   },
+   {
+    "d": "2026-07-13",
+    "c": 982.85
+   },
+   {
+    "d": "2026-07-14",
+    "c": 967.0
+   },
+   {
+    "d": "2026-07-15",
+    "c": 967.45
+   },
+   {
+    "d": "2026-07-16",
+    "c": 954.9
+   },
+   {
+    "d": "2026-07-17",
+    "c": 967.1
+   },
+   {
+    "d": "2026-07-20",
+    "c": 973.15
+   },
+   {
+    "d": "2026-07-21",
+    "c": 964.75
+   },
+   {
+    "d": "2026-07-22",
+    "c": 943.05
+   },
+   {
+    "d": "2026-07-23",
+    "c": 940.25
+   },
+   {
+    "d": "2026-07-24",
+    "c": 871.95
+   },
+   {
+    "d": "2026-07-27",
+    "c": 869.3
+   },
+   {
+    "d": "2026-07-28",
+    "c": 856.15
+   },
+   {
+    "d": "2026-07-29",
+    "c": 855.25
+   },
+   {
+    "d": "2026-07-30",
+    "c": 836.95
+   },
+   {
+    "d": "2026-07-31",
+    "c": 851.95
+   },
+   {
+    "d": "2026-08-03",
+    "c": 867.95
+   },
+   {
+    "d": "2026-08-04",
+    "c": 861.0
+   },
+   {
+    "d": "2026-08-05",
+    "c": 880.0
+   },
+   {
+    "d": "2026-08-06",
+    "c": 874.0
+   },
+   {
+    "d": "2026-08-07",
+    "c": 870.0
+   },
+   {
+    "d": "2026-08-10",
+    "c": 882.0
+   },
+   {
+    "d": "2026-08-11",
+    "c": 888.0
+   },
+   {
+    "d": "2026-08-12",
+    "c": 901.0
+   },
+   {
+    "d": "2026-08-13",
+    "c": 897.5
+   },
+   {
+    "d": "2026-08-14",
+    "c": 903.7
+   },
+   {
+    "d": "2026-08-17",
+    "c": 955.0
+   },
+   {
+    "d": "2026-08-18",
+    "c": 938.0
+   },
+   {
+    "d": "2026-08-19",
+    "c": 942.1
+   },
+   {
+    "d": "2026-08-20",
+    "c": 973.4
+   },
+   {
+    "d": "2026-08-21",
+    "c": 990.0
+   },
+   {
+    "d": "2026-08-24",
+    "c": 990.0
+   },
+   {
+    "d": "2026-08-25",
+    "c": 1011.5
+   },
+   {
+    "d": "2026-08-26",
+    "c": 1040.0
+   },
+   {
+    "d": "2026-08-27",
+    "c": 1038.1
+   },
+   {
+    "d": "2026-08-28",
+    "c": 1038.3
+   },
+   {
+    "d": "2026-08-31",
+    "c": 1042.9
+   },
+   {
+    "d": "2026-09-01",
+    "c": 1016.0
+   },
+   {
+    "d": "2026-09-02",
+    "c": 1017.6
+   },
+   {
+    "d": "2026-09-03",
+    "c": 1012.8
+   },
+   {
+    "d": "2026-09-04",
+    "c": 1037.0
+   },
+   {
+    "d": "2026-09-07",
+    "c": 1055.0
+   },
+   {
+    "d": "2026-09-08",
+    "c": 1051.5
+   },
+   {
+    "d": "2026-09-09",
+    "c": 1025.0
+   },
+   {
+    "d": "2026-09-10",
+    "c": 1015.0
+   },
+   {
+    "d": "2026-09-11",
+    "c": 1026.5
+   },
+   {
+    "d": "2026-09-15",
+    "c": 990.8
+   },
+   {
+    "d": "2026-09-16",
+    "c": 976.5
+   },
+   {
+    "d": "2026-09-17",
+    "c": 988.7
+   },
+   {
+    "d": "2026-09-18",
+    "c": 1010.0
+   },
+   {
+    "d": "2026-09-21",
+    "c": 995.0
+   },
+   {
+    "d": "2026-09-22",
+    "c": 1007.0
+   },
+   {
+    "d": "2026-09-23",
+    "c": 1042.5
+   },
+   {
+    "d": "2026-09-24",
+    "c": 1022.0
+   },
+   {
+    "d": "2026-09-25",
+    "c": 1029.0
+   },
+   {
+    "d": "2026-09-28",
+    "c": 1011.6
+   },
+   {
+    "d": "2026-09-29",
+    "c": 996.2
+   },
+   {
+    "d": "2026-09-30",
+    "c": 994.0
+   },
+   {
+    "d": "2026-10-01",
+    "c": 989.9
+   },
+   {
+    "d": "2026-10-05",
+    "c": 1011.1
+   },
+   {
+    "d": "2026-10-06",
+    "c": 1081.15
+   },
+   {
+    "d": "2026-10-07",
+    "c": 1067.9
+   },
+   {
+    "d": "2026-10-08",
+    "c": 1014.3
+   },
+   {
+    "d": "2026-10-09",
+    "c": 1026.0
+   },
+   {
+    "d": "2026-10-12",
+    "c": 1051.0
+   },
+   {
+    "d": "2026-10-13",
+    "c": 1068.9
+   },
+   {
+    "d": "2026-10-14",
+    "c": 1039.5
+   },
+   {
+    "d": "2026-10-15",
+    "c": 1062.95
+   },
+   {
+    "d": "2026-10-16",
+    "c": 1057.6
+   },
+   {
+    "d": "2026-10-19",
+    "c": 1021.0
+   },
+   {
+    "d": "2026-10-21",
+    "c": 985.0
+   },
+   {
+    "d": "2026-10-22",
+    "c": 977.0
+   },
+   {
+    "d": "2026-10-23",
+    "c": 925.8
+   },
+   {
+    "d": "2026-10-26",
+    "c": 933.35
+   },
+   {
+    "d": "2026-10-27",
+    "c": 969.0
+   },
+   {
+    "d": "2026-10-28",
+    "c": 968.0
+   },
+   {
+    "d": "2026-10-29",
+    "c": 986.1
+   },
+   {
+    "d": "2026-10-30",
+    "c": 941.95
+   },
+   {
+    "d": "2026-11-02",
+    "c": 964.4
+   },
+   {
+    "d": "2026-11-03",
+    "c": 1010.0
+   },
+   {
+    "d": "2026-11-04",
+    "c": 1013.0
+   },
+   {
+    "d": "2026-11-05",
+    "c": 1095.0
+   },
+   {
+    "d": "2026-11-06",
+    "c": 1102.0
+   },
+   {
+    "d": "2026-11-09",
+    "c": 1147.3
+   },
+   {
+    "d": "2026-11-11",
+    "c": 1156.5
+   },
+   {
+    "d": "2026-11-12",
+    "c": 1216.8
+   },
+   {
+    "d": "2026-11-13",
+    "c": 1220.0
+   },
+   {
+    "d": "2026-11-16",
+    "c": 1217.0
+   },
+   {
+    "d": "2026-11-17",
+    "c": 1240.25
+   },
+   {
+    "d": "2026-11-18",
+    "c": 1228.95
+   },
+   {
+    "d": "2026-11-19",
+    "c": 1210.4
+   },
+   {
+    "d": "2026-11-20",
+    "c": 1205.65
+   },
+   {
+    "d": "2026-11-23",
+    "c": 1235.0
+   },
+   {
+    "d": "2026-11-25",
+    "c": 1230.1
+   },
+   {
+    "d": "2026-11-26",
+    "c": 1215.25
+   },
+   {
+    "d": "2026-11-27",
+    "c": 1222.15
+   },
+   {
+    "d": "2026-11-30",
+    "c": 1219.2
+   },
+   {
+    "d": "2026-12-01",
+    "c": 1224.9
+   },
+   {
+    "d": "2026-12-02",
+    "c": 1218.8
+   },
+   {
+    "d": "2026-12-03",
+    "c": 1248.0
+   },
+   {
+    "d": "2026-12-04",
+    "c": 1240.7
+   },
+   {
+    "d": "2026-12-07",
+    "c": 1223.9
+   },
+   {
+    "d": "2026-12-08",
+    "c": 1224.9
+   },
+   {
+    "d": "2026-12-09",
+    "c": 1279.5
+   },
+   {
+    "d": "2026-12-10",
+    "c": 1283.0
+   },
+   {
+    "d": "2026-12-11",
+    "c": 1295.4
+   },
+   {
+    "d": "2026-12-14",
+    "c": 1309.5
+   },
+   {
+    "d": "2026-12-15",
+    "c": 1304.8
+   },
+   {
+    "d": "2026-12-16",
+    "c": 1257.1
+   },
+   {
+    "d": "2026-12-17",
+    "c": 1286.7
+   },
+   {
+    "d": "2026-12-18",
+    "c": 1316.7
+   },
+   {
+    "d": "2026-12-21",
+    "c": 1309.0
+   },
+   {
+    "d": "2026-12-22",
+    "c": 1299.7
+   },
+   {
+    "d": "2026-12-23",
+    "c": 1306.9
+   },
+   {
+    "d": "2026-12-24",
+    "c": 1289.4
+   }
+  ]
+ },
+ "answers": {
+  "q1": "Motilal Oswal makes money through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments.",
+  "q2": "The company relies on its strong brand and long-standing trust in retail broking and asset management to maintain pricing power. However, intense competition from discount brokers limits aggressive fee hikes.",
+  "q3": "The Indian financial services and capital markets industry is expected to grow at a UNVERIFIED: 15% CAGR over the next 5 years.",
+  "q4": "Revenue has grown strongly from ₹4,177.1 crore in 2023 to ₹9,374.0 crore projected for 2026. However, EPS has not grown consistently across the same period.",
+  "q5": "Return on Equity sits at 14.5%, but direct ROIC and cost of capital comparisons are not applicable for this financial sector firm.",
+  "q6": "The company holds cash of ₹14,453.2 crore against a net debt of ₹6,801.9 crore, resulting in a net debt to EBITDA ratio of 2.06.",
+  "q7": "Free cash flow is weak and negative, with a conversion rate of -115.0% over the last 4 years despite steady net income.",
+  "q8": "Institutional investors hold 29.5% of the company, and pledged shares stand at 0.0%. Exact promoter shareholding details are unverified from the provided data.",
+  "q9": "Over the past 4 years, operating cash flow was negative at -8263.5 crore, while the company spent ₹2,262.8 crore on debt repayment and ₹1,061.1 crore on dividends.",
+  "q10": "The current P/E of 29.7 is in line with its historical median of 29.9. The main bear risk is the heavy reliance on market-linked revenues which can plummet during a market downturn.",
+  "unit_economics": [
+   {
+    "metric": "Direct cost per ₹100 of revenue",
+    "value": "₹48.60",
+    "plain": "They spend ₹48.60 in direct costs to generate every ₹100 of revenue.",
+    "source": "computed"
+   }
+  ],
+  "industry_metric": "cost per employee",
+  "bull": "Motilal Oswal is a well-established player benefiting from the structural shift of Indian savings into capital markets and mutual funds.",
+  "bear": "The negative free cash flow and high sensitivity to volatile stock market cycles pose significant downside risks.",
+  "verdict": "Earnings growth is strong, but poor cash conversion and cyclicality make this a HOLD-WATCH.",
+  "peer_note": "Motilal Oswal's direct cost of ₹48.60 per ₹100 is higher than Angel One's ₹30.10, indicating a different cost structure.",
+  "flags": [
+   "Promoter shareholding not verified from an NSE shareholding-pattern source",
+   "AUM growth not available: revenue growth used as the proxy"
+  ]
+ },
+ "peers": [
+  {
+   "symbol": "ANGELONE",
+   "name": "Angel One Limited",
+   "revenue_cr": 5136.6,
+   "ebitda_margin": 34.6,
+   "direct_cost_per_100": 30.1,
+   "revenue_cagr": 19.6,
+   "roic": null,
+   "net_debt_ebitda": -4.52,
+   "pe": 30.7
+  },
+  {
+   "symbol": "IIFLSEC",
+   "name": "IIFLSEC",
+   "revenue_cr": null,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": null,
+   "roic": null,
+   "net_debt_ebitda": null,
+   "pe": null
+  },
+  {
+   "symbol": "360ONE",
+   "name": "360 One Wam Limited",
+   "revenue_cr": 4361.6,
+   "ebitda_margin": 41.5,
+   "direct_cost_per_100": 25.0,
+   "revenue_cagr": 31.9,
+   "roic": null,
+   "net_debt_ebitda": 4.06,
+   "pe": 43.3
+  }
+ ],
+ "red_flags": [
+  {
+   "type": "Poor cash conversion",
+   "severity": "medium",
+   "detail": "Only -115.0% of profit became free cash"
+  }
+ ],
+ "results_date": null,
+ "insiders": {
+  "buy_cr": 0.0,
+  "sell_cr": 0.0,
+  "days": 90
+ },
+ "news": [
+  {
+   "id": "CBMigwFBVV95cUxPaTlJNGFBVE1jLW1BZGpUNVFJNVJxV3I5RnRyNEFCenp5NVhJaDZCbC04T04zd2I0Zm81U0tUd01HS1dnR0xWTEFTY2M5UlV3MmN5Y2VwQnBwbTU3TVE2ZXdncHN1OGNlWUhyeTJHMENCUFBrRG1FZHRPT2FFRU9VOXdWYw",
+   "title": "Motilal Oswal Financial Services Limited Stock Price Prediction: Today, Tomorrow, Next Week (MOTILALOFS/INR) - Traders Union",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPaTlJNGFBVE1jLW1BZGpUNVFJNVJxV3I5RnRyNEFCenp5NVhJaDZCbC04T04zd2I0Zm81U0tUd01HS1dnR0xWTEFTY2M5UlV3MmN5Y2VwQnBwbTU3TVE2ZXdncHN1OGNlWUhyeTJHMENCUFBrRG1FZHRPT2FFRU9VOXdWYw?oc=5",
+   "date": "Sun, 20 Dec 2026 14:40:38 GMT",
+   "source": "Traders Union"
+  },
+  {
+   "id": "CBMitwFBVV95cUxQVk5tQjJZckFicXJXN21zRl9QSXpsQ0kzYXNlTWFPMUNUUVBNRm9oNGQyQjdGUDN0cFFSS2t4anYtSFJCTV9sMXd2VzB5aTBwZjZ4dnhjNEh2Y0hJZFhITzBSRjRRSFpMQ0wtMUVFc0MySkYzWEFUTkFvMUFVWUx6UjJZRGMwdm9HRkNfNWJLb1RWUm0zTlZoLURITUtJeDlqeWNtekx1Vms1dHUtNDNTRHhRd1BhU1E",
+   "title": "Motilal Oswal Financial Services (NSEI:MOTILALOFS) Stock Forecast & Analyst Predictions - Simply Wall St",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQVk5tQjJZckFicXJXN21zRl9QSXpsQ0kzYXNlTWFPMUNUUVBNRm9oNGQyQjdGUDN0cFFSS2t4anYtSFJCTV9sMXd2VzB5aTBwZjZ4dnhjNEh2Y0hJZFhITzBSRjRRSFpMQ0wtMUVFc0MySkYzWEFUTkFvMUFVWUx6UjJZRGMwdm9HRkNfNWJLb1RWUm0zTlZoLURITUtJeDlqeWNtekx1Vms1dHUtNDNTRHhRd1BhU1E?oc=5",
+   "date": "Mon, 14 Dec 2026 08:00:00 GMT",
+   "source": "Simply Wall St"
+  },
+  {
+   "id": "CBMivAFBVV95cUxOdGh5aERITW41X3lka1R1OUJWbF9NdE9iLUF5emdkc3pFLXl5MDRnQThfVFo4Q1RYcFpNN1BMMUhON2JHejByaExqQldBSkpHeWtQNHdDWmdIRXhpd2Y3dzlLTElBR2lHLVotdHF1LWlYcHNQXzBHcHlYVmZYak4zcGpTako1bGtRNW8ya2VLNXVlVTZPcURoRmZKRTE2UVBPdVZES3hWeWdnTGJ1TkNkTVloYy1uZElMMGRyag",
+   "title": "Motilal Oswal Financial Services Reports Record Q1 FY27 Results: Total PAT Reaches ₹1,513 Crore Driven by AMC Growth - EquityBulls",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOdGh5aERITW41X3lka1R1OUJWbF9NdE9iLUF5emdkc3pFLXl5MDRnQThfVFo4Q1RYcFpNN1BMMUhON2JHejByaExqQldBSkpHeWtQNHdDWmdIRXhpd2Y3dzlLTElBR2lHLVotdHF1LWlYcHNQXzBHcHlYVmZYak4zcGpTako1bGtRNW8ya2VLNXVlVTZPcURoRmZKRTE2UVBPdVZES3hWeWdnTGJ1TkNkTVloYy1uZElMMGRyag?oc=5",
+   "date": "Fri, 24 Jul 2026 07:00:00 GMT",
+   "source": "EquityBulls"
+  },
+  {
+   "id": "CBMimAFBVV95cUxPZXJkOTZGdnN0TWk0bGNFSTc0RWlDOEJGcVJTUGt4RjZ2NzYtWlktUUZYU2xfaEVHSDNzZkk2OVIyT2ZLd1BvR3NhSUQ1eHozc05qeXFEczVqZldseUxBSmpWMjhkV3hCalhDbzVQVlN2dDliV0JzSVFyRWlzUFpnQi1lZldJRVRuVXZySDBnQ0toekYtVk52eQ",
+   "title": "Motilal Oswal Financial Services Share Price Rises Today - Univest",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZXJkOTZGdnN0TWk0bGNFSTc0RWlDOEJGcVJTUGt4RjZ2NzYtWlktUUZYU2xfaEVHSDNzZkk2OVIyT2ZLd1BvR3NhSUQ1eHozc05qeXFEczVqZldseUxBSmpWMjhkV3hCalhDbzVQVlN2dDliV0JzSVFyRWlzUFpnQi1lZldJRVRuVXZySDBnQ0toekYtVk52eQ?oc=5",
+   "date": "Thu, 17 Dec 2026 08:00:00 GMT",
+   "source": "Univest"
+  },
+  {
+   "id": "CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ",
+   "title": "MOTILALOFS Share Price Today - Motilal Oswal Financial Services on NSE/BSE - scanx.trade",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ?oc=5",
+   "date": "Mon, 11 Nov 2024 09:24:03 GMT",
+   "source": "scanx.trade"
+  },
+  {
+   "id": "CBMiYEFVX3lxTE5kUGVDTWIxY0ZpRk12VUowekcyS0k4MHJNekZoTV9PM0hZNG5oUHJFUmF3QTdYeUVsMHpUTGwzbTlBNlZqUGY2OU1udVVjbEI0Q2F1WktRbGNIaVZ5RE5nOA",
+   "title": "MOTILALOFS Share Price Today - Motilal Oswal Financial Services Stock Analysis - Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kUGVDTWIxY0ZpRk12VUowekcyS0k4MHJNekZoTV9PM0hZNG5oUHJFUmF3QTdYeUVsMHpUTGwzbTlBNlZqUGY2OU1udVVjbEI0Q2F1WktRbGNIaVZ5RE5nOA?oc=5",
+   "date": "Mon, 10 Jul 2023 17:25:13 GMT",
+   "source": "Equitypandit"
+  },
+  {
+   "id": "CBMiaEFVX3lxTE1KNEhCY2ZDY2J6QmJEY1EwRHoxVU1QZEM2YlFJcFhCMVFyaFF4LWx2ZWQzQXpEZ2h6RUExc1dHd01HU05IN1VkcXhzQ2ZNNmU0azRVVTNsX1FpSnd1blZPNDVtM0NVZVFi",
+   "title": "Motilal Oswal Financial Services Limited Stock Price Today | MOTILALOFS/INR Live Chart & News - Traders Union",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1KNEhCY2ZDY2J6QmJEY1EwRHoxVU1QZEM2YlFJcFhCMVFyaFF4LWx2ZWQzQXpEZ2h6RUExc1dHd01HU05IN1VkcXhzQ2ZNNmU0azRVVTNsX1FpSnd1blZPNDVtM0NVZVFi?oc=5",
+   "date": "Thu, 03 Dec 2026 08:00:00 GMT",
+   "source": "Traders Union"
+  },
+  {
+   "id": "CBMihAJBVV95cUxPZXJZOUJ0X05MaWM2TGs5SWhlTWFxUndnZG5uN29CWHQ2RDY2SVVuNjFuYndKSENMX0pjaS1CM08zOTNlanNRVk0ySzFsSDBocGFod3l4d2p0SkNuNW0yNlplYWlTX0VyMWRyQVMtRnZNcEljckF2RXdySnotbXptRDdfUWx5SmJJY0hiell0VGxMYjJlRGUtOFJwbHFUZ2FNcUZGVkVBUTByRTdxbVhOMEtBZ2JaTXpFWlExV29sOEtFNmxBa29hYUwxcDJSVEtpaUdiUkVhX0IyWmdoSV9aNzNIeWRkREtJdVpCRmExLWRtYnc3a2ZhZ3l3UU9qNE9FZV9QaA",
+   "title": "Motilal Oswal Q1 FY27 Results: Why MOTILALOFS Shares Fell Despite Record Profit - Kalkine India",
+   "link": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPZXJZOUJ0X05MaWM2TGs5SWhlTWFxUndnZG5uN29CWHQ2RDY2SVVuNjFuYndKSENMX0pjaS1CM08zOTNlanNRVk0ySzFsSDBocGFod3l4d2p0SkNuNW0yNlplYWlTX0VyMWRyQVMtRnZNcEljckF2RXdySnotbXptRDdfUWx5SmJJY0hiell0VGxMYjJlRGUtOFJwbHFUZ2FNcUZGVkVBUTByRTdxbVhOMEtBZ2JaTXpFWlExV29sOEtFNmxBa29hYUwxcDJSVEtpaUdiUkVhX0IyWmdoSV9aNzNIeWRkREtJdVpCRmExLWRtYnc3a2ZhZ3l3UU9qNE9FZV9QaA?oc=5",
+   "date": "Fri, 24 Jul 2026 07:00:00 GMT",
+   "source": "Kalkine India"
+  }
+ ],
+ "announcements": [
+  {
+   "id": "106894045",
+   "date": "22-Dec-2026 16:38:47",
+   "subject": "Trading Window",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange regarding the Trading Window closure pursuant to SEBI (Prohibition of Insider Trading) Regulations, 2015",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_22122026163513_Intimation_Closure_of_Trading_Window_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888998",
+   "date": "16-Dec-2026 18:58:43",
+   "subject": "Allotment of Securities",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange regarding allotment of 562535 securities pursuant to ESOP/ESPS at its meeting held on December 16, 2026",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026185657_ESOP_Allotment_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888981",
+   "date": "16-Dec-2026 18:46:47",
+   "subject": "ESOP/ESOS/ESPS",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange regarding Allotment of 562535  Equity Shares.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026184420_ESOP_Allotment_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888542",
+   "date": "16-Dec-2026 13:00:09",
+   "subject": "Resignation of Director/KMP/SMP",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange about Resignation of Director/KMP/SMP",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_ROID_105975_KMP_Doc.zip",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888482",
+   "date": "16-Dec-2026 12:10:24",
+   "subject": "ESOP/ESOS/ESPS",
+   "text": "The Nomination and Remuneration Committee of the Board of Directors of the Company at its Meeting held on Wednesday, December 16, 2026, has granted 75,000 Stock Options.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026120943_Grant_of_ESOP_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888474",
+   "date": "16-Dec-2026 12:01:29",
+   "subject": "Resignation",
+   "text": "We hereby intimate the Exchanges regarding the resignation of Mr. Ajay Menon as a Whole-time Director of the Company.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026120109_MOFSL_Board_Meeting_Outcome_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888449",
+   "date": "16-Dec-2026 11:59:45",
+   "subject": "Appointment",
+   "text": "We hereby intimate the Exchanges regarding the appointment of Mr. Suresh Shukla as a Whole-time Director of the Company",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026115930_MOFSL_Board_Meeting_Outcome_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888448",
+   "date": "16-Dec-2026 11:57:49",
+   "subject": "Change in Management",
+   "text": "We hereby intimate the Exchanges regarding the changes in Director and Senior Management Personnel of the Company",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026115739_MOFSL_Board_Meeting_Outcome_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888444",
+   "date": "16-Dec-2026 11:56:41",
+   "subject": "Change in Director(s)",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange regarding Change in Director(s) of the company.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026115629_MOFSL_Board_Meeting_Outcome_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888442",
+   "date": "16-Dec-2026 11:53:07",
+   "subject": "Outcome of Board Meeting",
+   "text": "Please find enclosed herewith the Outcome of the Meeting of Board of Directors of the Company held on December 16, 2026.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_16122026115225_MOFSL_Board_Meeting_Outcome_16122026_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106883970",
+   "date": "10-Dec-2026 18:31:56",
+   "subject": "General Updates",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange about Intimation of Schedule of Analysts /Investors  Meeting/Conference",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_10122026183111_Intimation_for_Conference_Dec_2026.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106881129",
+   "date": "08-Dec-2026 10:56:33",
+   "subject": "Updates",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange regarding 'Settlement of matter with M/s. Dhanera Diamonds'.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_08122026105546_MOFSL_Dhanera_Intimation.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106874640",
+   "date": "30-Nov-2026 19:51:10",
+   "subject": "Updates",
+   "text": "We wish to inform the Exchanges that Motilal Oswal Foundation, Mr. Motilal Oswal and Mr. Raamdeo Agarawal have collectively sold an aggregate of 12,29,600 Equity Shares of the Company during the period from November 26, 2026 to November 30, 2026, pursuant to their aforesaid commitment made by them towards philanthropic goal and creating positive impact on society and also aligning with the Company s core values of Social Responsibility and giving back to society.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_30112026195005_SEIntimation_for_Sale_of_Shares_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106871736",
+   "date": "26-Nov-2026 16:35:08",
+   "subject": "Action(s) taken or orders passed",
+   "text": "We wish to inform the Exchanges that the Securities and Exchange Board of India haspassed an Adjudication Order dated November 25, 2026",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_26112026162819_Intimation_SEBIOrder_26112026_Final_signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106869112",
+   "date": "23-Nov-2026 18:07:03",
+   "subject": "General Updates",
+   "text": "Motilal Oswal Financial Services Limited has informed the Exchange about General Updates",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_23112026180624_Stock_Exchange_Intimation.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  }
+ ],
+ "reports": [
+  {
+   "date": "10-Dec-2026 18:31:56",
+   "subject": "General Updates",
+   "url": "https://nsearchives.nseindia.in/corporate/MOTILALOFS_10122026183111_Intimation_for_Conference_Dec_2026.pdf",
+   "debrief": {
+    "headline": "Motilal Oswal Financial Services announces virtual investor meeting with Goldman Sachs for December 2026.",
+    "key_numbers": [
+     "Revenue ₹8,208.7 crore",
+     "Net debt ₹6,801.9 crore",
+     "Cash ₹14,453.2 crore",
+     "Debt ₹21,255.1 crore",
+     "Net debt to EBITDA 2.06",
+     "P/E ratio 29.4"
+    ],
+    "unit_metrics": [],
+    "guidance": "none given",
+    "changes": "The company scheduled a virtual group meeting with Goldman Sachs India Financials Corporate Day 2026.",
+    "red_flags": [
+     "Historical P/E not computable",
+     "EV/FCF n/a"
+    ],
+    "impact": "neutral",
+    "action": "Maintain a neutral stance as this filing only announces a routine investor meeting with no new financial data."
+   }
+  }
+ ],
+ "data_flags": [
+  "AUM growth not available: revenue growth used as the proxy",
+  "EV/FCF n/a (free cash flow negative, near zero or missing)",
+  "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Promoter shareholding not verified from an NSE shareholding-pattern source",
+  "UNVERIFIED: AUM growth not available: revenue growth used as the proxy",
+  "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage.",
+  "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+ ],
+ "verdict": {
+  "verdict": "BUY",
+  "price": 1289.4,
+  "dots": [
+   2,
+   -1,
+   2,
+   1,
+   1
+  ],
+  "positive": 4,
+  "reason": "Gate ✓ · RSI 60 · Wave wave 1/5 · Value -50%",
+  "caps": [],
+  "plan": {
+   "entry": 1289.4,
+   "entry_type": "buy at the next open (limit 1% above close)",
+   "stop": 1206.47,
+   "target1": 1455.26,
+   "target2": 1538.19,
+   "target2_basis": "3R",
+   "risk_pct": 6.4,
+   "size_hint_qty": 58,
+   "size_hint_value": 74785,
+   "size_basis": "1% of Rs 500,000 at risk, max 15% per stock",
+   "invalidation": 886.75,
+   "invalidation_basis": "wave count"
+  },
+  "change": null,
+  "fund_asof": "2026-12-23",
+  "wave": "up wave 1 of 5 (new impulse)",
+  "invalidation": 886.75,
+  "source": {
+   "session_date": "2026-12-24",
+   "built_at": "2026-12-24T20:07+05:30",
+   "engine": "confluence v1 (5 pillars, vetoes)"
+  }
+ }
+}

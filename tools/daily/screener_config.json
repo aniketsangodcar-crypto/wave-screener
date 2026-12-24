@@ -1,0 +1,24 @@
+{
+  "run": {
+    "max_workers": 6,
+    "per_ticker_timeout_sec": 15,
+    "retry_attempts": 2,
+    "retry_backoff_base_sec": 1.5,
+    "jitter_sec": 0.1,
+    "progress_every_n": 25,
+    "html_table_cap": 2000,
+    "earnings_lookback_days": 90,
+    "cache_days": 30,
+    "fundamentals_cache_days": 7,
+    "failed_ticker_cache_days": 2,
+    "price_batch_size": 200
+  },
+  "universe": {
+    "include_bse": false,
+    "force_refresh": false
+  },
+  "output": {
+    "pdf": false,
+    "open_in_browser": false
+  }
+}

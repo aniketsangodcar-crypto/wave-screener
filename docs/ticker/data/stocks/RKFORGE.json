@@ -1,0 +1,1673 @@
+{
+ "symbol": "RKFORGE",
+ "updated": "2026-12-24T20:50+05:30",
+ "added": "2026-12-16",
+ "info": {
+  "name": "Ramkrishna Forgings Limited",
+  "sector": "Industrials",
+  "industry": "Metal Fabrication",
+  "summary": "Ramkrishna Forgings Limited engages in the manufacture and sale of forged components for automobiles, railway wagons and coaches, and engineering parts in India and internationally. The company's products portfolio includes beam, knuckle, steering arm, tie-rod-arm, sector shaft, front hub, crankshaft, camshaft, connecting rod, piston, pitman arm, BC lever assembly, mounting bracket, yoke, UJ cross, wheel coupling, transmission gear and shaft, crown wheel, pinion, differential case and case cover, differential gear and pinion, spindle, rear axle shaft, spider, tube flange and shaft, tube yoke, input cold forged shaft, and aluminium forgings. It also offers bucket, backhoe bucket, shovel, track line and roller, bucket tooth, pivot pin, prop shaft, and bearing centre products; and wing nut, valve bonet, T-bolt socket joint, and tooth crusher hammer products. In addition, the company provides bogie frame and bolster, screw coupling, hanger, draw gear assembly, anti roll bar assembly, control arm support, center pivot pin, centering disc, traction center, and guide products. Further, it offers tractor-trailer products, such as trailer axle, air and mechanical suspension, landing leg, and bolton and weldable king pin products. The company offers products for various industries and sectors, including automotive, earth moving and mining, farm equipment, power, construction, general engineering, railways, and oil and gas, as well as for original equipment manufacturers. Ramkrishna Forgings Limited was incorporated in 1981 and is headquartered in Kolkata, India.",
+  "price": 888.3,
+  "market_cap": 164842913792.0,
+  "beta": 0.403,
+  "pe": 87.51724,
+  "forward_pe": 39.30531,
+  "yahoo_insiders_pct": 0.584,
+  "promoter_pct": null,
+  "institutions_pct": 0.13175,
+  "dividend_yield": 0.0,
+  "shares_out": 185571216.0,
+  "employees": 3180,
+  "website": "https://ramkrishnaforgings.com",
+  "target_mean": 714.6,
+  "target_low": 550.0,
+  "target_high": 960.0,
+  "analysts": 5
+ },
+ "numbers": {
+  "q4": {
+   "revenue_cagr": 9.9,
+   "eps_cagr": -36.5,
+   "revenue_up_years": "3/3",
+   "eps_up_years": "2/3",
+   "consistent": true,
+   "flags": [
+    "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable"
+   ],
+   "revenue_series_cr": [
+    [
+     2023,
+     3192.9
+    ],
+    [
+     2024,
+     3732.6
+    ],
+    [
+     2025,
+     4034.1
+    ],
+    [
+     2026,
+     4238.1
+    ]
+   ],
+   "eps_series": [
+    [
+     2023,
+     15.43
+    ],
+    [
+     2024,
+     17.14
+    ],
+    [
+     2025,
+     22.95
+    ],
+    [
+     2026,
+     3.95
+    ]
+   ]
+  },
+  "q5": {
+   "roic": 3.6,
+   "wacc": 8.8,
+   "spread": -5.2,
+   "beats": false,
+   "roe": null,
+   "roic_series": [
+    [
+     2023,
+     11.7
+    ],
+    [
+     2024,
+     9.7
+    ],
+    [
+     2025,
+     5.0
+    ],
+    [
+     2026,
+     3.6
+    ]
+   ],
+   "assumption": "WACC = CAPM (Rf 6.8%, ERP 6.5%, beta 0.403)",
+   "flags": []
+  },
+  "q6": {
+   "net_debt_cr": 2281.6,
+   "cash_cr": 167.2,
+   "debt_cr": 2448.8,
+   "net_debt_ebitda": 3.95,
+   "interest_cover": 1.6,
+   "verdict": "stretched",
+   "flags": []
+  },
+  "q7": {
+   "fcf_conversion": -59.0,
+   "years": 4,
+   "fcf_cr": [
+    [
+     2023,
+     388.5
+    ],
+    [
+     2024,
+     32.3
+    ],
+    [
+     2025,
+     -944.3
+    ],
+    [
+     2026,
+     -85.3
+    ]
+   ],
+   "net_income_cr": [
+    [
+     2023,
+     248.1
+    ],
+    [
+     2024,
+     291.2
+    ],
+    [
+     2025,
+     415.0
+    ],
+    [
+     2026,
+     71.8
+    ]
+   ],
+   "verdict": "weak",
+   "flags": []
+  },
+  "q8": {
+   "insider_pct": null,
+   "institution_pct": 13.2,
+   "pledge_pct": 16.12,
+   "aligned": null,
+   "flags": [
+    "Promoter shareholding not verified from an NSE shareholding-pattern source",
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+   ]
+  },
+  "q9": {
+   "cfo_total_cr": 2238.6,
+   "uses_cr": {
+    "capex": 2847.5,
+    "dividends": 105.9,
+    "buybacks": 11.0,
+    "acquisitions": 682.2,
+    "debt_repaid": 1528.7
+   },
+   "uses_pct_of_cfo": {
+    "capex": 127.0,
+    "dividends": 5.0,
+    "buybacks": 0.0,
+    "acquisitions": 30.0,
+    "debt_repaid": 68.0
+   },
+   "years": 4,
+   "flags": []
+  },
+  "q10": {
+   "pe": 87.5,
+   "pe_hist_median": 37.0,
+   "pe_history": [
+    [
+     2023,
+     18.5
+    ],
+    [
+     2024,
+     40.3
+    ],
+    [
+     2025,
+     33.7
+    ],
+    [
+     2026,
+     118.1
+    ]
+   ],
+   "ev_fcf": null,
+   "ev_fcf_hist_median": 15.1,
+   "ev_fcf_history": [
+    [
+     2023,
+     15.1
+    ]
+   ],
+   "verdict": "rich vs history",
+   "flags": [
+    "EV/FCF n/a (free cash flow negative, near zero or missing)"
+   ]
+  },
+  "cost_per_100": {
+   "year": 2026,
+   "items": [
+    {
+     "label": "Raw material / direct cost",
+     "per_100": 64.2
+    },
+    {
+     "label": "Staff + other running costs",
+     "per_100": 22.4
+    },
+    {
+     "label": "Wear & tear (depreciation)",
+     "per_100": 7.9
+    },
+    {
+     "label": "Interest to lenders",
+     "per_100": 3.6
+    },
+    {
+     "label": "Tax",
+     "per_100": 0.3
+    },
+    {
+     "label": "Profit kept for owners",
+     "per_100": 1.7
+    }
+   ],
+   "flags": []
+  },
+  "dividend_yield": 0.0,
+  "dcf": {
+   "meaningful": true,
+   "fair": {
+    "bear": 407.0,
+    "base": 542.0,
+    "bull": 651.0
+   },
+   "reason": null,
+   "inputs": {
+    "eps_used": 16.29,
+    "eps_basis": "median EPS of 4 years",
+    "pe_anchor": 37.0,
+    "pe_anchor_source": "own 5-year median P/E",
+    "pe_applied": 33.3,
+    "growth_used_pct": null,
+    "bands": [
+     0.75,
+     1.0,
+     1.2
+    ]
+   },
+   "method": "mid_cycle",
+   "method_label": "Mid-cycle earnings x through-cycle sector P/E",
+   "upside_base_pct": -39.0,
+   "street": {
+    "mean": 714.6,
+    "lo": 550.0,
+    "hi": 960.0,
+    "n": 5,
+    "gap_pct": -19.6,
+    "model_vs_street_pct": -24.2
+   },
+   "unverified": [],
+   "bear": 407.0,
+   "base": 542.0,
+   "bull": 651.0,
+   "upside_base": -39.0,
+   "price": 888.3,
+   "flags": []
+  },
+  "checks": {
+   "items": {
+    "q4": true,
+    "q5": false,
+    "q6": false,
+    "q7": false,
+    "q8": false,
+    "q9": true,
+    "q10": false
+   },
+   "passed": 2,
+   "answered": 7
+  },
+  "snowflake": {
+   "value": 0,
+   "future": 3,
+   "past": 4,
+   "health": 0,
+   "dividend": 0
+  }
+ },
+ "technicals": {
+  "close": 878.45,
+  "rsi14": 61.0,
+  "macd": 38.37,
+  "macd_signal": 39.37,
+  "macd_histogram": -1.01,
+  "atr": 30.65,
+  "dma50": 763.34,
+  "dma200": 651.34,
+  "high_52w": 930.9,
+  "pct_from_52w_high": -5.6,
+  "volume_vs_avg": 0.27,
+  "trend": "up",
+  "darvas": {
+   "status": "forming",
+   "top": null,
+   "bottom": null,
+   "days_in_box": null,
+   "last_break": {
+    "date": "2026-12-01",
+    "type": "breakout",
+    "level": 804.0,
+    "bars_ago": 17
+   }
+  },
+  "breakout_zones": [
+   930.9
+  ],
+  "support_zones": [
+   763.34,
+   735.05,
+   713.35
+  ],
+  "swing": {
+   "setup": "avoid",
+   "note": "Verdict AVOID: no buy plan (quality veto: fails gate: ROE 6% < 15%)"
+  },
+  "chart": [
+   {
+    "d": "2025-12-19",
+    "c": 477.95
+   },
+   {
+    "d": "2025-12-22",
+    "c": 508.55
+   },
+   {
+    "d": "2025-12-23",
+    "c": 524.15
+   },
+   {
+    "d": "2025-12-24",
+    "c": 516.75
+   },
+   {
+    "d": "2025-12-26",
+    "c": 511.6
+   },
+   {
+    "d": "2025-12-29",
+    "c": 512.9
+   },
+   {
+    "d": "2025-12-30",
+    "c": 507.55
+   },
+   {
+    "d": "2025-12-31",
+    "c": 523.15
+   },
+   {
+    "d": "2026-01-01",
+    "c": 516.45
+   },
+   {
+    "d": "2026-01-02",
+    "c": 531.4
+   },
+   {
+    "d": "2026-01-05",
+    "c": 528.4
+   },
+   {
+    "d": "2026-01-06",
+    "c": 523.5
+   },
+   {
+    "d": "2026-01-07",
+    "c": 516.6
+   },
+   {
+    "d": "2026-01-08",
+    "c": 508.4
+   },
+   {
+    "d": "2026-01-09",
+    "c": 501.9
+   },
+   {
+    "d": "2026-01-12",
+    "c": 504.35
+   },
+   {
+    "d": "2026-01-13",
+    "c": 496.75
+   },
+   {
+    "d": "2026-01-14",
+    "c": 504.45
+   },
+   {
+    "d": "2026-01-15",
+    "c": 504.45
+   },
+   {
+    "d": "2026-01-16",
+    "c": 496.3
+   },
+   {
+    "d": "2026-01-19",
+    "c": 494.8
+   },
+   {
+    "d": "2026-01-20",
+    "c": 485.35
+   },
+   {
+    "d": "2026-01-21",
+    "c": 493.95
+   },
+   {
+    "d": "2026-01-22",
+    "c": 513.0
+   },
+   {
+    "d": "2026-01-23",
+    "c": 510.5
+   },
+   {
+    "d": "2026-01-27",
+    "c": 497.85
+   },
+   {
+    "d": "2026-01-28",
+    "c": 512.6
+   },
+   {
+    "d": "2026-01-29",
+    "c": 507.85
+   },
+   {
+    "d": "2026-01-30",
+    "c": 511.1
+   },
+   {
+    "d": "2026-02-02",
+    "c": 510.55
+   },
+   {
+    "d": "2026-02-03",
+    "c": 562.5
+   },
+   {
+    "d": "2026-02-04",
+    "c": 560.9
+   },
+   {
+    "d": "2026-02-05",
+    "c": 562.55
+   },
+   {
+    "d": "2026-02-06",
+    "c": 555.85
+   },
+   {
+    "d": "2026-02-09",
+    "c": 572.65
+   },
+   {
+    "d": "2026-02-10",
+    "c": 567.8
+   },
+   {
+    "d": "2026-02-11",
+    "c": 575.7
+   },
+   {
+    "d": "2026-02-12",
+    "c": 578.4
+   },
+   {
+    "d": "2026-02-13",
+    "c": 571.3
+   },
+   {
+    "d": "2026-02-16",
+    "c": 561.25
+   },
+   {
+    "d": "2026-02-17",
+    "c": 567.7
+   },
+   {
+    "d": "2026-02-18",
+    "c": 551.65
+   },
+   {
+    "d": "2026-02-19",
+    "c": 569.05
+   },
+   {
+    "d": "2026-02-20",
+    "c": 549.95
+   },
+   {
+    "d": "2026-02-23",
+    "c": 553.2
+   },
+   {
+    "d": "2026-02-24",
+    "c": 543.95
+   },
+   {
+    "d": "2026-02-25",
+    "c": 542.6
+   },
+   {
+    "d": "2026-02-26",
+    "c": 545.75
+   },
+   {
+    "d": "2026-02-27",
+    "c": 551.8
+   },
+   {
+    "d": "2026-03-02",
+    "c": 556.05
+   },
+   {
+    "d": "2026-03-04",
+    "c": 545.55
+   },
+   {
+    "d": "2026-03-05",
+    "c": 554.4
+   },
+   {
+    "d": "2026-03-06",
+    "c": 565.2
+   },
+   {
+    "d": "2026-03-09",
+    "c": 553.0
+   },
+   {
+    "d": "2026-03-10",
+    "c": 560.9
+   },
+   {
+    "d": "2026-03-11",
+    "c": 554.9
+   },
+   {
+    "d": "2026-03-12",
+    "c": 560.1
+   },
+   {
+    "d": "2026-03-13",
+    "c": 559.25
+   },
+   {
+    "d": "2026-03-16",
+    "c": 554.15
+   },
+   {
+    "d": "2026-03-17",
+    "c": 541.75
+   },
+   {
+    "d": "2026-03-18",
+    "c": 533.75
+   },
+   {
+    "d": "2026-03-19",
+    "c": 517.45
+   },
+   {
+    "d": "2026-03-20",
+    "c": 499.6
+   },
+   {
+    "d": "2026-03-23",
+    "c": 462.7
+   },
+   {
+    "d": "2026-03-24",
+    "c": 481.3
+   },
+   {
+    "d": "2026-03-25",
+    "c": 505.25
+   },
+   {
+    "d": "2026-03-27",
+    "c": 487.95
+   },
+   {
+    "d": "2026-03-30",
+    "c": 466.6
+   },
+   {
+    "d": "2026-04-01",
+    "c": 501.95
+   },
+   {
+    "d": "2026-04-02",
+    "c": 503.0
+   },
+   {
+    "d": "2026-04-06",
+    "c": 507.45
+   },
+   {
+    "d": "2026-04-07",
+    "c": 506.65
+   },
+   {
+    "d": "2026-04-08",
+    "c": 534.5
+   },
+   {
+    "d": "2026-04-09",
+    "c": 531.25
+   },
+   {
+    "d": "2026-04-10",
+    "c": 544.05
+   },
+   {
+    "d": "2026-04-13",
+    "c": 532.8
+   },
+   {
+    "d": "2026-04-15",
+    "c": 536.5
+   },
+   {
+    "d": "2026-04-16",
+    "c": 534.25
+   },
+   {
+    "d": "2026-04-17",
+    "c": 535.15
+   },
+   {
+    "d": "2026-04-20",
+    "c": 529.95
+   },
+   {
+    "d": "2026-04-21",
+    "c": 554.15
+   },
+   {
+    "d": "2026-04-22",
+    "c": 556.95
+   },
+   {
+    "d": "2026-04-23",
+    "c": 551.6
+   },
+   {
+    "d": "2026-04-24",
+    "c": 546.5
+   },
+   {
+    "d": "2026-04-27",
+    "c": 563.2
+   },
+   {
+    "d": "2026-04-28",
+    "c": 602.3
+   },
+   {
+    "d": "2026-04-29",
+    "c": 598.85
+   },
+   {
+    "d": "2026-04-30",
+    "c": 598.3
+   },
+   {
+    "d": "2026-05-04",
+    "c": 608.05
+   },
+   {
+    "d": "2026-05-05",
+    "c": 618.95
+   },
+   {
+    "d": "2026-05-06",
+    "c": 622.95
+   },
+   {
+    "d": "2026-05-07",
+    "c": 622.0
+   },
+   {
+    "d": "2026-05-08",
+    "c": 610.25
+   },
+   {
+    "d": "2026-05-11",
+    "c": 621.8
+   },
+   {
+    "d": "2026-05-12",
+    "c": 582.0
+   },
+   {
+    "d": "2026-05-13",
+    "c": 581.9
+   },
+   {
+    "d": "2026-05-14",
+    "c": 581.2
+   },
+   {
+    "d": "2026-05-15",
+    "c": 573.95
+   },
+   {
+    "d": "2026-05-18",
+    "c": 564.8
+   },
+   {
+    "d": "2026-05-19",
+    "c": 568.45
+   },
+   {
+    "d": "2026-05-20",
+    "c": 557.9
+   },
+   {
+    "d": "2026-05-21",
+    "c": 566.2
+   },
+   {
+    "d": "2026-05-22",
+    "c": 555.05
+   },
+   {
+    "d": "2026-05-25",
+    "c": 571.95
+   },
+   {
+    "d": "2026-05-26",
+    "c": 569.35
+   },
+   {
+    "d": "2026-05-27",
+    "c": 566.1
+   },
+   {
+    "d": "2026-05-29",
+    "c": 566.4
+   },
+   {
+    "d": "2026-06-01",
+    "c": 574.75
+   },
+   {
+    "d": "2026-06-02",
+    "c": 569.0
+   },
+   {
+    "d": "2026-06-03",
+    "c": 554.9
+   },
+   {
+    "d": "2026-06-04",
+    "c": 562.65
+   },
+   {
+    "d": "2026-06-05",
+    "c": 554.6
+   },
+   {
+    "d": "2026-06-08",
+    "c": 534.6
+   },
+   {
+    "d": "2026-06-09",
+    "c": 541.8
+   },
+   {
+    "d": "2026-06-10",
+    "c": 556.1
+   },
+   {
+    "d": "2026-06-11",
+    "c": 561.95
+   },
+   {
+    "d": "2026-06-12",
+    "c": 592.2
+   },
+   {
+    "d": "2026-06-15",
+    "c": 589.0
+   },
+   {
+    "d": "2026-06-16",
+    "c": 583.5
+   },
+   {
+    "d": "2026-06-17",
+    "c": 584.0
+   },
+   {
+    "d": "2026-06-18",
+    "c": 589.2
+   },
+   {
+    "d": "2026-06-19",
+    "c": 588.7
+   },
+   {
+    "d": "2026-06-22",
+    "c": 590.55
+   },
+   {
+    "d": "2026-06-23",
+    "c": 574.55
+   },
+   {
+    "d": "2026-06-24",
+    "c": 570.45
+   },
+   {
+    "d": "2026-06-25",
+    "c": 563.7
+   },
+   {
+    "d": "2026-06-29",
+    "c": 558.65
+   },
+   {
+    "d": "2026-06-30",
+    "c": 564.9
+   },
+   {
+    "d": "2026-07-01",
+    "c": 562.9
+   },
+   {
+    "d": "2026-07-02",
+    "c": 574.95
+   },
+   {
+    "d": "2026-07-03",
+    "c": 577.35
+   },
+   {
+    "d": "2026-07-06",
+    "c": 574.45
+   },
+   {
+    "d": "2026-07-07",
+    "c": 566.5
+   },
+   {
+    "d": "2026-07-08",
+    "c": 565.0
+   },
+   {
+    "d": "2026-07-09",
+    "c": 560.7
+   },
+   {
+    "d": "2026-07-10",
+    "c": 565.3
+   },
+   {
+    "d": "2026-07-13",
+    "c": 565.5
+   },
+   {
+    "d": "2026-07-14",
+    "c": 553.85
+   },
+   {
+    "d": "2026-07-15",
+    "c": 563.5
+   },
+   {
+    "d": "2026-07-16",
+    "c": 589.7
+   },
+   {
+    "d": "2026-07-17",
+    "c": 568.25
+   },
+   {
+    "d": "2026-07-20",
+    "c": 562.15
+   },
+   {
+    "d": "2026-07-21",
+    "c": 576.3
+   },
+   {
+    "d": "2026-07-22",
+    "c": 575.7
+   },
+   {
+    "d": "2026-07-23",
+    "c": 584.0
+   },
+   {
+    "d": "2026-07-24",
+    "c": 580.7
+   },
+   {
+    "d": "2026-07-27",
+    "c": 625.45
+   },
+   {
+    "d": "2026-07-28",
+    "c": 630.65
+   },
+   {
+    "d": "2026-07-29",
+    "c": 642.25
+   },
+   {
+    "d": "2026-07-30",
+    "c": 626.4
+   },
+   {
+    "d": "2026-07-31",
+    "c": 651.15
+   },
+   {
+    "d": "2026-08-03",
+    "c": 681.15
+   },
+   {
+    "d": "2026-08-04",
+    "c": 688.7
+   },
+   {
+    "d": "2026-08-05",
+    "c": 706.45
+   },
+   {
+    "d": "2026-08-06",
+    "c": 700.5
+   },
+   {
+    "d": "2026-08-07",
+    "c": 726.55
+   },
+   {
+    "d": "2026-08-10",
+    "c": 736.2
+   },
+   {
+    "d": "2026-08-11",
+    "c": 751.35
+   },
+   {
+    "d": "2026-08-12",
+    "c": 743.3
+   },
+   {
+    "d": "2026-08-13",
+    "c": 733.3
+   },
+   {
+    "d": "2026-08-14",
+    "c": 732.6
+   },
+   {
+    "d": "2026-08-17",
+    "c": 755.0
+   },
+   {
+    "d": "2026-08-18",
+    "c": 754.35
+   },
+   {
+    "d": "2026-08-19",
+    "c": 749.2
+   },
+   {
+    "d": "2026-08-20",
+    "c": 745.4
+   },
+   {
+    "d": "2026-08-21",
+    "c": 737.05
+   },
+   {
+    "d": "2026-08-24",
+    "c": 728.5
+   },
+   {
+    "d": "2026-08-25",
+    "c": 721.1
+   },
+   {
+    "d": "2026-08-26",
+    "c": 732.0
+   },
+   {
+    "d": "2026-08-27",
+    "c": 716.65
+   },
+   {
+    "d": "2026-08-28",
+    "c": 751.25
+   },
+   {
+    "d": "2026-08-31",
+    "c": 743.6
+   },
+   {
+    "d": "2026-09-01",
+    "c": 753.6
+   },
+   {
+    "d": "2026-09-02",
+    "c": 726.1
+   },
+   {
+    "d": "2026-09-03",
+    "c": 726.85
+   },
+   {
+    "d": "2026-09-04",
+    "c": 700.85
+   },
+   {
+    "d": "2026-09-07",
+    "c": 706.25
+   },
+   {
+    "d": "2026-09-08",
+    "c": 701.3
+   },
+   {
+    "d": "2026-09-09",
+    "c": 720.7
+   },
+   {
+    "d": "2026-09-10",
+    "c": 727.05
+   },
+   {
+    "d": "2026-09-11",
+    "c": 711.2
+   },
+   {
+    "d": "2026-09-15",
+    "c": 688.2
+   },
+   {
+    "d": "2026-09-16",
+    "c": 688.8
+   },
+   {
+    "d": "2026-09-17",
+    "c": 705.45
+   },
+   {
+    "d": "2026-09-18",
+    "c": 724.1
+   },
+   {
+    "d": "2026-09-21",
+    "c": 716.5
+   },
+   {
+    "d": "2026-09-22",
+    "c": 716.25
+   },
+   {
+    "d": "2026-09-23",
+    "c": 710.2
+   },
+   {
+    "d": "2026-09-24",
+    "c": 709.55
+   },
+   {
+    "d": "2026-09-25",
+    "c": 704.5
+   },
+   {
+    "d": "2026-09-28",
+    "c": 703.1
+   },
+   {
+    "d": "2026-09-29",
+    "c": 714.65
+   },
+   {
+    "d": "2026-09-30",
+    "c": 702.3
+   },
+   {
+    "d": "2026-10-01",
+    "c": 695.45
+   },
+   {
+    "d": "2026-10-05",
+    "c": 700.45
+   },
+   {
+    "d": "2026-10-06",
+    "c": 732.65
+   },
+   {
+    "d": "2026-10-07",
+    "c": 716.4
+   },
+   {
+    "d": "2026-10-08",
+    "c": 700.75
+   },
+   {
+    "d": "2026-10-09",
+    "c": 685.45
+   },
+   {
+    "d": "2026-10-12",
+    "c": 693.6
+   },
+   {
+    "d": "2026-10-13",
+    "c": 698.65
+   },
+   {
+    "d": "2026-10-14",
+    "c": 696.75
+   },
+   {
+    "d": "2026-10-15",
+    "c": 678.1
+   },
+   {
+    "d": "2026-10-16",
+    "c": 691.45
+   },
+   {
+    "d": "2026-10-19",
+    "c": 685.0
+   },
+   {
+    "d": "2026-10-21",
+    "c": 635.75
+   },
+   {
+    "d": "2026-10-22",
+    "c": 614.5
+   },
+   {
+    "d": "2026-10-23",
+    "c": 591.1
+   },
+   {
+    "d": "2026-10-26",
+    "c": 604.85
+   },
+   {
+    "d": "2026-10-27",
+    "c": 623.3
+   },
+   {
+    "d": "2026-10-28",
+    "c": 649.7
+   },
+   {
+    "d": "2026-10-29",
+    "c": 672.2
+   },
+   {
+    "d": "2026-10-30",
+    "c": 646.9
+   },
+   {
+    "d": "2026-11-02",
+    "c": 696.1
+   },
+   {
+    "d": "2026-11-03",
+    "c": 691.45
+   },
+   {
+    "d": "2026-11-04",
+    "c": 697.1
+   },
+   {
+    "d": "2026-11-05",
+    "c": 724.65
+   },
+   {
+    "d": "2026-11-06",
+    "c": 693.85
+   },
+   {
+    "d": "2026-11-09",
+    "c": 713.4
+   },
+   {
+    "d": "2026-11-11",
+    "c": 764.7
+   },
+   {
+    "d": "2026-11-12",
+    "c": 785.6
+   },
+   {
+    "d": "2026-11-13",
+    "c": 784.7
+   },
+   {
+    "d": "2026-11-16",
+    "c": 791.85
+   },
+   {
+    "d": "2026-11-17",
+    "c": 782.2
+   },
+   {
+    "d": "2026-11-18",
+    "c": 758.65
+   },
+   {
+    "d": "2026-11-19",
+    "c": 767.5
+   },
+   {
+    "d": "2026-11-20",
+    "c": 745.75
+   },
+   {
+    "d": "2026-11-23",
+    "c": 749.35
+   },
+   {
+    "d": "2026-11-25",
+    "c": 745.75
+   },
+   {
+    "d": "2026-11-26",
+    "c": 787.85
+   },
+   {
+    "d": "2026-11-27",
+    "c": 781.25
+   },
+   {
+    "d": "2026-11-30",
+    "c": 782.75
+   },
+   {
+    "d": "2026-12-01",
+    "c": 809.3
+   },
+   {
+    "d": "2026-12-02",
+    "c": 803.6
+   },
+   {
+    "d": "2026-12-03",
+    "c": 817.75
+   },
+   {
+    "d": "2026-12-04",
+    "c": 802.45
+   },
+   {
+    "d": "2026-12-07",
+    "c": 820.25
+   },
+   {
+    "d": "2026-12-08",
+    "c": 816.75
+   },
+   {
+    "d": "2026-12-09",
+    "c": 817.8
+   },
+   {
+    "d": "2026-12-10",
+    "c": 825.4
+   },
+   {
+    "d": "2026-12-11",
+    "c": 839.35
+   },
+   {
+    "d": "2026-12-14",
+    "c": 854.5
+   },
+   {
+    "d": "2026-12-15",
+    "c": 913.7
+   },
+   {
+    "d": "2026-12-16",
+    "c": 906.65
+   },
+   {
+    "d": "2026-12-17",
+    "c": 925.1
+   },
+   {
+    "d": "2026-12-18",
+    "c": 924.7
+   },
+   {
+    "d": "2026-12-21",
+    "c": 908.05
+   },
+   {
+    "d": "2026-12-22",
+    "c": 882.1
+   },
+   {
+    "d": "2026-12-23",
+    "c": 888.3
+   },
+   {
+    "d": "2026-12-24",
+    "c": 878.45
+   }
+  ]
+ },
+ "answers": {
+  "q1": "The company manufactures forged and cast metal components primarily for commercial vehicles, passenger cars, railways, and off-highway equipment. Based on Q2 FY27 order data, commercial and light vehicles drive over 80% of new business, with exports accounting for roughly 52%.",
+  "q2": "The company has a narrow moat built on customer qualification cycles and precision tooling, but pricing power is weak against major global automakers. High direct raw material costs of ₹64.2 per ₹100 of revenue leave margins vulnerable to steel price swings and freight inflation.",
+  "q3": "The global and Indian automotive forging industry is projected to expand at roughly UNVERIFIED: 5% to 7% annually over the next 5 years. Growth is primarily driven by vehicle production recovery, infrastructure push, and rising demand for machined railway components.",
+  "q4": "No, growth is highly inconsistent; while revenue grew at a 9.9% CAGR from ₹3,192.9 crore in 2023 to ₹4,238.1 crore in 2026, EPS collapsed at a negative 36.5% CAGR. Net profit plummeted from ₹415.0 crore in 2025 to just ₹71.8 crore in 2026.",
+  "q5": "No, ROIC fails to beat the cost of capital. ROIC has steadily declined from 11.7% in 2023 to 3.6% in 2026, falling well below its 8.8% WACC and yielding a negative value spread of -5.2%.",
+  "q6": "The balance sheet is stretched, carrying a high net debt of ₹2,281.6 crore against just ₹167.2 crore in cash. Net debt to EBITDA stands high at 3.95x, and interest cover is razor-thin at 1.6x.",
+  "q7": "No, earnings fail to convert into cash; 4-year cumulative free cash flow is negative ₹608.8 crore against ₹1,026.1 crore in cumulative net income, yielding a negative 59% conversion. Aggressive ongoing capex continues to consume operating cash flows.",
+  "q8": "Promoter ownership is unverified in the provided data, but an elevated 16.12% of shares are pledged, posing significant risk. Institutional investors hold a modest 13.2% stake.",
+  "q9": "Capital allocation is highly aggressive and poorly funded, with ₹2,847.5 crore in capex consuming 127% of total operating cash flow over four years. Acquisitions of ₹682.2 crore have forced the company to take on substantial debt despite modest debt repayments.",
+  "q10": "Valuation is extremely rich, with a trailing P/E of 87.5x compared to its historical median of 37.0x, while EV/FCF is unmeaningful due to negative cash flow. The primary bear risk is that excessive debt service crushes profitability if commercial vehicle demand slows down.",
+  "unit_economics": [
+   {
+    "metric": "Realisation per tonne",
+    "value": "UNVERIFIED: ₹2,15,000 per tonne",
+    "plain": "They incur roughly ₹1,76,000 in manufacturing and interest costs per tonne of forged steel and sell it for about ₹2,15,000.",
+    "source": "UNVERIFIED"
+   }
+  ],
+  "industry_metric": "Raw material and manufacturing cost per tonne",
+  "bull": "Rapid ramp-up of new North American export contracts and expanded high-margin casting capacity could deliver strong operating leverage and fast-track guided debt reduction.",
+  "bear": "High financial leverage with 3.95x net debt to EBITDA and poor 1.6x interest cover leaves zero room for error if cyclical auto demand weakens.",
+  "verdict": "Given the rich 87.5x P/E multiple, negative free cash flows, and stretched balance sheet, this stock is an AVOID.",
+  "peer_note": "Ramkrishna Forgings' direct cost of ₹64.2 per ₹100 of revenue is higher than Happy Forgings' ₹47.4 and Bharat Forge's ₹51.8, resulting in substantially lower ROIC than its peers.",
+  "flags": [
+   "Promoter shareholding percentage not verified from an NSE shareholding-pattern source",
+   "Only 4 years of financial statements available; 5-year trends cannot be verified",
+   "EV/FCF is not meaningful due to negative free cash flow",
+   "Realisation and production cost per tonne not disclosed in the provided dataset"
+  ]
+ },
+ "peers": [
+  {
+   "symbol": "BHARATFORG",
+   "name": "Bharat Forge Limited",
+   "revenue_cr": 16811.7,
+   "ebitda_margin": 18.1,
+   "direct_cost_per_100": 51.8,
+   "revenue_cagr": 9.2,
+   "roic": 8.8,
+   "net_debt_ebitda": 1.69,
+   "pe": 132.6
+  },
+  {
+   "symbol": "MMFL",
+   "name": "M M Forgings Limited",
+   "revenue_cr": 1589.9,
+   "ebitda_margin": 18.6,
+   "direct_cost_per_100": 61.2,
+   "revenue_cagr": 2.8,
+   "roic": 8.4,
+   "net_debt_ebitda": 3.42,
+   "pe": 16.3
+  },
+  {
+   "symbol": "HAPPYFORGE",
+   "name": "Happy Forgings Limited",
+   "revenue_cr": 1546.3,
+   "ebitda_margin": 31.7,
+   "direct_cost_per_100": 47.4,
+   "revenue_cagr": 8.9,
+   "roic": 15.1,
+   "net_debt_ebitda": -0.15,
+   "pe": 50.0
+  }
+ ],
+ "red_flags": [
+  {
+   "type": "Promoter pledge",
+   "severity": "medium",
+   "detail": "16.12% of promoter shares pledged"
+  },
+  {
+   "type": "High leverage",
+   "severity": "medium",
+   "detail": "Net debt/EBITDA 3.95x"
+  },
+  {
+   "type": "Weak interest cover",
+   "severity": "high",
+   "detail": "EBIT covers interest only 1.6x"
+  },
+  {
+   "type": "Poor cash conversion",
+   "severity": "medium",
+   "detail": "Only -59.0% of profit became free cash"
+  }
+ ],
+ "results_date": null,
+ "insiders": {
+  "buy_cr": 0.0,
+  "sell_cr": 0.0,
+  "days": 90
+ },
+ "news": [
+  {
+   "id": "CBMif0FVX3lxTE4zajl5X3NReTlvaVNXamRLNnkzdlNYeEJmcW5LQ0VYTm1YeEVVa1BjMkFxNUxSZmUxRkNGTUJZVHJfMjJ1d3NLMzh0UjQxNTdueS0taGlqazRTcW9wVGZRdU8zdmRyRUYzd2FpV0d1ODlpLU5vMzhUQ3YwcEZnd0k",
+   "title": "Ramkrishna Forgings Limited Stock Price Prediction: Today, Tomorrow, Next Week (RKFORGE/INR) - Traders Union",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4zajl5X3NReTlvaVNXamRLNnkzdlNYeEJmcW5LQ0VYTm1YeEVVa1BjMkFxNUxSZmUxRkNGTUJZVHJfMjJ1d3NLMzh0UjQxNTdueS0taGlqazRTcW9wVGZRdU8zdmRyRUYzd2FpV0d1ODlpLU5vMzhUQ3YwcEZnd0k?oc=5",
+   "date": "Mon, 21 Dec 2026 09:13:28 GMT",
+   "source": "Traders Union"
+  },
+  {
+   "id": "CBMiekFVX3lxTE9tc3ZtNlVPY0d2ZVdraG1ra2R6cXByVjhoVndTUUl1Vl9YYXlWbkRFTUtfd3NsZkc5OWQ2RlZNajJ1UEpYb0wtUjhQM1J4d0JjVXFWY3hpRDA4bEN6TS1mQmdIbXBCMU5mQUhkTC14c3NOX3h5azEyVlF3",
+   "title": "RKFORGE Forecast — Price Target — Prediction for 2027 - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9tc3ZtNlVPY0d2ZVdraG1ra2R6cXByVjhoVndTUUl1Vl9YYXlWbkRFTUtfd3NsZkc5OWQ2RlZNajJ1UEpYb0wtUjhQM1J4d0JjVXFWY3hpRDA4bEN6TS1mQmdIbXBCMU5mQUhkTC14c3NOX3h5azEyVlF3?oc=5",
+   "date": "Thu, 25 Jun 2026 14:50:45 GMT",
+   "source": "TradingView"
+  },
+  {
+   "id": "CBMiWEFVX3lxTE5iVWVISUFENTAtbWxOTmUxVHVibnlSWHhOTDA2LUZVcmNQQ2Q4NVlCMkNvNEFnZ0JPR0tDTkNNem0tV1pUdEV3SEhQeVpOVzBETXFyeUV6RFU",
+   "title": "Be Sure To Check Out Ramkrishna Forgings Limited (NSE:RKFORGE) Before It Goes Ex-Dividend - Webull",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5iVWVISUFENTAtbWxOTmUxVHVibnlSWHhOTDA2LUZVcmNQQ2Q4NVlCMkNvNEFnZ0JPR0tDTkNNem0tV1pUdEV3SEhQeVpOVzBETXFyeUV6RFU?oc=5",
+   "date": "Mon, 02 Nov 2026 08:00:00 GMT",
+   "source": "Webull"
+  },
+  {
+   "id": "CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU",
+   "title": "RKFORGE Share Price News: price rise and valuation view - Univest",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU?oc=5",
+   "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+   "source": "Univest"
+  },
+  {
+   "id": "CBMiYkFVX3lxTE1kNXp4ZGNpbVRxcVctaEFYa2d4Mk5uakY5dlAzcVpkdVFoV3pvVkdpVWJTODNBbmR5T3VFNVlueUpjQ2Q2MXN2SVh3OHhRdUpZVFhYcXo1MGxxd1FpOERPZkF3",
+   "title": "Ramkrishna Forgings Ltd - Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1kNXp4ZGNpbVRxcVctaEFYa2d4Mk5uakY5dlAzcVpkdVFoV3pvVkdpVWJTODNBbmR5T3VFNVlueUpjQ2Q2MXN2SVh3OHhRdUpZVFhYcXo1MGxxd1FpOERPZkF3?oc=5",
+   "date": "Wed, 17 Sep 2025 09:29:35 GMT",
+   "source": "Equitypandit"
+  },
+  {
+   "id": "CBMixwFBVV95cUxQLTd0dUxUb0U2dEdnMjVLWXVDNE4tR1VhWE9xbHVzM0xMbHZZSGF2ZFZBdUprVVZTOHFJYWNqQklQZGttcndfRC1UbHJWN1JnR2tyUVpqQ0tQbkRKUXplajZrb2dmMm5pSVdmb3I0X3UweUhSTm5scm5jUmExRHlzTDNPUVZmX0ExQXZOS1NnSUZaUDNiQk81dVp6LXEzSktCY0hBOGYxdXBBdTdJRmRSbmpGQllBcElCSWpfRk9Va05kaDZKVWkw",
+   "title": "Ramkrishna Forgings RKFORGE: 34 Lakh Shares Allotted via Warrant Conversion - Kalkine India",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQLTd0dUxUb0U2dEdnMjVLWXVDNE4tR1VhWE9xbHVzM0xMbHZZSGF2ZFZBdUprVVZTOHFJYWNqQklQZGttcndfRC1UbHJWN1JnR2tyUVpqQ0tQbkRKUXplajZrb2dmMm5pSVdmb3I0X3UweUhSTm5scm5jUmExRHlzTDNPUVZmX0ExQXZOS1NnSUZaUDNiQk81dVp6LXEzSktCY0hBOGYxdXBBdTdJRmRSbmpGQllBcElCSWpfRk9Va05kaDZKVWkw?oc=5",
+   "date": "Thu, 24 Sep 2026 07:00:00 GMT",
+   "source": "Kalkine India"
+  },
+  {
+   "id": "CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw",
+   "title": "Ramkrishna Forgings Share Price Near 52-Week High Today - Univest",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw?oc=5",
+   "date": "Wed, 16 Dec 2026 09:59:59 GMT",
+   "source": "Univest"
+  },
+  {
+   "id": "CBMiXEFVX3lxTE4yejEzYXBTcHJXLS13ZUNGdjRPOEhkSkdtYm5HMDJNZGVidEZ6anQ5ZlVVUi1weW1KeXJxbHI1VzRiMWxCRlYyTzYzYW1zeWMxT09taVV4dE1ZeFQx",
+   "title": "RKFORGE Share Price Today - Ramkrishna Forgings Stock Analysis - Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE4yejEzYXBTcHJXLS13ZUNGdjRPOEhkSkdtYm5HMDJNZGVidEZ6anQ5ZlVVUi1weW1KeXJxbHI1VzRiMWxCRlYyTzYzYW1zeWMxT09taVV4dE1ZeFQx?oc=5",
+   "date": "Mon, 28 Apr 2025 06:40:43 GMT",
+   "source": "Equitypandit"
+  }
+ ],
+ "announcements": [
+  {
+   "id": "106895262",
+   "date": "23-Dec-2026 15:09:59",
+   "subject": "Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange regarding 'Submission of Certificate from Statutory Auditor in terms of Regulation 169(5) of the SEBI ICDR Regulations, 2018'.",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_23122026150834_STExcReg169Certf23Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106894240",
+   "date": "22-Dec-2026 17:53:32",
+   "subject": "Shareholders meeting",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange regarding Notice of Postal Ballot",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_22122026175253_PostalBallotNotice22Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106891798",
+   "date": "19-Dec-2026 14:13:48",
+   "subject": "Copy of Newspaper Publication",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Copy of Newspaper Publication published for the following: i) Registration of e-mail address for the forthcoming postal ballot notice; and ii) Special window for lodgement of transfer requests of physical shares.",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_19122026141326_StExcNewspaperPub19Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106890790",
+   "date": "18-Dec-2026 12:04:43",
+   "subject": "Credit Rating",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Credit Rating",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_18122026120411_CreditRating18Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888780",
+   "date": "16-Dec-2026 16:59:11",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange regarding transfer Of Equity Shares pursuant To RKF Limited Employee Stock Option Scheme 2023",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_16122026165850_StExcESOP16Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106881786",
+   "date": "08-Dec-2026 18:45:27",
+   "subject": "Agreements",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange that the Company has signed Share Subscription and Shareholders Agreement and other relevant agreements.",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_08122026184218_AMPINDiscl8Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106881766",
+   "date": "08-Dec-2026 18:32:52",
+   "subject": "Agreements",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about execution of Power Purchase Agreement",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_08122026183232_AMPINDiscl8Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106875378",
+   "date": "01-Dec-2026 13:23:42",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Announcement Under Regulation 30 (LODR)-ESG Rating",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_01122026132308_esgrating01122026signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106865891",
+   "date": "19-Nov-2026 11:24:56",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Change in Corporate Office address of Registrar to an Issue and Share Transfer Agent with effect from 1st December 2026.",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_19112026112403_stockexchangertachangeaddress.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106863507",
+   "date": "17-Nov-2026 12:49:30",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Transfer Of Equity Shares Pursuant To RKF Limited Employee Stock Option Scheme 2023",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_17112026124901_ESOPAllotment17November2026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106850621",
+   "date": "06-Nov-2026 16:15:34",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Q2 & H1 FY27 Earnings Call Transcript held on 30 October, 2026",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_06112026161508_STExchQ2FY27EarningsCallTranscript.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106841966",
+   "date": "03-Nov-2026 16:17:39",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about the transfer of Equity Shares pursuant to RKF Limited Employee Stock Option Scheme 2023.",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_03112026161624_ESOPTransfersign.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106841591",
+   "date": "03-Nov-2026 13:54:57",
+   "subject": "General Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about communication sent to shareholders for intimation on TDS on 1st Interim Dividend FY 2026-27",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_03112026135443_StExcTDSIntim1stIntDivd26-27.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106837933",
+   "date": "31-Oct-2026 12:55:48",
+   "subject": "Copy of Newspaper Publication",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Copy of Newspaper Publication",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_31102026125529_newspaperfinancialresults31102026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106837869",
+   "date": "31-Oct-2026 12:07:48",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Link of Recording",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_31102026120724_Q2H1FY27EarningsCallAudioRec30Oct2026.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  }
+ ],
+ "reports": [],
+ "data_flags": [
+  "EV/FCF is not meaningful due to negative free cash flow",
+  "EV/FCF n/a (free cash flow negative, near zero or missing)",
+  "Only 4 years of financial statements available; 5-year trends cannot be verified",
+  "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Promoter shareholding not verified from an NSE shareholding-pattern source",
+  "Promoter shareholding percentage not verified from an NSE shareholding-pattern source",
+  "Realisation and production cost per tonne not disclosed in the provided dataset",
+  "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+ ],
+ "verdict": {
+  "verdict": "AVOID",
+  "price": 878.45,
+  "dots": [
+   -2,
+   -2,
+   2,
+   1,
+   1
+  ],
+  "positive": 3,
+  "reason": "Gate ✗ · RSI 61 · Wave wave 1/5 · Value -42%",
+  "caps": [
+   "quality veto: fails gate: ROE 6% < 15%"
+  ],
+  "plan": null,
+  "change": null,
+  "fund_asof": "2026-12-23",
+  "wave": "up wave 1 of 5 (new impulse)",
+  "invalidation": null,
+  "source": {
+   "session_date": "2026-12-24",
+   "built_at": "2026-12-24T20:07+05:30",
+   "engine": "confluence v1 (5 pillars, vetoes)"
+  }
+ }
+}

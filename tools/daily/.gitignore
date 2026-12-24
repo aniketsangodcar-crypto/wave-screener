@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+screener_cache/
+screener_output/
+_deploy/
+deploy.log
+screener_crash.log
+investment/
+Portfolio_Tracker.xlsx
+.env

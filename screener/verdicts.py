@@ -16,7 +16,7 @@ from core import elliott
 from . import config as C
 
 TA_WATCHLIST_URL = os.getenv("TA_WATCHLIST_URL",
-                             "https://aniketsangodcar-crypto.github.io/ticker-analyst/data/watchlist.json")
+                             "https://aniketsangodcar-crypto.github.io/wave-screener/ticker/data/watchlist.json")
 
 
 def ta_feed(url=TA_WATCHLIST_URL, timeout=10):

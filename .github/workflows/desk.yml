@@ -1,0 +1,112 @@
+name: Desk
+
+# The one scheduled job for every tool. Each run pulls the data once, then runs whatever is due (times are in
+# hub/desk.py, in IST). The crons are only wake-up calls, so a late or skipped one is caught up by the next.
+on:
+  schedule:
+    - cron: "53 2 * * 1-5"    # 08:23 IST
+    - cron: "17 4 * * 1-5"    # 09:47
+    - cron: "57 6 * * 1-5"    # 12:27
+    - cron: "47 8 * * 1-5"    # 14:17
+    - cron: "33 10 * * 1-5"   # 16:03
+    - cron: "49 11 * * 1-5"   # 17:19
+    - cron: "37 13 * * 1-5"   # 19:07
+    - cron: "41 15 * * 1-5"   # 21:11
+    - cron: "9 3,8 * * 0,6"   # weekend 08:39 and 13:39
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Tools to run now, comma separated (empty = whatever is due)"
+        default: ""
+  push:
+    branches: [desk-merge]
+    paths: [".github/desk-test"]
+
+permissions:
+  contents: write
+  pages: write
+  actions: write
+
+concurrency:
+  group: desk-${{ github.ref_name }}
+  cancel-in-progress: false
+
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      LIVE: ${{ github.ref_name == 'main' }}
+      TZ: Asia/Kolkata
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 50
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+
+      - name: Restore the shared data store
+        id: store
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            store
+            tools/value/data/cache
+            tools/radar/data/cache
+            tools/daily/screener_cache
+          key: desk-store-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: desk-store-
+      - name: First run only - start from the data the old repos had collected
+        if: steps.store.outputs.cache-matched-key == ''
+        run: |
+          git fetch -q --depth 1 origin seed
+          git show FETCH_HEAD:seed.tar.xz | tar -xJf -
+          ls -la tools/value/data/cache tools/radar/data/cache
+
+      - name: Pull once, run what is due, publish
+        env:
+          DESK_PUBLISH: "1"
+          GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+          GSHEET_ID: ${{ secrets.GSHEET_ID }}
+          PORTFOLIO_CSV: ${{ secrets.PORTFOLIO_CSV }}
+          PRIVATE_PASSWORD: ${{ secrets.PRIVATE_PASSWORD }}
+          CAPITAL: ${{ vars.CAPITAL || '750000' }}
+          PLANNED_BUYS: ${{ vars.PLANNED_BUYS }}
+          # messages go out from main only, never from a test branch
+          TELEGRAM_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
+          TELEGRAM_BOT_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
+          TELEGRAM_CHAT_ID: ${{ github.ref_name == 'main' && secrets.TELEGRAM_CHAT_ID || '' }}
+          SMTP_HOST: ${{ github.ref_name == 'main' && secrets.SMTP_HOST || '' }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then ONLY="$(cat .github/desk-test)"; fi
+          python -u -m hub.desk --only "$ONLY"
+
+      - name: Save the shared data store
+        if: always() && hashFiles('store/store.db') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            store
+            tools/value/data/cache
+            tools/radar/data/cache
+            tools/daily/screener_cache
+          key: desk-store-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Keep only the two newest copies of the store
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh cache list --key desk-store- --ref "$GITHUB_REF" --sort created_at --order desc --limit 50 --json id --jq '.[2:][].id' \
+            | xargs -r -n1 gh cache delete || true

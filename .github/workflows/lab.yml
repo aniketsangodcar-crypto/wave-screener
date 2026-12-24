@@ -1,11 +1,8 @@
-name: Strategy Lab
+name: Strategy Lab (custom experiment)
 
 # Research only: runs the production rotation (control) and its variants, walk-forward and regime tests.
 # Never reads or writes the live books. Writes docs/lab.json, or docs/lab/exp_<id>.json for a custom experiment.
 on:
-  schedule:
-    - cron: "41 14 * * 1-5"  # 20:11 IST trading days - keeps the Strategy Lab data-to date current (was weekly)
-    - cron: "41 2 * * 0"     # Sunday 08:11 IST - full grid + confluence-tier backtest
   workflow_dispatch:
     inputs:
       params:
@@ -21,7 +18,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: screener
+  group: desk-main
   cancel-in-progress: false
 
 jobs:
@@ -43,14 +40,14 @@ jobs:
           EXP_NAME: ${{ inputs.name }}
         run: |
           if [ -n "$EXP_PARAMS" ]; then
-            python -m research.lab --exp "$EXP_PARAMS" --name "$EXP_NAME"
+            python -m hub.launch wave research.lab --exp "$EXP_PARAMS" --name "$EXP_NAME"
           else
-            python -m research.lab
+            python -m hub.launch wave research.lab
           fi
       - name: Confluence-tier backtest (Sundays and manual runs)
-        if: github.event.schedule == '41 2 * * 0' || (github.event_name == 'workflow_dispatch' && inputs.params == '')
+        if: inputs.params == ''
         continue-on-error: true
-        run: python -m research.confluence_bt
+        run: python -m hub.launch wave research.confluence_bt
       - name: Save results
         run: |
           git config user.name "wave-bot"

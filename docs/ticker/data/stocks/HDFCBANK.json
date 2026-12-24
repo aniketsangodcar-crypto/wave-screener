@@ -1,0 +1,1652 @@
+{
+ "symbol": "HDFCBANK",
+ "updated": "2026-12-24T20:50+05:30",
+ "added": "2026-12-13",
+ "info": {
+  "name": "HDFC Bank Limited",
+  "sector": "Financial Services",
+  "industry": "Banks - Regional",
+  "summary": "HDFC Bank Limited provides banking and financial products and services to individuals and businesses in India, Bahrain, Hong Kong, Singapore, and Dubai. The company operates through Treasury, Retail Banking, Wholesale Banking, Other Banking Business, Insurance Business, and Other segments. It offers savings, salary, current, rural, public provident fund, pension, and demat accounts; fixed and recurring deposits; and safe deposit lockers, as well as offshore accounts and deposits, and overdrafts against fixed deposits. The company also provides personal, home, car and pre owned car, marriage, two-wheeler, business, doctor, educational, gold, consumer, and rural loans; loans against properties, securities, mutual funds, and car; loans for professionals; government sponsored programs; and loans on credit card, as well as working capital, term loans, supply chain management, project finance, export finance, commercial vehicle / equipment finance, tractor finance, infrastructure, and agriculture finance. In addition, it offers credit, debit, prepaid, forex, and kisan gold cards; payment and collection, export, import, remittance, bank guarantee, letter of credit, trade, hedging, and merchant and cash management services; and insurance and investment products. Further, the company provides short term finance, bill discounting, structured finance, export credit, loan repayment, custodial, and documents collection services; online, mobile, and phone banking services; unified payment interface, immediate payment, national electronic funds transfer, and real time gross settlement services; channel financing, vendor financing, money market, derivatives, employee trusts, cash surplus corporates, tax payment, and bankers to rights/public issue services; and financial solutions for supply chain partners and agricultural customers. It operates branches and automated teller machines in various cities/towns. The company was incorporated in 1994 and is headquartered in Mumbai, India.",
+  "price": 865.0,
+  "market_cap": 13352309882880.0,
+  "beta": 0.343,
+  "pe": 18.907104,
+  "forward_pe": 14.08921,
+  "yahoo_insiders_pct": 0.0030899998,
+  "promoter_pct": null,
+  "institutions_pct": 0.59185004,
+  "dividend_yield": 0.015034116,
+  "shares_out": 15436197164.0,
+  "employees": 210109,
+  "website": "https://www.hdfc.bank.in",
+  "target_mean": 972.95,
+  "target_low": 830.0,
+  "target_high": 1270.0,
+  "analysts": 40
+ },
+ "numbers": {
+  "q4": {
+   "revenue_cagr": 27.5,
+   "eps_cagr": 1.0,
+   "revenue_up_years": "3/3",
+   "eps_up_years": "2/3",
+   "consistent": true,
+   "flags": [
+    "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable"
+   ],
+   "revenue_series_cr": [
+    [
+     2023,
+     120537.5
+    ],
+    [
+     2024,
+     198693.4
+    ],
+    [
+     2025,
+     237150.8
+    ],
+    [
+     2026,
+     249561.8
+    ]
+   ],
+   "eps_series": [
+    [
+     2023,
+     44.34
+    ],
+    [
+     2024,
+     44.16
+    ],
+    [
+     2025,
+     44.82
+    ],
+    [
+     2026,
+     45.75
+    ]
+   ]
+  },
+  "q5": {
+   "roic": null,
+   "wacc": null,
+   "spread": null,
+   "beats": null,
+   "roe": 8.6,
+   "roic_series": [],
+   "assumption": "ROIC/WACC is not comparable for banks, NBFCs, insurers or capital-market firms.",
+   "flags": [
+    "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage."
+   ]
+  },
+  "q6": {
+   "net_debt_cr": 299296.7,
+   "cash_cr": 365067.4,
+   "debt_cr": 664364.0,
+   "net_debt_ebitda": null,
+   "interest_cover": null,
+   "verdict": null,
+   "flags": [
+    "Net Debt/EBITDA not computable from available data"
+   ]
+  },
+  "q7": {
+   "fcf_conversion": 144.0,
+   "years": 4,
+   "fcf_cr": [
+    [
+     2023,
+     43358.0
+    ],
+    [
+     2024,
+     96848.4
+    ],
+    [
+     2025,
+     112922.0
+    ],
+    [
+     2026,
+     106577.6
+    ]
+   ],
+   "net_income_cr": [
+    [
+     2023,
+     49544.7
+    ],
+    [
+     2024,
+     62265.7
+    ],
+    [
+     2025,
+     67350.8
+    ],
+    [
+     2026,
+     70479.3
+    ]
+   ],
+   "verdict": "strong",
+   "flags": []
+  },
+  "q8": {
+   "insider_pct": null,
+   "institution_pct": 59.2,
+   "pledge_pct": 0.0,
+   "aligned": null,
+   "flags": [
+    "Promoter shareholding not verified from an NSE shareholding-pattern source",
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+   ]
+  },
+  "q9": {
+   "cfo_total_cr": 381370.0,
+   "uses_cr": {
+    "capex": 21663.9,
+    "dividends": 55014.0,
+    "buybacks": 230.0,
+    "acquisitions": 14980.0,
+    "debt_repaid": 512280.8
+   },
+   "uses_pct_of_cfo": {
+    "capex": 6.0,
+    "dividends": 14.0,
+    "buybacks": 0.0,
+    "acquisitions": 4.0,
+    "debt_repaid": 134.0
+   },
+   "years": 4,
+   "flags": []
+  },
+  "q10": {
+   "pe": 18.9,
+   "pe_hist_median": 17.299999999999997,
+   "pe_history": [
+    [
+     2023,
+     18.2
+    ],
+    [
+     2024,
+     16.4
+    ],
+    [
+     2025,
+     20.4
+    ],
+    [
+     2026,
+     16.0
+    ]
+   ],
+   "ev_fcf": 15.3,
+   "ev_fcf_hist_median": 15.7,
+   "ev_fcf_history": [
+    [
+     2023,
+     22.6
+    ],
+    [
+     2024,
+     15.4
+    ],
+    [
+     2025,
+     16.0
+    ],
+    [
+     2026,
+     13.4
+    ]
+   ],
+   "verdict": "in line with history",
+   "flags": []
+  },
+  "cost_per_100": {
+   "year": 2026,
+   "items": [
+    {
+     "label": "Selling, staff & admin",
+     "per_100": 48.0
+    },
+    {
+     "label": "Wear & tear (depreciation)",
+     "per_100": 2.5
+    },
+    {
+     "label": "Interest to lenders",
+     "per_100": 74.6
+    },
+    {
+     "label": "Tax",
+     "per_100": 8.5
+    },
+    {
+     "label": "Profit kept for owners",
+     "per_100": 28.2
+    }
+   ],
+   "flags": [
+    "Breakdown adds to ₹162, not ₹100 (other income/one-offs)"
+   ]
+  },
+  "dividend_yield": 0.015034116,
+  "dcf": {
+   "meaningful": true,
+   "fair": {
+    "bear": 247.0,
+    "base": 380.0,
+    "bull": 552.0
+   },
+   "reason": null,
+   "inputs": {
+    "bvps": 529.11,
+    "roe_used_pct": 8.8,
+    "coe_pct": 11.0,
+    "payout_pct": 25,
+    "fair_pb": 0.72,
+    "credit_cost_pct": null
+   },
+   "method": "pb_roe",
+   "method_label": "P/B justified by ROE and credit cost (residual income)",
+   "upside_base_pct": -56.1,
+   "street": {
+    "mean": 973.0,
+    "lo": 830.0,
+    "hi": 1270.0,
+    "n": 40,
+    "gap_pct": 12.5,
+    "model_vs_street_pct": -60.9
+   },
+   "unverified": [
+    "credit cost not available on free data: bear case assumes 2 pts lower ROE"
+   ],
+   "bear": 247.0,
+   "base": 380.0,
+   "bull": 552.0,
+   "upside_base": -56.1,
+   "price": 865.0,
+   "flags": [
+    "UNVERIFIED: credit cost not available on free data: bear case assumes 2 pts lower ROE"
+   ]
+  },
+  "checks": {
+   "items": {
+    "q4": true,
+    "q5": null,
+    "q6": null,
+    "q7": null,
+    "q8": true,
+    "q9": true,
+    "q10": true
+   },
+   "passed": 4,
+   "answered": 4
+  },
+  "snowflake": {
+   "value": 2,
+   "future": 4,
+   "past": 5,
+   "health": 3,
+   "dividend": 3
+  }
+ },
+ "technicals": {
+  "close": 859.8,
+  "rsi14": 56.4,
+  "macd": 16.36,
+  "macd_signal": 22.01,
+  "macd_histogram": -5.65,
+  "atr": 14.51,
+  "dma50": 800.62,
+  "dma200": 772.93,
+  "high_52w": 1006.4,
+  "pct_from_52w_high": -14.6,
+  "volume_vs_avg": 0.48,
+  "trend": "up",
+  "darvas": {
+   "status": "in box",
+   "top": 886.3,
+   "bottom": 858.0,
+   "days_in_box": 2,
+   "last_break": {
+    "date": "2026-10-26",
+    "type": "breakdown",
+    "level": 690.5,
+    "bars_ago": 41
+   }
+  },
+  "breakout_zones": [
+   886.3,
+   994.0
+  ],
+  "support_zones": [
+   846.0,
+   800.62,
+   762.25
+  ],
+  "swing": {
+   "setup": "avoid",
+   "note": "Verdict AVOID: no buy plan (quality veto: fails gate: ROE 11% < 15%)"
+  },
+  "chart": [
+   {
+    "d": "2025-12-19",
+    "c": 985.5
+   },
+   {
+    "d": "2025-12-22",
+    "c": 987.7
+   },
+   {
+    "d": "2025-12-23",
+    "c": 996.6
+   },
+   {
+    "d": "2025-12-24",
+    "c": 997.2
+   },
+   {
+    "d": "2025-12-26",
+    "c": 992.1
+   },
+   {
+    "d": "2025-12-29",
+    "c": 991.7
+   },
+   {
+    "d": "2025-12-30",
+    "c": 990.9
+   },
+   {
+    "d": "2025-12-31",
+    "c": 991.2
+   },
+   {
+    "d": "2026-01-01",
+    "c": 991.15
+   },
+   {
+    "d": "2026-01-02",
+    "c": 1001.6
+   },
+   {
+    "d": "2026-01-05",
+    "c": 977.5
+   },
+   {
+    "d": "2026-01-06",
+    "c": 962.2
+   },
+   {
+    "d": "2026-01-07",
+    "c": 949.05
+   },
+   {
+    "d": "2026-01-08",
+    "c": 946.7
+   },
+   {
+    "d": "2026-01-09",
+    "c": 939.0
+   },
+   {
+    "d": "2026-01-12",
+    "c": 936.95
+   },
+   {
+    "d": "2026-01-13",
+    "c": 937.35
+   },
+   {
+    "d": "2026-01-14",
+    "c": 925.45
+   },
+   {
+    "d": "2026-01-15",
+    "c": 925.45
+   },
+   {
+    "d": "2026-01-16",
+    "c": 931.1
+   },
+   {
+    "d": "2026-01-19",
+    "c": 927.9
+   },
+   {
+    "d": "2026-01-20",
+    "c": 931.2
+   },
+   {
+    "d": "2026-01-21",
+    "c": 920.35
+   },
+   {
+    "d": "2026-01-22",
+    "c": 918.7
+   },
+   {
+    "d": "2026-01-23",
+    "c": 916.1
+   },
+   {
+    "d": "2026-01-27",
+    "c": 926.4
+   },
+   {
+    "d": "2026-01-28",
+    "c": 932.7
+   },
+   {
+    "d": "2026-01-29",
+    "c": 935.5
+   },
+   {
+    "d": "2026-01-30",
+    "c": 929.25
+   },
+   {
+    "d": "2026-02-02",
+    "c": 928.1
+   },
+   {
+    "d": "2026-02-03",
+    "c": 948.7
+   },
+   {
+    "d": "2026-02-04",
+    "c": 953.1
+   },
+   {
+    "d": "2026-02-05",
+    "c": 949.7
+   },
+   {
+    "d": "2026-02-06",
+    "c": 941.1
+   },
+   {
+    "d": "2026-02-09",
+    "c": 937.25
+   },
+   {
+    "d": "2026-02-10",
+    "c": 932.4
+   },
+   {
+    "d": "2026-02-11",
+    "c": 927.1
+   },
+   {
+    "d": "2026-02-12",
+    "c": 920.6
+   },
+   {
+    "d": "2026-02-13",
+    "c": 903.9
+   },
+   {
+    "d": "2026-02-16",
+    "c": 925.8
+   },
+   {
+    "d": "2026-02-17",
+    "c": 925.7
+   },
+   {
+    "d": "2026-02-18",
+    "c": 924.7
+   },
+   {
+    "d": "2026-02-19",
+    "c": 915.6
+   },
+   {
+    "d": "2026-02-20",
+    "c": 911.85
+   },
+   {
+    "d": "2026-02-23",
+    "c": 923.6
+   },
+   {
+    "d": "2026-02-24",
+    "c": 910.5
+   },
+   {
+    "d": "2026-02-25",
+    "c": 907.6
+   },
+   {
+    "d": "2026-02-26",
+    "c": 898.6
+   },
+   {
+    "d": "2026-02-27",
+    "c": 887.75
+   },
+   {
+    "d": "2026-03-02",
+    "c": 879.4
+   },
+   {
+    "d": "2026-03-04",
+    "c": 868.65
+   },
+   {
+    "d": "2026-03-05",
+    "c": 877.75
+   },
+   {
+    "d": "2026-03-06",
+    "c": 857.05
+   },
+   {
+    "d": "2026-03-09",
+    "c": 840.7
+   },
+   {
+    "d": "2026-03-10",
+    "c": 849.45
+   },
+   {
+    "d": "2026-03-11",
+    "c": 833.95
+   },
+   {
+    "d": "2026-03-12",
+    "c": 832.75
+   },
+   {
+    "d": "2026-03-13",
+    "c": 817.0
+   },
+   {
+    "d": "2026-03-16",
+    "c": 840.6
+   },
+   {
+    "d": "2026-03-17",
+    "c": 845.35
+   },
+   {
+    "d": "2026-03-18",
+    "c": 843.05
+   },
+   {
+    "d": "2026-03-19",
+    "c": 798.2
+   },
+   {
+    "d": "2026-03-20",
+    "c": 780.45
+   },
+   {
+    "d": "2026-03-23",
+    "c": 744.15
+   },
+   {
+    "d": "2026-03-24",
+    "c": 764.9
+   },
+   {
+    "d": "2026-03-25",
+    "c": 782.3
+   },
+   {
+    "d": "2026-03-27",
+    "c": 756.2
+   },
+   {
+    "d": "2026-03-30",
+    "c": 731.55
+   },
+   {
+    "d": "2026-04-01",
+    "c": 742.25
+   },
+   {
+    "d": "2026-04-02",
+    "c": 750.9
+   },
+   {
+    "d": "2026-04-06",
+    "c": 771.0
+   },
+   {
+    "d": "2026-04-07",
+    "c": 772.0
+   },
+   {
+    "d": "2026-04-08",
+    "c": 816.1
+   },
+   {
+    "d": "2026-04-09",
+    "c": 797.7
+   },
+   {
+    "d": "2026-04-10",
+    "c": 810.3
+   },
+   {
+    "d": "2026-04-13",
+    "c": 794.7
+   },
+   {
+    "d": "2026-04-15",
+    "c": 809.9
+   },
+   {
+    "d": "2026-04-16",
+    "c": 795.45
+   },
+   {
+    "d": "2026-04-17",
+    "c": 799.9
+   },
+   {
+    "d": "2026-04-20",
+    "c": 795.45
+   },
+   {
+    "d": "2026-04-21",
+    "c": 811.75
+   },
+   {
+    "d": "2026-04-22",
+    "c": 799.9
+   },
+   {
+    "d": "2026-04-23",
+    "c": 784.35
+   },
+   {
+    "d": "2026-04-24",
+    "c": 784.85
+   },
+   {
+    "d": "2026-04-27",
+    "c": 789.8
+   },
+   {
+    "d": "2026-04-28",
+    "c": 782.55
+   },
+   {
+    "d": "2026-04-29",
+    "c": 779.0
+   },
+   {
+    "d": "2026-04-30",
+    "c": 771.7
+   },
+   {
+    "d": "2026-05-04",
+    "c": 779.4
+   },
+   {
+    "d": "2026-05-05",
+    "c": 772.3
+   },
+   {
+    "d": "2026-05-06",
+    "c": 796.55
+   },
+   {
+    "d": "2026-05-07",
+    "c": 796.05
+   },
+   {
+    "d": "2026-05-08",
+    "c": 780.85
+   },
+   {
+    "d": "2026-05-11",
+    "c": 763.65
+   },
+   {
+    "d": "2026-05-12",
+    "c": 750.45
+   },
+   {
+    "d": "2026-05-13",
+    "c": 749.6
+   },
+   {
+    "d": "2026-05-14",
+    "c": 769.55
+   },
+   {
+    "d": "2026-05-15",
+    "c": 767.5
+   },
+   {
+    "d": "2026-05-18",
+    "c": 768.65
+   },
+   {
+    "d": "2026-05-19",
+    "c": 762.45
+   },
+   {
+    "d": "2026-05-20",
+    "c": 759.5
+   },
+   {
+    "d": "2026-05-21",
+    "c": 759.15
+   },
+   {
+    "d": "2026-05-22",
+    "c": 766.8
+   },
+   {
+    "d": "2026-05-25",
+    "c": 786.85
+   },
+   {
+    "d": "2026-05-26",
+    "c": 778.9
+   },
+   {
+    "d": "2026-05-27",
+    "c": 758.65
+   },
+   {
+    "d": "2026-05-29",
+    "c": 744.55
+   },
+   {
+    "d": "2026-06-01",
+    "c": 742.7
+   },
+   {
+    "d": "2026-06-02",
+    "c": 748.25
+   },
+   {
+    "d": "2026-06-03",
+    "c": 753.65
+   },
+   {
+    "d": "2026-06-04",
+    "c": 754.2
+   },
+   {
+    "d": "2026-06-05",
+    "c": 747.05
+   },
+   {
+    "d": "2026-06-08",
+    "c": 738.65
+   },
+   {
+    "d": "2026-06-09",
+    "c": 738.35
+   },
+   {
+    "d": "2026-06-10",
+    "c": 746.85
+   },
+   {
+    "d": "2026-06-11",
+    "c": 744.6
+   },
+   {
+    "d": "2026-06-12",
+    "c": 772.45
+   },
+   {
+    "d": "2026-06-15",
+    "c": 777.35
+   },
+   {
+    "d": "2026-06-16",
+    "c": 784.9
+   },
+   {
+    "d": "2026-06-17",
+    "c": 787.1
+   },
+   {
+    "d": "2026-06-18",
+    "c": 799.0
+   },
+   {
+    "d": "2026-06-19",
+    "c": 779.8
+   },
+   {
+    "d": "2026-06-22",
+    "c": 786.4
+   },
+   {
+    "d": "2026-06-23",
+    "c": 774.65
+   },
+   {
+    "d": "2026-06-24",
+    "c": 793.2
+   },
+   {
+    "d": "2026-06-25",
+    "c": 796.3
+   },
+   {
+    "d": "2026-06-29",
+    "c": 798.9
+   },
+   {
+    "d": "2026-06-30",
+    "c": 797.95
+   },
+   {
+    "d": "2026-07-01",
+    "c": 796.15
+   },
+   {
+    "d": "2026-07-02",
+    "c": 795.9
+   },
+   {
+    "d": "2026-07-03",
+    "c": 801.05
+   },
+   {
+    "d": "2026-07-06",
+    "c": 829.85
+   },
+   {
+    "d": "2026-07-07",
+    "c": 829.3
+   },
+   {
+    "d": "2026-07-08",
+    "c": 810.3
+   },
+   {
+    "d": "2026-07-09",
+    "c": 817.55
+   },
+   {
+    "d": "2026-07-10",
+    "c": 824.95
+   },
+   {
+    "d": "2026-07-13",
+    "c": 817.95
+   },
+   {
+    "d": "2026-07-14",
+    "c": 809.4
+   },
+   {
+    "d": "2026-07-15",
+    "c": 815.45
+   },
+   {
+    "d": "2026-07-16",
+    "c": 808.3
+   },
+   {
+    "d": "2026-07-17",
+    "c": 819.6
+   },
+   {
+    "d": "2026-07-20",
+    "c": 777.6
+   },
+   {
+    "d": "2026-07-21",
+    "c": 761.45
+   },
+   {
+    "d": "2026-07-22",
+    "c": 753.15
+   },
+   {
+    "d": "2026-07-23",
+    "c": 747.25
+   },
+   {
+    "d": "2026-07-24",
+    "c": 742.8
+   },
+   {
+    "d": "2026-07-27",
+    "c": 739.55
+   },
+   {
+    "d": "2026-07-28",
+    "c": 735.4
+   },
+   {
+    "d": "2026-07-29",
+    "c": 748.2
+   },
+   {
+    "d": "2026-07-30",
+    "c": 753.95
+   },
+   {
+    "d": "2026-07-31",
+    "c": 748.15
+   },
+   {
+    "d": "2026-08-03",
+    "c": 753.0
+   },
+   {
+    "d": "2026-08-04",
+    "c": 742.0
+   },
+   {
+    "d": "2026-08-05",
+    "c": 735.0
+   },
+   {
+    "d": "2026-08-06",
+    "c": 734.3
+   },
+   {
+    "d": "2026-08-07",
+    "c": 731.0
+   },
+   {
+    "d": "2026-08-10",
+    "c": 731.0
+   },
+   {
+    "d": "2026-08-11",
+    "c": 729.0
+   },
+   {
+    "d": "2026-08-12",
+    "c": 729.0
+   },
+   {
+    "d": "2026-08-13",
+    "c": 725.0
+   },
+   {
+    "d": "2026-08-14",
+    "c": 727.0
+   },
+   {
+    "d": "2026-08-17",
+    "c": 729.0
+   },
+   {
+    "d": "2026-08-18",
+    "c": 723.0
+   },
+   {
+    "d": "2026-08-19",
+    "c": 720.0
+   },
+   {
+    "d": "2026-08-20",
+    "c": 725.05
+   },
+   {
+    "d": "2026-08-21",
+    "c": 726.95
+   },
+   {
+    "d": "2026-08-24",
+    "c": 729.0
+   },
+   {
+    "d": "2026-08-25",
+    "c": 727.5
+   },
+   {
+    "d": "2026-08-26",
+    "c": 727.2
+   },
+   {
+    "d": "2026-08-27",
+    "c": 711.0
+   },
+   {
+    "d": "2026-08-28",
+    "c": 720.3
+   },
+   {
+    "d": "2026-08-31",
+    "c": 709.0
+   },
+   {
+    "d": "2026-09-01",
+    "c": 711.9
+   },
+   {
+    "d": "2026-09-02",
+    "c": 700.8
+   },
+   {
+    "d": "2026-09-03",
+    "c": 706.65
+   },
+   {
+    "d": "2026-09-04",
+    "c": 712.1
+   },
+   {
+    "d": "2026-09-07",
+    "c": 710.5
+   },
+   {
+    "d": "2026-09-08",
+    "c": 703.0
+   },
+   {
+    "d": "2026-09-09",
+    "c": 687.1
+   },
+   {
+    "d": "2026-09-10",
+    "c": 693.8
+   },
+   {
+    "d": "2026-09-11",
+    "c": 708.25
+   },
+   {
+    "d": "2026-09-15",
+    "c": 716.55
+   },
+   {
+    "d": "2026-09-16",
+    "c": 721.5
+   },
+   {
+    "d": "2026-09-17",
+    "c": 713.0
+   },
+   {
+    "d": "2026-09-18",
+    "c": 731.0
+   },
+   {
+    "d": "2026-09-21",
+    "c": 739.5
+   },
+   {
+    "d": "2026-09-22",
+    "c": 738.6
+   },
+   {
+    "d": "2026-09-23",
+    "c": 737.25
+   },
+   {
+    "d": "2026-09-24",
+    "c": 728.9
+   },
+   {
+    "d": "2026-09-25",
+    "c": 735.6
+   },
+   {
+    "d": "2026-09-28",
+    "c": 719.05
+   },
+   {
+    "d": "2026-09-29",
+    "c": 722.7
+   },
+   {
+    "d": "2026-09-30",
+    "c": 708.7
+   },
+   {
+    "d": "2026-10-01",
+    "c": 721.2
+   },
+   {
+    "d": "2026-10-05",
+    "c": 704.8
+   },
+   {
+    "d": "2026-10-06",
+    "c": 711.45
+   },
+   {
+    "d": "2026-10-07",
+    "c": 702.75
+   },
+   {
+    "d": "2026-10-08",
+    "c": 692.25
+   },
+   {
+    "d": "2026-10-09",
+    "c": 707.25
+   },
+   {
+    "d": "2026-10-12",
+    "c": 704.9
+   },
+   {
+    "d": "2026-10-13",
+    "c": 714.0
+   },
+   {
+    "d": "2026-10-14",
+    "c": 710.7
+   },
+   {
+    "d": "2026-10-15",
+    "c": 726.85
+   },
+   {
+    "d": "2026-10-16",
+    "c": 728.85
+   },
+   {
+    "d": "2026-10-19",
+    "c": 712.0
+   },
+   {
+    "d": "2026-10-21",
+    "c": 706.95
+   },
+   {
+    "d": "2026-10-22",
+    "c": 694.05
+   },
+   {
+    "d": "2026-10-23",
+    "c": 692.8
+   },
+   {
+    "d": "2026-10-26",
+    "c": 688.05
+   },
+   {
+    "d": "2026-10-27",
+    "c": 680.2
+   },
+   {
+    "d": "2026-10-28",
+    "c": 685.3
+   },
+   {
+    "d": "2026-10-29",
+    "c": 683.3
+   },
+   {
+    "d": "2026-10-30",
+    "c": 692.8
+   },
+   {
+    "d": "2026-11-02",
+    "c": 700.0
+   },
+   {
+    "d": "2026-11-03",
+    "c": 725.5
+   },
+   {
+    "d": "2026-11-04",
+    "c": 736.7
+   },
+   {
+    "d": "2026-11-05",
+    "c": 760.0
+   },
+   {
+    "d": "2026-11-06",
+    "c": 788.25
+   },
+   {
+    "d": "2026-11-09",
+    "c": 798.15
+   },
+   {
+    "d": "2026-11-11",
+    "c": 806.6
+   },
+   {
+    "d": "2026-11-12",
+    "c": 812.3
+   },
+   {
+    "d": "2026-11-13",
+    "c": 804.0
+   },
+   {
+    "d": "2026-11-16",
+    "c": 816.5
+   },
+   {
+    "d": "2026-11-17",
+    "c": 814.95
+   },
+   {
+    "d": "2026-11-18",
+    "c": 808.15
+   },
+   {
+    "d": "2026-11-19",
+    "c": 821.8
+   },
+   {
+    "d": "2026-11-20",
+    "c": 846.0
+   },
+   {
+    "d": "2026-11-23",
+    "c": 817.8
+   },
+   {
+    "d": "2026-11-25",
+    "c": 846.2
+   },
+   {
+    "d": "2026-11-26",
+    "c": 862.0
+   },
+   {
+    "d": "2026-11-27",
+    "c": 857.25
+   },
+   {
+    "d": "2026-11-30",
+    "c": 874.3
+   },
+   {
+    "d": "2026-12-01",
+    "c": 868.05
+   },
+   {
+    "d": "2026-12-02",
+    "c": 858.15
+   },
+   {
+    "d": "2026-12-03",
+    "c": 862.0
+   },
+   {
+    "d": "2026-12-04",
+    "c": 862.1
+   },
+   {
+    "d": "2026-12-07",
+    "c": 869.0
+   },
+   {
+    "d": "2026-12-08",
+    "c": 870.9
+   },
+   {
+    "d": "2026-12-09",
+    "c": 866.5
+   },
+   {
+    "d": "2026-12-10",
+    "c": 854.0
+   },
+   {
+    "d": "2026-12-11",
+    "c": 867.65
+   },
+   {
+    "d": "2026-12-14",
+    "c": 875.0
+   },
+   {
+    "d": "2026-12-15",
+    "c": 874.2
+   },
+   {
+    "d": "2026-12-16",
+    "c": 879.0
+   },
+   {
+    "d": "2026-12-17",
+    "c": 877.5
+   },
+   {
+    "d": "2026-12-18",
+    "c": 876.45
+   },
+   {
+    "d": "2026-12-21",
+    "c": 868.45
+   },
+   {
+    "d": "2026-12-22",
+    "c": 864.7
+   },
+   {
+    "d": "2026-12-23",
+    "c": 865.0
+   },
+   {
+    "d": "2026-12-24",
+    "c": 859.8
+   }
+  ]
+ },
+ "answers": {
+  "q1": "HDFC Bank makes money through Treasury, Retail Banking, Wholesale Banking, and other banking segments by earning interest and fee income.",
+  "q2": "Its massive deposit base and low cost of funds provide a strong moat, though intense competition limits aggressive pricing power.",
+  "q3": "UNVERIFIED: The Indian banking sector is projected to grow at roughly 10% to 12% annually over the next five years, driven by credit demand.",
+  "q4": "Revenue grew consistently from ₹120,537.5 crore in 2023 to ₹249,561.8 crore in 2026, while EPS growth remained mixed.",
+  "q5": "Standard ROIC calculations do not apply to banks, but the reported Return on Equity (ROE) stands at 8.6%.",
+  "q6": "The bank holds cash of ₹365,067.4 crore against total debt of ₹664,364.0 crore, resulting in a net debt of ₹299,296.7 crore.",
+  "q7": "Net income turns strongly into free cash flow, with FCF conversion averaging 144.0% over the last four years.",
+  "q8": "UNVERIFIED: Institutional investors hold 59.2% of the company, but precise promoter shareholding is not verified from an NSE source.",
+  "q9": "Over the last four years, cash flow from operations was largely used for debt repayment (134.0%) and dividends (14.0%).",
+  "q10": "The P/E of 18.9 is slightly above its historical median of 17.3, and the primary bear risk is margin compression from high funding costs.",
+  "unit_economics": [
+   {
+    "metric": "Cost of Funds",
+    "value": "74.6 per 100",
+    "plain": "They spend ₹74.60 in interest to lenders for every ₹100 of total cost incurred.",
+    "source": "computed"
+   }
+  ],
+  "industry_metric": "Cost of Funds %",
+  "bull": "HDFC Bank remains a dominant retail franchise with unmatched deposit mobilization and massive distribution scale.",
+  "bear": "Slower earnings recovery and merger integration friction keep near-term upside under pressure.",
+  "verdict": "Valuation appears fully priced relative to current return metrics, leading to an AVOID rating.",
+  "peer_note": "Peer comparisons show HDFC Bank maintaining a competitive valuation P/E of 18.9, sitting between Kotak Mahindra Bank at 23.7 and Axis Bank at 14.9.",
+  "flags": [
+   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+   "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage.",
+   "Net Debt/EBITDA not computable from available data",
+   "Promoter shareholding not verified from an NSE shareholding-pattern source",
+   "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+   "UNVERIFIED: credit cost not available on free data: bear case assumes 2 pts lower ROE"
+  ]
+ },
+ "peers": [
+  {
+   "symbol": "ICICIBANK",
+   "name": "ICICI Bank Limited",
+   "revenue_cr": 223407.1,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 18.1,
+   "roic": null,
+   "net_debt_ebitda": null,
+   "pe": 20.0
+  },
+  {
+   "symbol": "AXISBANK",
+   "name": "Axis Bank Limited",
+   "revenue_cr": 88067.3,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 12.2,
+   "roic": null,
+   "net_debt_ebitda": null,
+   "pe": 14.9
+  },
+  {
+   "symbol": "KOTAKBANK",
+   "name": "Kotak Mahindra Bank Limited",
+   "revenue_cr": 66919.3,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 14.1,
+   "roic": null,
+   "net_debt_ebitda": null,
+   "pe": 23.7
+  }
+ ],
+ "red_flags": [],
+ "results_date": {
+  "date": "2027-01-16",
+  "purpose": "Board Meeting Intimation HDFC BANK LIMITED has informed the Exchange about Board Meeting to be held on 16-Jan-2027 to in",
+  "days_away": 23
+ },
+ "insiders": {
+  "buy_cr": 0.0,
+  "sell_cr": 0.0,
+  "days": 90
+ },
+ "news": [
+  {
+   "id": "CBMiYkFVX3lxTE1haXVDV2V3Wm5yQXBKZFJjZjkyQ0syd3BZWnRJZmo5UEdhckVTeTViZWtfVnkyRF9LVGRwSXZwMEo4Q1lUSDZfUzFlQmM1bEJhaFZEMXhSRHQ3S0h0THNBdXBB",
+   "title": "HDFC Bank Share Price - Live NSE: HDFCBANK Stock Price & Chart - Upstox",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1haXVDV2V3Wm5yQXBKZFJjZjkyQ0syd3BZWnRJZmo5UEdhckVTeTViZWtfVnkyRF9LVGRwSXZwMEo4Q1lUSDZfUzFlQmM1bEJhaFZEMXhSRHQ3S0h0THNBdXBB?oc=5",
+   "date": "Wed, 23 Dec 2026 11:09:59 GMT",
+   "source": "Upstox"
+  },
+  {
+   "id": "CBMiW0FVX3lxTE1WdkJlRjNJZE9HNjlMcXd2U25qbnUtMFhSRXRscVA3UW9nRElrZ0oxTWdEaENMS1J1YWNsU2xUTG9uMV9GZkhaeU0zcmtoV1B1RjA1bExTNE1sNDA",
+   "title": "HDFC Bank Limited (HDFCBANK.NS) stock price, news, quote and history - Yahoo Finance Singapore",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1WdkJlRjNJZE9HNjlMcXd2U25qbnUtMFhSRXRscVA3UW9nRElrZ0oxTWdEaENMS1J1YWNsU2xUTG9uMV9GZkhaeU0zcmtoV1B1RjA1bExTNE1sNDA?oc=5",
+   "date": "Mon, 21 Dec 2026 18:28:46 GMT",
+   "source": "Yahoo Finance Singapore"
+  },
+  {
+   "id": "CBMivAFBVV95cUxPX2JTak0tYk9wYXp0TVJpZ1RmYUx0cU5mSmhpb0sxYVVNNGNBWjZaQnNxS1p2Q1UwY0dhQ24xY0NMa0haSHhOaEh5ekFPbE1OVG5YaGR6ckZSTmVVbFRwdWx4NGRna21FMjQ1VXpTSEZUTExkMndKcDVmOFlBbnJ2bk1kVTYteU1mR1dxWWM4Slluc2hJSnk3ckdVQ0ItbU40bkdrdW1TbFAxMzFTbGphNkhvYlRJT09lbFMxLQ",
+   "title": "HDFC Bank Limited Schedules Board Meeting for Financial Results and Announces Trading Window Closure - Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPX2JTak0tYk9wYXp0TVJpZ1RmYUx0cU5mSmhpb0sxYVVNNGNBWjZaQnNxS1p2Q1UwY0dhQ24xY0NMa0haSHhOaEh5ekFPbE1OVG5YaGR6ckZSTmVVbFRwdWx4NGRna21FMjQ1VXpTSEZUTExkMndKcDVmOFlBbnJ2bk1kVTYteU1mR1dxWWM4Slluc2hJSnk3ckdVQ0ItbU40bkdrdW1TbFAxMzFTbGphNkhvYlRJT09lbFMxLQ?oc=5",
+   "date": "Tue, 22 Dec 2026 11:39:00 GMT",
+   "source": "Nasdaq"
+  },
+  {
+   "id": "CBMia0FVX3lxTE5aN1hUNVlDOTVoMVpJZ2lrQ2ZhdmhQTnUzakVpNWRCQ0Z1eXVFZnNJYy1zSlBqNFJEMlpJbFhMV01tYWFocXY0UUtaUU5ocm9jNTV4RllWbGp5MlZhaTYyeXB1RDFSU2t6NW93",
+   "title": "HDFCBANK Outlook for the Week - Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5aN1hUNVlDOTVoMVpJZ2lrQ2ZhdmhQTnUzakVpNWRCQ0Z1eXVFZnNJYy1zSlBqNFJEMlpJbFhMV01tYWFocXY0UUtaUU5ocm9jNTV4RllWbGp5MlZhaTYyeXB1RDFSU2t6NW93?oc=5",
+   "date": "Fri, 18 Dec 2026 08:00:00 GMT",
+   "source": "Equitypandit"
+  },
+  {
+   "id": "CBMickFVX3lxTE8xVWhRc1lydXNhZjJSREw0VlJKSTRIbUxQejRMLXlrbDFla2F6azZJd1l5eUUyM3hYaVlLT1hvNjdlMU5rVWQzUTh3azUzaF9nUlNMSjk5MTBrN3pyVXgwaEpScnR4RU02SDVXVGs3Tm9QQQ",
+   "title": "HDFC Bank Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE8xVWhRc1lydXNhZjJSREw0VlJKSTRIbUxQejRMLXlrbDFla2F6azZJd1l5eUUyM3hYaVlLT1hvNjdlMU5rVWQzUTh3azUzaF9nUlNMSjk5MTBrN3pyVXgwaEpScnR4RU02SDVXVGs3Tm9QQQ?oc=5",
+   "date": "Thu, 17 Dec 2026 08:00:00 GMT",
+   "source": "NDTV Profit"
+  },
+  {
+   "id": "CBMihgFBVV95cUxPWThzQVJlZGpiRUtVU0xsRVFRTzdyNVdFYXRnSkcweUpfOFlxT21kbVZHWDdBdFl4TkhRUkJLNWpneGlFWWVGRW84QWUzNDc1djVWcGc3SjRjeFlIc2t3NmVBYXJpc3ZWZW9Kek4ybE15NVVFUWR2RmRrbFg0Qm1ZcldlRUNGZw",
+   "title": "HDFC Bank Limited Reports ESG Rating Assignment - Nasdaq",
+   "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWThzQVJlZGpiRUtVU0xsRVFRTzdyNVdFYXRnSkcweUpfOFlxT21kbVZHWDdBdFl4TkhRUkJLNWpneGlFWWVGRW84QWUzNDc1djVWcGc3SjRjeFlIc2t3NmVBYXJpc3ZWZW9Kek4ybE15NVVFUWR2RmRrbFg0Qm1ZcldlRUNGZw?oc=5",
+   "date": "Thu, 17 Dec 2026 13:08:00 GMT",
+   "source": "Nasdaq"
+  },
+  {
+   "id": "CBMi2wFBVV95cUxNVnNFc3JGNlRQZ1pXTUxwdnBIS3hqd2VrNjMwdDZ6OVhlM0VHZTl2d2RwUjJ6ZTdzYUNpZVBwUzVmS3ltMmQ1RmpYSEkxSU9sQUQwemx0VExsVzJ5LWloM214djZzU1p2dmxPYVFGRWZwOU5UOG5aNUxNNW1wRnMtUHhnX3lRdElFS1ZmcUdKdHBldC1YZ0VIb2lhVnRXR3BkUWY3blotMHRMQlhvZy1PWFBQOHpGeERKUnNhZV9EZGpocVVQUUw4V3FVelpIVlpXQkFFT1I0ZXZDUlU",
+   "title": "HDFC Bank Limited Stock 12‑Month Price Target Cut to INR 957.95, Implies 41% Upside - TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNVnNFc3JGNlRQZ1pXTUxwdnBIS3hqd2VrNjMwdDZ6OVhlM0VHZTl2d2RwUjJ6ZTdzYUNpZVBwUzVmS3ltMmQ1RmpYSEkxSU9sQUQwemx0VExsVzJ5LWloM214djZzU1p2dmxPYVFGRWZwOU5UOG5aNUxNNW1wRnMtUHhnX3lRdElFS1ZmcUdKdHBldC1YZ0VIb2lhVnRXR3BkUWY3blotMHRMQlhvZy1PWFBQOHpGeERKUnNhZV9EZGpocVVQUUw4V3FVelpIVlpXQkFFT1I0ZXZDUlU?oc=5",
+   "date": "Tue, 27 Oct 2026 07:00:00 GMT",
+   "source": "TradingView"
+  },
+  {
+   "id": "CBMiYkFVX3lxTE9zTTZEM0d6dExZRVlWUF8tV2VmOFk5aGpqdC1nX0YxRVFOMWZ4UFNpd3YtT3drTUJua2RVZUl5QXN2OFJUY3lRcWhRLW1saHEtUTh2NVRzdnBRcjF2ZFhNdmpR",
+   "title": "HDFC Bank Ltd (HDFCBANK) Share Price Today, Live Chart and News - TechGraph",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9zTTZEM0d6dExZRVlWUF8tV2VmOFk5aGpqdC1nX0YxRVFOMWZ4UFNpd3YtT3drTUJua2RVZUl5QXN2OFJUY3lRcWhRLW1saHEtUTh2NVRzdnBRcjF2ZFhNdmpR?oc=5",
+   "date": "Mon, 07 Sep 2026 15:19:35 GMT",
+   "source": "TechGraph"
+  }
+ ],
+ "announcements": [
+  {
+   "id": "106889766",
+   "date": "17-Dec-2026 14:21:28",
+   "subject": "ESOP/ESOS/ESPS",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Allotment of 1296876  Shares.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_17122026142050_SELetterESOP17122026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106888765",
+   "date": "16-Dec-2026 16:51:31",
+   "subject": "Updates",
+   "text": "HDFC Bank Limited has informed the Exchange regarding 'ESG Ratings'.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_16122026165028_SE_Intimation-_ESG_rating.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106887661",
+   "date": "15-Dec-2026 17:46:36",
+   "subject": "Change in Director(s)",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Change in Director(s) of the company.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_15122026174617_SE_Intimation_-_ID_appointment.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106886667",
+   "date": "14-Dec-2026 20:06:30",
+   "subject": "Change in Management",
+   "text": "HDFC Bank Limited has informed the Exchange about change in Management",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_14122026200527_SE_Intimation-_N_Srinivasan.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106886652",
+   "date": "14-Dec-2026 19:52:08",
+   "subject": "General Updates",
+   "text": "HDFC Bank Limited has informed the Exchange about  Grant Of Stock Options And Restricted Stock Units Under ESOP/RSU Scheme",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_14122026194937_SE_Intimation-ESOP_grant.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106883531",
+   "date": "10-Dec-2026 12:10:10",
+   "subject": "Copy of Newspaper Publication",
+   "text": "HDFC Bank Limited has informed the Exchange about Copy of Newspaper Publication",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_10122026120952_SE_Intimation-_PB_advertisement.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106882631",
+   "date": "09-Dec-2026 16:08:37",
+   "subject": "Shareholders meeting",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Notice of Postal Ballot",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_09122026160728_SE_Intimation-_Postal_Ballot_Notice-_Dec_2026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106880793",
+   "date": "07-Dec-2026 23:22:07",
+   "subject": "Change in Management",
+   "text": "HDFC Bank Limited has informed the Exchange about change in Management",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_07122026232143_SE_Intimation-_Rakesh_Singh.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106874671",
+   "date": "30-Nov-2026 20:39:12",
+   "subject": "Change in Management",
+   "text": "HDFC Bank Limited has informed the Exchange about change in Management",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_30112026203613_Stock_exchange_intimation_-_Srini_V.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106874024",
+   "date": "30-Nov-2026 12:26:11",
+   "subject": "ESOP/ESOS/ESPS",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Allotment of 1194520  Shares.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_30112026122539_SELetterESOP30112026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106872810",
+   "date": "27-Nov-2026 16:12:40",
+   "subject": "Copy of Newspaper Publication",
+   "text": "HDFC Bank Limited has informed the Exchange about Copy of Newspaper Publication",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_27112026160926_SEspecialwindowfortransferAdv27112026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106870715",
+   "date": "25-Nov-2026 18:01:30",
+   "subject": "Change in Director(s)",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Change in Director(s) of the company.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_25112026180104_SE_intimation-_HKB.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106867839",
+   "date": "20-Nov-2026 20:43:09",
+   "subject": "Shareholders meeting",
+   "text": "HDFC Bank Limited has submitted the Exchange a copy Srutinizers report of  Postal Ballot. Further, the company has informed the Exchange regarding voting results.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK_20112026204256_SE_Intimation_-_PB_Results_-20112026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106863688",
+   "date": "17-Nov-2026 15:54:23",
+   "subject": "Updates",
+   "text": "HDFC Bank Limited has informed the Exchange regarding 'Grant of stock options under Employee Stock Option Scheme (ESOS   Plan H-2024) and Grant of Restricted Stock Units under Employees  Stock Incentive Master Scheme   2022'.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_17112026155359_SE_Intimation_grant_of_ESOP_17112026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106863558",
+   "date": "17-Nov-2026 13:59:06",
+   "subject": "ESOP/ESOS/ESPS",
+   "text": "HDFC Bank Limited has informed the Exchange regarding Allotment of 1412278  Shares.",
+   "url": "https://nsearchives.nseindia.in/corporate/HDFCBANK3_17112026135613_SELetterESOP17112026.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  }
+ ],
+ "reports": [],
+ "data_flags": [
+  "Breakdown adds to ₹162, not ₹100 (other income/one-offs)",
+  "Net Debt/EBITDA not computable from available data",
+  "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Promoter shareholding not verified from an NSE shareholding-pattern source",
+  "UNVERIFIED: credit cost not available on free data: bear case assumes 2 pts lower ROE",
+  "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage.",
+  "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+ ],
+ "verdict": {
+  "verdict": "AVOID",
+  "price": 859.8,
+  "dots": [
+   -2,
+   -1,
+   0,
+   1,
+   2
+  ],
+  "positive": 2,
+  "reason": "Gate ✗ · RSI 56 · Wave wave 1/5 · Value -54%",
+  "caps": [
+   "quality veto: fails gate: ROE 11% < 15%"
+  ],
+  "plan": null,
+  "change": null,
+  "fund_asof": "2026-12-23",
+  "wave": "up wave 1 of 5 (new impulse)",
+  "invalidation": null,
+  "source": {
+   "session_date": "2026-12-24",
+   "built_at": "2026-12-24T20:07+05:30",
+   "engine": "confluence v1 (5 pillars, vetoes)"
+  }
+ }
+}

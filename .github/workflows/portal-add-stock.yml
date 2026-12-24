@@ -1,0 +1,42 @@
+name: Add stock from the website
+on:
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: desk-bot
+  cancel-in-progress: false
+jobs:
+  add-stock:
+    if: github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Add stock:')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE: ${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -q -r requirements.txt
+      - run: gh issue comment "$ISSUE" --body "Request accepted. Running the analysis; this takes a few minutes."
+      - name: Analyse
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PAGES_URL: https://aniketsangodcar-crypto.github.io/wave-screener/ticker
+        run: python -m hub.bot issue
+      - name: Publish
+        run: |
+          git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+          git add docs/ticker tools/ticker
+          git diff --cached --quiet || git commit -qm "watchlist update"
+          git pull -q --rebase --autostash -X theirs && git push -q
+      - if: success()
+        run: gh issue close "$ISSUE" --comment "Done. The stock is on the Ticker Analyst page."
+      - if: failure()
+        run: gh issue comment "$ISSUE" --body "This stock could not be processed. Check that the NSE symbol is right."

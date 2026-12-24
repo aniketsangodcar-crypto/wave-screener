@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ticker Analyst — Watchlist</title><link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head><body>
+<header class="top"><div class="in"><a class="brand" href="index.html">Ticker<span>Analyst</span></a>
+<nav class="nav"><a class="on" href="index.html">Watchlist</a><a href="#how">How it works</a></nav><span class="upd" id="upd"></span></div></header>
+<main>
+<h1>Watchlist</h1>
+<p class="sub">Every stock here has been grilled with 10 skeptical-investor questions. The system then watches it: Darvas box, breakout zones, new investor reports, red flags and results dates — all pushed to Telegram.</p>
+<div class="hero">
+ <div class="card engine"><div class="n">01</div><b>Quality check <span class="ar">▲</span></b><span class="muted">Growth, ROIC vs cost of capital, cash conversion, debt.</span></div>
+ <div class="card engine"><div class="n">02</div><b>Price check <span class="ar">▲▲</span></b><span class="muted">P/E & EV/FCF vs own history, DCF fair-value range.</span></div>
+ <div class="card engine"><div class="n">03</div><b>Timing <span class="ar">▲▲</span></b><span class="muted">Darvas box, breakout zones, swing entry / stop / target.</span></div>
+</div>
+<section class="card add-stock" aria-labelledby="add-title">
+ <label id="add-title" for="stock-symbol">Add a stock to your research watchlist</label>
+ <p class="muted">Enter an NSE symbol (for example, TRENT or BEL). Ticker Analyst will fetch the data and run the full analysis in the background.</p>
+ <form id="add-form">
+  <div class="add-controls"><input id="stock-symbol" name="symbol" maxlength="24" placeholder="NSE symbol, e.g. TRENT" autocomplete="off" required><button type="submit">Create stock request ↗</button></div>
+ </form>
+ <div class="add-status" id="add-status" role="status" aria-live="polite">You'll confirm the request on GitHub. Keep this page open to track when the stock appears.</div>
+ <button id="track-stock" type="button" class="chip" style="margin-top:10px" disabled>I've submitted the GitHub request — track it</button>
+</section>
+<div id="groups"></div>
+<div class="howto" id="how"><b>How stock intake works:</b> submit a stock request through the form above. GitHub verifies the request, then an automated background job fetches data, runs the Gemini-assisted analysis and publishes the result here. Telegram commands <code>/add</code>, <code>/remove</code>, <code>/list</code> and <code>/refresh</code> remain available too.<br>
+Data: Yahoo Finance (financials, prices), NSE filings, Google News; plain-English answers by Gemini. Anything marked <span class="unv">UNVERIFIED</span> could not be checked against data. Not investment advice.</div>
+</main>
+<script src="app.js"></script>
+<script>
+const GROUPS=[["ready","Ready — at the trigger"],["wait","Waiting for a breakout"],["avoid","Avoid for now (downtrend)"]];
+const SORTS={New:(a,b)=>(b.added||"").localeCompare(a.added||""),Upside:(a,b)=>(b.upside??-999)-(a.upside??-999),"P/E":(a,b)=>(a.pe??999)-(b.pe??999),"Near trigger":(a,b)=>dist(a)-dist(b)};
+function dist(s){return s.trigger&&s.price?Math.abs(s.trigger/s.price-1):9}
+let DATA=[],sortBy={};
+function row(s){
+ const sf=s.snowflake||{},total=Object.values(sf).reduce((a,b)=>a+b,0);
+ const tags=[];
+ if(s.red_flags)tags.push(`<span class="tag t-bad">${s.red_flags} red flag${s.red_flags>1?"s":""}</span>`);
+ if(s.results){const d=(new Date(s.results)-new Date())/864e5;if(d>=-1&&d<=10)tags.push(`<span class="tag t-warn">Results ${s.results}</span>`)}
+ if(s.darvas==="fresh breakout")tags.push(`<span class="tag t-good">Fresh breakout</span>`);
+ return `<a class="row" href="stock.html?s=${encodeURIComponent(s.symbol)}">
+ <div class="co"><b>${esc(s.name)}</b><span class="muted">${esc(s.symbol)} · ${esc(s.sector||"")}</span><div>${tags.join("")}</div></div>
+ <div class="num">₹${fmt(s.price)}<span class="was">${s.pct_from_52w_high??"–"}% from 52w high</span></div>
+ <div>${boxTag(s.darvas)}</div>
+ <div class="num">${s.trigger?"₹"+fmt(s.trigger):"–"}<span class="was">${s.trigger&&s.price?((s.trigger/s.price-1)*100).toFixed(1)+"% away":""}</span></div>
+ <div class="num hide">${s.fair_value?"₹"+fmt(s.fair_value):"–"}<span class="was ${s.upside>0?"up":"down"}">${s.upside!=null?(s.upside>0?"+":"")+s.upside+"%":""}</span></div>
+ <div class="num hide">${s.pe??"–"}</div>
+ <div>${miniFlake(sf,44)}<span class="was" style="text-align:center">${total}/30</span></div></a>`}
+function render(){
+ const g=document.getElementById("groups");
+ if(!DATA.length){g.innerHTML='<div class="empty">No stocks yet. Send <b>/add TICKER</b> to your bot.</div>';return}
+ g.innerHTML=GROUPS.map(([k,t])=>{let xs=DATA.filter(s=>(s.setup||"wait")===k);if(!xs.length)return"";
+  const sb=sortBy[k]||"Near trigger";xs=[...xs].sort(SORTS[sb]);
+  return `<div class="group"><div class="ghead"><h2>${t}</h2><span class="count">${xs.length}</span>
+  <div class="sorts">${Object.keys(SORTS).map(n=>`<button class="${n===sb?"on":""}" onclick="sortBy['${k}']='${n}';render()">${n}</button>`).join("")}</div></div>
+  <div class="list"><div class="row h"><div>Company</div><div>Price</div><div>Box</div><div>Trigger</div><div class="hide">Fair value</div><div class="hide">P/E</div><div>Score</div></div>${xs.map(row).join("")}</div></div>`}).join("")}
+async function loadWatchlist(){try{const r=await fetch("data/watchlist.json?"+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("Watchlist unavailable");const d=await r.json();DATA=d.stocks||[];document.getElementById("upd").textContent="Updated "+(d.updated||"").replace("T"," ");render();return DATA}catch(e){document.getElementById("add-status").textContent="Could not refresh the watchlist. Please retry in a moment.";return DATA}}
+loadWatchlist();
+let requestedSymbol="",pollTimer=null,pollCount=0;
+const addForm=document.getElementById("add-form"),symbolInput=document.getElementById("stock-symbol"),statusEl=document.getElementById("add-status"),trackBtn=document.getElementById("track-stock");
+addForm.addEventListener("submit",e=>{
+ e.preventDefault();
+ const symbol=symbolInput.value.trim().toUpperCase().replace(/\.NS$/,"");
+ if(!/^[A-Z0-9&-]{1,24}$/.test(symbol)){statusEl.textContent="Enter a valid NSE symbol using letters or numbers.";return}
+ requestedSymbol=symbol;
+ const title="Add stock: "+symbol;
+ const body="Please add "+symbol+" to the Ticker Analyst watchlist.\n\nRequested from the Ticker Analyst portal.";
+ const url="https://github.com/aniketsangodcar-crypto/wave-screener/issues/new?title="+encodeURIComponent(title)+"&body="+encodeURIComponent(body);
+ window.open(url,"_blank","noopener,noreferrer");
+ trackBtn.disabled=false;
+ statusEl.textContent="GitHub opened in a new tab. Submit the pre-filled issue there, then return here and tap “I've submitted the GitHub request — track it”.";
+});
+trackBtn.addEventListener("click",()=>{
+ if(!requestedSymbol){statusEl.textContent="Enter a stock symbol and create its GitHub request first.";return}
+ if(pollTimer)clearInterval(pollTimer);
+ pollCount=0;trackBtn.disabled=true;
+ statusEl.textContent="Watching for "+requestedSymbol+"… The analysis runs in the background and may take several minutes.";
+ const check=async()=>{
+  pollCount++;const stocks=await loadWatchlist();
+  const found=stocks.some(s=>String(s.symbol||"").toUpperCase()===requestedSymbol);
+  if(found){clearInterval(pollTimer);pollTimer=null;statusEl.textContent=requestedSymbol+" is now live in your watchlist. Refreshing the list…";trackBtn.disabled=false;return}
+  if(pollCount>=50){clearInterval(pollTimer);pollTimer=null;statusEl.textContent="Still waiting for "+requestedSymbol+". Check the GitHub issue for the workflow status, then tap track again.";trackBtn.disabled=false;return}
+  statusEl.textContent="Still processing "+requestedSymbol+"… checking again in 12 seconds.";
+ };
+ check();pollTimer=setInterval(check,12000);
+});
+</script>
+<script src="../desk-nav.js" defer></script>
+</body></html>

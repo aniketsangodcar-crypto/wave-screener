@@ -1,0 +1,34 @@
+{
+ "tickers": [
+  {
+   "symbol": "MOLBIO",
+   "added": "2026-12-12",
+   "peers": []
+  },
+  {
+   "symbol": "AEQUS",
+   "added": "2026-12-12",
+   "peers": []
+  },
+  {
+   "symbol": "MOTILALOFS",
+   "added": "2026-12-12",
+   "peers": []
+  },
+  {
+   "symbol": "HDFCBANK",
+   "added": "2026-12-13",
+   "peers": []
+  },
+  {
+   "symbol": "RBA",
+   "added": "2026-12-14",
+   "peers": []
+  },
+  {
+   "symbol": "RKFORGE",
+   "added": "2026-12-16",
+   "peers": []
+  }
+ ]
+}

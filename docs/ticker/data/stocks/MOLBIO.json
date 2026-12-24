@@ -1,0 +1,928 @@
+{
+ "symbol": "MOLBIO",
+ "updated": "2026-12-24T20:50+05:30",
+ "added": "2026-12-12",
+ "info": {
+  "name": "Molbio Diagnostics Limited",
+  "sector": "Healthcare",
+  "industry": "Medical Devices",
+  "summary": "Molbio Diagnostics Limited, a point-of-care diagnostics company, provides healthcare technologies to diagnose infectious and non-communicable diseases. It manufactures and sells chip based diagnostic devices, chips and reagents, X-ray equipment's, and single/dual detectors. It also offers disposable POCT devices, which includes dengue, malaria, and COVID-19 tests; Tabletop analysers, a portable machine that are used to perform molecular or immunodiagnostic tests to detect infectious diseases, such as tuberculosis, human papillomavrus, STIs, and GI disorders. In addition, the company offers Truenat, a multi-disease real-time polymerase chain reaction platform that enables treatment decisions for various infectious and non-communicable diseases, such as tuberculosis, human immunodeficiency virus, malaria, viral hepatitis, COVID-19, dengue, chikungunya, influenza, H1N1, HPV/cervical cancer, cholera, leprosy, etc.; and Truenat assays. The company was incorporated in 2000 and is based in Verna, India.",
+  "price": 1494.0,
+  "market_cap": 172168560640.0,
+  "beta": null,
+  "pe": 107.32758,
+  "forward_pe": 43.267097,
+  "yahoo_insiders_pct": 0.80807,
+  "promoter_pct": null,
+  "institutions_pct": 0.10993,
+  "dividend_yield": 0.0,
+  "shares_out": 115239996.0,
+  "employees": 1225,
+  "website": "https://www.molbiodiagnostics.com",
+  "target_mean": 1703.75,
+  "target_low": 1600.0,
+  "target_high": 1800.0,
+  "analysts": 4
+ },
+ "numbers": {
+  "q4": {
+   "revenue_cagr": 63.2,
+   "eps_cagr": null,
+   "revenue_up_years": "3/3",
+   "eps_up_years": "0/0",
+   "consistent": true,
+   "flags": [
+    "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable"
+   ],
+   "revenue_series_cr": [
+    [
+     2023,
+     332.5
+    ],
+    [
+     2024,
+     836.6
+    ],
+    [
+     2025,
+     1020.4
+    ],
+    [
+     2026,
+     1445.7
+    ]
+   ],
+   "eps_series": [
+    [
+     2026,
+     14.456266
+    ]
+   ]
+  },
+  "q5": {
+   "roic": 14.9,
+   "wacc": 13.1,
+   "spread": 1.8,
+   "beats": true,
+   "roe": null,
+   "roic_series": [
+    [
+     2023,
+     1.2
+    ],
+    [
+     2024,
+     9.3
+    ],
+    [
+     2025,
+     15.2
+    ],
+    [
+     2026,
+     14.9
+    ]
+   ],
+   "assumption": "WACC = CAPM (Rf 6.8%, ERP 6.5%, beta 1.0)",
+   "flags": []
+  },
+  "q6": {
+   "net_debt_cr": 79.5,
+   "cash_cr": 370.6,
+   "debt_cr": 450.1,
+   "net_debt_ebitda": 0.23,
+   "interest_cover": 8.4,
+   "verdict": "safe",
+   "flags": []
+  },
+  "q7": {
+   "fcf_conversion": 67.0,
+   "years": 4,
+   "fcf_cr": [
+    [
+     2023,
+     49.6
+    ],
+    [
+     2024,
+     -6.5
+    ],
+    [
+     2025,
+     232.4
+    ],
+    [
+     2026,
+     0.4
+    ]
+   ],
+   "net_income_cr": [
+    [
+     2023,
+     -0.7
+    ],
+    [
+     2024,
+     102.0
+    ],
+    [
+     2025,
+     145.1
+    ],
+    [
+     2026,
+     166.6
+    ]
+   ],
+   "verdict": "ok",
+   "flags": []
+  },
+  "q8": {
+   "insider_pct": null,
+   "institution_pct": 11.0,
+   "pledge_pct": null,
+   "aligned": null,
+   "flags": [
+    "Promoter shareholding not verified from an NSE shareholding-pattern source",
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+    "Promoter pledge not verified"
+   ]
+  },
+  "q9": {
+   "cfo_total_cr": 411.2,
+   "uses_cr": {
+    "capex": 135.3,
+    "dividends": 0.0,
+    "buybacks": 0.0,
+    "acquisitions": 86.6,
+    "debt_repaid": 27.5
+   },
+   "uses_pct_of_cfo": {
+    "capex": 33.0,
+    "dividends": 0.0,
+    "buybacks": 0.0,
+    "acquisitions": 21.0,
+    "debt_repaid": 7.0
+   },
+   "years": 4,
+   "flags": []
+  },
+  "q10": {
+   "pe": 107.3,
+   "pe_hist_median": null,
+   "pe_history": [],
+   "ev_fcf": null,
+   "ev_fcf_hist_median": null,
+   "ev_fcf_history": [],
+   "verdict": null,
+   "flags": [
+    "Historical P/E not computable",
+    "EV/FCF n/a (free cash flow negative, near zero or missing)"
+   ]
+  },
+  "cost_per_100": {
+   "year": 2026,
+   "items": [
+    {
+     "label": "Raw material / direct cost",
+     "per_100": 40.2
+    },
+    {
+     "label": "Staff + other running costs",
+     "per_100": 37.2
+    },
+    {
+     "label": "Wear & tear (depreciation)",
+     "per_100": 4.4
+    },
+    {
+     "label": "Interest to lenders",
+     "per_100": 2.2
+    },
+    {
+     "label": "Tax",
+     "per_100": 4.6
+    },
+    {
+     "label": "Profit kept for owners",
+     "per_100": 11.5
+    }
+   ],
+   "flags": []
+  },
+  "dividend_yield": 0.0,
+  "dcf": {
+   "meaningful": false,
+   "fair": null,
+   "reason": "no P/E anchor (neither own history nor a sector median)",
+   "method": "pe_band",
+   "method_label": "P/E band vs history/sector, adjusted for growth",
+   "street": {
+    "mean": 1703.8,
+    "lo": 1600.0,
+    "hi": 1800.0,
+    "n": 4,
+    "gap_pct": 14.0
+   },
+   "unverified": [
+    "P/E anchor is the sector median, not the stock's own history"
+   ],
+   "price": 1494.0,
+   "flags": [
+    "Not meaningful: no P/E anchor (neither own history nor a sector median)",
+    "UNVERIFIED: P/E anchor is the sector median, not the stock's own history"
+   ]
+  },
+  "checks": {
+   "items": {
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": false,
+    "q8": null,
+    "q9": true,
+    "q10": null
+   },
+   "passed": 4,
+   "answered": 5
+  },
+  "snowflake": {
+   "value": 3,
+   "future": 4,
+   "past": 5,
+   "health": 5,
+   "dividend": 0
+  }
+ },
+ "technicals": {
+  "close": 1497.2,
+  "rsi14": 58.0,
+  "macd": 11.32,
+  "macd_signal": 9.9,
+  "macd_histogram": 1.42,
+  "atr": 54.41,
+  "dma50": 1416.92,
+  "dma200": null,
+  "high_52w": 1686.8,
+  "pct_from_52w_high": -11.2,
+  "volume_vs_avg": 0.19,
+  "trend": "sideways",
+  "darvas": {
+   "status": "in box",
+   "top": 1673.7,
+   "bottom": 1228.5,
+   "days_in_box": 39,
+   "last_break": null
+  },
+  "breakout_zones": [
+   1527.5,
+   1580.0,
+   1673.7
+  ],
+  "support_zones": [
+   1416.92,
+   1386.7,
+   1228.5
+  ],
+  "swing": {
+   "setup": "avoid",
+   "note": "Verdict INSUFFICIENT DATA: no buy plan (Wave verdict unavailable)"
+  },
+  "chart": [
+   {
+    "d": "2026-08-17",
+    "c": 1041.7
+   },
+   {
+    "d": "2026-08-18",
+    "c": 1110.9
+   },
+   {
+    "d": "2026-08-19",
+    "c": 1036.65
+   },
+   {
+    "d": "2026-08-20",
+    "c": 1036.65
+   },
+   {
+    "d": "2026-08-21",
+    "c": 1098.45
+   },
+   {
+    "d": "2026-08-24",
+    "c": 1199.3
+   },
+   {
+    "d": "2026-08-25",
+    "c": 1227.35
+   },
+   {
+    "d": "2026-08-26",
+    "c": 1238.85
+   },
+   {
+    "d": "2026-08-27",
+    "c": 1144.15
+   },
+   {
+    "d": "2026-08-28",
+    "c": 1094.75
+   },
+   {
+    "d": "2026-08-31",
+    "c": 1086.3
+   },
+   {
+    "d": "2026-09-01",
+    "c": 1053.3
+   },
+   {
+    "d": "2026-09-02",
+    "c": 1107.8
+   },
+   {
+    "d": "2026-09-03",
+    "c": 1135.2
+   },
+   {
+    "d": "2026-09-04",
+    "c": 1160.5
+   },
+   {
+    "d": "2026-09-07",
+    "c": 1127.2
+   },
+   {
+    "d": "2026-09-08",
+    "c": 1117.5
+   },
+   {
+    "d": "2026-09-09",
+    "c": 1257.9
+   },
+   {
+    "d": "2026-09-10",
+    "c": 1509.4
+   },
+   {
+    "d": "2026-09-11",
+    "c": 1438.2
+   },
+   {
+    "d": "2026-09-15",
+    "c": 1356.8
+   },
+   {
+    "d": "2026-09-16",
+    "c": 1307.0
+   },
+   {
+    "d": "2026-09-17",
+    "c": 1285.3
+   },
+   {
+    "d": "2026-09-18",
+    "c": 1288.3
+   },
+   {
+    "d": "2026-09-21",
+    "c": 1218.8
+   },
+   {
+    "d": "2026-09-22",
+    "c": 1263.8
+   },
+   {
+    "d": "2026-09-23",
+    "c": 1313.2
+   },
+   {
+    "d": "2026-09-24",
+    "c": 1246.2
+   },
+   {
+    "d": "2026-09-25",
+    "c": 1246.0
+   },
+   {
+    "d": "2026-09-28",
+    "c": 1237.5
+   },
+   {
+    "d": "2026-09-29",
+    "c": 1255.6
+   },
+   {
+    "d": "2026-09-30",
+    "c": 1308.9
+   },
+   {
+    "d": "2026-10-01",
+    "c": 1513.1
+   },
+   {
+    "d": "2026-10-05",
+    "c": 1503.4
+   },
+   {
+    "d": "2026-10-06",
+    "c": 1501.1
+   },
+   {
+    "d": "2026-10-07",
+    "c": 1544.7
+   },
+   {
+    "d": "2026-10-08",
+    "c": 1479.2
+   },
+   {
+    "d": "2026-10-09",
+    "c": 1438.6
+   },
+   {
+    "d": "2026-10-12",
+    "c": 1442.3
+   },
+   {
+    "d": "2026-10-13",
+    "c": 1471.8
+   },
+   {
+    "d": "2026-10-14",
+    "c": 1461.2
+   },
+   {
+    "d": "2026-10-15",
+    "c": 1429.3
+   },
+   {
+    "d": "2026-10-16",
+    "c": 1574.4
+   },
+   {
+    "d": "2026-10-19",
+    "c": 1434.8
+   },
+   {
+    "d": "2026-10-21",
+    "c": 1322.6
+   },
+   {
+    "d": "2026-10-22",
+    "c": 1259.7
+   },
+   {
+    "d": "2026-10-23",
+    "c": 1239.1
+   },
+   {
+    "d": "2026-10-26",
+    "c": 1273.5
+   },
+   {
+    "d": "2026-10-27",
+    "c": 1265.8
+   },
+   {
+    "d": "2026-10-28",
+    "c": 1312.7
+   },
+   {
+    "d": "2026-10-29",
+    "c": 1302.6
+   },
+   {
+    "d": "2026-10-30",
+    "c": 1274.0
+   },
+   {
+    "d": "2026-11-02",
+    "c": 1314.1
+   },
+   {
+    "d": "2026-11-03",
+    "c": 1350.8
+   },
+   {
+    "d": "2026-11-04",
+    "c": 1381.8
+   },
+   {
+    "d": "2026-11-05",
+    "c": 1403.5
+   },
+   {
+    "d": "2026-11-06",
+    "c": 1339.3
+   },
+   {
+    "d": "2026-11-09",
+    "c": 1336.0
+   },
+   {
+    "d": "2026-11-11",
+    "c": 1318.6
+   },
+   {
+    "d": "2026-11-12",
+    "c": 1394.1
+   },
+   {
+    "d": "2026-11-13",
+    "c": 1493.2
+   },
+   {
+    "d": "2026-11-16",
+    "c": 1486.4
+   },
+   {
+    "d": "2026-11-17",
+    "c": 1484.1
+   },
+   {
+    "d": "2026-11-18",
+    "c": 1497.6
+   },
+   {
+    "d": "2026-11-19",
+    "c": 1526.4
+   },
+   {
+    "d": "2026-11-20",
+    "c": 1495.5
+   },
+   {
+    "d": "2026-11-23",
+    "c": 1446.9
+   },
+   {
+    "d": "2026-11-25",
+    "c": 1434.8
+   },
+   {
+    "d": "2026-11-26",
+    "c": 1523.9
+   },
+   {
+    "d": "2026-11-27",
+    "c": 1475.7
+   },
+   {
+    "d": "2026-11-30",
+    "c": 1453.8
+   },
+   {
+    "d": "2026-12-01",
+    "c": 1472.6
+   },
+   {
+    "d": "2026-12-02",
+    "c": 1449.2
+   },
+   {
+    "d": "2026-12-03",
+    "c": 1449.3
+   },
+   {
+    "d": "2026-12-04",
+    "c": 1422.9
+   },
+   {
+    "d": "2026-12-07",
+    "c": 1419.6
+   },
+   {
+    "d": "2026-12-08",
+    "c": 1438.2
+   },
+   {
+    "d": "2026-12-09",
+    "c": 1452.4
+   },
+   {
+    "d": "2026-12-10",
+    "c": 1445.0
+   },
+   {
+    "d": "2026-12-11",
+    "c": 1473.6
+   },
+   {
+    "d": "2026-12-14",
+    "c": 1490.5
+   },
+   {
+    "d": "2026-12-15",
+    "c": 1414.9
+   },
+   {
+    "d": "2026-12-16",
+    "c": 1440.2
+   },
+   {
+    "d": "2026-12-17",
+    "c": 1437.0
+   },
+   {
+    "d": "2026-12-18",
+    "c": 1414.5
+   },
+   {
+    "d": "2026-12-21",
+    "c": 1406.4
+   },
+   {
+    "d": "2026-12-22",
+    "c": 1450.4
+   },
+   {
+    "d": "2026-12-23",
+    "c": 1494.0
+   },
+   {
+    "d": "2026-12-24",
+    "c": 1497.2
+   }
+  ]
+ },
+ "answers": {
+  "q1": "Molbio makes money by selling proprietary Truenat point-of-care testing machines and their recurring consumable test kits for diseases like tuberculosis and hepatitis. An UNVERIFIED majority of sales comes from high-margin test kits alongside diagnostic devices and X-ray equipment, with exports contributing ₹120 crore in H1 FY27.",
+  "q2": "It has a strong moat with nearly 10,000 proprietary Truenat machines locked into India's public health network, creating recurring kit sales. However, pricing power is constrained because the government negotiates fixed rate contracts that can squeeze realizations and delay orders.",
+  "q3": "The Indian molecular and point-of-care diagnostics market is projected to grow at an UNVERIFIED 12% to 15% annual rate over the next five years. Growth is fueled by government disease-elimination programs and decentralized testing in rural primary healthcare centers.",
+  "q4": "Revenue surged from ₹332.5 crore in 2023 to ₹1,445.7 crore in 2026 at a 63.2% CAGR, growing every single year. Five-year EPS consistency cannot be verified due to short reporting history, though net profit swung from a ₹0.7 crore loss in 2023 to ₹166.6 crore in 2026.",
+  "q5": "Yes, its return on invested capital was 14.9% in 2026, beating the estimated 13.1% cost of capital. This provides a positive 1.8% economic spread, recovering well from 1.2% in 2023.",
+  "q6": "The balance sheet is safe with net debt to EBITDA at just 0.23x and an interest cover of 8.4x. It held ₹370.6 crore in cash against ₹450.1 crore of debt in 2026, and management reported turning net cash by September 2026.",
+  "q7": "Cash conversion is poor and erratic, averaging 67% over four years but dropping to near zero in 2026. While the company reported ₹166.6 crore in net profit in 2026, it generated merely ₹0.4 crore in free cash flow due to working capital needs.",
+  "q8": "Institutions own 11.0% of the company, but promoter holding and pledge data are UNVERIFIED from exchange filings. Alignment cannot be fully judged without verified insider ownership details.",
+  "q9": "Over four years, the company generated ₹411.2 crore in operating cash, spending 33% on capex (₹135.3 crore) and 21% on acquisitions (₹86.6 crore). No cash was returned to shareholders via dividends or buybacks.",
+  "q10": "Valuation is expensive at a P/E of 107.3x with no historical baseline available. The top bear risk is extreme reliance on centralized government tenders, where bureaucratic delays or margin renegotiations directly stall quarterly cash flow.",
+  "unit_economics": [
+   {
+    "metric": "Direct cost per ₹100 of revenue",
+    "value": 40.2,
+    "plain": "For every ₹100 earned from diagnostic sales, ₹40.2 goes directly into raw materials and components.",
+    "source": "computed"
+   },
+   {
+    "metric": "Operating profit per ₹100 of revenue",
+    "value": 22.6,
+    "plain": "After paying production, staff, and running costs, Molbio keeps ₹22.6 as core operating profit from every ₹100 of revenue.",
+    "source": "computed"
+   }
+  ],
+  "industry_metric": "Direct manufacturing cost per test kit",
+  "bull": "Expansion of the 10,000-machine Truenat network into hepatitis, oncology, and veterinary applications provides massive runway for high-margin recurring cartridge sales.",
+  "bear": "Overdependence on government tender timelines exposes the business to severe revenue lumpiness and weak free cash conversion.",
+  "verdict": "Molbio owns a dominant public-health testing platform, but extreme valuation and weak cash flow demand patience. HOLD-WATCH",
+  "peer_note": "Molbio's direct cost of ₹40.2 per ₹100 of revenue matches Poly Medicure (₹40.3) and Tarsons (₹37.8), but its 23% margin lags Dr. Lal PathLabs' 31%.",
+  "flags": [
+   "Only 4 years of financial statements available; 5-year track record unverified",
+   "Promoter shareholding and pledge percentage not available",
+   "Historical valuation multiples (P/E, EV/FCF) not computable",
+   "UNVERIFIED: Segment-wise device vs reagent revenue split and 5-year industry growth rate"
+  ]
+ },
+ "peers": [
+  {
+   "symbol": "POLYMED",
+   "name": "Poly Medicure Limited",
+   "revenue_cr": 1875.3,
+   "ebitda_margin": 27.5,
+   "direct_cost_per_100": 40.3,
+   "revenue_cagr": 18.9,
+   "roic": 12.8,
+   "net_debt_ebitda": -0.99,
+   "pe": 63.8
+  },
+  {
+   "symbol": "TARSONS",
+   "name": "Tarsons Products Limited",
+   "revenue_cr": 422.5,
+   "ebitda_margin": 33.9,
+   "direct_cost_per_100": 37.8,
+   "revenue_cagr": 14.3,
+   "roic": 2.9,
+   "net_debt_ebitda": 2.57,
+   "pe": 190.8
+  },
+  {
+   "symbol": "LALPATHLAB",
+   "name": "Dr. Lal PathLabs Limited",
+   "revenue_cr": 2762.9,
+   "ebitda_margin": 31.0,
+   "direct_cost_per_100": 19.3,
+   "revenue_cagr": 11.1,
+   "roic": 38.3,
+   "net_debt_ebitda": -1.32,
+   "pe": 56.2
+  }
+ ],
+ "red_flags": [],
+ "results_date": null,
+ "insiders": {
+  "buy_cr": 0.0,
+  "sell_cr": 0.0,
+  "days": 90
+ },
+ "news": [
+  {
+   "id": "CBMiugFBVV95cUxPY1ZTcmtRREMteFFCNmJ5eTh3ZVJxNmxjS2U5QkFlRFE3UDdqU2Zscy13cUdHOEVBOFFkUEdSMjRNbkc3SDVJdnZMSkNZckRQRGpITkc4OGNWRnk0YjdlMXJKZE1ydjE2cy1yWm1MU3Vpb05oVWJJeFhDNUxUQ1F2b2hHTUIxLUdFa2wxRG9DZllMSjcwTnVIcEQ2S3oxRXRnbXFpQ2U3UFpfVU1RNEFNU1c3NmpwMnlQakE",
+   "title": "Molbio Diagnostics passes all seven postal ballot resolutions - scanx.trade",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPY1ZTcmtRREMteFFCNmJ5eTh3ZVJxNmxjS2U5QkFlRFE3UDdqU2Zscy13cUdHOEVBOFFkUEdSMjRNbkc3SDVJdnZMSkNZckRQRGpITkc4OGNWRnk0YjdlMXJKZE1ydjE2cy1yWm1MU3Vpb05oVWJJeFhDNUxUQ1F2b2hHTUIxLUdFa2wxRG9DZllMSjcwTnVIcEQ2S3oxRXRnbXFpQ2U3UFpfVU1RNEFNU1c3NmpwMnlQakE?oc=5",
+   "date": "Thu, 24 Dec 2026 14:11:58 GMT",
+   "source": "scanx.trade"
+  },
+  {
+   "id": "CBMibkFVX3lxTFBNNXZWdWRSTEdkTFZlal93QXdseVI1bm5BT0R2WVhlRHl3cG53QTktUHRLejBhOVZjNjZJZ0hmV1pzQXQ1eFhMOWFENHZOVVppd192SGJwOUNHeTFvaGFRc1VubWpQNUc0VWVpY0N3",
+   "title": "MOLBIO DIAGNOSTICS LTD Share Price - Upstox",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBNNXZWdWRSTEdkTFZlal93QXdseVI1bm5BT0R2WVhlRHl3cG53QTktUHRLejBhOVZjNjZJZ0hmV1pzQXQ1eFhMOWFENHZOVVppd192SGJwOUNHeTFvaGFRc1VubWpQNUc0VWVpY0N3?oc=5",
+   "date": "Tue, 22 Dec 2026 22:04:16 GMT",
+   "source": "Upstox"
+  },
+  {
+   "id": "CBMiX0FVX3lxTE5keDlGRUNHOHBkSl9Cb2lNU2xCY1Z6WjhPVWtMVnVYMFQ4LTBoTWNTRURwYWY2clQ0dGpFN0xzNVpxMUY2UDRxRUlTckhNSkh0MjE1LWgwd3BuY19sc08w",
+   "title": "MOLBIO Share Price Today - Molbio Diagnostics on NSE/BSE - scanx.trade",
+   "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5keDlGRUNHOHBkSl9Cb2lNU2xCY1Z6WjhPVWtMVnVYMFQ4LTBoTWNTRURwYWY2clQ0dGpFN0xzNVpxMUY2UDRxRUlTckhNSkh0MjE1LWgwd3BuY19sc08w?oc=5",
+   "date": "Tue, 22 Dec 2026 19:33:22 GMT",
+   "source": "scanx.trade"
+  },
+  {
+   "id": "CBMiiAFBVV95cUxOaG1OdGR1MHZ5QXFxQTlFbTlEdkZ6Z182QU54QjVDSzRCTHJKTVdUb2lBdFVYVWwxOENxaWFaSnJFNUZuU1dPWWFnZFUtbW5WX1pjWVliU1d4MzFkSF9aejh6a3J4aW5IaXlyYlBmOG1sVHgxRG5OV3BwTFhlQm9RUVNTUkZzSWky",
+   "title": "Molbio Diagnostics Ltd. Share Price Today - Molbio Diagnostics Ltd. Stock Price Live NSE/BSE - CNBC TV18",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaG1OdGR1MHZ5QXFxQTlFbTlEdkZ6Z182QU54QjVDSzRCTHJKTVdUb2lBdFVYVWwxOENxaWFaSnJFNUZuU1dPWWFnZFUtbW5WX1pjWVliU1d4MzFkSF9aejh6a3J4aW5IaXlyYlBmOG1sVHgxRG5OV3BwTFhlQm9RUVNTUkZzSWky?oc=5",
+   "date": "Thu, 17 Dec 2026 10:25:00 GMT",
+   "source": "CNBC TV18"
+  },
+  {
+   "id": "CBMiugFBVV95cUxPM2NBNEJVbVEyMk5ucVFzRElXUlN4UGhqUXlJeFlTMVBfdDZLeDNBN2NvYUJLZXJtWVlxLWVsekJwXzJxQjQwRnVPYjhzd3BwNDFHbmxibGtJcFZlV3phaldxUDBZbWF2NnNtT1RGQUFzdXZicktIY1hKcmQxamwwR0NYWlBJZmJ3VllEMzZGd1B4TnpWMkRONVRVRUdQRl9ZQWRDLU43NVJrRWhwU3N1RGZubTI5LXJCVGc",
+   "title": "Kotak Mahindra Mutual Fund crosses 5% stake in Molbio Diagnostics - scanx.trade",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPM2NBNEJVbVEyMk5ucVFzRElXUlN4UGhqUXlJeFlTMVBfdDZLeDNBN2NvYUJLZXJtWVlxLWVsekJwXzJxQjQwRnVPYjhzd3BwNDFHbmxibGtJcFZlV3phaldxUDBZbWF2NnNtT1RGQUFzdXZicktIY1hKcmQxamwwR0NYWlBJZmJ3VllEMzZGd1B4TnpWMkRONVRVRUdQRl9ZQWRDLU43NVJrRWhwU3N1RGZubTI5LXJCVGc?oc=5",
+   "date": "Tue, 22 Dec 2026 04:12:32 GMT",
+   "source": "scanx.trade"
+  },
+  {
+   "id": "CBMikwFBVV95cUxPX21LazVKbjY3TU9tcWw2MnJ5MjYwZmZ2MmhDU1RoRU10QkFicXN5c0ktd3YxR1JlQXlSV01nY1NBLUZZdWVsZjExeUk2aUlTSnBvLWxSbEFPM3RsdDlFZ19oUEpFdTBtV2NmMDg4aHhOSF9WTlM5dm9nZUJIWWMwRVBPUFhyWWx6SUotdTEyXzhCZzQ",
+   "title": "Molbio Diagnostics Share Price Over 8% After Strong Post-IPO Rally - Kotak Neo",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPX21LazVKbjY3TU9tcWw2MnJ5MjYwZmZ2MmhDU1RoRU10QkFicXN5c0ktd3YxR1JlQXlSV01nY1NBLUZZdWVsZjExeUk2aUlTSnBvLWxSbEFPM3RsdDlFZ19oUEpFdTBtV2NmMDg4aHhOSF9WTlM5dm9nZUJIWWMwRVBPUFhyWWx6SUotdTEyXzhCZzQ?oc=5",
+   "date": "Wed, 16 Sep 2026 07:00:00 GMT",
+   "source": "Kotak Neo"
+  },
+  {
+   "id": "CBMizwFBVV95cUxPc2Zaa3JiSWtoajdxdm1VRGxGS0lxUk4tNGhjaFp4TnUxMEU5aTJtU09odk9qb0xLeDVsdEltWGdPT25nQ3FfSVpuTXR4TnFyWG9XVl9UazQ5empjcFZUMXZlcTZza19lM1dkQlZxa3NUVTJrV0c4ck9qSFpYenBZSk9zQ2lPS0lmSWZYNVJOeFpLQW11cmRtdmJqQmhNcXJJWHVqelhUejZlUUJ0b21GenVaVTBRY29NM3N4WFpPZi1CV2RoYk1XZW5lUDU4VzjSAdQBQVVfeXFMTUVEVXBXdk5zQjhPVmpjRk9OUFNvZjQ3dUNaZ1lrOE40bm92aFgwcXppazBwRUFvSW5WT2hvdzVEQmU1dDRHb1dIN0hPcGtWeTNHbzNmUTVsWG92VG1JRE9IMGtDUzRZN0h0ZHdWTC1IaDFRMDgwUjY4WUlDTF9DZDVOb0tub1VrR3p0U3ZnX0QxN0Z3UTBUWmdmRXU2TWs1Qmh2UGZpNWxPd1IyeGFfSU8xLWV5ZkktWXl3QjE4eTRXSGVIazRxRDdoVXp1eFlNbURZYks",
+   "title": "Molbio gains 9% as Jefferies assigns 'Buy' tag on innovation-led model - Business Standard",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPc2Zaa3JiSWtoajdxdm1VRGxGS0lxUk4tNGhjaFp4TnUxMEU5aTJtU09odk9qb0xLeDVsdEltWGdPT25nQ3FfSVpuTXR4TnFyWG9XVl9UazQ5empjcFZUMXZlcTZza19lM1dkQlZxa3NUVTJrV0c4ck9qSFpYenBZSk9zQ2lPS0lmSWZYNVJOeFpLQW11cmRtdmJqQmhNcXJJWHVqelhUejZlUUJ0b21GenVaVTBRY29NM3N4WFpPZi1CV2RoYk1XZW5lUDU4VzjSAdQBQVVfeXFMTUVEVXBXdk5zQjhPVmpjRk9OUFNvZjQ3dUNaZ1lrOE40bm92aFgwcXppazBwRUFvSW5WT2hvdzVEQmU1dDRHb1dIN0hPcGtWeTNHbzNmUTVsWG92VG1JRE9IMGtDUzRZN0h0ZHdWTC1IaDFRMDgwUjY4WUlDTF9DZDVOb0tub1VrR3p0U3ZnX0QxN0Z3UTBUWmdmRXU2TWs1Qmh2UGZpNWxPd1IyeGFfSU8xLWV5ZkktWXl3QjE4eTRXSGVIazRxRDdoVXp1eFlNbURZYks?oc=5",
+   "date": "Wed, 30 Sep 2026 07:00:00 GMT",
+   "source": "Business Standard"
+  },
+  {
+   "id": "CBMikAJBVV95cUxQTjFxVlVqajBiQWpDaWFEYmJlNkMxQkd4OVIxRDdBTUg5RTZVMGZtOTMzM3g4M2xvTTdCX0poc2Z0V3dlTUViQWVmYnBoVGw5bXVoTkhVWkItbVlMTXktd0RUczRWNHFUT0laT1ZfMUZmWTRzbFBoSDNiWm5GcE9ucG11Rkdxd3dkRWJvdkFYbmxtYkltSk8ycTZRNGw4RnZDRXZzX3owcWc5S0VFd1FBbFl5cHFLOUZsLWRUVElqWUtGd0pObmdzVFZTMUZraEJ2enpkLTRWOEtGa3Z2dFZCdWNvc3EwM3RYbDVfbkcxLU5qSG45dkI4Ql94TmxXaTN2Rjh1WDJoejhOVFJ5cW5xNtIBlgJBVV95cUxON2E0OXdCVGd3RU1zRDNVd0tYOXFhYmNQTkU3OG9XV1ZHeVRSWkRKQ3J2YV9ZU1drNENFYnVmcWp6cnhVWXBtdjcwVTlFS3FxSjZ3cXV1by1aVWxsck5mYm10VElZU1hydWtxTmY4eV9tUm9zTjFCYTBkUmpoU3pBbzJKVkR4WnlPTE1SZ2xoS0J5M0ZIdXN1RVdVTDVUWTlvLVhRZnR2WlQxSUJiUk5sTlJ2YUgxVEg1cmJ4Uk15UVBqeUxCVDlSUENHeTR5YXU2WlpTRDRkcUUtNWNKRWVGVzdKWFZSYjZEY25tbUhUYVlOVGV3eDhHUzRWSTc0TXo4REItdzBkYnNYNWdKOUdtUk92aGRQdw",
+   "title": "Molbio Diagnostics shares jump 5% as HDFC MF buys 1.99% stake via bulk deal | Newly listed stock up 71% from IPO price - Livemint",
+   "link": "https://news.google.com/rss/articles/CBMikAJBVV95cUxQTjFxVlVqajBiQWpDaWFEYmJlNkMxQkd4OVIxRDdBTUg5RTZVMGZtOTMzM3g4M2xvTTdCX0poc2Z0V3dlTUViQWVmYnBoVGw5bXVoTkhVWkItbVlMTXktd0RUczRWNHFUT0laT1ZfMUZmWTRzbFBoSDNiWm5GcE9ucG11Rkdxd3dkRWJvdkFYbmxtYkltSk8ycTZRNGw4RnZDRXZzX3owcWc5S0VFd1FBbFl5cHFLOUZsLWRUVElqWUtGd0pObmdzVFZTMUZraEJ2enpkLTRWOEtGa3Z2dFZCdWNvc3EwM3RYbDVfbkcxLU5qSG45dkI4Ql94TmxXaTN2Rjh1WDJoejhOVFJ5cW5xNtIBlgJBVV95cUxON2E0OXdCVGd3RU1zRDNVd0tYOXFhYmNQTkU3OG9XV1ZHeVRSWkRKQ3J2YV9ZU1drNENFYnVmcWp6cnhVWXBtdjcwVTlFS3FxSjZ3cXV1by1aVWxsck5mYm10VElZU1hydWtxTmY4eV9tUm9zTjFCYTBkUmpoU3pBbzJKVkR4WnlPTE1SZ2xoS0J5M0ZIdXN1RVdVTDVUWTlvLVhRZnR2WlQxSUJiUk5sTlJ2YUgxVEg1cmJ4Uk15UVBqeUxCVDlSUENHeTR5YXU2WlpTRDRkcUUtNWNKRWVGVzdKWFZSYjZEY25tbUhUYVlOVGV3eDhHUzRWSTc0TXo4REItdzBkYnNYNWdKOUdtUk92aGRQdw?oc=5",
+   "date": "Thu, 01 Oct 2026 07:00:00 GMT",
+   "source": "Livemint"
+  },
+  {
+   "id": "CBMiW0FVX3lxTE96aWRYQUxpV280d2lnbGZmS0pxcS1LZ19JOVFPN245Z1dUYVplLWVIdlFNZW1uRVZVUXBuRjFLaEZjRElOaDhFUV9HbkhvdEpuY2t0d2lnV25sbVE",
+   "title": "MOLBIO Share Price Today - Molbio Diagnostics Stock Analysis - Equitypandit",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE96aWRYQUxpV280d2lnbGZmS0pxcS1LZ19JOVFPN245Z1dUYVplLWVIdlFNZW1uRVZVUXBuRjFLaEZjRElOaDhFUV9HbkhvdEpuY2t0d2lnV25sbVE?oc=5",
+   "date": "Sat, 15 Aug 2026 23:52:28 GMT",
+   "source": "Equitypandit"
+  }
+ ],
+ "announcements": [
+  {
+   "id": "106892508",
+   "date": "21-Dec-2026 14:15:18",
+   "subject": "General Updates",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about General Updates regarding change in the Corporate Office of the Registrar and Share Transfer Agent (RTA) of the Company",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_21122026141454_Intimation_of_Change.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106869662",
+   "date": "24-Nov-2026 15:54:32",
+   "subject": "Copy of Newspaper Publication",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Copy of Newspaper Publication regarding dispatch of Postal Ballot Notice.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_24112026155422_Intimation_Post_Dispatch_Newspaper_Postal_Ballot.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106868703",
+   "date": "23-Nov-2026 12:33:05",
+   "subject": "Shareholders meeting",
+   "text": "Molbio Diagnostics Limited has informed the Exchange regarding Notice of Postal Ballot",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_23112026123252_Intimation_of_Postal_Ballot-Signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106866375",
+   "date": "19-Nov-2026 17:41:49",
+   "subject": "Updates",
+   "text": "Molbio Diagnostics Limited has informed the Exchange regarding 'Newspaper Advertisements for proposed Postal Ballot Notice and remote e-voting'.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_19112026174042_Covering_Letter_Newspapers_Signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106855514",
+   "date": "11-Nov-2026 18:16:59",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Transcript of Earnings Call with analysts and investors for the quarter and half year ended on September 30, 2026",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_11112026181646_Covering_Letter_Transript_30092026_Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106853393",
+   "date": "09-Nov-2026 15:15:41",
+   "subject": "Copy of Newspaper Publication",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Copy of Newspaper Publication of Un-audited Financial Results (Standalone & Consolidated) for the quarter and half year ended September 30, 2026.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_09112026151529_INtimation_Newpaper_printing_Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106851624",
+   "date": "06-Nov-2026 20:00:42",
+   "subject": "Monitoring Agency Report",
+   "text": "Monitoring Agency Report on the utilization of proceeds raised through issuanceof equity shares by way of Public Issue of the Company",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_06112026200033_Intimation_Monitoring_Agency_report_Signed.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
+  {
+   "id": "106849044",
+   "date": "05-Nov-2026 23:05:34",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Link of Recording of Earnings Call held on November 05,2026  for the quarter and half year ended September30, 2026.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_05112026230157_Intimation_of_Audio_recording_Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106848007",
+   "date": "05-Nov-2026 17:55:45",
+   "subject": "Investor Presentation",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Investor Presentation",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_05112026175504_Intimation_Investor_Presentation-Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106847893",
+   "date": "05-Nov-2026 17:38:58",
+   "subject": "Investor Presentation",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Investor Presentation",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_05112026173846_Intimation_Investor_Presentation-Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106847840",
+   "date": "05-Nov-2026 17:31:21",
+   "subject": "Outcome of Board Meeting",
+   "text": "Molbio Diagnostics Limited has submitted to the Exchange, the financial results for the period ended September 30, 2026.",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_05112026172551_BM_Outcome_Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  },
+  {
+   "id": "106840562",
+   "date": "02-Nov-2026 19:48:33",
+   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
+   "text": "Molbio Diagnostics Limited has informed the Exchange about Schedule of meet",
+   "url": "https://nsearchives.nseindia.in/corporate/MOLBIO_02112026194812_Investors_Call-Signed.pdf",
+   "investor_doc": true,
+   "red_flags": []
+  }
+ ],
+ "reports": [],
+ "data_flags": [
+  "EV/FCF n/a (free cash flow negative, near zero or missing)",
+  "Historical P/E not computable",
+  "Historical valuation multiples (P/E, EV/FCF) not computable",
+  "Not meaningful: no P/E anchor (neither own history nor a sector median)",
+  "Only 4 years of financial statements available; 5-year track record unverified",
+  "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Promoter pledge not verified",
+  "Promoter shareholding and pledge percentage not available",
+  "Promoter shareholding not verified from an NSE shareholding-pattern source",
+  "UNVERIFIED: P/E anchor is the sector median, not the stock's own history",
+  "UNVERIFIED: Segment-wise device vs reagent revenue split and 5-year industry growth rate",
+  "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+ ],
+ "verdict": {
+  "verdict": "INSUFFICIENT DATA",
+  "reason": "no Wave verdict for this symbol in the latest build",
+  "caps": [
+   "Wave verdict unavailable"
+  ],
+  "plan": null,
+  "source": null
+ }
+}
