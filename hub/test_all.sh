@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Every tool's own tests, each run from its own folder. Fails if a test touches published data.
+# Every tool's own tests, run in a throwaway copy: some of them overwrite docs/ with demo data.
 cd "$(dirname "$0")/.." || exit 1
+copy=$(mktemp -d); trap 'rm -rf "$copy"' EXIT
+git ls-files -z | tar --null -T - -cf - | tar -xf - -C "$copy"; cd "$copy" || exit 1
 bad=0
-t(){ echo "== $1"; (cd "$1" && shift && python3 -m pytest -q -p no:cacheprovider "$@") || bad=1; }
-t . ; t tools/darvas ; t tools/ticker ; t tools/grok
-t tools/value
-t tools/radar --deselect tests/test_radar.py::test_radar_demo_finds_the_pattern   # rewrites docs/data with demo data
-git diff --exit-code --stat -- docs data tools || { echo "tests changed published data"; bad=1; }
+for d in . tools/darvas tools/ticker tools/value tools/radar tools/grok; do
+  echo "== $d"; (cd "$d" && python3 -m pytest -q -p no:cacheprovider) || bad=1
+done
 exit $bad
