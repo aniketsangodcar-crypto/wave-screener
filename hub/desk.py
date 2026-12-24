@@ -14,6 +14,7 @@ import shutil
 import subprocess
 import sys
 import time
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
@@ -124,7 +125,7 @@ def daily_site():
     return True
 
 
-def environment(tool, alerts, now):
+def environment(tool, now):
     e = {**tool["env"], "DASHBOARD_URL": SITE}
     if tool["name"].startswith("wave"):
         after_close = now.hour >= 16
@@ -135,6 +136,21 @@ def environment(tool, alerts, now):
     if tool["name"].startswith("ticker"):
         e["PAGES_URL"] = SITE + "ticker"
     return e
+
+
+def can_alert():
+    """True only when Telegram confirms this bot can write to the owner's chat. Sends nothing. The old repos read the
+    result from docs/status.json and switch themselves off once it is true."""
+    token, chat = os.getenv("TELEGRAM_BOT_TOKEN"), (os.getenv("TELEGRAM_CHAT_ID") or "").strip()
+    if not (token and chat):
+        return False
+    try:
+        url = f"https://api.telegram.org/bot{token}/getChat?" + urllib.parse.urlencode({"chat_id": chat})
+        with urllib.request.urlopen(url, timeout=20) as r:
+            return bool(json.load(r).get("ok"))
+    except Exception as e:  # noqa: BLE001 - never print the exception text, it could hold the token
+        print("[desk] Telegram check failed:", type(e).__name__)
+        return False
 
 
 def follow_old_watchlist():
@@ -188,8 +204,9 @@ def main():
     print("[desk]", now.strftime("%a %d %b %H:%M IST"), "->", ", ".join(t["name"] for t in todo) or "nothing due")
     if a.list or not todo:
         return 0
-    alerts = bool(os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID"))
+    alerts = can_alert()
     status["alerts"] = alerts
+    status.setdefault("tools", {})
     if not alerts:
         follow_old_watchlist()
 
@@ -203,9 +220,12 @@ def main():
 
     bad, last_push = [], time.time()
     for tool in todo:
+        if status["tools"] and tool["limit"] >= 90 and time.time() - last_push > 60:
+            publish("desk: before " + tool["title"])        # do not hold finished results back behind a long tool
+            last_push = time.time()
         print(f"::group::{tool['title']}", flush=True)
         t0, started = time.time(), datetime.now(IST)
-        env = environment(tool, alerts, started)
+        env = environment(tool, started)
         ok = True
         for cmd in tool["cmds"]:
             ok = (history(tool["limit"]) if cmd[-1] == "HISTORY" else sh(cmd, tool["limit"], env)) and ok
