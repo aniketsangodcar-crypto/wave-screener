@@ -1,17 +1,17 @@
 {
  "symbol": "RBA",
- "updated": "2026-12-24T21:36+05:30",
+ "updated": "2026-12-24T22:49+05:30",
  "added": "2026-12-14",
  "info": {
   "name": "Restaurant Brands Asia Limited",
   "sector": "Consumer Cyclical",
   "industry": "Restaurants",
   "summary": "Restaurant Brands Asia Limited, together with its subsidiaries, operates quick service restaurant chains in India and Indonesia. It develops, establishes, operates, and franchises restaurants under the Burger King brand in India, as well as Burger King and POPEYES brands in Indonesia. The company was formerly known as Burger King India Limited and changed its name to Restaurant Brands Asia Limited in February 2022. Restaurant Brands Asia Limited was incorporated in 2013 and is based in Mumbai, India.",
-  "price": 88.42,
-  "market_cap": 62975160320.0,
+  "price": 89.1500015258789,
+  "market_cap": 63495091262.77306,
   "beta": 0.419,
   "pe": null,
-  "forward_pe": 132.71095,
+  "forward_pe": 147.0491225168721,
   "yahoo_insiders_pct": 0.47597,
   "promoter_pct": null,
   "institutions_pct": 0.28229,
@@ -245,10 +245,10 @@
     "lo": 88.0,
     "hi": 125.0,
     "n": 10,
-    "gap_pct": 25.3
+    "gap_pct": 24.3
    },
    "unverified": [],
-   "price": 88.42
+   "price": 89.1500015258789
   },
   "checks": {
    "items": {
@@ -1314,33 +1314,35 @@
   ]
  },
  "answers": {
-  "q1": "The company generates revenue by operating and franchising Burger King restaurants in India, alongside Burger King and Popeyes outlets in Indonesia. Segment splits are UNVERIFIED: approximately 75-80% from India and 20-25% from Indonesia.",
-  "q2": "It has almost no economic moat or pricing power due to intense fast-food competition and high customer price sensitivity. This weak pricing power is evident from its negative net profit margin of -6.6% in 2026.",
-  "q3": "The Indian quick-service restaurant industry is projected to grow at roughly UNVERIFIED: 15% to 20% annually over the next 5 years. This rapid expansion is driven by increasing urbanisation and a rising preference for eating out.",
-  "q4": "Revenue grew at an 11.2% CAGR from ₹2,054.3 crore in 2023 to ₹2,822.6 crore in 2026 across 4 available years. However, profits are consistently negative, with net losses exceeding ₹187 crore every single year.",
-  "q5": "No, ROIC of -0.4% fails to beat its 9.0% estimated cost of capital, leaving a negative spread of -9.4%. The company is actively destroying shareholder value.",
-  "q6": "The balance sheet is dangerously stretched with ₹1,773.5 crore in net debt against only ₹193.5 crore in cash. Net debt is 4.94 times EBITDA, and interest coverage is negative at -0.1.",
-  "q7": "Net income does not convert into cash because the business is unprofitable, losing ₹187.1 crore in 2026 alone. Free cash flow was negative ₹69.5 crore in 2026 due to heavy store construction spending.",
-  "q8": "Promoter holding details are UNVERIFIED from Indian exchange filings, but 40.0% of insider shares are pledged, creating a huge governance risk. Institutional investors hold 28.2% of the company.",
-  "q9": "Over 4 years, operating cash flow was ₹1,123.5 crore, but it spent ₹1,283.8 crore on capital expenditures and ₹775.9 crore on acquisitions. Growth spending significantly outstrips generated cash, forcing the company to rely on debt.",
-  "q10": "Valuation metrics like P/E and EV/FCF are meaningless because earnings and free cash flows remain persistently negative. The biggest risk is an unsustainable debt load of ₹1,967.0 crore that could trigger severe equity dilution.",
+  "q1": "The company makes money by operating quick service restaurants under the Burger King brand in India and Burger King and Popeyes brands in Indonesia. Exact revenue splits between segments are not provided in the summary data.",
+  "q2": "It has weak pricing power because it operates in a highly competitive fast-food sector where raw material costs consume 54.1% of revenue and profits are negative.",
+  "q3": "UNVERIFIED: The industry is expected to grow at 10% to 15% annually over the next 5 years, though exact forward growth rates are not in the provided text.",
+  "q4": "Revenue grew from ₹2,054.3 crore in 2023 to ₹2,822.6 crore in 2026, showing consistent top-line growth. EPS data is missing or incomplete for a full 5-year assessment.",
+  "q5": "No, ROIC is -0.4% which is well below the cost of capital of 9.0%, resulting in a negative spread of -9.4%.",
+  "q6": "The balance sheet is heavily stretched with a net debt of ₹1,773.5 crore, cash of ₹193.5 crore, and a high net debt to EBITDA ratio of 4.94.",
+  "q7": "No, net income remains consistently negative (e.g., -Rs 187.1 crore in 2026), and free cash flows fluctuate between positive and negative, failing to convert net income into steady cash.",
+  "q8": "Institutional ownership stands at 28.2%, but promoter stake and insider alignment are UNVERIFIED due to a lack of proper NSE shareholding pattern data.",
+  "q9": "Over 4 years, total cash flow from operations of ₹1,123.5 crore was outpaced by capital expenditures of ₹1,283.8 crore and acquisitions of ₹775.9 crore, forcing reliance on debt.",
+  "q10": "Valuation cannot be measured via P/E or EV/FCF because earnings and free cash flows are negative. The main bear risk is the heavy net debt burden of ₹1,773.5 crore exceeding projected cash flows.",
   "unit_economics": [
    {
-    "metric": "Direct Cost per ₹100 of Sales",
-    "value": "₹54.1",
-    "plain": "For every ₹100 of food sold, ₹54.1 goes entirely toward raw ingredients, leaving too little margin to cover store operating costs.",
+    "metric": "Direct Cost per ₹100 Revenue",
+    "value": "₹54.10",
+    "plain": "They spend ₹54.10 on raw materials and direct costs to generate every ₹100 of revenue.",
     "source": "computed"
    }
   ],
-  "industry_metric": "Direct Cost per ₹100 of Sales (COGS %)",
-  "bull": "Aggressive store expansion in India and the addition of Popeyes in Indonesia could eventually turn the company profitable if same-store sales improve.",
-  "bear": "Chronic net losses paired with a ₹1,773.5 crore net debt burden and 40% pledged shares put the company at severe financial risk.",
-  "verdict": "Unprofitable operations, capital destruction, and heavy leverage make this an uninvestable proposition for conservative investors; AVOID.",
-  "peer_note": "RBA spends ₹54.1 on raw materials per ₹100 of sales, worse than Jubilant FoodWorks at ₹48.7, and produces a negative ROIC of -0.4% compared to Jubilant's 10.2%.",
+  "industry_metric": "Direct Cost per ₹100 Revenue",
+  "bull": "Revenue is scaling upwards steadily past ₹2,800 crore, supported by active marketing campaigns like the Avengers-themed Fun Box.",
+  "bear": "The company suffers from chronic net losses, a negative ROIC, and a dangerous net debt load of ₹1,773.5 crore.",
+  "verdict": "Financials show deep-seated unprofitability and high leverage despite revenue growth. AVOID",
+  "peer_note": "RBA's direct cost of ₹54.10 per ₹100 is higher than peers like Jubilant FoodWorks (₹48.70) and Sapphire Foods (₹50.80), leading to weaker margins.",
   "flags": [
-   "5-year financial history unavailable; only 4 years provided",
-   "Promoter shareholding percentage not verified from an NSE shareholding pattern source",
-   "Geographic segment revenue split is unverified in the provided data"
+   "Only 4 years of statements available; 5-year view not verifiable",
+   "Promoter shareholding not verified from an NSE shareholding-pattern source",
+   "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+   "Historical P/E not computable",
+   "EV/FCF n/a"
   ]
  },
  "peers": [
@@ -1356,6 +1358,17 @@
    "pe": null
   },
   {
+   "symbol": "JUBLFOOD",
+   "name": "Jubilant FoodWorks Limited",
+   "revenue_cr": 9512.5,
+   "ebitda_margin": 20.9,
+   "direct_cost_per_100": 48.7,
+   "revenue_cagr": 22.6,
+   "roic": 10.2,
+   "net_debt_ebitda": 2.29,
+   "pe": 72.9
+  },
+  {
    "symbol": "SAPPHIRE",
    "name": "Sapphire Foods India Limited",
    "revenue_cr": 3125.3,
@@ -1365,17 +1378,6 @@
    "roic": 2.4,
    "net_debt_ebitda": 2.58,
    "pe": null
-  },
-  {
-   "symbol": "JUBLFOOD",
-   "name": "Jubilant FoodWorks Limited",
-   "revenue_cr": 9512.5,
-   "ebitda_margin": 20.9,
-   "direct_cost_per_100": 48.7,
-   "revenue_cagr": 22.6,
-   "roic": 10.2,
-   "net_debt_ebitda": 2.29,
-   "pe": 75.8
   }
  ],
  "red_flags": [
@@ -1410,18 +1412,18 @@
    "source": "TradingView"
   },
   {
-   "id": "CBMimAFBVV95cUxPVEJSQWs2Mmt1blJic0pRVTNDMVBjUWRFVkNXSjJUZUcwcnZiQ1VRVVFvOW9TOHlBMzZGMVBnZXROYlozbUxDQTB3VjJHQ2xwd0k4X0JKLWZpWWpQX0VaRU9nZ2RDR3BLYkFLZ2ZMaENnZ0otb2FEVVRDdzZUeFE2eDFCb1hSLUFLNF90akd3Ym1ybnU3WW05aw",
-   "title": "RBA minutes cool hopes of quick rate cuts as Aussie shares edge higher - Ticker News",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVEJSQWs2Mmt1blJic0pRVTNDMVBjUWRFVkNXSjJUZUcwcnZiQ1VRVVFvOW9TOHlBMzZGMVBnZXROYlozbUxDQTB3VjJHQ2xwd0k4X0JKLWZpWWpQX0VaRU9nZ2RDR3BLYkFLZ2ZMaENnZ0otb2FEVVRDdzZUeFE2eDFCb1hSLUFLNF90akd3Ym1ybnU3WW05aw?oc=5",
-   "date": "Tue, 22 Dec 2026 06:23:51 GMT",
-   "source": "Ticker News"
-  },
-  {
    "id": "CBMixwFBVV95cUxNcUZpa3FnSzlvYmszS3p5ek02aDhGUHZkN0xqLTZjOUVMbUtEX3lQVHhrU1k3VDVvQU9WX0JHVDJHOTB0WFhMRElkaGM0cXEtMTZPYXI0c1FvN1dSdDF3UkFuYkdiRmJ5SEs1T1pkX01UdHpkVTh0UzVJMU9qNkh4enZIaE1CVTlPcWRHb0RLd0ZvU3ltN0NBYjZWanpqTzVYeTdSLXFmSGpCWjFDMVBvQmdkVkM5Nk9nQTNGUnFJZm1jNnJRcWFN",
    "title": "Australian shares little changed, RBA minutes reinforce data-dependent moves - marketscreener.com",
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNcUZpa3FnSzlvYmszS3p5ek02aDhGUHZkN0xqLTZjOUVMbUtEX3lQVHhrU1k3VDVvQU9WX0JHVDJHOTB0WFhMRElkaGM0cXEtMTZPYXI0c1FvN1dSdDF3UkFuYkdiRmJ5SEs1T1pkX01UdHpkVTh0UzVJMU9qNkh4enZIaE1CVTlPcWRHb0RLd0ZvU3ltN0NBYjZWanpqTzVYeTdSLXFmSGpCWjFDMVBvQmdkVkM5Nk9nQTNGUnFJZm1jNnJRcWFN?oc=5",
    "date": "Tue, 22 Dec 2026 06:00:34 GMT",
    "source": "marketscreener.com"
+  },
+  {
+   "id": "CBMimAFBVV95cUxPVEJSQWs2Mmt1blJic0pRVTNDMVBjUWRFVkNXSjJUZUcwcnZiQ1VRVVFvOW9TOHlBMzZGMVBnZXROYlozbUxDQTB3VjJHQ2xwd0k4X0JKLWZpWWpQX0VaRU9nZ2RDR3BLYkFLZ2ZMaENnZ0otb2FEVVRDdzZUeFE2eDFCb1hSLUFLNF90akd3Ym1ybnU3WW05aw",
+   "title": "RBA minutes cool hopes of quick rate cuts as Aussie shares edge higher - Ticker News",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPVEJSQWs2Mmt1blJic0pRVTNDMVBjUWRFVkNXSjJUZUcwcnZiQ1VRVVFvOW9TOHlBMzZGMVBnZXROYlozbUxDQTB3VjJHQ2xwd0k4X0JKLWZpWWpQX0VaRU9nZ2RDR3BLYkFLZ2ZMaENnZ0otb2FEVVRDdzZUeFE2eDFCb1hSLUFLNF90akd3Ym1ybnU3WW05aw?oc=5",
+   "date": "Tue, 22 Dec 2026 06:23:51 GMT",
+   "source": "Ticker News"
   },
   {
    "id": "CBMinAFBVV95cUxQQ1lGRGRCckJoNzR6V1AyazY1LWpaTTl4RkowdUdYeC1KSDlnWEZYWExJQ2FQR2JWbmhyZFpUZ3pNQ2NEendaSjA1bXR6MEFoUjlqQTRlc002d2VCQUlFOGFtQ1BWWGZUT192WU1uOVV2UFU0S09CY1RPdEZBYUFmdUFPeHNGOUpXQ2RQTG9LN09qTEFSUTM2NEhGdEE",
@@ -1445,11 +1447,11 @@
    "source": "News24"
   },
   {
-   "id": "CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz",
-   "title": "RBA Sold About 36 Tons of Gold, a Bit Under Half of Holdings - Bloomberg.com",
-   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNZGw2SUFKTFNRcVV3YjlWdmdRT1hIWFB3X0ZybG1uVl9oSEd0V1hMbG1wek9ucm1RS2pTUUZXNWFXYkh5MFlhZ1NtLUdGM1c5a3RQUU4tLXc4OV9MaTd4MnBCVDlnbHRqRms0a1A0MUxoMk41Q0NLcG10NTUyUDNqOXR2ZFBqbHFpdEdTSU1PWWhIWU55eDNqNzRXWHlxZC1yb3BjTjBUd0JyaHdxeTFz?oc=5",
-   "date": "Tue, 15 Dec 2026 11:46:09 GMT",
-   "source": "Bloomberg.com"
+   "id": "CBMizwFBVV95cUxOcnpkUWRBMERxdVFVb1RJRDRpckJURWloZUhveV9oLTh2alBvM0VXUFNzOTBLWFRBR3RhcTEybTV1Zmo2TkpwcnJZd18tSTFHRjRMU2R3aTI0ZzRYLVUzUXBMZGlNa1F6ejZnNHRBTkhva0xRMFJXa3cyV3hHOFlVLUZtY2ZEQ2NqZEFSOUdWWWNGc2l1ejZXSDBXM1QyQnU1SVQ4UXA0V0FZM19JcktUOHAwendWZlNFSTFkX1p2dmF0VXhYV0lhX2k1TktsN0XSAdQBQVVfeXFMT1YwM1YxdWRiODJkVzNBWTRfRVBUN0JKNEhrZkpfYy1SNkxuMDFkQXYtRFczdHlaZUZ5b0NzY21TYk1rNUNBdUFzQ1JDck5JcVljNzNuV1NRWGtaZm9LQWdrMXpRWjRkaXlsQThtc0dBeUpKVURIeEs4dnE3LWJUTkl3U0NGVnoxb2k4V2MyZ0lacXU4VzBlVjJaN1pBSXZjVzc3aTNKeU9rNVMxeTUwUTFMaHhmYWR4clhhUHdrMF9lZWVzcjNQQ25PRTRvOHhRbzJhdlE",
+   "title": "RBA, Black Box, Tata Steel: Jatin Gedia shares 3 stock ideas for today - Business Standard",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOcnpkUWRBMERxdVFVb1RJRDRpckJURWloZUhveV9oLTh2alBvM0VXUFNzOTBLWFRBR3RhcTEybTV1Zmo2TkpwcnJZd18tSTFHRjRMU2R3aTI0ZzRYLVUzUXBMZGlNa1F6ejZnNHRBTkhva0xRMFJXa3cyV3hHOFlVLUZtY2ZEQ2NqZEFSOUdWWWNGc2l1ejZXSDBXM1QyQnU1SVQ4UXA0V0FZM19JcktUOHAwendWZlNFSTFkX1p2dmF0VXhYV0lhX2k1TktsN0XSAdQBQVVfeXFMT1YwM1YxdWRiODJkVzNBWTRfRVBUN0JKNEhrZkpfYy1SNkxuMDFkQXYtRFczdHlaZUZ5b0NzY21TYk1rNUNBdUFzQ1JDck5JcVljNzNuV1NRWGtaZm9LQWdrMXpRWjRkaXlsQThtc0dBeUpKVURIeEs4dnE3LWJUTkl3U0NGVnoxb2k4V2MyZ0lacXU4VzBlVjJaN1pBSXZjVzc3aTNKeU9rNVMxeTUwUTFMaHhmYWR4clhhUHdrMF9lZWVzcjNQQ25PRTRvOHhRbzJhdlE?oc=5",
+   "date": "Thu, 08 Oct 2026 07:00:00 GMT",
+   "source": "Business Standard"
   },
   {
    "id": "CBMiuAFBVV95cUxNZDlxNHpaeXZvQ3I5QlpfTkpUcnQxci1Qd3owUWd6V2l6N3Y0TlIzRDF6b205T0tzclNJVUltV29tazVlM0JUU1A4QTZMZ05Yb1BacVh6VVg1MFRpYkdPUFpRQ01oT280ZGVYUmZjNnBvVU5MWlYzX2lvQ1poTkQ0YWcwcmY2eGljYWhQRG1ralNqRWFjZWttWE5CZHpsNnRuY0xqc3MxWEUwYjFBdFVoa2l3ZzdVMGdp0gG-AUFVX3lxTE9oaWIzVi1ZempZcEtNclJYekM2YXdfOVN4NUc4RnJxVzlhMlFCWnljaVNBdzVNYXNJQkxuV1dxeUpjbTRUQUNNTGplV3F3WUVfaVBjeWJLcXhjdTVFaTZhMWJaLWZQY2UwUnhYWmRxVXB3MGdNTGI3WU1XcjdiV2w0aGZocV9qcXE2Q2JfNzNLR1lPRDlLVkdUR19USGF5WkpqcEtvYUZJai10REZkeF9JdzVOam1lLTlzX0VwV1E",
@@ -1460,6 +1462,15 @@
   }
  ],
  "announcements": [
+  {
+   "id": "106897235",
+   "date": "24-Dec-2026 16:04:44",
+   "subject": "Shareholders meeting",
+   "text": "Restaurant Brands Asia Limited has informed the Exchange regarding Notice of Postal Ballot",
+   "url": "https://nsearchives.nseindia.in/corporate/RBA_24122026160436_Finalupload.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
   {
    "id": "106894313",
    "date": "22-Dec-2026 18:35:44",
@@ -1585,15 +1596,6 @@
    "url": "https://nsearchives.nseindia.in/corporate/RBA_30102026174811_Finalupload.pdf",
    "investor_doc": true,
    "red_flags": []
-  },
-  {
-   "id": "106836656",
-   "date": "30-Oct-2026 16:47:45",
-   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
-   "text": "Restaurant Brands Asia Limited has informed the Exchange about Schedule of Investor Conference",
-   "url": "https://nsearchives.nseindia.in/corporate/RBA_30102026164730_Finalupload5Nov.pdf",
-   "investor_doc": true,
-   "red_flags": []
   }
  ],
  "reports": [
@@ -1622,14 +1624,13 @@
   }
  ],
  "data_flags": [
-  "5-year financial history unavailable; only 4 years provided",
+  "EV/FCF n/a",
   "EV/FCF n/a (free cash flow negative, near zero or missing)",
-  "Geographic segment revenue split is unverified in the provided data",
   "Historical P/E not computable",
   "Not meaningful: net debt (Rs 1,774 Cr) exceeds the value of projected cash flows",
   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Only 4 years of statements available; 5-year view not verifiable",
   "Promoter shareholding not verified from an NSE shareholding-pattern source",
-  "Promoter shareholding percentage not verified from an NSE shareholding pattern source",
   "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
  ],
  "verdict": {

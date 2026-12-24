@@ -2,7 +2,7 @@
  "cash": 1000000,
  "holdings": {},
  "pending": null,
- "last_date": "2026-12-23",
+ "last_date": "2026-12-24",
  "last_rebalance": null,
  "bench": 1000000,
  "history": [
@@ -15,9 +15,14 @@
    "date": "2026-12-23",
    "value": 1000000,
    "bench": 1000000
+  },
+  {
+   "date": "2026-12-24",
+   "value": 1000000,
+   "bench": 1000000
   }
  ],
  "trades": [],
  "market_view": "",
- "error": "XAI_API_KEY does not look like an xAI key: it should start with xai- and have no spaces, quotes or = signs"
+ "error": "XAI_API_KEY is empty"
 }

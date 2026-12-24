@@ -1,20 +1,20 @@
 {
  "symbol": "MOTILALOFS",
- "updated": "2026-12-24T21:36+05:30",
+ "updated": "2026-12-24T22:45+05:30",
  "added": "2026-12-12",
  "info": {
   "name": "Motilal Oswal Financial Services Limited",
   "sector": "Financial Services",
   "industry": "Capital Markets",
   "summary": "Motilal Oswal Financial Services Limited offers financial services in India. It operates through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments. The company offers wealth and asset management, private wealth management, and home finance; stock broking, securities brokerage, investment funds shares brokerage, and commodity contracts brokerage services; and financial and insurance services. It also offers institutional equities services, including cash and derivatives; private equity services; and investment banking services. It serves high net worth individuals; and mutual funds, foreign institutional investors, financial institutions, and corporate clients. Motilal Oswal Financial Services Limited was founded in 1987 and is headquartered in Mumbai, India.",
-  "price": 1306.9,
-  "market_cap": 788766130176.0,
+  "price": 1289.4000244140625,
+  "market_cap": 778204232078.8583,
   "beta": 0.359,
-  "pe": 29.695526,
-  "forward_pe": 21.442165,
+  "pe": 29.27128455423527,
+  "forward_pe": 21.15504540055886,
   "yahoo_insiders_pct": 0.52656,
   "promoter_pct": null,
-  "institutions_pct": 0.29518,
+  "institutions_pct": 0.2952,
   "dividend_yield": 0.0,
   "shares_out": 603539748.0,
   "employees": 12459,
@@ -164,7 +164,7 @@
    "flags": []
   },
   "q10": {
-   "pe": 29.7,
+   "pe": 29.3,
    "pe_hist_median": 29.9,
    "pe_history": [
     [
@@ -251,13 +251,13 @@
    },
    "method": "pe_history",
    "method_label": "P/E vs history on through-cycle earnings, adjusted for AUM/revenue growth",
-   "upside_base_pct": -37.3,
+   "upside_base_pct": -36.4,
    "street": {
     "mean": 1197.2,
     "lo": 1100.0,
     "hi": 1326.0,
     "n": 5,
-    "gap_pct": -8.4,
+    "gap_pct": -7.2,
     "model_vs_street_pct": -31.5
    },
    "unverified": [
@@ -266,8 +266,8 @@
    "bear": 656.0,
    "base": 820.0,
    "bull": 984.0,
-   "upside_base": -37.3,
-   "price": 1306.9,
+   "upside_base": -36.4,
+   "price": 1289.4000244140625,
    "flags": [
     "UNVERIFIED: AUM growth not available: revenue growth used as the proxy"
    ]
@@ -1339,32 +1339,39 @@
   ]
  },
  "answers": {
-  "q1": "Motilal Oswal makes money through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments.",
-  "q2": "The company relies on its strong brand and long-standing trust in retail broking and asset management to maintain pricing power. However, intense competition from discount brokers limits aggressive fee hikes.",
-  "q3": "The Indian financial services and capital markets industry is expected to grow at a UNVERIFIED: 15% CAGR over the next 5 years.",
-  "q4": "Revenue has grown strongly from ₹4,177.1 crore in 2023 to ₹9,374.0 crore projected for 2026. However, EPS has not grown consistently across the same period.",
-  "q5": "Return on Equity sits at 14.5%, but direct ROIC and cost of capital comparisons are not applicable for this financial sector firm.",
-  "q6": "The company holds cash of ₹14,453.2 crore against a net debt of ₹6,801.9 crore, resulting in a net debt to EBITDA ratio of 2.06.",
-  "q7": "Free cash flow is weak and negative, with a conversion rate of -115.0% over the last 4 years despite steady net income.",
-  "q8": "Institutional investors hold 29.5% of the company, and pledged shares stand at 0.0%. Exact promoter shareholding details are unverified from the provided data.",
-  "q9": "Over the past 4 years, operating cash flow was negative at -8263.5 crore, while the company spent ₹2,262.8 crore on debt repayment and ₹1,061.1 crore on dividends.",
-  "q10": "The current P/E of 29.7 is in line with its historical median of 29.9. The main bear risk is the heavy reliance on market-linked revenues which can plummet during a market downturn.",
+  "q1": "UNVERIFIED: The company makes money through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments.",
+  "q2": "UNVERIFIED: Its moat comes from trusted brand equity and a large client base in capital markets, though pricing power remains under pressure from discount brokers.",
+  "q3": "UNVERIFIED: The Indian financial services industry is expected to grow at around 12% to 15% CAGR over the next five years.",
+  "q4": "No, revenue grew strongly from ₹4,177.1 crore to ₹9,374.0 crore, but EPS grew inconsistently across the available years.",
+  "q5": "ROIC and WACC are not applicable for capital market firms, but the reported ROE stands at 14.5%.",
+  "q6": "The company has a net debt of ₹6,801.9 crore, total cash of ₹14,453.2 crore, and a net debt to EBITDA of 2.06.",
+  "q7": "No, free cash flow is weak with a conversion rate of -115.0%, showing cash burn of ₹6,159.7 crore in 2026 despite ₹1,869.3 crore net income.",
+  "q8": "Institutional holding is 29.5% with 0.0% pledge, while exact insider promoter holding requires verification from NSE pattern sources.",
+  "q9": "Out of ₹8,263.5 crore negative CFO, the company spent ₹677.8 crore on capex, ₹1,061.1 crore on dividends, ₹198.4 crore on buybacks, and ₹2,262.8 crore repaying debt.",
+  "q10": "The P/E of 29.3 is in line with its historical median of 29.9, and the main bear risk is extreme free cash flow volatility.",
   "unit_economics": [
    {
     "metric": "Direct cost per ₹100 of revenue",
-    "value": "₹48.60",
-    "plain": "They spend ₹48.60 in direct costs to generate every ₹100 of revenue.",
+    "value": "₹48.6",
+    "plain": "They spend ₹48.60 on direct costs for every ₹100 of revenue generated.",
+    "source": "computed"
+   },
+   {
+    "metric": "Staff and running cost per ₹100 of revenue",
+    "value": "₹10.1",
+    "plain": "They spend ₹10.10 on staff and other running costs for every ₹100 of revenue.",
     "source": "computed"
    }
   ],
-  "industry_metric": "cost per employee",
-  "bull": "Motilal Oswal is a well-established player benefiting from the structural shift of Indian savings into capital markets and mutual funds.",
-  "bear": "The negative free cash flow and high sensitivity to volatile stock market cycles pose significant downside risks.",
-  "verdict": "Earnings growth is strong, but poor cash conversion and cyclicality make this a HOLD-WATCH.",
-  "peer_note": "Motilal Oswal's direct cost of ₹48.60 per ₹100 is higher than Angel One's ₹30.10, indicating a different cost structure.",
+  "industry_metric": "Direct cost per ₹100 of revenue",
+  "bull": "Record quarterly profits driven by robust asset management growth provide strong earnings momentum.",
+  "bear": "Negative free cash flow conversion and high debt levels pose material risks during market downturns.",
+  "verdict": "Earnings growth is impressive, but weak cash generation makes this a HOLD-WATCH.",
+  "peer_note": "Motilal's direct cost of ₹48.60 per ₹100 is higher than peers like Angel One at ₹30.10 and 360 ONE at ₹25.00.",
   "flags": [
+   "Only 4 years of statements available; 5-year view not verifiable",
    "Promoter shareholding not verified from an NSE shareholding-pattern source",
-   "AUM growth not available: revenue growth used as the proxy"
+   "UNVERIFIED: AUM growth not available: revenue growth used as the proxy"
   ]
  },
  "peers": [
@@ -1377,18 +1384,18 @@
    "revenue_cagr": 19.6,
    "roic": null,
    "net_debt_ebitda": -4.52,
-   "pe": 30.7
+   "pe": 30.4
   },
   {
-   "symbol": "IIFLSEC",
-   "name": "IIFLSEC",
-   "revenue_cr": null,
-   "ebitda_margin": null,
-   "direct_cost_per_100": null,
-   "revenue_cagr": null,
+   "symbol": "NUVAMA",
+   "name": "Nuvama Wealth Management Limited",
+   "revenue_cr": 4630.7,
+   "ebitda_margin": 42.3,
+   "direct_cost_per_100": 33.1,
+   "revenue_cagr": 27.9,
    "roic": null,
-   "net_debt_ebitda": null,
-   "pe": null
+   "net_debt_ebitda": -6.5,
+   "pe": 28.8
   },
   {
    "symbol": "360ONE",
@@ -1399,7 +1406,7 @@
    "revenue_cagr": 31.9,
    "roic": null,
    "net_debt_ebitda": 4.06,
-   "pe": 43.3
+   "pe": 41.7
   }
  ],
  "red_flags": [
@@ -1638,9 +1645,9 @@
   }
  ],
  "data_flags": [
-  "AUM growth not available: revenue growth used as the proxy",
   "EV/FCF n/a (free cash flow negative, near zero or missing)",
   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Only 4 years of statements available; 5-year view not verifiable",
   "Promoter shareholding not verified from an NSE shareholding-pattern source",
   "UNVERIFIED: AUM growth not available: revenue growth used as the proxy",
   "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage.",

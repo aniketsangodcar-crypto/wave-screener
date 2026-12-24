@@ -1,17 +1,17 @@
 {
  "symbol": "RKFORGE",
- "updated": "2026-12-24T21:36+05:30",
+ "updated": "2026-12-24T22:51+05:30",
  "added": "2026-12-16",
  "info": {
   "name": "Ramkrishna Forgings Limited",
   "sector": "Industrials",
   "industry": "Metal Fabrication",
   "summary": "Ramkrishna Forgings Limited engages in the manufacture and sale of forged components for automobiles, railway wagons and coaches, and engineering parts in India and internationally. The company's products portfolio includes beam, knuckle, steering arm, tie-rod-arm, sector shaft, front hub, crankshaft, camshaft, connecting rod, piston, pitman arm, BC lever assembly, mounting bracket, yoke, UJ cross, wheel coupling, transmission gear and shaft, crown wheel, pinion, differential case and case cover, differential gear and pinion, spindle, rear axle shaft, spider, tube flange and shaft, tube yoke, input cold forged shaft, and aluminium forgings. It also offers bucket, backhoe bucket, shovel, track line and roller, bucket tooth, pivot pin, prop shaft, and bearing centre products; and wing nut, valve bonet, T-bolt socket joint, and tooth crusher hammer products. In addition, the company provides bogie frame and bolster, screw coupling, hanger, draw gear assembly, anti roll bar assembly, control arm support, center pivot pin, centering disc, traction center, and guide products. Further, it offers tractor-trailer products, such as trailer axle, air and mechanical suspension, landing leg, and bolton and weldable king pin products. The company offers products for various industries and sectors, including automotive, earth moving and mining, farm equipment, power, construction, general engineering, railways, and oil and gas, as well as for original equipment manufacturers. Ramkrishna Forgings Limited was incorporated in 1981 and is headquartered in Kolkata, India.",
-  "price": 888.3,
-  "market_cap": 164842913792.0,
+  "price": 878.4500122070312,
+  "market_cap": 163015035097.2736,
   "beta": 0.403,
-  "pe": 87.51724,
-  "forward_pe": 39.30531,
+  "pe": 86.5468012026632,
+  "forward_pe": 38.86947054013414,
   "yahoo_insiders_pct": 0.584,
   "promoter_pct": null,
   "institutions_pct": 0.13175,
@@ -179,7 +179,7 @@
    "flags": []
   },
   "q10": {
-   "pe": 87.5,
+   "pe": 86.5,
    "pe_hist_median": 37.0,
    "pe_history": [
     [
@@ -266,21 +266,21 @@
    },
    "method": "mid_cycle",
    "method_label": "Mid-cycle earnings x through-cycle sector P/E",
-   "upside_base_pct": -39.0,
+   "upside_base_pct": -38.3,
    "street": {
     "mean": 714.6,
     "lo": 550.0,
     "hi": 960.0,
     "n": 5,
-    "gap_pct": -19.6,
+    "gap_pct": -18.7,
     "model_vs_street_pct": -24.2
    },
    "unverified": [],
    "bear": 407.0,
    "base": 542.0,
    "bull": 651.0,
-   "upside_base": -39.0,
-   "price": 888.3,
+   "upside_base": -38.3,
+   "price": 878.4500122070312,
    "flags": []
   },
   "checks": {
@@ -1345,69 +1345,69 @@
   ]
  },
  "answers": {
-  "q1": "The company manufactures forged and cast metal components primarily for commercial vehicles, passenger cars, railways, and off-highway equipment. Based on Q2 FY27 order data, commercial and light vehicles drive over 80% of new business, with exports accounting for roughly 52%.",
-  "q2": "The company has a narrow moat built on customer qualification cycles and precision tooling, but pricing power is weak against major global automakers. High direct raw material costs of ₹64.2 per ₹100 of revenue leave margins vulnerable to steel price swings and freight inflation.",
-  "q3": "The global and Indian automotive forging industry is projected to expand at roughly UNVERIFIED: 5% to 7% annually over the next 5 years. Growth is primarily driven by vehicle production recovery, infrastructure push, and rising demand for machined railway components.",
-  "q4": "No, growth is highly inconsistent; while revenue grew at a 9.9% CAGR from ₹3,192.9 crore in 2023 to ₹4,238.1 crore in 2026, EPS collapsed at a negative 36.5% CAGR. Net profit plummeted from ₹415.0 crore in 2025 to just ₹71.8 crore in 2026.",
-  "q5": "No, ROIC fails to beat the cost of capital. ROIC has steadily declined from 11.7% in 2023 to 3.6% in 2026, falling well below its 8.8% WACC and yielding a negative value spread of -5.2%.",
-  "q6": "The balance sheet is stretched, carrying a high net debt of ₹2,281.6 crore against just ₹167.2 crore in cash. Net debt to EBITDA stands high at 3.95x, and interest cover is razor-thin at 1.6x.",
-  "q7": "No, earnings fail to convert into cash; 4-year cumulative free cash flow is negative ₹608.8 crore against ₹1,026.1 crore in cumulative net income, yielding a negative 59% conversion. Aggressive ongoing capex continues to consume operating cash flows.",
-  "q8": "Promoter ownership is unverified in the provided data, but an elevated 16.12% of shares are pledged, posing significant risk. Institutional investors hold a modest 13.2% stake.",
-  "q9": "Capital allocation is highly aggressive and poorly funded, with ₹2,847.5 crore in capex consuming 127% of total operating cash flow over four years. Acquisitions of ₹682.2 crore have forced the company to take on substantial debt despite modest debt repayments.",
-  "q10": "Valuation is extremely rich, with a trailing P/E of 87.5x compared to its historical median of 37.0x, while EV/FCF is unmeaningful due to negative cash flow. The primary bear risk is that excessive debt service crushes profitability if commercial vehicle demand slows down.",
+  "q1": "It manufactures and sells forged and cast metal components for automotive, railway, earthmoving, and general engineering sectors.",
+  "q2": "It has some customer stickiness through long-term qualification cycles, but lacks strong pricing power due to competitive metal fabrication markets.",
+  "q3": "UNVERIFIED: The Indian automotive and industrial components industry is expected to grow at around 8% to 10% annually over the next 5 years.",
+  "q4": "Revenue grew consistently from ₹3,192.9 crore in 2023 to ₹4,238.1 crore in 2026, but EPS declined from ₹248.1 crore to ₹71.8 crore in 2026.",
+  "q5": "No, ROIC of 3.6% in 2026 is below the estimated cost of capital of 8.8%.",
+  "q6": "Net debt is ₹2,281.6 crore with cash of ₹167.2 crore, resulting in a high net debt to EBITDA of 3.95 and a stretched interest coverage ratio of 1.6.",
+  "q7": "No, net income does not reliably convert to free cash flow, with cumulative FCF remaining deeply negative due to heavy capital expenditure.",
+  "q8": "Institutional holding is 13.2% and promoter pledge is 16.12%, while exact insider shareholding details are UNVERIFIED.",
+  "q9": "Management spent ₹2,847.5 crore on capex and ₹1,528.7 crore on debt repayment against total cash flow from operations of ₹2,238.6 crore.",
+  "q10": "Valuation is rich with a P/E of 86.5 compared to a historical median of 37.0, and the primary bear risk is high debt paired with low capital returns.",
   "unit_economics": [
    {
-    "metric": "Realisation per tonne",
-    "value": "UNVERIFIED: ₹2,15,000 per tonne",
-    "plain": "They incur roughly ₹1,76,000 in manufacturing and interest costs per tonne of forged steel and sell it for about ₹2,15,000.",
+    "metric": "Realization per tonne",
+    "value": "UNVERIFIED: ₹1.5 lakh per tonne",
+    "plain": "UNVERIFIED: They produce heavy forged metal components sold to global original equipment manufacturers.",
     "source": "UNVERIFIED"
    }
   ],
-  "industry_metric": "Raw material and manufacturing cost per tonne",
-  "bull": "Rapid ramp-up of new North American export contracts and expanded high-margin casting capacity could deliver strong operating leverage and fast-track guided debt reduction.",
-  "bear": "High financial leverage with 3.95x net debt to EBITDA and poor 1.6x interest cover leaves zero room for error if cyclical auto demand weakens.",
-  "verdict": "Given the rich 87.5x P/E multiple, negative free cash flows, and stretched balance sheet, this stock is an AVOID.",
-  "peer_note": "Ramkrishna Forgings' direct cost of ₹64.2 per ₹100 of revenue is higher than Happy Forgings' ₹47.4 and Bharat Forge's ₹51.8, resulting in substantially lower ROIC than its peers.",
+  "industry_metric": "Cost of production per tonne",
+  "bull": "Robust order wins across domestic and export markets are driving strong capacity utilization and revenue growth.",
+  "bear": "Stretched balance sheet leverage and negative free cash flow make the high valuation risky.",
+  "verdict": "Avoid-watch due to poor return on invested capital and heavy debt load despite strong top-line momentum.",
+  "peer_note": "Direct material costs of 64.2 per 100 rupees of revenue are competitive, though return metrics lag peers like Gabriel India.",
   "flags": [
-   "Promoter shareholding percentage not verified from an NSE shareholding-pattern source",
-   "Only 4 years of financial statements available; 5-year trends cannot be verified",
-   "EV/FCF is not meaningful due to negative free cash flow",
-   "Realisation and production cost per tonne not disclosed in the provided dataset"
+   "Promoter shareholding not verified from an NSE shareholding-pattern source",
+   "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+   "Only 4 years of statements available; 5-year view not verifiable",
+   "EV/FCF n/a"
   ]
  },
  "peers": [
   {
-   "symbol": "BHARATFORG",
-   "name": "Bharat Forge Limited",
-   "revenue_cr": 16811.7,
-   "ebitda_margin": 18.1,
-   "direct_cost_per_100": 51.8,
-   "revenue_cagr": 9.2,
-   "roic": 8.8,
-   "net_debt_ebitda": 1.69,
-   "pe": 132.6
+   "symbol": "MUTHOOTMF",
+   "name": "Muthoot Microfin Limited",
+   "revenue_cr": 2369.6,
+   "ebitda_margin": 20.0,
+   "direct_cost_per_100": 59.8,
+   "revenue_cagr": 18.4,
+   "roic": null,
+   "net_debt_ebitda": 18.01,
+   "pe": 7.3
   },
   {
-   "symbol": "MMFL",
-   "name": "M M Forgings Limited",
-   "revenue_cr": 1589.9,
-   "ebitda_margin": 18.6,
-   "direct_cost_per_100": 61.2,
-   "revenue_cagr": 2.8,
-   "roic": 8.4,
-   "net_debt_ebitda": 3.42,
-   "pe": 16.3
+   "symbol": "JTEKTINDIA",
+   "name": "JTEKT India Limited",
+   "revenue_cr": 2665.6,
+   "ebitda_margin": 8.4,
+   "direct_cost_per_100": 77.2,
+   "revenue_cagr": 9.3,
+   "roic": 5.9,
+   "net_debt_ebitda": 1.35,
+   "pe": 42.2
   },
   {
-   "symbol": "HAPPYFORGE",
-   "name": "Happy Forgings Limited",
-   "revenue_cr": 1546.3,
-   "ebitda_margin": 31.7,
-   "direct_cost_per_100": 47.4,
-   "revenue_cagr": 8.9,
-   "roic": 15.1,
-   "net_debt_ebitda": -0.15,
-   "pe": 50.0
+   "symbol": "GABRIEL",
+   "name": "Gabriel India Limited",
+   "revenue_cr": 4666.9,
+   "ebitda_margin": 9.8,
+   "direct_cost_per_100": 75.2,
+   "revenue_cagr": 16.2,
+   "roic": 22.1,
+   "net_debt_ebitda": -0.4,
+   "pe": 66.4
   }
  ],
  "red_flags": [
@@ -1475,10 +1475,10 @@
    "source": "Equitypandit"
   },
   {
-   "id": "CBMixwFBVV95cUxQLTd0dUxUb0U2dEdnMjVLWXVDNE4tR1VhWE9xbHVzM0xMbHZZSGF2ZFZBdUprVVZTOHFJYWNqQklQZGttcndfRC1UbHJWN1JnR2tyUVpqQ0tQbkRKUXplajZrb2dmMm5pSVdmb3I0X3UweUhSTm5scm5jUmExRHlzTDNPUVZmX0ExQXZOS1NnSUZaUDNiQk81dVp6LXEzSktCY0hBOGYxdXBBdTdJRmRSbmpGQllBcElCSWpfRk9Va05kaDZKVWkw",
-   "title": "Ramkrishna Forgings RKFORGE: 34 Lakh Shares Allotted via Warrant Conversion - Kalkine India",
-   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQLTd0dUxUb0U2dEdnMjVLWXVDNE4tR1VhWE9xbHVzM0xMbHZZSGF2ZFZBdUprVVZTOHFJYWNqQklQZGttcndfRC1UbHJWN1JnR2tyUVpqQ0tQbkRKUXplajZrb2dmMm5pSVdmb3I0X3UweUhSTm5scm5jUmExRHlzTDNPUVZmX0ExQXZOS1NnSUZaUDNiQk81dVp6LXEzSktCY0hBOGYxdXBBdTdJRmRSbmpGQllBcElCSWpfRk9Va05kaDZKVWkw?oc=5",
-   "date": "Thu, 24 Sep 2026 07:00:00 GMT",
+   "id": "CBMi0wFBVV95cUxPOU50LXpBbUZtLVNuckgwckV4bm9JS2VIRUctcjB3SWVPeXRMYWVWX0tRNjJiLVdCcm5weHdNSDdHWkJfa0VkTzN2Q1BoM0tLM2dGTVZhWmNPa21hZmoyYmxLM3hXaWpRbjNsdmx6NVBXelZnNWtxWVVWZGpIeG5hdFZfUE9pRUI4REtPYjViTEgyQ0lLTE9RQ1BObW90V1RqZWU2V2EtNF9SUVJINDlPZGdhYWcyZEUwbW80TEtmNWxHMkp2N0FYdGVFZXF5eGZmcVJ3",
+   "title": "Ramkrishna Forgings RKFORGE Interim Dividend FY27 Record Date - Kalkine India",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPOU50LXpBbUZtLVNuckgwckV4bm9JS2VIRUctcjB3SWVPeXRMYWVWX0tRNjJiLVdCcm5weHdNSDdHWkJfa0VkTzN2Q1BoM0tLM2dGTVZhWmNPa21hZmoyYmxLM3hXaWpRbjNsdmx6NVBXelZnNWtxWVVWZGpIeG5hdFZfUE9pRUI4REtPYjViTEgyQ0lLTE9RQ1BObW90V1RqZWU2V2EtNF9SUVJINDlPZGdhYWcyZEUwbW80TEtmNWxHMkp2N0FYdGVFZXF5eGZmcVJ3?oc=5",
+   "date": "Fri, 30 Oct 2026 07:00:00 GMT",
    "source": "Kalkine India"
   },
   {
@@ -1635,13 +1635,11 @@
  ],
  "reports": [],
  "data_flags": [
-  "EV/FCF is not meaningful due to negative free cash flow",
+  "EV/FCF n/a",
   "EV/FCF n/a (free cash flow negative, near zero or missing)",
-  "Only 4 years of financial statements available; 5-year trends cannot be verified",
   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
+  "Only 4 years of statements available; 5-year view not verifiable",
   "Promoter shareholding not verified from an NSE shareholding-pattern source",
-  "Promoter shareholding percentage not verified from an NSE shareholding-pattern source",
-  "Realisation and production cost per tonne not disclosed in the provided dataset",
   "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
  ],
  "verdict": {
