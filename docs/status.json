@@ -13,6 +13,13 @@
    "ok": true,
    "secs": 105,
    "at": "2026-12-24T21:36+05:30"
+  },
+  "ticker_scan": {
+   "title": "Ticker Analyst scan",
+   "tried": "2026-12-24T21:36+05:30",
+   "ok": true,
+   "secs": 10,
+   "at": "2026-12-24T21:36+05:30"
   }
  },
  "alerts": false,
