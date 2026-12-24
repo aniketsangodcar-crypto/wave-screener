@@ -9,10 +9,10 @@
   },
   "darvas": {
    "title": "Darvas Scanner",
-   "tried": "2026-12-24T23:01+05:30",
+   "tried": "2026-12-24T23:13+05:30",
    "ok": true,
-   "secs": 116,
-   "at": "2026-12-24T23:03+05:30"
+   "secs": 64,
+   "at": "2026-12-24T23:14+05:30"
   },
   "ticker_scan": {
    "title": "Ticker Analyst scan",
@@ -87,7 +87,7 @@
  "alerts": false,
  "pull": {
   "ok": true,
-  "secs": 1,
-  "at": "2026-12-24T22:58+05:30"
+  "secs": 91,
+  "at": "2026-12-24T23:13+05:30"
  }
 }
