@@ -1,6 +1,6 @@
 {
  "symbol": "RBA",
- "updated": "2026-12-24T22:49+05:30",
+ "updated": "2026-12-24T23:04+05:30",
  "added": "2026-12-14",
  "info": {
   "name": "Restaurant Brands Asia Limited",
@@ -1655,7 +1655,7 @@
   "invalidation": null,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-24T21:33+05:30",
+   "built_at": "2026-12-24T23:00+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

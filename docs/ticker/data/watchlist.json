@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24T22:51+05:30",
+ "updated": "2026-12-24T23:04+05:30",
  "stocks": [
   {
    "symbol": "MOLBIO",
@@ -36,7 +36,7 @@
    "upside": null,
    "red_flags": 0,
    "results": null,
-   "updated": "2026-12-24T22:43+05:30"
+   "updated": "2026-12-24T23:03+05:30"
   },
   {
    "symbol": "AEQUS",
@@ -63,7 +63,7 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-24T21:33+05:30",
+    "built_at": "2026-12-24T23:00+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
    "ai_view": "Unprofitable operations and heavy capital expenditure funded by debt make this business an immediate AVOID.",
@@ -77,7 +77,7 @@
    "upside": null,
    "red_flags": 2,
    "results": null,
-   "updated": "2026-12-24T22:43+05:30"
+   "updated": "2026-12-24T23:04+05:30"
   },
   {
    "symbol": "MOTILALOFS",
@@ -115,7 +115,7 @@
    },
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-24T21:33+05:30",
+    "built_at": "2026-12-24T23:00+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
    "ai_view": "Earnings growth is impressive, but weak cash generation makes this a HOLD-WATCH.",
@@ -129,7 +129,7 @@
    "upside": -36.4,
    "red_flags": 1,
    "results": null,
-   "updated": "2026-12-24T22:45+05:30"
+   "updated": "2026-12-24T23:04+05:30"
   },
   {
    "symbol": "HDFCBANK",
@@ -156,7 +156,7 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-24T21:33+05:30",
+    "built_at": "2026-12-24T23:00+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
    "ai_view": "Earnings recovery and valuation alignment make this a solid HOLD-WATCH.",
@@ -170,7 +170,7 @@
    "upside": -55.8,
    "red_flags": 0,
    "results": "2027-01-16",
-   "updated": "2026-12-24T22:47+05:30"
+   "updated": "2026-12-24T23:04+05:30"
   },
   {
    "symbol": "RBA",
@@ -197,7 +197,7 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-24T21:33+05:30",
+    "built_at": "2026-12-24T23:00+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
    "ai_view": "Financials show deep-seated unprofitability and high leverage despite revenue growth. AVOID",
@@ -211,7 +211,7 @@
    "upside": null,
    "red_flags": 3,
    "results": null,
-   "updated": "2026-12-24T22:49+05:30"
+   "updated": "2026-12-24T23:04+05:30"
   },
   {
    "symbol": "RKFORGE",
@@ -238,7 +238,7 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-24T21:33+05:30",
+    "built_at": "2026-12-24T23:00+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
    "ai_view": "Avoid-watch due to poor return on invested capital and heavy debt load despite strong top-line momentum.",
@@ -252,7 +252,7 @@
    "upside": -38.3,
    "red_flags": 4,
    "results": null,
-   "updated": "2026-12-24T22:51+05:30"
+   "updated": "2026-12-24T23:04+05:30"
   }
  ]
 }

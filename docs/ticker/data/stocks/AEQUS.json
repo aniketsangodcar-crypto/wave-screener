@@ -1,6 +1,6 @@
 {
  "symbol": "AEQUS",
- "updated": "2026-12-24T22:43+05:30",
+ "updated": "2026-12-24T23:04+05:30",
  "added": "2026-12-12",
  "info": {
   "name": "Aequs Limited",
@@ -1636,7 +1636,7 @@
   "invalidation": null,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-24T21:33+05:30",
+   "built_at": "2026-12-24T23:00+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }
