@@ -61,6 +61,27 @@
    "ok": true,
    "secs": 618,
    "at": "2026-12-24T22:51+05:30"
+  },
+  "daily": {
+   "title": "Daily Scanner",
+   "tried": "2026-12-24T22:51+05:30",
+   "ok": true,
+   "secs": 20,
+   "at": "2026-12-24T22:51+05:30"
+  },
+  "history": {
+   "title": "5-year price history",
+   "tried": "2026-12-24T22:51+05:30",
+   "ok": true,
+   "secs": 155,
+   "at": "2026-12-24T22:54+05:30"
+  },
+  "lab": {
+   "title": "Strategy Lab",
+   "tried": "2026-12-24T22:54+05:30",
+   "ok": true,
+   "secs": 89,
+   "at": "2026-12-24T22:55+05:30"
   }
  },
  "alerts": false,
