@@ -46,6 +46,7 @@ function draw() {
   more();
   $('#filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.f === filter));
 }
+const top0 = () => phone.matches ? scrollTo(0, 0) : $('#list').scrollTop = 0;
 function more() { if (shown >= view.length) return; $('#rows').insertAdjacentHTML('beforeend', view.slice(shown, shown + 60).map(row).join('')); shown += 60; }
 
 /* ---------- one stock ---------- */
@@ -163,8 +164,8 @@ get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
   const m = d.market, when = new Date(d.session).toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long'});
   $('#market').innerHTML = `<b>Nifty 50 ${fmt(m.nifty)}</b> <span class="${dir(m.chg)}">${pc(m.chg)}</span> on ${when}. ${fmt(m.above200)}% of stocks are above their 200-day average.${Date.now() - new Date(d.session) > 5 * 864e5 ? ' <b class="down">These prices are several days old.</b>' : ''}`;
   $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
-  $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); $('#list').scrollTop = 0; } };
-  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios') location.hash = ''; draw(); };
+  $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); top0(); } };
+  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios') location.hash = ''; draw(); top0(); };
   $('#q').onkeydown = e => { if (e.key === 'Enter' && view[0]) { location.hash = encodeURIComponent(view[0].s); e.target.blur(); } };
   draw(); new IntersectionObserver(x => x[0].isIntersecting && more(), {root: phone.matches ? null : $('#list'), rootMargin: '600px'}).observe($('#more'));
   route();
