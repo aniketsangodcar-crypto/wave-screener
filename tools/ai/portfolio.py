@@ -7,7 +7,7 @@ Run daily after the NSE close:
      Claude writes the macro report -> Claude and Gemini score every liquid Nifty 200 stock separately ->
      top 30 on the average rank -> Claude builds 15 assets -> Gemini may veto a stock, never add one
 """
-import datetime as dt, html, io, json, math, os, sys, time
+import datetime as dt, html, io, json, math, os, re, sys, time
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -172,27 +172,28 @@ def gemini(schema, prompt, searches=0):
             "generationConfig": {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}}}
     if searches:
         body["tools"] = [{"googleSearch": {}}]
-    err = ""
+    errs = {}
     for wait in (20, 40, 60, 0):                 # the free tier is often busy: try each model, then wait
         for m in GEMINI:
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json=body,
                                   timeout=300, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip()})
             except requests.RequestException as ex:
-                err = f"{m}: {type(ex).__name__}"
+                errs[m] = type(ex).__name__
                 continue
             if r.ok:
                 c = (r.json().get("candidates") or [{}])[0]
                 text = "".join(q.get("text", "") for q in c.get("content", {}).get("parts", []) if not q.get("thought"))
                 if c.get("finishReason") == "STOP" and text:
                     return json.loads(text)
-                err = f"{m}: stopped early ({c.get('finishReason')})"
+                errs[m] = f"stopped early ({c.get('finishReason')})"
             else:
-                err = f"{m}: HTTP {r.status_code} {r.text[:200]}"
+                quota = sorted(set(re.findall(r'"quotaId": *"([^"]+)"', r.text)))
+                errs[m] = f"HTTP {r.status_code} " + (", ".join(quota) or " ".join(r.text.split())[:160])
                 if r.status_code in (401, 403):
-                    raise RuntimeError("Gemini API " + err)
+                    raise RuntimeError(f"Gemini API {m}: {errs[m]}")
         time.sleep(wait)
-    raise RuntimeError("Gemini API " + err)
+    raise RuntimeError("Gemini API " + "; ".join(f"{m}: {e}" for m, e in errs.items()))
 
 
 AIS = {"claude": claude, "gemini": gemini}
@@ -211,7 +212,11 @@ def check_keys():
             try:
                 print(f"{name} check:", ask(ping, "Search the web once: what is the RBI repo rate now? Answer in one short sentence.", 1)["answer"][:200])
             except Exception as ex:
-                bad.append(f"{name}: {str(ex)[:200]}")
+                bad.append(f"{name}: {str(ex)[:400]}")
+                try:
+                    print(f"{name} without web search:", ask(ping, "Answer with the single word ok.")["answer"][:50])
+                except Exception as ex2:
+                    print(f"{name} without web search also failed:", str(ex2)[:400])
     if bad:
         raise RuntimeError("; ".join(bad))
 
