@@ -79,15 +79,15 @@
   },
   "ai": {
    "title": "Claude + Gemini Portfolio",
-   "tried": "2026-12-25T09:52+05:30",
+   "tried": "2026-12-25T09:58+05:30",
    "ok": false,
-   "secs": 146
+   "secs": 123
   }
  },
  "alerts": false,
  "pull": {
   "ok": true,
-  "secs": 1,
-  "at": "2026-12-25T09:52+05:30"
+  "secs": 86,
+  "at": "2026-12-25T09:58+05:30"
  }
 }
