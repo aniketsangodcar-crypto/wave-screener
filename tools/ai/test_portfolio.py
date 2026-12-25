@@ -30,7 +30,7 @@ def post(url, **k):
         a = dict(summary="s", report="r", events=[dict(date="d", event="e", why_it_matters="w")],
                  forecasts=[dict(item="Repo", next_month="1", next_quarter="2", market_expects="3")])
     elif kind == "scores":
-        cs = json.loads(q.split("COMPANIES: ")[1]); assert len(cs) <= P.BATCH and "prices" in cs[0]
+        cs = json.loads(q.split("COMPANIES: ")[1]); assert len(cs) <= P.BATCH[ai] and "prices" in cs[0]
         mark = lambda n: 30+n if ai == "claude" else 1+n/2          # Gemini marks far lower but ranks the same
         a = dict(scores=[dict(ticker=c["ticker"], news="n", financials="f", valuation="v", outlook="o", score=mark(int(c["ticker"][1:-3]))) for c in cs]
                  + [dict(ticker="FAKE.NS", news="", financials="", valuation="", outlook="", score=100)])
@@ -65,7 +65,7 @@ calls.clear()
 code, s = run(N-30); assert code == 0 and s["pending"] and not s["holdings"] and s["error"] is None
 w = s["pending"]["picks"]; assert "FAKE.NS" not in w and len(w) == 15 and w["GOLDBEES.NS"]["sector"] == "Gold"
 assert calls == [("claude", "answer", True), ("gemini", "answer", False)] + [("claude", "summary", True)]*2 + [("claude", "scores", False)]*3 \
-    + [("gemini", "scores", False)]*3 + [("claude", "portfolio_view", True), ("gemini", "vetoes", False)] and len(s["scores"]) == 30 and s["draft"] is None
+    + [("gemini", "scores", False)]*2 + [("claude", "portfolio_view", True), ("gemini", "vetoes", False)] and len(s["scores"]) == 30 and s["draft"] is None
 assert max(p["weight"] for p in w.values()) <= P.MAX_WEIGHT+1e-6 and sum(p["weight"] for p in w.values()) <= .9+1e-6
 sec = {}
 for p in w.values(): sec[p["sector"]] = sec.get(p["sector"], 0)+p["weight"]
@@ -97,11 +97,17 @@ def half(url, **k):
     b = k["json"]
     if "googleapis" in url and "COMPANIES: " in b["contents"][0]["parts"][0]["text"] and '"S20.NS"' in b["contents"][0]["parts"][0]["text"]: return bad()
     return post(url, **k)
-code, s6 = run(N, half, args=("--rebalance",)); assert code == 1 and "Gemini scored only 40 of 60" in s6["error"] and not s6["pending"] and s6["holdings"] == s5["holdings"]
+code, s6 = run(N, half, args=("--rebalance",)); assert code == 1 and "Gemini scored only 20 of 60" in s6["error"] and not s6["pending"] and s6["holdings"] == s5["holdings"]
 calls.clear(); VETOES[:] = [dict(ticker="S59.NS", reason="SEBI order", headline_id=0), dict(ticker="S58.NS", reason="made up", headline_id=7),
                             dict(ticker="GOLDBEES.NS", reason="r", headline_id=0)]
 code, s7 = run(N, args=("--rebalance",)); w = s7["pending"]["picks"]
 assert code == 0 and [c for c in calls if c[1] in ("scores", "summary")] == [("gemini", "scores", False)]
 assert "S59.NS" not in w and "GOLDBEES.NS" in w and len(w) == 14 and [v["ticker"] for v in s7["vetoes"]] == ["S59.NS"]
 assert "Vetoed by Gemini" in P.PAGE.read_text() and "<b>bars" not in P.PAGE.read_text()
+# a used-up daily limit is not retried, and says so plainly
+tries = []
+def spent(url, **k): tries.append(url); return type("R", (), dict(ok=False, status_code=429, text="GenerateRequestsPerDayPerProjectPerModel-FreeTier"))()
+with mock.patch.object(P.requests, "post", spent), mock.patch.dict(os.environ, {"GEMINI_API_KEY": "g"}):
+    try: P.gemini(P.obj(answer=P.STR), "x"); assert False
+    except RuntimeError as ex: assert "free daily limit" in str(ex) and len(tries) == len(P.GEMINI)
 print("all passed", P.PAGE)

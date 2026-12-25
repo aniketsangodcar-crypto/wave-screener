@@ -16,13 +16,15 @@ import pandas as pd, requests
 ROOT = Path(__file__).parent
 STATE, PAGE, UNIVERSE = ROOT/"data/state.json", ROOT/"docs/index.html", ROOT/"universe.csv"
 CAPITAL = 1_000_000      # paper rupees
-HOLDINGS, MIN_HOLDINGS, FINALISTS, BATCH = 15, 10, 30, 20
+HOLDINGS, MIN_HOLDINGS, FINALISTS = 15, 10, 30
+BATCH = {"claude": 20, "gemini": 40}     # stocks per question; bigger for Gemini because free keys allow few calls a day
 MAX_VETOES, MIN_GAP_DAYS = 5, 15      # a rebalance late in one month is not repeated days later
 CASH = 0.10              # kept uninvested
 MAX_WEIGHT, MAX_SECTOR = 0.10, 0.25
 COST = 0.002             # per side: STT, stamp, charges, slippage (estimate)
 BENCH = "NIFTYBEES.NS"   # ETF reinvests dividends, so the comparison is fair
 CLAUDE = os.getenv("CLAUDE_MODEL") or "claude-sonnet-5-6"
+SPENT = set()            # Gemini models whose free daily limit is used up
 GEMINI = [m for m in (os.getenv("GEMINI_MODEL"), "gemini-3.8-flash", "gemini-flash-latest") if m]
 # Indian stand-ins for the white paper's ETF menu. No leveraged, inverse, volatility or overseas funds.
 # India has no liquid inflation-linked bond ETF, so gold is the inflation hedge.
@@ -182,7 +184,7 @@ def gemini(schema, prompt):
             "generationConfig": {"responseFormat": {"text": {"mimeType": "APPLICATION_JSON", "schema": schema}}}}
     errs = {}
     for wait in (20, 40, 60, 0):                 # the free tier is often busy: try each model, then wait
-        for m in GEMINI:
+        for m in [m for m in GEMINI if m not in SPENT]:
             try:
                 r = requests.post(f"https://generativelanguage.googleapis.com/v1beta/models/{m}:generateContent", json=body,
                                   timeout=300, headers={"x-goog-api-key": os.environ["GEMINI_API_KEY"].strip()})
@@ -196,10 +198,13 @@ def gemini(schema, prompt):
                     return json.loads(text)
                 errs[m] = f"stopped early ({c.get('finishReason')})"
             else:
-                quota = sorted(set(re.findall(r'"quotaId": *"([^"]+)"', r.text)))
-                errs[m] = f"HTTP {r.status_code} " + (", ".join(quota) or " ".join(r.text.split())[:160])
+                errs[m] = f"HTTP {r.status_code} " + " ".join(r.text.split())[:160]
+                if r.status_code == 429 and "PerDay" in r.text:
+                    SPENT.add(m)                 # retrying today cannot help
                 if r.status_code in (401, 403):
                     raise RuntimeError(f"Gemini API {m}: {errs[m]}")
+        if SPENT >= set(GEMINI):
+            raise RuntimeError("Gemini's free daily limit is used up. It resets each afternoon (India time) and the next run will continue from here")
         time.sleep(wait)
     raise RuntimeError("Gemini API " + "; ".join(f"{m}: {e}" for m, e in errs.items()))
 
@@ -209,21 +214,15 @@ AIS = {"claude": claude, "gemini": gemini}
 
 def check_keys():
     """One tiny question to each AI, so a bad key or setting fails before real money is spent. Prints no key."""
-    bad, ping = [], obj(answer=STR)
-    for name, env, ask in (("Claude", "ANTHROPIC_API_KEY", claude), ("Gemini", "GEMINI_API_KEY", gemini)):
-        k = os.getenv(env, "").strip()
-        if not k:
-            bad.append(f"{env} is not set")
-        elif name == "Claude" and (not k.startswith("sk-ant-") or any(c.isspace() or c in "\"'=" for c in k)):
-            bad.append(f"{env} does not look like a Claude API key: it should start with sk-ant- and have no spaces, quotes or = signs")
-        else:
-            try:                                 # Gemini gets no web search: free keys do not include it
-                q = "What is the RBI repo rate now? Search the web once. Answer in one short sentence." if name == "Claude" else "Answer with the single word ok."
-                print(f"{name} check:", ask(ping, q, *([1] if name == "Claude" else []))["answer"][:200])
-            except Exception as ex:
-                bad.append(f"{name}: {str(ex)[:400]}")
+    k = os.getenv("ANTHROPIC_API_KEY", "").strip()
+    bad = [f"{e} is not set" for e in ("ANTHROPIC_API_KEY", "GEMINI_API_KEY") if not os.getenv(e, "").strip()]
+    if k and (not k.startswith("sk-ant-") or any(c.isspace() or c in "\"'=" for c in k)):
+        bad.append("ANTHROPIC_API_KEY does not look like a Claude API key: it should start with sk-ant- and have no spaces, quotes or = signs")
     if bad:
         raise RuntimeError("; ".join(bad))
+    ping = obj(answer=STR)
+    print("Claude check:", claude(ping, "Search the web once: what is the RBI repo rate now? Answer in one short sentence.", 1)["answer"][:200])
+    print("Gemini check:", gemini(ping, "Answer with the single word ok.")["answer"][:50])     # free keys have no web search
 
 
 def macro_report():
@@ -253,7 +252,8 @@ COMPANIES: {json.dumps(batch, default=str)}""")
 def score_all(name, cands, macro, done):
     """Fill `done` with this AI's scores. Whatever was scored before a failure is kept for the next run."""
     todo = [c for c in cands if c["ticker"] not in done]
-    batches = [todo[i:i+BATCH] for i in range(0, len(todo), BATCH)]
+    size = BATCH[name]
+    batches = [todo[i:i+size] for i in range(0, len(todo), size)]
 
     def one(b):
         try:
@@ -473,7 +473,7 @@ svg{{width:100%}}polyline{{fill:none;stroke-width:2.5;stroke-linejoin:round}}.p{
 i{{display:inline-block;width:14px;height:3px;margin:0 6px 4px 0}}.kp{{background:#157a45}}.kb{{background:#8a9490;margin-left:14px}}
 details{{border-top:1px solid #dfe4e1;padding:10px 0}}summary{{display:flex;justify-content:space-between;cursor:pointer;list-style:none}}
 .r{{text-align:right}}table{{width:100%;border-collapse:collapse;font-size:14px}}td,th{{padding:6px 4px;border-top:1px solid #dfe4e1;text-align:left;vertical-align:top}}.w{{overflow-x:auto}}
-.err{{background:#fdecea;color:#8c1d18;padding:10px}}</style>
+.err{{overflow-wrap:anywhere;background:#fdecea;color:#8c1d18;padding:10px}}</style>
 <h1>Claude + Gemini India Portfolio</h1><p class="m">Paper money. Updated {e(s["last_date"])}.</p>{err}
 <div class="big">{pc(ret)}</div><p>₹{val:,.0f} from ₹{CAPITAL:,} · Nifty 50 ETF {pc(br)} · worst fall {dd*100:.1f}% · cash {s["cash"]/val*100:.0f}%</p>
 {chart}<h2>Portfolio view</h2><p>{e(s.get("view", "")) or "No rebalance yet."}</p>{pend}{vet}
