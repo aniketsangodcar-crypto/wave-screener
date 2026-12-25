@@ -222,7 +222,12 @@ def check_keys():
         raise RuntimeError("; ".join(bad))
     ping = obj(answer=STR)
     print("Claude check:", claude(ping, "Search the web once: what is the RBI repo rate now? Answer in one short sentence.", 1)["answer"][:200])
-    print("Gemini check:", gemini(ping, "Answer with the single word ok.")["answer"][:50])     # free keys have no web search
+    try:                                         # free keys have no web search
+        print("Gemini check:", gemini(ping, "Answer with the single word ok.")["answer"][:50])
+    except RuntimeError as ex:
+        if not SPENT >= set(GEMINI):
+            raise
+        print("Gemini check:", ex)               # Claude's share can still be done now and is saved for the next run
 
 
 def macro_report():
