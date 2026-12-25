@@ -76,12 +76,18 @@
    "ok": true,
    "secs": 89,
    "at": "2026-12-24T22:55+05:30"
+  },
+  "ai": {
+   "title": "Claude + Gemini Portfolio",
+   "tried": "2026-12-25T09:49+05:30",
+   "ok": false,
+   "secs": 124
   }
  },
  "alerts": false,
  "pull": {
   "ok": true,
-  "secs": 91,
-  "at": "2026-12-24T23:13+05:30"
+  "secs": 194,
+  "at": "2026-12-25T09:49+05:30"
  }
 }
