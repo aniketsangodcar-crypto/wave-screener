@@ -118,3 +118,24 @@ def test_info_price_moves_with_the_store(feed):
     last = feed._read("A.NS")["Close"].iloc[-1]
     out = feed._reprice({"currentPrice": last / 1.1, "marketCap": 100.0, "beta": 1.2}, "A.NS")
     assert out["currentPrice"] == pytest.approx(last) and out["marketCap"] == pytest.approx(110) and out["beta"] == 1.2
+
+
+def test_unreachable_exchange_list_uses_last_good_copy(feed, monkeypatch):
+    import requests
+    url, up = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv", [True]
+
+    def real(self, method, u, **kw):
+        if up[0] is None:
+            raise requests.ConnectionError("down")
+        r = feed._response(u, b"SYMBOL,NAME" * 50)
+        r.status_code = 200 if up[0] else 503
+        return r
+    feed._real["request"] = real
+    s = requests.Session()
+    assert feed._request(s, "GET", url).ok
+    feed._sql("UPDATE kv SET ts = ts - 100000")                       # the copy is now a day old
+    for state in (False, None):
+        up[0] = state
+        r = feed._request(s, "GET", url)
+        assert r.status_code == 200 and r.content.startswith(b"SYMBOL")
+    assert feed._request.__globals__["_last_good"]("https://www.screener.in/company/X/", 156 * 3600) is None

@@ -15,19 +15,22 @@ key numbers, warnings and news. The paper portfolios are on the second tab.
 | Value | `tools/value/` |
 | Early growth | `tools/radar/` |
 
-`tools/ticker/` (watchlist alerts) and `tools/ai/` (Claude + Gemini portfolio) run behind the scenes too.
+`tools/ticker/` and `tools/ai/` are switched off; their code is kept.
 `hub/build.py` turns all their results into `docs/db/`, the only data the page reads.
 
 ## How it runs
 
-`.github/workflows/desk.yml` wakes up several times a day and runs `python -m hub.desk`, which
+One run each trading day after the close (19:07 IST). Every portfolio decides on closing prices and trades at the next open,
+so more runs would only add noise. Two later wake-ups do nothing unless that run was missed or something failed.
 
-1. tops up the shared data store once (`hub/pull.py`),
-2. runs every tool that is due (the timetable is the `TOOLS` list in `hub/desk.py`), and
-3. publishes the results. `docs/status.json` records when each tool last ran and whether it worked.
+| What | How often |
+|---|---|
+| Prices, verdicts, quality and breakout checks, portfolios, charts, news | Every trading day after the close |
+| Company accounts and the value check | Wednesday, Saturday, Sunday (each company about once a week) |
+| Early growth check | 2nd and 17th of the month |
 
-A late or skipped run is caught up by the next one. To run something now: Actions > Desk > Run workflow, and name the
-tools (for example `wave,darvas`) or leave it empty for whatever is due.
+Each run pulls the data once (`hub/pull.py`), runs what is due (`TOOLS` in `hub/desk.py`), rebuilds the page's data and sends one
+Telegram message with what changed (`hub/digest.py`). Quiet days send nothing. To run something now: Actions > Desk > Run workflow.
 
 `hub/feed.py` is the shared store. It sits in front of yfinance and requests, so the tools' own code and rules did not
 change: the first tool to need a price, a company page or an NSE file fetches it and the rest reuse it.
@@ -36,7 +39,7 @@ Tests: `bash hub/test_all.sh`
 
 ## Secrets (Settings > Secrets and variables > Actions)
 
-`GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `ANTHROPIC_API_KEY` (Claude + Gemini portfolio). Optional: `PORTFOLIO_CSV`,
+`GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`. Optional: `PORTFOLIO_CSV`,
 `PRIVATE_PASSWORD`, `SMTP_*` and `EMAIL_TO` for the private portfolio email; `GOOGLE_CREDENTIALS` and `GSHEET_ID` for
 the Value sheet.
 

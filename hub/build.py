@@ -226,22 +226,6 @@ def books(wave):
     if p:
         add("radar2", "Early growth, version 2", "25 cheaper, improving smaller companies; rules locked", p["capital"],
             rows((s, x["name"], x["qty"], x["cost"], x["last"]) for s, x in p["holdings"].items()), p.get("history", []), "Nifty 50")
-    d = load("darvas/data/portfolio.json")
-    if d:
-        hist = [{"date": x.get("date"), "equity": x.get("equity") or x.get("value"), "n": 1} for x in d.get("equity_curve") or d.get("history") or []]
-        if not hist:
-            hist = [{"date": wave.get("freshness", {}).get("latest_seen"), "equity": d["cash"] + sum((o.get("last_price") or 0) * o["qty"] for o in d.get("open", []))}]
-        add("darvas", "Breakouts", "Short trades on price breakouts", d["capital"],
-            rows((o["symbol"], o["symbol"], o["qty"], o["entry"], o.get("last_price") or o["entry"]) for o in d.get("open", [])), hist, "nifty",
-            f"{len(d.get('closed', []))} trades finished so far")
-    try:
-        a = json.loads((ROOT / "tools/ai/data/state.json").read_text())
-        add("ai", "Claude + Gemini", "15 assets chosen by two AIs, once a month", 1_000_000,
-            rows((t[:-3], x.get("name", t), x["shares"], x["cost"], x["last"]) for t, x in a["holdings"].items()),
-            [{"date": x["date"], "value": x["value"], "bench": x["bench"]} for x in a["history"]], "bench",
-            "" if a["holdings"] or a.get("pending") else "No picks yet: " + ("the Claude account needs credit" if "credit" in (a.get("error") or "") else "waiting for its first full run"))
-    except (OSError, ValueError, KeyError):
-        pass
     return out
 
 
@@ -268,7 +252,7 @@ def main():
         for h in b.get("holdings", []):
             held.setdefault(h[0], []).append(b["name"])
 
-    rows, keep = [], set()
+    rows, keep, out = [], set(), []
     for sym in sorted(set(W) | set(D) | set(DV) | {s for s in V if not s.isdigit()}):
         w, d, dv, v = W.get(sym, {}), D.get(sym, {}), DV.get(sym, {}), V.get(sym, {})
         t, f, vd, vx = w.get("t") or {}, w.get("f") or {}, w.get("verdict") or {}, detail.get(sym) or {}
@@ -310,13 +294,18 @@ def main():
                          "cr": num(f.get("current_ratio")), "beta": num(f.get("beta")), "tcr": num(d.get("daily_traded_cr"), 1), "dlv": num(d.get("delivery_pct"), 0)}),
             "an": drop({"n": num(f.get("analysts"), 0), "lo": num(f.get("target_lo"), 0), "mid": num(f.get("target"), 0), "hi": num(f.get("target_hi"), 0)}) if f.get("analysts") else None,
         })
-        write(DB / "s" / f"{sym}.json", rec)
-        acc = accounts(F.get(sym))
-        if acc:
-            write(DB / "f" / f"{sym}.json", acc)
+        out.append((sym, rec, accounts(F.get(sym))))
         keep.add(sym)
         rows.append([sym, name, sector, px, chg, verdict, "".join({1: "+", 0: "o", -1: "-", None: "."}[s] for s, _ in checks), good,
-                     mcap, pe, roe, back(21), back(251), spark(cl), len(warn), 1 if held.get(sym) else 0, num(t.get("rs"), 0) or 0])
+                     mcap, pe, roe, back(21), back(251), spark(cl), len(warn), 1 if held.get(sym) else 0, num(t.get("rs"), 0) or 0,
+                     1 if (verdict in ("Buy", "Buy in parts", "Hold") and good >= 2) or (good >= 4 and verdict != "Avoid") else 0])
+    before = len(load("db/list.json").get("rows", []))
+    if len(rows) < 0.9 * before and not os.getenv("DESK_ALLOW_SHRINK"):
+        raise SystemExit(f"Only {len(rows)} stocks, down from {before}: a source is broken. Keeping the existing page")
+    for sym, rec, acc in out:
+        write(DB / "s" / f"{sym}.json", rec)
+        if acc:
+            write(DB / "f" / f"{sym}.json", acc)
     rows.sort(key=lambda r: (r[5] != "Avoid", r[7], RANK[r[5]], r[16]), reverse=True)
     for sub in ("s", "f"):
         for old in (DB / sub).glob("*.json"):
@@ -329,7 +318,7 @@ def main():
         "session": (wave.get("freshness") or {}).get("latest_seen"), "updated": darvas.get("generated_ist") if darvas.get("generated_ist", "") > "" else wave.get("run_at"),
         "market": drop({"nifty": num(n.get("close"), 0), "chg": num(n.get("chg")), "y1": num(n.get("y1"), 1), "above200": num(b.get("above200"), 0),
                         "adv": b.get("adv"), "dec": b.get("dec")}),
-        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs"], "rows": rows})
+        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best"], "rows": rows})
     print(f"[build] {len(rows)} stocks, {sum(1 for _ in (DB / 'f').glob('*.json'))} with accounts, {len(bk)} portfolios")
 
 

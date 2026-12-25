@@ -92,7 +92,7 @@ ENTRY_SIGNALS = ["BREAKOUT", "RETEST"]
 MAX_GAP_ABOVE_ENTRY = 0.03     # skip the fill if the next open gaps > 3% above the planned entry
 PARTIALS = [1/3, 1/3, 1/3]     # sold at T1, T2, T3
 TIME_STOP_DAYS = 15            # exit at the close after this many sessions
-TRACK_PAPER_TRADES = True
+TRACK_PAPER_TRADES = __import__("os").getenv("TRACK_PAPER_TRADES", "1") == "1"
 
 # ---------- Alerts ----------
 ALERT_TYPES = ["PRE_BREAKOUT", "BREAKOUT", "FAILED_BREAKOUT", "STOP", "TARGET", "MOMENTUM"]

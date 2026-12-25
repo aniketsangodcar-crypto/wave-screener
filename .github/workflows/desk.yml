@@ -4,15 +4,10 @@ name: Desk
 # hub/desk.py, in IST). The crons are only wake-up calls, so a late or skipped one is caught up by the next.
 on:
   schedule:
-    - cron: "53 2 * * 1-5"    # 08:23 IST
-    - cron: "17 4 * * 1-5"    # 09:47
-    - cron: "57 6 * * 1-5"    # 12:27
-    - cron: "47 8 * * 1-5"    # 14:17
-    - cron: "33 10 * * 1-5"   # 16:03
-    - cron: "49 11 * * 1-5"   # 17:19
-    - cron: "37 13 * * 1-5"   # 19:07
-    - cron: "41 15 * * 1-5"   # 21:11
-    - cron: "9 3,8 * * 0,6"   # weekend 08:39 and 13:39
+    - cron: "37 13 * * 1-5"   # 19:07 IST, after the close: the main run
+    - cron: "41 15 * * 1-5"   # 21:11, only does what the main run missed
+    - cron: "23 2 * * 2-6"    # 07:53 next morning, last chance before the market opens
+    - cron: "39 13 * * 0,6"   # weekend 19:09: company accounts
   workflow_dispatch:
     inputs:
       only:
@@ -70,7 +65,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           GSHEET_ID: ${{ secrets.GSHEET_ID }}
           PORTFOLIO_CSV: ${{ secrets.PORTFOLIO_CSV }}
@@ -78,7 +72,6 @@ jobs:
           CAPITAL: ${{ vars.CAPITAL || '750000' }}
           PLANNED_BUYS: ${{ vars.PLANNED_BUYS }}
           # messages go out from main only, never from a test branch
-          TELEGRAM_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
           TELEGRAM_BOT_TOKEN: ${{ github.ref_name == 'main' && secrets.TELEGRAM_TOKEN || '' }}
           TELEGRAM_CHAT_ID: ${{ github.ref_name == 'main' && secrets.TELEGRAM_CHAT_ID || '' }}
           SMTP_HOST: ${{ github.ref_name == 'main' && secrets.SMTP_HOST || '' }}

@@ -36,11 +36,11 @@ DEAD_FOR = 3 * 86400                                               # leave unkno
 COLS = ["Open", "High", "Low", "Close", "Adj Close", "Volume", "Dividends", "Stock Splits"]
 H = 3600
 WEB_RULES = [(re.compile(p), ttl) for p, ttl in (
-    (r"^https://(ns)?archives\.nseindia\.com/content/(equities|indices)/", 20 * H),
+    (r"^https://(nse)?archives\.nseindia\.com/content/(equities|indices)/", 20 * H),
     (r"^https://nsearchives\.nseindia\.com/.*(BhavCopy_NSE|sec_bhavdata_full)_", 30 * 24 * H),   # dated, never change
     (r"^https://www\.niftyindices\.com/IndexConstituent/", 20 * H),
     (r"^https://www\.nseindia\.com/api/report(ASM|GSM)", 20 * H),
-    (r"^https://api\.bseindia\.com/BseIndiaAPI/api/ListofScrip", 20 * H),
+    (r"^https://api\.bseindia\.com/BseIndiaAPI/api/List[Oo]fScrip", 20 * H),
     (r"^https://www\.screener\.in/company/", 156 * H),
     (r"^https://news\.google\.com/rss/", 0.75 * H),
 )]
@@ -332,6 +332,18 @@ def _response(url, body, ctype=None):
     return r
 
 
+def _last_good(url, ttl):
+    """Exchange lists (stocks, surveillance, index members) change slowly: a copy up to 3 weeks old beats none."""
+    if ttl != 20 * H:
+        return None
+    hit = kv_get("web", url, 21 * 24 * H)
+    if hit:
+        print("[feed] unavailable, using the last good copy:", url[:90])
+        STATS["web_stale"] = STATS.get("web_stale", 0) + 1
+        return _response(url, *hit)
+    return None
+
+
 def _request(self, method, url, **kw):
     import requests
     real = _real["request"]
@@ -349,8 +361,16 @@ def _request(self, method, url, **kw):
         STATS["web_hit"] += 1
         _skip.on = "screener.in" in full
         return _response(full, *hit)
-    r = real(self, method, url, **kw)
+    try:
+        r = real(self, method, url, **kw)
+    except Exception:  # noqa: BLE001 - a list that cannot be reached is replaced by its last good copy
+        old = _last_good(full, ttl)
+        if old is None:
+            raise
+        return old
     STATS["web_miss"] += 1
+    if r.status_code != 200 or len(r.content) <= 200:
+        return _last_good(full, ttl) or r
     if r.status_code == 200 and len(r.content) > 200 and "/login/" not in r.url:
         kv_put("web", full, (r.content, r.headers.get("Content-Type")))
     return r

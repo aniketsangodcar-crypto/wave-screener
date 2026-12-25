@@ -18,45 +18,36 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-from hub import site
+from hub import digest, site
 from hub.feed import ROOT, SITE
 
 IST = timezone(timedelta(hours=5, minutes=30))
 STATUS = ROOT / "docs" / "status.json"
-WEEKDAYS, EVERY, SAT, SUN = (0, 1, 2, 3, 4), range(7), (5,), (6,)
+WEEKDAYS, EVERY = (0, 1, 2, 3, 4), range(7)
 OLD_TICKER = "https://raw.githubusercontent.com/aniketsangodcar-crypto/ticker-analyst/main/"
 L = [sys.executable, "-u", "-m", "hub.launch"]
 
 
-def T(name, times, cmds, days=WEEKDAYS, dates=None, lookback=1, limit=45, env=None, title=None):
+def T(name, times, cmds, days=WEEKDAYS, dates=None, lookback=4, limit=45, env=None, title=None):
     return dict(name=name, times=times, cmds=[L + c.split() for c in cmds], days=days, dates=dates, lookback=lookback,
                 limit=limit, env=env or {}, title=title or name)
 
 
+# Every paper portfolio decides on closing prices and trades at the next open, so one run after the close is enough.
+# Order matters: Darvas reads the Daily Scanner's result.
 TOOLS = [
-    T("wave_full", ["19:00"], ["wave run.py --refresh-fundamentals", "wave screener.integrity"], limit=75, env={"ALERTS": "1"},
-      title="Wave Screener (with company data)"),
-    T("wave", ["08:20", "12:25", "16:00"], ["wave run.py", "wave screener.integrity"], limit=60, title="Wave Screener"),
-    T("darvas", ["09:45", "12:00", "14:15", "16:00"], ["darvas scanner.run --mode auto"], title="Darvas Scanner"),
-    T("darvas_watch", ["08:45"], ["darvas scanner.ai_watch"], limit=15, title="Darvas AI watchlist"),
-    T("ticker_scan", ["09:45", "11:30", "13:30", "15:10"], ["ticker src.run scan"], limit=25, title="Ticker Analyst scan"),
-    T("radar_paper", ["11:45", "16:40"], ["radar scripts/paper.py", "radar scripts/daily_prices.py"], limit=15,
-      title="Radar paper portfolio"),
-    T("radar_v2_paper", ["16:40"], ["radar scripts/radar_v2_paper.py"], limit=15, title="Radar v2 paper portfolio"),
-    T("ai", ["17:15"], ["ai portfolio.py"], limit=85, title="Claude + Gemini Portfolio"),
-    T("ticker", ["19:00"], ["ticker src.run analyse"], limit=45, title="Ticker Analyst"),
-    T("daily", ["19:00"], ["daily institutional_screener.py"], limit=120, title="Daily Scanner"),
-    T("history", ["16:00"], ["HISTORY"], limit=40, title="5-year price history"),
-    T("lab", ["20:00"], ["wave research.lab"], limit=60, title="Strategy Lab"),
-    T("value", ["08:20"], ["value scripts/daily_screen.py --max-fetch 900", "value scripts/telegram_bot.py"], days=EVERY,
-      limit=100, title="Value Screener"),
-    T("radar", ["02:00"], ["radar scripts/radar.py --limit 0 --budget-min 90 --telegram"], days=EVERY, dates=(2, 17),
-      lookback=6, limit=130, title="Multibagger Radar"),
-    T("radar_v2", ["10:00"], ["radar scripts/radar_v2.py --scan", "radar scripts/radar_v2_paper.py --review --control"],
-      days=EVERY, dates=(2, 17), lookback=6, limit=100, title="Radar version 2"),
-    T("wave_backtest", ["07:00"], ["wave backtest.rotation_bt", "wave research.confluence_bt"], days=SUN, limit=90,
-      title="Wave backtests"),
-    T("darvas_backtest", ["06:00"], ["darvas scanner.backtest_run"], days=SAT, lookback=2, limit=150, title="Darvas backtest"),
+    T("wave", ["19:00"], ["wave run.py --refresh-fundamentals", "wave screener.integrity"], limit=75, title="Trend and verdicts"),
+    T("daily", ["19:00"], ["daily institutional_screener.py"], limit=80, title="Quality check"),
+    T("darvas", ["19:00"], ["darvas scanner.run --mode eod"], limit=30, env={"TRACK_PAPER_TRADES": "0"}, title="Breakout check"),
+    T("radar_paper", ["19:00"], ["radar scripts/paper.py"], limit=15, title="Early growth portfolio"),
+    T("radar_v2_paper", ["19:00"], ["radar scripts/radar_v2_paper.py"], limit=15, title="Early growth portfolio, version 2"),
+    T("history", ["19:00"], ["HISTORY"], limit=40, title="Price charts and news"),
+    # company accounts change once a quarter: three passes a week cover every company once
+    T("value", ["19:00"], ["value scripts/daily_screen.py --max-fetch 1800"], days=(2, 5, 6), limit=130, title="Value check"),
+    T("radar", ["02:00"], ["radar scripts/radar.py --limit 0 --budget-min 90"], days=EVERY, dates=(2, 17), lookback=6, limit=130,
+      title="Early growth check"),
+    T("radar_v2", ["02:00"], ["radar scripts/radar_v2.py --scan", "radar scripts/radar_v2_paper.py --review --control"],
+      days=EVERY, dates=(2, 17), lookback=6, limit=100, title="Early growth check, version 2"),
 ]
 
 
@@ -74,11 +65,10 @@ def last_due(tool, now):
 
 
 def due(now, status):
-    ran = {k: datetime.fromisoformat(v["tried"]) for k, v in status.get("tools", {}).items() if v.get("tried")}
+    # a failed run does not count, so the next wake-up tries it again
+    ran = {k: datetime.fromisoformat(v["tried"]) for k, v in status.get("tools", {}).items() if v.get("tried") and v.get("ok")}
     out = [t for t in TOOLS if (at := last_due(t, now)) and (t["name"] not in ran or ran[t["name"]] < at)]
     names = {t["name"] for t in out}
-    if "wave_full" in names:                        # the full run does everything the plain one does
-        out = [t for t in out if t["name"] != "wave"]
     if "radar_v2" in names:
         out = [t for t in out if t["name"] != "radar_v2_paper"]
     return out
@@ -124,16 +114,9 @@ def daily_site():
 
 
 def environment(tool, now):
-    e = {**tool["env"], "DASHBOARD_URL": SITE}
-    if tool["name"].startswith("wave"):
-        after_close = now.hour >= 16
-        e.setdefault("ALERTS", "1" if after_close else "0")
-        e["SEND_EMAIL"] = "1" if tool["name"] == "wave" and after_close and now.weekday() in (0, 2, 4) else "0"
-    if tool["name"].startswith("darvas"):
-        e["SITE_URL"] = SITE + "darvas/"
-    if tool["name"].startswith("ticker"):
-        e["PAGES_URL"] = SITE + "ticker"
-    return e
+    # The tools stay silent: hub/digest.py sends one message for all of them.
+    return {**tool["env"], "TELEGRAM_TOKEN": "", "TELEGRAM_BOT_TOKEN": "", "TELEGRAM_CHAT_ID": "", "DASHBOARD_URL": SITE, "SITE_URL": SITE,
+            "ALERTS": "0", "TA_WATCHLIST_URL": "", "SEND_EMAIL": "1" if tool["name"] == "wave" and now.weekday() in (0, 2, 4) else "0"}
 
 
 def can_alert():
@@ -153,8 +136,8 @@ def can_alert():
 
 def follow_old_watchlist():
     """Until this repo can send Telegram messages the old Ticker Analyst bot still takes /add and /remove. Copy its
-    watchlist and memory across so nothing is lost at the switch."""
-    for name in ("watchlist.json", "state.json"):
+    watchlist across; the evening message reports on those stocks."""
+    for name in ("watchlist.json",):
         try:
             with urllib.request.urlopen(OLD_TICKER + name, timeout=20) as r:
                 body = r.read()
@@ -162,6 +145,19 @@ def follow_old_watchlist():
             (ROOT / "tools/ticker" / name).write_bytes(body)
         except Exception as e:  # noqa: BLE001
             print(f"[desk] old {name} not copied: {type(e).__name__}")
+
+
+def value_ok():
+    """A value run without the NSE list still "succeeds" with only BSE companies. Put the last good result back."""
+    try:
+        rows = json.loads((ROOT / "docs/value/data/latest.json").read_text())["rows"]
+        if sum(not str(r[1]).isdigit() for r in rows) >= 1500:
+            return True
+    except (OSError, ValueError, KeyError):
+        pass
+    print("::warning::the value check came back without NSE stocks; keeping the previous result")
+    subprocess.run(["git", "checkout", "HEAD", "--", "docs/value"], cwd=ROOT)
+    return False
 
 
 def publish(message):
@@ -206,7 +202,7 @@ def main():
         return 0
     alerts = can_alert()
     status["alerts"] = alerts
-    status.setdefault("tools", {})
+    status["tools"] = {k: v for k, v in status.get("tools", {}).items() if k in {t["name"] for t in TOOLS}}
     if not alerts:
         follow_old_watchlist()
 
@@ -231,6 +227,8 @@ def main():
             ok = (history(tool["limit"]) if cmd[-1] == "HISTORY" else sh(cmd, tool["limit"], env)) and ok
         if tool["name"] == "daily":
             ok = ok and daily_site()
+        if tool["name"] == "value":
+            ok = value_ok() and ok
         rec = status.setdefault("tools", {}).setdefault(tool["name"], {})
         rec.update(title=tool["title"], tried=started.isoformat(timespec="minutes"), ok=ok, secs=round(time.time() - t0))
         if ok:
@@ -243,6 +241,8 @@ def main():
         if time.time() - last_push > 300:
             publish(f"desk: {tool['title']}")
             last_push = time.time()
+    if os.getenv("DESK_PUBLISH") == "1" and sh([sys.executable, "-m", "hub.build"], 10):
+        digest.main(bad)
     publish("desk " + now.strftime("%Y-%m-%d %H:%M IST"))
     if bad:
         print("::error::Failed: " + ", ".join(bad))

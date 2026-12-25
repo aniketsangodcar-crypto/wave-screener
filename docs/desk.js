@@ -18,7 +18,7 @@ let saved = store.get(), L = [], META = {}, view = [], shown = 0, filter = 'best
 
 /* ---------- list ---------- */
 const FILTERS = [
-  ['best', 'Best now', r => r.v !== 'Avoid' && (r.good >= 3 || ['Buy', 'Buy in parts', 'Hold'].includes(r.v)), 'Rated Buy or Hold, or passing at least three of the five checks'],
+  ['best', 'Shortlist', r => r.best, 'Rated Buy or Hold and passing at least two of the five checks, or passing four'],
   ['breakout', 'Breaking out', r => r.c[1] === '+' && r.v !== 'Avoid', 'A live price pattern, and not rated Avoid'],
   ['value', 'Good value', r => r.c[2] !== '-' && r.c[3] === '+', 'Passes the value check without a quality failure'],
   ['early', 'Early growth', r => r.c[4] === '+', 'Smaller companies on the possible-multibagger list. Higher risk'],
@@ -136,7 +136,7 @@ async function portfolios() {
     return `<details class="book"${i ? '' : ' open'}><summary><div><h2>${esc(b.name)}</h2><span class="soft">${esc(b.about)}</span></div><svg class="sp" viewBox="0 0 120 40" aria-hidden="true">${ln(2, '#b5bfcf')}${ln(1, '#14284b')}</svg>
       <div class="r"><b class="${dir(b.ret)}">${pc(b.ret)}</b><span>Portfolio</span></div><div class="r"><b>${pc(b.nifty)}</b><span>Nifty 50</span></div></summary>
       <p class="soft" style="margin-bottom:10px">${b.since ? `Since ${new Date(b.since).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}, starting with ${rs(b.capital)}. ` : ''}${esc(b.note || '')}</p>
-      ${b.holdings?.length ? `<table class="hold"><tr><th>Stock</th><th class="x">Shares</th><th class="x">Bought at</th><th>Now</th><th>Gain</th></tr>${b.holdings.map(([s, n, q, co, la, g]) => `<tr><td><a href="#${encodeURIComponent(s)}">${esc(n)}</a></td><td class="x">${fmt(q)}</td><td class="x">${rs(co)}</td><td>${rs(la)}</td><td class="${dir(g)}">${pc(g)}</td></tr>`).join('')}</table>` : '<p style="margin-bottom:18px">Holding only cash right now.</p>'}</details>`; }).join('');
+      ${b.holdings?.length ? `<table class="hold"><tr><th>Stock</th><th class="x">Shares</th><th class="x">Bought at</th><th>Now</th><th>Gain</th></tr>${b.holdings.map(([s, n, q, co, la, g]) => `<tr><td><a href="#${encodeURIComponent(s)}">${esc(n)}</a></td><td class="x">${fmt(q)}</td><td class="x">${rs(co)}</td><td>${rs(la)}</td><td class="${dir(g)}">${pc(g)}</td></tr>`).join('')}</table>` : '<p style="margin-bottom:18px">Holding only cash right now.</p>'}</details>`; }).join('') + `<section class="b" style="max-width:70ch"><h2>Stopped on 25 December 2026</h2><p><b>Breakouts:</b> down 1.4% after 10 trades. Too few to judge the method, but it needs watching during the day and trades often. The breakout check on each stock stays.</p><p style="margin-top:8px"><b>Claude + Gemini:</b> never started. It cannot be tested on past years, and it costs money to run.</p></section>`;
 }
 
 /* ---------- moving around ---------- */
@@ -163,6 +163,8 @@ get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
   META = d; L = d.rows.map(r => Object.fromEntries(d.cols.map((c, i) => [c, r[i]])));
   const m = d.market, when = new Date(d.session).toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long'});
   $('#market').innerHTML = `<b>Nifty 50 ${fmt(m.nifty)}</b> <span class="${dir(m.chg)}">${pc(m.chg)}</span> on ${when}. ${fmt(m.above200)}% of stocks are above their 200-day average.${Date.now() - new Date(d.session) > 5 * 864e5 ? ' <b class="down">These prices are several days old.</b>' : ''}`;
+  get('db/digest.json?v=' + encodeURIComponent(d.updated)).then(g => { const c = g?.changes; if (!c || g.session !== d.session) return; const go = a => a.slice(0, 6).map(x => `<a href="#${encodeURIComponent(x[0])}">${esc(x[1])}</a>`).join(', ') + (a.length > 6 ? ` and ${a.length - 6} more` : '');
+    const t = [c.added.length && `<b>New on the shortlist:</b> ${go(c.added)}.`, c.dropped.length && `<b>Left it:</b> ${go(c.dropped)}.`].filter(Boolean).join(' '); if (t) $('#market').insertAdjacentHTML('beforeend', `<br>${t}`); });
   $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
   $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); top0(); } };
   $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios') location.hash = ''; draw(); top0(); };
