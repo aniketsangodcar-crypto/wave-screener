@@ -1,0 +1,42 @@
+15:17:59 INFO === Indian Stock Screener run 2026-12-25 ===
+15:17:59 WARNING NSE equity list unavailable
+15:18:03 INFO BSE universe: 5177
+15:18:03 INFO Universe after dedupe: 5176 stocks
+15:18:04 INFO Fetching 900 stale/missing stocks from Screener.in
+15:19:58 INFO   progress 50/900 (ok=50 fail=0)
+15:21:57 INFO   progress 100/900 (ok=100 fail=0)
+15:23:55 INFO   progress 150/900 (ok=150 fail=0)
+15:25:53 INFO   progress 200/900 (ok=200 fail=0)
+15:27:52 INFO   progress 250/900 (ok=250 fail=0)
+15:29:50 INFO   progress 300/900 (ok=300 fail=0)
+15:31:49 INFO   progress 350/900 (ok=350 fail=0)
+15:33:47 INFO   progress 400/900 (ok=400 fail=0)
+15:35:46 INFO   progress 450/900 (ok=450 fail=0)
+15:37:44 INFO   progress 500/900 (ok=500 fail=0)
+15:39:43 INFO   progress 550/900 (ok=550 fail=0)
+15:41:41 INFO   progress 600/900 (ok=600 fail=0)
+15:43:41 INFO   progress 650/900 (ok=650 fail=0)
+15:45:39 INFO   progress 700/900 (ok=700 fail=0)
+15:47:37 INFO   progress 750/900 (ok=750 fail=0)
+15:49:36 INFO   progress 800/900 (ok=800 fail=0)
+15:51:35 INFO   progress 850/900 (ok=850 fail=0)
+15:53:34 INFO   progress 900/900 (ok=900 fail=0)
+15:53:38 INFO Screener fetch done: ok=900 fail=0
+15:53:40 INFO 1930 stocks not yet cached (picked up in later runs)
+15:53:41 INFO NSE bhavcopy 2026-12-24: 3464 prices
+15:53:41 WARNING ASM/GSM list unavailable from https://www.nseindia.com/api/reportASM
+15:53:41 WARNING ASM/GSM list unavailable from https://www.nseindia.com/api/reportGSM
+15:53:41 INFO ASM/GSM symbols: 0
+15:53:42 INFO Screened 3246 | Green 0 | Yellow 100 | Red 3146 | flagged 268
+15:53:42 INFO   T1_Profitability pass=94
+15:53:42 INFO   T2_Valuation     pass=655
+15:53:42 INFO   T3_Moat          pass=687
+15:53:42 INFO   T4_Growth        pass=587
+15:53:42 INFO   T5_BalanceSheet  pass=1895
+15:53:42 INFO   T6_CashFlow      pass=280
+15:53:42 INFO   T7_Safety        pass=1312
+15:53:42 INFO Top picks: 504973, 512221, 511700, 505216, 512020, 511742, 500110, 526961, 511626, 500085
+15:53:42 WARNING Google Sheets skipped (set GOOGLE_CREDENTIALS and GSHEET_ID)
+15:53:42 INFO Done in 2143s
+15:54:42 INFO LLM notes received for 10 stocks
+15:54:42 WARNING TELEGRAM_BOT_TOKEN / TELEGRAM_CHAT_ID not set; printing message
