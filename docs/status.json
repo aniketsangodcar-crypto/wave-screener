@@ -22,18 +22,18 @@
    "at": "2026-12-25T15:54+05:30"
   },
   "radar_paper": {
-   "title": "Radar paper portfolio",
-   "tried": "2026-12-25T17:16+05:30",
-   "ok": true,
-   "secs": 2,
-   "at": "2026-12-25T17:16+05:30"
-  },
-  "radar_v2_paper": {
-   "title": "Radar v2 paper portfolio",
-   "tried": "2026-12-25T17:16+05:30",
+   "title": "Early growth portfolio",
+   "tried": "2026-12-25T21:37+05:30",
    "ok": true,
    "secs": 1,
-   "at": "2026-12-25T17:16+05:30"
+   "at": "2026-12-25T21:37+05:30"
+  },
+  "radar_v2_paper": {
+   "title": "Early growth portfolio, version 2",
+   "tried": "2026-12-25T21:37+05:30",
+   "ok": true,
+   "secs": 1,
+   "at": "2026-12-25T21:37+05:30"
   },
   "daily": {
    "title": "Daily Scanner",
@@ -43,11 +43,11 @@
    "at": "2026-12-25T20:04+05:30"
   },
   "history": {
-   "title": "5-year price history",
-   "tried": "2026-12-25T17:16+05:30",
+   "title": "Price charts and news",
+   "tried": "2026-12-25T21:37+05:30",
    "ok": true,
-   "secs": 186,
-   "at": "2026-12-25T17:19+05:30"
+   "secs": 188,
+   "at": "2026-12-25T21:40+05:30"
   }
  },
  "alerts": false,
