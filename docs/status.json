@@ -37,17 +37,17 @@
   },
   "radar_paper": {
    "title": "Radar paper portfolio",
-   "tried": "2026-12-25T15:17+05:30",
+   "tried": "2026-12-25T17:16+05:30",
    "ok": true,
-   "secs": 1,
-   "at": "2026-12-25T15:17+05:30"
+   "secs": 2,
+   "at": "2026-12-25T17:16+05:30"
   },
   "radar_v2_paper": {
    "title": "Radar v2 paper portfolio",
-   "tried": "2026-12-24T22:41+05:30",
+   "tried": "2026-12-25T17:16+05:30",
    "ok": true,
    "secs": 1,
-   "at": "2026-12-24T22:41+05:30"
+   "at": "2026-12-25T17:16+05:30"
   },
   "ticker": {
    "title": "Ticker Analyst",
@@ -65,10 +65,10 @@
   },
   "history": {
    "title": "5-year price history",
-   "tried": "2026-12-24T22:51+05:30",
+   "tried": "2026-12-25T17:16+05:30",
    "ok": true,
-   "secs": 155,
-   "at": "2026-12-24T22:54+05:30"
+   "secs": 186,
+   "at": "2026-12-25T17:19+05:30"
   },
   "lab": {
    "title": "Strategy Lab",
