@@ -7,7 +7,7 @@ Once a month:
 1. Claude searches the web and writes an India outlook.
 2. Claude and Gemini each score every liquid Nifty 200 stock without seeing the other's marks. The two rankings are averaged.
 3. Claude builds a 15-asset portfolio from the top 30 stocks and a list of Indian ETFs.
-4. Gemini searches each pick and may veto it for a serious, recent red flag, with a reason and a source. It cannot add or
+4. Gemini reads three months of red-flag headlines for each pick and may veto it, but only by citing one of them. It cannot add or
    reweight anything, and more than 5 vetoes cancels the rebalance.
 5. Code enforces the ticker list, 10% per asset, 25% per sector and about 10% cash.
 

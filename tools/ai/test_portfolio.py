@@ -50,7 +50,7 @@ def post(url, **k):
 def run(n, poster=post, key="sk-ant-k", args=()):
     env = {"GEMINI_API_KEY": "g", **({"ANTHROPIC_API_KEY": key} if key else {})}
     with mock.patch.object(P, "universe", lambda: uni), mock.patch.object(P, "prices", lambda _: upto(n)), \
-         mock.patch.object(P, "fundamentals", lambda t: {"beta": 1}), mock.patch.object(P, "headlines", lambda c: ["h"]), mock.patch.object(P.time, "sleep", lambda x: None), mock.patch.object(P.requests, "post", poster), \
+         mock.patch.object(P, "fundamentals", lambda t: {"beta": 1}), mock.patch.object(P, "headlines", lambda c: ["h"]), mock.patch.object(P, "red_flags", lambda c: [dict(id=0, title="SEBI <b>bars</b> firm", date="d", url="https://x.in")]), mock.patch.object(P.time, "sleep", lambda x: None), mock.patch.object(P.requests, "post", poster), \
          mock.patch.dict(os.environ, env, clear=True), mock.patch.object(sys, "argv", ["p", *args]):
         try: P.main()
         except SystemExit as e: code = e.code
@@ -64,8 +64,8 @@ code, s = run(N-30, key="ANTHROPIC_API_KEY=sk-ant-k"); assert code == 1 and "doe
 calls.clear()
 code, s = run(N-30); assert code == 0 and s["pending"] and not s["holdings"] and s["error"] is None
 w = s["pending"]["picks"]; assert "FAKE.NS" not in w and len(w) == 15 and w["GOLDBEES.NS"]["sector"] == "Gold"
-assert calls == [("claude", "answer", True), ("gemini", "answer", True)] + [("claude", "summary", True)]*2 + [("claude", "scores", False)]*3 \
-    + [("gemini", "scores", False)]*3 + [("claude", "portfolio_view", True), ("gemini", "vetoes", True)] and len(s["scores"]) == 30 and s["draft"] is None
+assert calls == [("claude", "answer", True), ("gemini", "answer", False)] + [("claude", "summary", True)]*2 + [("claude", "scores", False)]*3 \
+    + [("gemini", "scores", False)]*3 + [("claude", "portfolio_view", True), ("gemini", "vetoes", False)] and len(s["scores"]) == 30 and s["draft"] is None
 assert max(p["weight"] for p in w.values()) <= P.MAX_WEIGHT+1e-6 and sum(p["weight"] for p in w.values()) <= .9+1e-6
 sec = {}
 for p in w.values(): sec[p["sector"]] = sec.get(p["sector"], 0)+p["weight"]
@@ -98,10 +98,10 @@ def half(url, **k):
     if "googleapis" in url and "COMPANIES: " in b["contents"][0]["parts"][0]["text"] and '"S20.NS"' in b["contents"][0]["parts"][0]["text"]: return bad()
     return post(url, **k)
 code, s6 = run(N, half, args=("--rebalance",)); assert code == 1 and "Gemini scored only 40 of 60" in s6["error"] and not s6["pending"] and s6["holdings"] == s5["holdings"]
-calls.clear(); VETOES[:] = [dict(ticker="S59.NS", reason="SEBI order", source_url="https://x.in"), dict(ticker="S58.NS", reason="pricey", source_url=""),
-                            dict(ticker="GOLDBEES.NS", reason="r", source_url="https://x.in")]
+calls.clear(); VETOES[:] = [dict(ticker="S59.NS", reason="SEBI order", headline_id=0), dict(ticker="S58.NS", reason="made up", headline_id=7),
+                            dict(ticker="GOLDBEES.NS", reason="r", headline_id=0)]
 code, s7 = run(N, args=("--rebalance",)); w = s7["pending"]["picks"]
 assert code == 0 and [c for c in calls if c[1] in ("scores", "summary")] == [("gemini", "scores", False)]
 assert "S59.NS" not in w and "GOLDBEES.NS" in w and len(w) == 14 and [v["ticker"] for v in s7["vetoes"]] == ["S59.NS"]
-assert "Vetoed by Gemini" in P.PAGE.read_text()
+assert "Vetoed by Gemini" in P.PAGE.read_text() and "<b>bars" not in P.PAGE.read_text()
 print("all passed", P.PAGE)
