@@ -11,7 +11,7 @@ One repo, one website, one data pull. Research and paper money only: nothing her
 | [Value](https://aniketsangodcar-crypto.github.io/wave-screener/value/) | 7-test value screen, NSE and BSE | `tools/value/` |
 | [Daily](https://aniketsangodcar-crypto.github.io/wave-screener/daily/) | Institutional-style quality screen | `tools/daily/` |
 | [Radar](https://aniketsangodcar-crypto.github.io/wave-screener/radar/) | Possible multibaggers, versions 1 and 2 | `tools/radar/` |
-| [Grok](https://aniketsangodcar-crypto.github.io/wave-screener/grok/) | Grok-run paper portfolio | `tools/grok/` |
+| [AI](https://aniketsangodcar-crypto.github.io/wave-screener/ai/) | Paper portfolio picked by Claude and Gemini | `tools/ai/` |
 
 ## How it runs
 
@@ -31,7 +31,7 @@ Tests: `bash hub/test_all.sh`
 
 ## Secrets (Settings > Secrets and variables > Actions)
 
-`GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `XAI_API_KEY` (Grok portfolio). Optional: `PORTFOLIO_CSV`,
+`GEMINI_API_KEY`, `TELEGRAM_TOKEN`, `TELEGRAM_CHAT_ID`, `ANTHROPIC_API_KEY` (Claude + Gemini portfolio). Optional: `PORTFOLIO_CSV`,
 `PRIVATE_PASSWORD`, `SMTP_*` and `EMAIL_TO` for the private portfolio email; `GOOGLE_CREDENTIALS` and `GSHEET_ID` for
 the Value sheet.
 

@@ -49,12 +49,6 @@
    "secs": 1,
    "at": "2026-12-24T22:41+05:30"
   },
-  "grok": {
-   "title": "Grok India Portfolio",
-   "tried": "2026-12-24T22:41+05:30",
-   "ok": false,
-   "secs": 2
-  },
   "ticker": {
    "title": "Ticker Analyst",
    "tried": "2026-12-24T22:41+05:30",

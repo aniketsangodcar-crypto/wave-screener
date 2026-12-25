@@ -70,7 +70,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
           GSHEET_ID: ${{ secrets.GSHEET_ID }}
           PORTFOLIO_CSV: ${{ secrets.PORTFOLIO_CSV }}

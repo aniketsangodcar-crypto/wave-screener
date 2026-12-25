@@ -43,7 +43,7 @@ TOOLS = [
     T("radar_paper", ["11:45", "16:40"], ["radar scripts/paper.py", "radar scripts/daily_prices.py"], limit=15,
       title="Radar paper portfolio"),
     T("radar_v2_paper", ["16:40"], ["radar scripts/radar_v2_paper.py"], limit=15, title="Radar v2 paper portfolio"),
-    T("grok", ["17:15"], ["grok portfolio.py"], limit=40, title="Grok India Portfolio"),
+    T("ai", ["17:15"], ["ai portfolio.py"], limit=85, title="Claude + Gemini Portfolio"),
     T("ticker", ["19:00"], ["ticker src.run analyse"], limit=45, title="Ticker Analyst"),
     T("daily", ["19:00"], ["daily institutional_screener.py"], limit=120, title="Daily Scanner"),
     T("history", ["16:00"], ["HISTORY"], limit=40, title="5-year price history"),

@@ -7,5 +7,5 @@ bad=0
 for d in . tools/darvas tools/ticker tools/value tools/radar; do
   echo "== $d"; (cd "$d" && python3 -m pytest -q -p no:cacheprovider) || bad=1
 done
-echo "== tools/grok"; (cd tools/grok && python3 test_portfolio.py) || bad=1
+echo "== tools/ai"; (cd tools/ai && python3 test_portfolio.py) || bad=1
 exit $bad

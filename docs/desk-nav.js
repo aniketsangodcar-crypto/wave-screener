@@ -4,7 +4,7 @@
   const base = new URL('.', document.currentScript.src).href;
   const here = location.href.split(/[?#]/)[0].replace(/index\.html$/, '');
   const links = [['unified/', 'Desk'], ['', 'Wave'], ['darvas/', 'Darvas'], ['ticker/', 'Ticker'], ['value/', 'Value'],
-    ['daily/', 'Daily'], ['radar/', 'Radar'], ['grok/', 'Grok']];
+    ['daily/', 'Daily'], ['radar/', 'Radar'], ['ai/', 'AI']];
   const cur = links.filter(([p]) => here.startsWith(base + p)).sort((a, b) => b[0].length - a[0].length)[0];
   const host = document.createElement('div');
   host.id = 'desk-nav'; host.style.cssText = 'all:initial;display:block';
