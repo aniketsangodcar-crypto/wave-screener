@@ -78,3 +78,4 @@ body.open #top,body.open #list{display:none}body.open #stock{display:block}
 @media(min-width:901px){.stick .back{display:none}.stick{display:flex;justify-content:flex-end;height:0;overflow:visible}.stick .save{display:none}}
 @media(max-width:900px){.head .save{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:901px) and (max-width:1300px){#app{grid-template-columns:360px minmax(0,1fr)}.sheet{padding:20px 24px 60px}.verdict{grid-template-columns:1fr}.fins,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.row{padding:12px 16px}}
