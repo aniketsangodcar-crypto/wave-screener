@@ -111,17 +111,15 @@ def history(limit):
 
 
 def daily_site():
-    """Daily Scanner writes its site to screener_output/; publish it under docs/daily."""
+    """Keep only the Daily Scanner's data; the website shows it, so its own 9 MB page is not published."""
     src, dst = ROOT / "tools/daily/screener_output", ROOT / "docs/daily"
-    page = src / "final_trader.html"
-    if not page.exists() or not page.stat().st_size:
+    data = src / "daily.json"
+    if not data.exists() or not data.stat().st_size:
         return False
     shutil.rmtree(dst, ignore_errors=True)
     dst.mkdir(parents=True)
-    for f in src.iterdir():
-        if f.suffix in (".csv", ".json", ".pdf") or f.name == "approved.html" or f.name.startswith("failed_"):
-            shutil.copy(f, dst / f.name)
-    shutil.copy(page, dst / "index.html")
+    shutil.copy(data, dst / "daily.json")
+    (dst / "index.html").write_text("<!doctype html><title>Moved</title><body></body>")
     return True
 
 
@@ -169,6 +167,8 @@ def follow_old_watchlist():
 def publish(message):
     if os.getenv("DESK_PUBLISH") != "1":
         return
+    if not sh([sys.executable, "-m", "hub.build"], 10):
+        print("::error::could not rebuild the website's database; the last good one stays")
     site.stamp()
     branch = os.environ["GITHUB_REF_NAME"]
     git = ["git", "-c", "user.name=desk-bot", "-c", "user.email=desk-bot@users.noreply.github.com"]

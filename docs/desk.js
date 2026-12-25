@@ -1,0 +1,172 @@
+/* Wave Desk: one list, one page per stock. Reads only db/ (built by hub/build.py) and the 5-year price files. */
+(() => {
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const has = x => typeof x === 'number' && isFinite(x);
+const fmt = (x, d = 0) => has(x) ? x.toLocaleString('en-IN', {minimumFractionDigits: d, maximumFractionDigits: d}) : '–';
+const rs = x => '₹' + fmt(x, has(x) && Math.abs(x) < 1000 ? 2 : 0);
+const pc = (x, d = 1) => has(x) ? (x > 0 ? '+' : x < 0 ? '−' : '') + fmt(Math.abs(x), d) + '%' : '–';
+const dir = x => !has(x) || x === 0 ? '' : x > 0 ? 'up' : 'down';
+const crore = x => !has(x) ? '–' : Math.abs(x) >= 1e5 ? '₹' + fmt(x / 1e5, 2) + ' lakh Cr' : '₹' + fmt(x) + ' Cr';
+const tone = v => ({'Buy': 'g', 'Buy in parts': 'g', 'Hold': 'g', 'Avoid': 'b', 'Wait for a dip': 'w', 'Watch': 'w'}[v] || '');
+const HIST = location.hostname.endsWith('github.io')
+  ? `https://raw.githubusercontent.com/${location.hostname.split('.')[0]}/${location.pathname.split('/')[1]}/history/h/` : 'h/';
+const phone = matchMedia('(max-width:900px)');
+const store = {get: () => { try { return JSON.parse(localStorage.getItem('saved') || '[]'); } catch { return []; } },
+  set: a => { try { localStorage.setItem('saved', JSON.stringify(a)); } catch {} }};
+let saved = store.get(), L = [], META = {}, view = [], shown = 0, filter = 'best', cur = null, books = null, chart = null, listY = 0;
+
+/* ---------- list ---------- */
+const FILTERS = [
+  ['best', 'Best now', r => r.v !== 'Avoid' && (r.good >= 3 || ['Buy', 'Buy in parts', 'Hold'].includes(r.v)), 'Rated Buy or Hold, or passing at least three of the five checks'],
+  ['breakout', 'Breaking out', r => r.c[1] === '+' && r.v !== 'Avoid', 'A live price pattern, and not rated Avoid'],
+  ['value', 'Good value', r => r.c[2] !== '-' && r.c[3] === '+', 'Passes the value check without a quality failure'],
+  ['early', 'Early growth', r => r.c[4] === '+', 'Smaller companies on the possible-multibagger list. Higher risk'],
+  ['saved', 'Saved', r => saved.includes(r.s), ''], ['all', 'All stocks', () => true, '']];
+const five = c => `<span class="five" role="img" aria-label="${[...c].filter(x => x === '+').length} of 5 checks passed">${[...c].map(x => `<i class="${{'+': 'g', '-': 'b', '.': 'n'}[x] || ''}"></i>`).join('')}</span>`;
+const ABC = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+const path = (a, w, h) => { const v = a.filter(has), lo = Math.min(...v), sp = Math.max(...v) - lo || 1;
+  return a.map((y, i) => has(y) ? `${(i * w / (a.length - 1)).toFixed(1)},${(h - 2 - (y - lo) / sp * (h - 4)).toFixed(1)}` : '').join(' '); };
+const spark = s => { if (!s) return '<svg></svg>'; const a = [...s].map(c => ABC.indexOf(c));
+  return `<svg class="sp" viewBox="0 0 62 30" aria-hidden="true"><polyline points="${path(a, 62, 30)}" stroke="var(--${a.at(-1) >= a[0] ? 'up' : 'down'})"/></svg>`; };
+const row = r => `<a class="row" href="#${encodeURIComponent(r.s)}" data-s="${esc(r.s)}"${r.s === cur ? ' aria-current="true"' : ''}><span class="nm">${esc(r.n)}</span>${spark(r.sp)}
+  <span class="p">${rs(r.px)}</span><span class="sub"><span class="v ${tone(r.v)}">${esc(r.v)}</span>${five(r.c)}</span><span class="c ${dir(r.chg)}">${pc(r.chg)}</span></a>`;
+function draw() {
+  const q = $('#q').value.trim().toLowerCase(), f = FILTERS.find(x => x[0] === filter), k = $('#sort').value;
+  if (q) { const hit = r => { const s = r.s.toLowerCase(), n = r.n.toLowerCase(); return s === q ? 4 : s.startsWith(q) || n.startsWith(q) ? 3 : n.includes(' ' + q) ? 2 : s.includes(q) || n.includes(q) ? 1 : 0; };
+    view = L.map(r => [hit(r), r]).filter(x => x[0]).sort((a, b) => b[0] - a[0] || (b[1].mcap || 0) - (a[1].mcap || 0)).map(x => x[1]);
+  } else {
+    view = L.filter(f[2]);
+    if (k === 's') view = [...view].sort((a, b) => a.n.localeCompare(b.n));
+    else if (k !== 'best') { const s = k === 'pe' ? 1 : -1, bad = r => !has(r[k]) || (k === 'pe' && r.pe <= 0); view = [...view].sort((a, b) => bad(a) - bad(b) || s * (a[k] - b[k])); }
+  }
+  $('#count').textContent = `${fmt(view.length)} ${view.length === 1 ? 'stock' : 'stocks'}${q ? ' found' : ''}`;
+  $('#count').title = q ? '' : f[3]; shown = 0;
+  $('#rows').innerHTML = view.length ? '' : `<p class="empty">${q ? 'No NSE stock matches that name or symbol.' : filter === 'saved' ? 'Nothing saved yet. Open a stock and choose Save to keep it here.' : 'No stock meets this today.'}</p>`;
+  more();
+  $('#filters').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', !q && b.dataset.f === filter));
+}
+function more() { if (shown >= view.length) return; $('#rows').insertAdjacentHTML('beforeend', view.slice(shown, shown + 60).map(row).join('')); shown += 60; }
+
+/* ---------- one stock ---------- */
+const MARK = {1: '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#0a7a55"/><path d="M5 9.3l2.8 2.8L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="sr">Good:</span>',
+  0: '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#8592a8" stroke-width="2"/></svg><span class="sr">Neutral:</span>',
+  '-1': '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#c0372c"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2"/></svg><span class="sr">Poor:</span>'};
+function ruler(d) {                                       // one line from the year's low to high, with every level on it
+  const p = d.plan || {}, f = d.fair || {}, pts = [[p.stop, 'Stop', '#c0372c'], [p.entry, 'Entry', '#14284b'], [p.target, 'Target', '#0a7a55'], [f.base, 'Fair value', '#8a5a00']].filter(x => has(x[0]));
+  if (!has(d.lo) || !has(d.hi) || d.hi <= d.lo) return '';
+  const all = [d.lo, d.hi, d.px, ...pts.map(x => x[0]).filter(v => v < d.hi * 1.6 && v > d.lo * .5)], lo = Math.min(...all), hi = Math.max(...all), W = phone.matches ? 340 : 800, x = v => 6 + (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * (W - 12);
+  const last = []; const lab = pts.filter(q => q[0] >= lo && q[0] <= hi).sort((a, b) => a[0] - b[0]).map(([v, n, c]) => { const X = x(v), w = (n.length + 7) * 6.6, cx = Math.max(w / 2, Math.min(W - w / 2, X));
+    let l = last.findIndex(e => cx - w / 2 > e + 6); if (l < 0) l = last.length; last[l] = cx + w / 2;
+    return `<line x1="${X}" x2="${X}" y1="42" y2="${64 + l * 18}" stroke="${c}" stroke-width="2"/><text x="${cx}" y="${77 + l * 18}" text-anchor="middle" style="fill:${c}">${n} ${rs(v)}</text>`; }).join('');
+  const deep = last.length, H = 60 + deep * 18, nx = x(d.px), nw = 46;
+  return `<svg class="ruler" viewBox="0 0 ${W} ${H}" role="img" aria-label="Price now ${rs(d.px)}, year low ${rs(d.lo)}, year high ${rs(d.hi)}">
+    <rect x="${x(d.lo)}" y="42" width="${x(d.hi) - x(d.lo)}" height="8" rx="4" fill="#d9dfe9"/>${lab}
+    <circle cx="${nx}" cy="46" r="8" fill="#f0a51e" stroke="#fff" stroke-width="2"/><text x="${Math.max(nw, Math.min(W - nw, nx))}" y="30" text-anchor="middle" style="font-weight:700">Now ${rs(d.px)}</text>
+    <text x="0" y="12" style="fill:#566179">Year's low ${rs(d.lo)}</text><text x="${W}" y="12" text-anchor="end" style="fill:#566179">Year's high ${rs(d.hi)}</text></svg>`;
+}
+const FIN = [['sales', 'Sales', crore, '#2f5fa8'], ['profit', 'Net profit', crore, '#2f5fa8'], ['cash', 'Cash from operations', crore, '#2f5fa8'], ['roce', 'Return on capital', x => fmt(x) + '%', '#0a7a55'], ['debt', 'Borrowings', crore, '#8592a8'], ['owner', 'Promoter holding', x => fmt(x, 1) + '%', '#8592a8']];
+function fins(f, at) {
+  return FIN.filter(([k]) => f[k]).map(([k, n, show, col]) => { const a = f[k], v = a.filter(has), hi = Math.max(0, ...v), lo = Math.min(0, ...v), sp = hi - lo || 1, w = 240 / a.length, y = z => 4 + (hi - z) / sp * 76;
+    const i = at ?? a.length - 1;
+    return `<div class="fin"><h3>${n}, ${f.y[i]}</h3><div class="n">${has(a[i]) ? show(a[i]) : 'Not reported'}</div><svg viewBox="0 0 240 84" preserveAspectRatio="none" aria-hidden="true">${a.map((z, j) =>
+      `${has(z) ? `<rect x="${j * w + 1.5}" width="${w - 3}" y="${Math.min(y(z), y(0))}" height="${Math.max(1.5, Math.abs(y(z) - y(0)))}" fill="${z < 0 ? '#c0372c' : col}" opacity="${j === i ? 1 : .38}"/>` : ''}<rect data-y="${j}" x="${j * w}" y="0" width="${w}" height="84" fill="transparent"/>`).join('')}</svg>
+      <div class="yrs"><span>${f.y[0]}</span><span>${f.y.at(-1)}</span></div></div>`; }).join('');
+}
+const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
+async function open(sym) {
+  cur = sym; document.querySelectorAll('.row').forEach(a => a.toggleAttribute('aria-current', a.dataset.s === sym));
+  const el = $('#stock'), id = encodeURIComponent(sym), v = '?v=' + encodeURIComponent(META.updated || '');
+  if (chart) { chart.remove(); chart = null; }
+  const [d, f] = await Promise.all([get(`db/s/${id}.json${v}`), get(`db/f/${id}.json${v}`)]);
+  if (cur !== sym) return;
+  if (!d) { el.innerHTML = `<div class="sheet"><div class="stick"><button class="back">‹ All stocks</button></div><p class="empty">${esc(sym)} is not in the list. It may be delisted or traded only on BSE. Search for another stock.</p></div>`; return; }
+  document.title = `${d.n} · Wave Desk`;
+  const p = d.plan || {}, n = d.num || {}, a = d.an, isS = saved.includes(sym), sv = `<button class="save" aria-pressed="${isS}">${isS ? 'Saved' : 'Save'}</button>`;
+  const gain = p.target && p.entry ? (p.target / p.entry - 1) * 100 : null, loss = p.stop && p.entry ? (p.stop / p.entry - 1) * 100 : null;
+  const N = [['Market value', crore(n.mcap)], ['P/E', fmt(n.pe, 1)], ['Sector P/E', fmt(n.spe, 1)], ['Price to book', fmt(n.pb, 1)], ['Return on equity', has(n.roe) ? fmt(n.roe, 1) + '%' : '–'], ['Return on capital', has(n.roce) ? fmt(n.roce, 1) + '%' : '–'],
+    ['Sales growth, 3 years', has(n.sg) ? pc(n.sg) + ' a year' : '–'], ['Profit growth, 3 years', has(n.pg) ? pc(n.pg) + ' a year' : '–'], ['Debt to equity', fmt(n.de, 2)], ['Current ratio', fmt(n.cr, 2)], ['Promoters own', has(n.own) ? fmt(n.own, 1) + '%' : '–'],
+    ['Institutions own', has(n.inst) ? fmt(n.inst, 1) + '%' : '–'], ['Dividend yield', has(n.dy) ? fmt(n.dy, 2) + '%' : '–'], ['Traded per day', crore(n.tcr)], ['Delivery share', has(n.dlv) ? fmt(n.dlv) + '%' : '–']].filter(x => x[1] !== '–');
+  el.innerHTML = `<div class="sheet"><div class="stick"><button class="back">‹ All stocks</button>${sv}</div>
+  <div class="head"><h1>${esc(d.n)}</h1><div class="px">${rs(d.px)}</div><div class="meta"><span>${esc(sym)}</span><span>${esc(d.sec)}</span>${sv}</div><div class="ch ${dir(d.chg)}">${pc(d.chg, 2)} on ${new Date(META.session).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}</div></div>
+  <div class="verdict"><div class="call ${tone(d.v)}"><div class="big">${esc(d.v)}</div><p>${esc(d.why)}</p>${d.held ? `<p class="soft">Held in: ${d.held.map(esc).join(', ')}</p>` : ''}</div>
+  <ul class="checks">${(d.checks || []).map(([k, s, t]) => `<li>${MARK[s] || MARK[0]}<b>${esc(k)}</b><span>${esc(t || 'Not enough data')}</span></li>`).join('')}</ul></div>
+  ${d.warn ? `<section class="b"><h2>Watch out for</h2><ul class="warn">${d.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>` : ''}
+  <section class="b"><div class="hrow"><h2>Price</h2><div class="seg" role="group" aria-label="Chart period">${['3M', '6M', '1Y', '5Y'].map(r => `<button data-r="${r}" aria-pressed="${r === '1Y'}">${r}</button>`).join('')}</div></div>
+    <div id="ohlc"></div><div id="chart"></div>${d.ret ? `<div class="rets">${Object.entries({'1W': '1 week', '1M': '1 month', '3M': '3 months', '6M': '6 months', '1Y': '1 year'}).filter(([k]) => has(d.ret[k])).map(([k, t]) => `<div><span>${t}</span> <b class="${dir(d.ret[k])}">${pc(d.ret[k])}</b></div>`).join('')}</div>` : ''}</section>
+  <section class="b"><h2>Where the price stands</h2>${ruler(d)}
+    ${p.entry ? `<div class="lv"><div><span>Entry</span><b>${rs(p.entry)}</b></div>${p.stop ? `<div><span>Stop loss</span><b>${rs(p.stop)}</b> <small>${pc(loss)}</small></div>` : ''}${p.target ? `<div><span>Target</span><b>${rs(p.target)}</b> <small>${pc(gain)}</small></div>` : ''}</div><p class="soft" style="margin-top:8px">${esc(p.note || '')}</p>` : '<p class="soft" style="margin-top:8px">No trade levels, because there is no buy signal.</p>'}
+    ${d.fair ? `<p style="margin-top:8px">Our fair-value estimate is ${rs(d.fair.base)}, within a wide range of ${rs(d.fair.bear)} to ${rs(d.fair.bull)}.${d.fair.base > d.px * 1.8 || d.fair.base < d.px * .55 ? ' That is far from the market price, so treat it with caution.' : ''}</p>` : ''}${a ? `<p style="margin-top:4px">${fmt(a.n)} ${a.n === 1 ? 'analyst expects' : 'analysts expect'} ${rs(a.mid)} on average${a.n > 1 ? `, from ${rs(a.lo)} to ${rs(a.hi)}` : ''}.</p>` : ''}</section>
+  ${f ? `<section class="b"><h2>The business over ${f.y.length} years</h2><div class="fins">${fins(f)}</div><p class="soft" style="margin-top:10px;font-size:14px">Tap any bar to see that year in every chart. Years end in March for most companies.</p></section>` : ''}
+  <section class="b"><h2>Key numbers</h2><div class="nums">${N.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join('')}</div></section>
+  <section class="b" id="news" hidden></section>
+  <p class="foot">Prices from Yahoo Finance and NSE, accounts from Screener.in. The verdict and checks are computer rules, not advice, and they are often wrong.</p></div>`;
+  if (phone.matches) scrollTo(0, 0); else el.scrollTop = 0;
+  if (f) $('.fins', el).addEventListener('click', e => { const y = e.target.dataset?.y; if (y) $('.fins', el).innerHTML = fins(f, +y); });
+  const h = await get(HIST + id + '.json?d=' + (META.session || ''));
+  if (cur !== sym) return;
+  prices(d, h);
+  const nw = (h?.news || []).slice(0, 8);
+  if (nw.length) { $('#news').hidden = false; $('#news').innerHTML = `<h2>In the news</h2><ul class="news">${nw.map(x => `<li><span class="soft">${esc(x.date)}</span><a href="${/^https:\/\//.test(x.link) ? esc(x.link) : '#'}" target="_blank" rel="noopener">${esc(x.title)}</a></li>`).join('')}</ul>`; }
+}
+function prices(d, h) {
+  const box = $('#chart');
+  if (!h?.t?.length || !window.LightweightCharts) { box.style.height = 'auto'; box.innerHTML = `<p class="soft">${h?.t?.length ? 'The chart could not load. Check your connection and reload.' : 'No price history yet for this stock.'}</p>`; return; }
+  const day = t => new Date(t * 864e5).toISOString().slice(0, 10), C = h.t.map((t, i) => ({time: day(t), open: h.o[i], high: h.h[i], low: h.l[i], close: h.c[i], v: h.v[i]}));
+  if (d.bar) { const [t, o, hi, lo, c, v] = d.bar, b = {time: day(t), open: o, high: hi, low: lo, close: c, v}; if (b.time > C.at(-1).time) C.push(b); else if (b.time === C.at(-1).time) C[C.length - 1] = b; }
+  const lc = LightweightCharts; chart = lc.createChart(box, {autoSize: true, layout: {background: {color: '#fff'}, textColor: '#566179', fontFamily: '"Anek Latin",system-ui', fontSize: 13}, grid: {vertLines: {visible: false}, horzLines: {color: '#eef2f8'}},
+    rightPriceScale: {borderVisible: false, scaleMargins: {top: .06, bottom: .24}}, timeScale: {borderColor: '#d9dfe9'}, handleScroll: {vertTouchDrag: false}, crosshair: {mode: 0}, localization: {priceFormatter: x => fmt(x, x < 1000 ? 1 : 0)}});
+  const s = chart.addCandlestickSeries({upColor: '#0a7a55', downColor: '#c0372c', wickUpColor: '#0a7a55', wickDownColor: '#c0372c', borderVisible: false, priceLineVisible: false}), vol = chart.addHistogramSeries({priceScaleId: 'v', priceFormat: {type: 'volume'}, lastValueVisible: false, priceLineVisible: false});
+  chart.priceScale('v').applyOptions({scaleMargins: {top: .84, bottom: 0}});
+  const avg = (n, color) => { let sum = 0; const out = []; C.forEach((x, i) => { sum += x.close; if (i >= n) sum -= C[i - n].close; if (i >= n - 1) out.push({time: x.time, value: sum / n}); }); chart.addLineSeries({color, lineWidth: 1.5, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false}).setData(out); };
+  s.setData(C); vol.setData(C.map(x => ({time: x.time, value: x.v, color: '#cfd7e4'}))); avg(50, '#f0a51e'); avg(200, '#2f5fa8');
+  const p = d.plan || {}; [[p.entry, 'Entry', '#14284b'], [p.stop, 'Stop', '#c0372c'], [p.target, 'Target', '#0a7a55']].forEach(([v, title, color]) => has(v) && s.createPriceLine({price: v, title, color, lineStyle: 2, lineWidth: 1, axisLabelVisible: false}));
+  const say = x => $('#ohlc') && ($('#ohlc').innerHTML = `${new Date(x.time).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}: open ${fmt(x.open, 2)}, high ${fmt(x.high, 2)}, low ${fmt(x.low, 2)}, close <b>${fmt(x.close, 2)}</b>. Lines: <span style="color:#8a5a00">50-day</span> and <span style="color:#2f5fa8">200-day</span> average`), by = new Map(C.map(x => [x.time, x]));
+  say(C.at(-1)); chart.subscribeCrosshairMove(e => say(by.get(e.time) || C.at(-1)));
+  const range = r => { const n = {'3M': 63, '6M': 126, '1Y': 250, '5Y': 5000}[r]; chart.timeScale().setVisibleLogicalRange({from: Math.max(0, C.length - n), to: C.length + 1}); document.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.r === r)); };
+  range('1Y'); $('.seg').onclick = e => e.target.dataset.r && range(e.target.dataset.r);
+}
+
+/* ---------- portfolios ---------- */
+async function portfolios() {
+  books ||= await get('db/books.json?v=' + encodeURIComponent(META.updated || '')) || [];
+  $('#books').innerHTML = `<h1>Paper portfolios</h1><p>Pretend money, used to test whether each method works before trusting it. A few weeks of results prove nothing.</p>` + books.map((b, i) => { const c = b.curve || [];
+    const all = c.flatMap(x => [x[1], x[2]]).filter(has), lo = Math.min(...all), sp = Math.max(...all) - lo || 1, ln = (k, col) => c.length > 1 ? `<polyline points="${c.map((x, j) => has(x[k]) ? `${(j * 120 / (c.length - 1)).toFixed(1)},${(38 - (x[k] - lo) / sp * 36).toFixed(1)}` : '').join(' ')}" stroke="${col}"/>` : '';
+    return `<details class="book"${i ? '' : ' open'}><summary><div><h2>${esc(b.name)}</h2><span class="soft">${esc(b.about)}</span></div><svg class="sp" viewBox="0 0 120 40" aria-hidden="true">${ln(2, '#b5bfcf')}${ln(1, '#14284b')}</svg>
+      <div class="r"><b class="${dir(b.ret)}">${pc(b.ret)}</b><span>Portfolio</span></div><div class="r"><b>${pc(b.nifty)}</b><span>Nifty 50</span></div></summary>
+      <p class="soft" style="margin-bottom:10px">${b.since ? `Since ${new Date(b.since).toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'})}, starting with ${rs(b.capital)}. ` : ''}${esc(b.note || '')}</p>
+      ${b.holdings?.length ? `<table class="hold"><tr><th>Stock</th><th class="x">Shares</th><th class="x">Bought at</th><th>Now</th><th>Gain</th></tr>${b.holdings.map(([s, n, q, co, la, g]) => `<tr><td><a href="#${encodeURIComponent(s)}">${esc(n)}</a></td><td class="x">${fmt(q)}</td><td class="x">${rs(co)}</td><td>${rs(la)}</td><td class="${dir(g)}">${pc(g)}</td></tr>`).join('')}</table>` : '<p style="margin-bottom:18px">Holding only cash right now.</p>'}</details>`; }).join('');
+}
+
+/* ---------- moving around ---------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', sym = pf ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
+  document.title = 'Wave Desk';
+  if (!was && sym && phone.matches) listY = scrollY;
+  document.body.classList.toggle('open', !!sym);
+  $('#books').hidden = !pf; $('#list').hidden = pf; $('#stock').hidden = pf;
+  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', (a.dataset.tab === 'portfolios') === pf));
+  if (pf) { cur = null; portfolios(); scrollTo(0, 0); }
+  else if (sym) open(sym);
+  else if (!phone.matches && L.length) open(cur || view[0]?.s || L[0].s);
+  else { cur = null; if (was) scrollTo(0, listY); }
+}
+addEventListener('hashchange', route);
+document.addEventListener('click', e => {
+  if (e.target.closest('.back')) { if (history.length > 1 && shown) history.back(); else location.hash = ''; }
+  if (e.target.closest('.save') && cur) { saved = saved.includes(cur) ? saved.filter(x => x !== cur) : [...saved, cur]; store.set(saved);
+    document.querySelectorAll('.save').forEach(b => { const on = saved.includes(cur); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Saved' : 'Save'; }); if (filter === 'saved') draw(); }
+});
+get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
+  if (!d) { $('#rows').innerHTML = '<p class="empty">The stock list could not load. Check your connection, then reload the page.</p>'; return; }
+  META = d; L = d.rows.map(r => Object.fromEntries(d.cols.map((c, i) => [c, r[i]])));
+  const m = d.market, when = new Date(d.session).toLocaleDateString('en-IN', {weekday: 'long', day: 'numeric', month: 'long'});
+  $('#market').innerHTML = `<b>Nifty 50 ${fmt(m.nifty)}</b> <span class="${dir(m.chg)}">${pc(m.chg)}</span> on ${when}. ${fmt(m.above200)}% of stocks are above their 200-day average.${Date.now() - new Date(d.session) > 5 * 864e5 ? ' <b class="down">These prices are several days old.</b>' : ''}`;
+  $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
+  $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); $('#list').scrollTop = 0; } };
+  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios') location.hash = ''; draw(); };
+  $('#q').onkeydown = e => { if (e.key === 'Enter' && view[0]) { location.hash = encodeURIComponent(view[0].s); e.target.blur(); } };
+  draw(); new IntersectionObserver(x => x[0].isIntersecting && more(), {root: phone.matches ? null : $('#list'), rootMargin: '600px'}).observe($('#more'));
+  route();
+});
+})();

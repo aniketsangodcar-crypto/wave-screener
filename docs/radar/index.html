@@ -570,6 +570,6 @@ fetch("data/runs.json?t="+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{
   const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){L.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}})},{rootMargin:"-30% 0px -65% 0px"});
   T.forEach(t=>io.observe(t))})();
 </script>
-<script src="../desk-nav.js" defer></script>
+<script src="../desk-nav.js"></script>
 </body>
 </html>

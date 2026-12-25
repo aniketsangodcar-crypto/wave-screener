@@ -342,6 +342,6 @@ fetch("data/dates.json?t="+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{
   $("date").innerHTML=d.map(x=>`<option value="${x}">${x}</option>`).join("")||"<option>latest</option>";
   $("date").onchange=e=>load(e.target.value,d);load(d[0],d)}).catch(()=>load(null,null));
 </script>
-<script src="../desk-nav.js" defer></script>
+<script src="../desk-nav.js"></script>
 </body>
 </html>

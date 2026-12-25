@@ -72,5 +72,5 @@ function chart(L){const all=L.flatMap(s=>s.d.map(p=>p[1])),days=[...new Set(L.fl
  document.getElementById("app").innerHTML=h||'<p class="warn">No results yet. The first scan has not finished.</p>';
  if(L){const T=L.stocks.filter(s=>s.new_buy&&s.rank<=75),d=k=>document.getElementById("top").innerHTML=T.slice(0,k).map(x=>`<details><summary><span><b>${x.rank}. ${e(x.name)}</b><small>${e(x.industry)}${x.peak?" · possible peak":""}</small></span><span class="r">${n(x.score)}<small>of 100</small></span></summary>${facts(x)}</details>`).join("");d(15);const b=document.getElementById("more");b.onclick=()=>{d(75);b.remove()}}
 })();
-</script><script src="../desk-nav.js" defer></script>
+</script><script src="../desk-nav.js"></script>
 </body></html>

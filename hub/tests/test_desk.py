@@ -41,7 +41,27 @@ def test_bot_parses_commands():
     assert bot.parse("") == ("", [])
 
 
-def test_every_page_has_the_menu():
-    pages = [*(desk.ROOT / "docs").glob("*.html"), *(desk.ROOT / "docs").glob("*/*.html")]
-    assert len(pages) >= 9 and all("desk-nav.js" in p.read_text(encoding="utf-8") for p in pages)
-    assert json.loads((desk.ROOT / "docs/status.json").read_text())["tools"]
+def test_old_pages_forward_and_the_main_page_does_not():
+    docs = desk.ROOT / "docs"
+    assert all("desk-nav.js" in p.read_text(encoding="utf-8") for p in docs.glob("*/*.html"))
+    assert "desk-nav.js" not in (docs / "index.html").read_text()
+
+
+def test_database_is_complete():
+    db = desk.ROOT / "docs/db"
+    d = json.loads((db / "list.json").read_text())
+    assert len(d["rows"]) > 2000
+    for r in d["rows"]:
+        row = dict(zip(d["cols"], r))
+        assert row["px"] > 0 and len(row["c"]) == 5 and (db / "s" / f"{row['s']}.json").exists()
+        assert row["good"] == row["c"].count("+")
+    one = json.loads((db / "s/MARICO.json").read_text())
+    assert [c[0] for c in one["checks"]] == ["Trend", "Breakout", "Quality", "Value", "Early growth"] and one["num"]["mcap"]
+    assert len(json.loads((db / "books.json").read_text())) >= 5
+
+
+def test_reason_in_plain_words():
+    from hub import build
+    assert build.why({"caps": ["quality veto: fails gate: ROE 11% < 15%"]}, {}) == "Fails the basic quality check: ROE 11% < 15%."
+    assert build.quality({"fundamentals_approved": "YES"}, {"gate_fails": ["ROE 11% < 15%"]})[0] == 0
+    assert build.levels({}, {"plan": {"entry": 5}}, None, {}, "Avoid") == {}

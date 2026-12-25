@@ -2,16 +2,21 @@
 
 One repo, one website, one data pull. Research and paper money only: nothing here places orders.
 
-| Page | What it does | Code |
-|---|---|---|
-| [Desk](https://aniketsangodcar-crypto.github.io/wave-screener/unified/) | Where the tools agree | `docs/unified/` |
-| [Wave](https://aniketsangodcar-crypto.github.io/wave-screener/) | Momentum rotation and long-term paper books | `screener/`, `core/`, `run.py` |
-| [Darvas](https://aniketsangodcar-crypto.github.io/wave-screener/darvas/) | Box breakouts | `tools/darvas/` |
-| [Ticker](https://aniketsangodcar-crypto.github.io/wave-screener/ticker/) | Deep checks on a watchlist | `tools/ticker/` |
-| [Value](https://aniketsangodcar-crypto.github.io/wave-screener/value/) | 7-test value screen, NSE and BSE | `tools/value/` |
-| [Daily](https://aniketsangodcar-crypto.github.io/wave-screener/daily/) | Institutional-style quality screen | `tools/daily/` |
-| [Radar](https://aniketsangodcar-crypto.github.io/wave-screener/radar/) | Possible multibaggers, versions 1 and 2 | `tools/radar/` |
-| [AI](https://aniketsangodcar-crypto.github.io/wave-screener/ai/) | Paper portfolio picked by Claude and Gemini | `tools/ai/` |
+**[Open Wave Desk](https://aniketsangodcar-crypto.github.io/wave-screener/)**
+
+One page: a list of every NSE stock, and for each one a verdict, five checks, price chart, trade levels, up to 12 years of accounts,
+key numbers, warnings and news. The paper portfolios are on the second tab.
+
+| Check | Comes from |
+|---|---|
+| Trend and the overall verdict | `screener/`, `core/` |
+| Breakout | `tools/darvas/` |
+| Quality | `tools/daily/` |
+| Value | `tools/value/` |
+| Early growth | `tools/radar/` |
+
+`tools/ticker/` (watchlist alerts) and `tools/ai/` (Claude + Gemini portfolio) run behind the scenes too.
+`hub/build.py` turns all their results into `docs/db/`, the only data the page reads.
 
 ## How it runs
 

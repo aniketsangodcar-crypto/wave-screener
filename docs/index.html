@@ -2,73 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wave Screener</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="app.css">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wave Desk</title>
+<meta name="description" content="Every NSE stock in one place: verdict, five checks, prices, accounts and news.">
+<meta name="theme-color" content="#14284b">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0e0f11">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Wave">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="icon" href="icon-192.png">
-<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+<link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="desk.css">
 </head>
 <body>
-<header class="top">
-  <div class="wrap top-in">
-    <div>
-      <div class="brand">WAVE SCREENER</div>
-      <div class="sub" id="updated">Loading…</div>
-    </div>
-    <div class="mood" id="mood"></div>
-  </div>
-  <nav class="wrap tabs" id="tabs">
-    <a data-t="overview">Overview</a>
-    <a data-t="rot">Rotation</a>
-    <a data-t="lt">Long Term</a>
-    <a data-t="stocks">All stocks</a>
-    <a data-t="cmp">Compare</a>
-    <a data-t="cal">Calendar</a>
-    <a data-t="lab">Strategy Lab</a>
-    <a data-t="risk">Risk &amp; Quality</a>
-    <a data-t="method">Method</a>
-    <a data-t="private">🔒 Private</a>
-  </nav>
-  <div class="wrap" id="fstrip"></div>
+<header id="top">
+  <a class="brand" href="#">Wave Desk</a>
+  <label class="search"><span class="sr">Search any stock</span><input id="q" type="search" placeholder="Search any stock" autocomplete="off" spellcheck="false"></label>
+  <nav aria-label="Sections"><a href="#" data-tab="stocks">Stocks</a><a href="#/portfolios" data-tab="portfolios">Portfolios</a></nav>
 </header>
-<main class="wrap">
-  <section class="pane" id="p-overview"></section>
-  <section class="pane" id="p-mom"></section>
-  <section class="pane" id="p-book"></section>
-  <section class="pane" id="p-bt"></section>
-  <section class="pane" id="p-core"></section>
-  <section class="pane" id="p-rot"></section>
-  <section class="pane" id="p-lt"></section>
-  <section class="pane" id="p-signals"></section>
-  <section class="pane" id="p-paper"></section>
-  <section class="pane" id="p-stocks"></section>
-  <section class="pane" id="p-cmp"></section>
-  <section class="pane" id="p-cal"></section>
-  <section class="pane" id="p-lab"></section>
-  <section class="pane" id="p-risk"></section>
-  <section class="pane" id="p-method"></section>
-  <section class="pane" id="p-private"></section>
-  <footer class="foot" id="foot"></footer>
-</main>
-<div class="drawer" id="drawer" hidden>
-  <div class="drawer-bg" data-close></div>
-  <div class="drawer-panel" id="drawer-panel"></div>
+<div id="app">
+  <section id="list" aria-label="Stocks">
+    <p id="market"></p>
+    <div id="filters" role="group" aria-label="Show"></div>
+    <div id="bar"><span id="count" aria-live="polite"></span><label>Sort by <select id="sort">
+      <option value="best">Best overall</option><option value="chg">Latest day's change</option><option value="m1">1-month return</option><option value="y1">1-year return</option>
+      <option value="mcap">Company size</option><option value="pe">Lowest P/E</option><option value="roe">Return on equity</option><option value="s">Name</option></select></label></div>
+    <div id="rows"></div><div id="more"></div>
+  </section>
+  <main id="stock" tabindex="-1"></main>
+  <section id="books" hidden aria-label="Portfolios"></section>
 </div>
-<script src="app.js"></script>
-<script src="verdict.js"></script>
-<script src="v2.js"></script>
-<script src="report.js"></script>
-<script src="extras.js"></script>
-<script src="lab.js"></script>
-<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});</script>
-<script src="desk-nav.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
+<script src="desk.js" defer></script>
 </body>
 </html>
