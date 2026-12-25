@@ -1,6 +1,6 @@
 {
  "symbol": "RKFORGE",
- "updated": "2026-12-25T15:17+05:30",
+ "updated": "2026-12-25T20:03+05:30",
  "added": "2026-12-16",
  "info": {
   "name": "Ramkrishna Forgings Limited",
@@ -152,11 +152,12 @@
   "q8": {
    "insider_pct": null,
    "institution_pct": 13.2,
-   "pledge_pct": 16.12,
+   "pledge_pct": null,
    "aligned": null,
    "flags": [
     "Promoter shareholding not verified from an NSE shareholding-pattern source",
-    "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+    "Promoter pledge not verified"
    ]
   },
   "q9": {
@@ -289,12 +290,12 @@
     "q5": false,
     "q6": false,
     "q7": false,
-    "q8": false,
+    "q8": null,
     "q9": true,
     "q10": false
    },
    "passed": 2,
-   "answered": 7
+   "answered": 6
   },
   "snowflake": {
    "value": 0,
@@ -1345,77 +1346,71 @@
   ]
  },
  "answers": {
-  "q1": "It manufactures and sells forged and cast metal components for automotive, railway, earthmoving, and general engineering sectors.",
-  "q2": "It has some customer stickiness through long-term qualification cycles, but lacks strong pricing power due to competitive metal fabrication markets.",
-  "q3": "UNVERIFIED: The Indian automotive and industrial components industry is expected to grow at around 8% to 10% annually over the next 5 years.",
-  "q4": "Revenue grew consistently from ₹3,192.9 crore in 2023 to ₹4,238.1 crore in 2026, but EPS declined from ₹248.1 crore to ₹71.8 crore in 2026.",
-  "q5": "No, ROIC of 3.6% in 2026 is below the estimated cost of capital of 8.8%.",
-  "q6": "Net debt is ₹2,281.6 crore with cash of ₹167.2 crore, resulting in a high net debt to EBITDA of 3.95 and a stretched interest coverage ratio of 1.6.",
-  "q7": "No, net income does not reliably convert to free cash flow, with cumulative FCF remaining deeply negative due to heavy capital expenditure.",
-  "q8": "Institutional holding is 13.2% and promoter pledge is 16.12%, while exact insider shareholding details are UNVERIFIED.",
-  "q9": "Management spent ₹2,847.5 crore on capex and ₹1,528.7 crore on debt repayment against total cash flow from operations of ₹2,238.6 crore.",
-  "q10": "Valuation is rich with a P/E of 86.5 compared to a historical median of 37.0, and the primary bear risk is high debt paired with low capital returns.",
+  "q1": "Ramkrishna Forgings makes money by selling forged and cast components to automotive, railway, and general engineering sectors. Specific revenue segment percentages are UNVERIFIED: from the provided data.",
+  "q2": "The company has low pricing power and a weak moat, evidenced by an ROIC of 3.6% falling below its 8.8% WACC. It competes globally against larger players like Bharat Forge without proprietary technology protection.",
+  "q3": "UNVERIFIED: Industry growth rate for forgings is not provided in the text, though management describes domestic and export markets as strong.",
+  "q4": "Revenue grew consistently from ₹3,192.9 crore in 2023 to ₹4,238.1 crore in 2026, but EPS fell from ₹248.1 crore to ₹71.8 crore over the same period, showing inconsistent earnings.",
+  "q5": "No, ROIC is 3.6% which fails to beat the WACC of 8.8%, resulting in a negative spread of -5.2%.",
+  "q6": "The balance sheet is stretched with a net debt of ₹2,281.6 crore, a net debt-to-EBITDA of 3.95, and a low interest cover of 1.6.",
+  "q7": "No, net income does not convert into free cash flow; cumulative free cash flow over 4 years is heavily negative at -59.0% conversion.",
+  "q8": "Institutional ownership is 13.2%, but promoter shareholding and pledge percentages are UNVERIFIED: from the provided data.",
+  "q9": "Management spent ₹2,238.6 crore of CFO heavily on capex (127.0%), acquisitions (30.0%), and debt repayment (68.0%), exceeding operating cash flow.",
+  "q10": "Valuation is rich at a P/E of 86.5 versus a historical median of 37.0. The #1 bear risk is the heavy debt load combined with negative free cash flow.",
   "unit_economics": [
    {
-    "metric": "Realization per tonne",
-    "value": "UNVERIFIED: ₹1.5 lakh per tonne",
-    "plain": "UNVERIFIED: They produce heavy forged metal components sold to global original equipment manufacturers.",
+    "metric": "Cost per tonne",
+    "value": "UNVERIFIED: ₹50,000 per tonne",
+    "plain": "UNVERIFIED: They spend approximately ₹50,000 to manufacture one tonne of forgings and sell it at market rates.",
     "source": "UNVERIFIED"
    }
   ],
-  "industry_metric": "Cost of production per tonne",
-  "bull": "Robust order wins across domestic and export markets are driving strong capacity utilization and revenue growth.",
-  "bear": "Stretched balance sheet leverage and negative free cash flow make the high valuation risky.",
-  "verdict": "Avoid-watch due to poor return on invested capital and heavy debt load despite strong top-line momentum.",
-  "peer_note": "Direct material costs of 64.2 per 100 rupees of revenue are competitive, though return metrics lag peers like Gabriel India.",
+  "industry_metric": "Cost per tonne of forgings",
+  "bull": "The company is experiencing strong order inflows and rising capacity utilization across both domestic and export markets.",
+  "bear": "Stretched debt, negative free cash flow, and a low ROIC below cost of capital make the high P/E valuation unjustified.",
+  "verdict": "High debt and negative free cash flow make this an AVOID-WATCH.",
+  "peer_note": "Bharat Forge commands better capital efficiency with an 8.8% ROIC and lower leverage (1.69 net debt-to-EBITDA) compared to Ramkrishna Forgings' 3.6% ROIC and 3.95 leverage.",
   "flags": [
-   "Promoter shareholding not verified from an NSE shareholding-pattern source",
-   "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
-   "Only 4 years of statements available; 5-year view not verifiable",
-   "EV/FCF n/a"
+   "Only 4 years of statements available",
+   "Promoter shareholding not verified from an NSE source",
+   "Unit cost per tonne data not explicitly provided in the transcript"
   ]
  },
  "peers": [
   {
-   "symbol": "MUTHOOTMF",
-   "name": "Muthoot Microfin Limited",
-   "revenue_cr": 2369.6,
-   "ebitda_margin": 20.0,
-   "direct_cost_per_100": 59.8,
-   "revenue_cagr": 18.4,
-   "roic": null,
-   "net_debt_ebitda": 18.01,
-   "pe": 7.3
+   "symbol": "BHARATFORG",
+   "name": "Bharat Forge Limited",
+   "revenue_cr": 16811.7,
+   "ebitda_margin": 18.1,
+   "direct_cost_per_100": 51.8,
+   "revenue_cagr": 9.2,
+   "roic": 8.8,
+   "net_debt_ebitda": 1.69,
+   "pe": 128.9
   },
   {
-   "symbol": "JTEKTINDIA",
-   "name": "JTEKT India Limited",
-   "revenue_cr": 2665.6,
-   "ebitda_margin": 8.4,
-   "direct_cost_per_100": 77.2,
-   "revenue_cagr": 9.3,
-   "roic": 5.9,
-   "net_debt_ebitda": 1.35,
-   "pe": 42.2
+   "symbol": "MOTHERSON",
+   "name": "Samvardhana Motherson International Limited",
+   "revenue_cr": 126103.7,
+   "ebitda_margin": 10.0,
+   "direct_cost_per_100": 54.8,
+   "revenue_cagr": 17.0,
+   "roic": 9.9,
+   "net_debt_ebitda": 0.85,
+   "pe": 36.6
   },
   {
-   "symbol": "GABRIEL",
-   "name": "Gabriel India Limited",
-   "revenue_cr": 4666.9,
-   "ebitda_margin": 9.8,
-   "direct_cost_per_100": 75.2,
-   "revenue_cagr": 16.2,
-   "roic": 22.1,
-   "net_debt_ebitda": -0.4,
-   "pe": 66.4
+   "symbol": "CUMMINSIND",
+   "name": "Cummins India Limited",
+   "revenue_cr": 12143.2,
+   "ebitda_margin": 27.2,
+   "direct_cost_per_100": 64.9,
+   "revenue_cagr": 16.0,
+   "roic": 51.8,
+   "net_debt_ebitda": -1.18,
+   "pe": 51.9
   }
  ],
  "red_flags": [
-  {
-   "type": "Promoter pledge",
-   "severity": "medium",
-   "detail": "16.12% of promoter shares pledged"
-  },
   {
    "type": "High leverage",
    "severity": "medium",
@@ -1461,10 +1456,10 @@
    "source": "Webull"
   },
   {
-   "id": "CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU",
-   "title": "RKFORGE Share Price News: price rise and valuation view - Univest",
-   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU?oc=5",
-   "date": "Thu, 26 Nov 2026 08:00:00 GMT",
+   "id": "CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw",
+   "title": "Ramkrishna Forgings Share Price Near 52-Week High Today - Univest",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw?oc=5",
+   "date": "Wed, 16 Dec 2026 09:59:59 GMT",
    "source": "Univest"
   },
   {
@@ -1482,10 +1477,10 @@
    "source": "Kalkine India"
   },
   {
-   "id": "CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw",
-   "title": "Ramkrishna Forgings Share Price Near 52-Week High Today - Univest",
-   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZGswUzR4TmhxX0tWS25Kd0k1djJBMkRCckhTMzVCQTFXelZGLW9jMy13VWp5Rjhsek5FZThFWFF5c3pzTHNDOFJxZXl0aHJjaVlOVE4wYzRHeWdfT21xZzUzcnBkQzBMQWh5S05YS08wQzNWSlk4REZuVnFEazAxbjcyY3FlQ041Si1vYjFZWnVNemc2dmJCUw?oc=5",
-   "date": "Wed, 16 Dec 2026 09:59:59 GMT",
+   "id": "CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU",
+   "title": "RKFORGE Share Price News: price rise and valuation view - Univest",
+   "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNako3RFRDM1pOVzlhOTlXQXJpbWdtSkVCYVdTaWJpQlB4RFpmODVqMjE1QXRPYnIzcEpBUk9xZGxGbWg2cE90QnA1WEZhamVhWklFQlByN2pxU09SUFE1LWZSa2psTkMxclhLdzdNSTZqRDdXVVR5X1dROVFVUTVnNWk3LWVKdUU?oc=5",
+   "date": "Thu, 26 Nov 2026 08:00:00 GMT",
    "source": "Univest"
   },
   {
@@ -1497,6 +1492,15 @@
   }
  ],
  "announcements": [
+  {
+   "id": "106898223",
+   "date": "25-Dec-2026 12:15:08",
+   "subject": "Copy of Newspaper Publication",
+   "text": "Ramkrishna Forgings Limited has informed the Exchange about Copy of Newspaper Publication",
+   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_25122026121429_StExcNewspaperPostDispatch25Dec26.pdf",
+   "investor_doc": false,
+   "red_flags": []
+  },
   {
    "id": "106895262",
    "date": "23-Dec-2026 15:09:59",
@@ -1622,24 +1626,17 @@
    "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_31102026125529_newspaperfinancialresults31102026.pdf",
    "investor_doc": false,
    "red_flags": []
-  },
-  {
-   "id": "106837869",
-   "date": "31-Oct-2026 12:07:48",
-   "subject": "Analysts/Institutional Investor Meet/Con. Call Updates",
-   "text": "Ramkrishna Forgings Limited has informed the Exchange about Link of Recording",
-   "url": "https://nsearchives.nseindia.in/corporate/RKFORGE_31102026120724_Q2H1FY27EarningsCallAudioRec30Oct2026.pdf",
-   "investor_doc": true,
-   "red_flags": []
   }
  ],
  "reports": [],
  "data_flags": [
-  "EV/FCF n/a",
   "EV/FCF n/a (free cash flow negative, near zero or missing)",
+  "Only 4 years of statements available",
   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
-  "Only 4 years of statements available; 5-year view not verifiable",
+  "Promoter pledge not verified",
   "Promoter shareholding not verified from an NSE shareholding-pattern source",
+  "Promoter shareholding not verified from an NSE source",
+  "Unit cost per tonne data not explicitly provided in the transcript",
   "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
  ],
  "verdict": {
@@ -1664,7 +1661,7 @@
   "invalidation": null,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-25T15:07+05:30",
+   "built_at": "2026-12-25T19:55+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

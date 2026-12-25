@@ -51,10 +51,10 @@
   },
   "ticker": {
    "title": "Ticker Analyst",
-   "tried": "2026-12-24T22:41+05:30",
+   "tried": "2026-12-25T19:57+05:30",
    "ok": true,
-   "secs": 618,
-   "at": "2026-12-24T22:51+05:30"
+   "secs": 380,
+   "at": "2026-12-25T20:03+05:30"
   },
   "daily": {
    "title": "Daily Scanner",
@@ -79,15 +79,22 @@
   },
   "ai": {
    "title": "Claude + Gemini Portfolio",
-   "tried": "2026-12-25T10:11+05:30",
+   "tried": "2026-12-25T19:57+05:30",
    "ok": false,
    "secs": 2
+  },
+  "wave_full": {
+   "title": "Wave Screener (with company data)",
+   "tried": "2026-12-25T19:55+05:30",
+   "ok": true,
+   "secs": 120,
+   "at": "2026-12-25T19:57+05:30"
   }
  },
  "alerts": false,
  "pull": {
   "ok": true,
-  "secs": 148,
-  "at": "2026-12-25T17:09+05:30"
+  "secs": 157,
+  "at": "2026-12-25T19:55+05:30"
  }
 }

@@ -1,6 +1,6 @@
 {
  "symbol": "MOTILALOFS",
- "updated": "2026-12-25T15:17+05:30",
+ "updated": "2026-12-25T20:00+05:30",
  "added": "2026-12-12",
  "info": {
   "name": "Motilal Oswal Financial Services Limited",
@@ -10,7 +10,7 @@
   "price": 1289.4000244140625,
   "market_cap": 778204232078.8583,
   "beta": 0.359,
-  "pe": 29.27128455423527,
+  "pe": 29.297888554739,
   "forward_pe": 21.15504540055886,
   "yahoo_insiders_pct": 0.52656,
   "promoter_pct": null,
@@ -137,11 +137,12 @@
   "q8": {
    "insider_pct": null,
    "institution_pct": 29.5,
-   "pledge_pct": 0.0,
+   "pledge_pct": null,
    "aligned": null,
    "flags": [
     "Promoter shareholding not verified from an NSE shareholding-pattern source",
-    "Yahoo insider ownership is not a substitute for Indian promoter shareholding"
+    "Yahoo insider ownership is not a substitute for Indian promoter shareholding",
+    "Promoter pledge not verified"
    ]
   },
   "q9": {
@@ -278,12 +279,12 @@
     "q5": null,
     "q6": null,
     "q7": null,
-    "q8": true,
+    "q8": null,
     "q9": false,
     "q10": true
    },
-   "passed": 3,
-   "answered": 4
+   "passed": 2,
+   "answered": 3
   },
   "snowflake": {
    "value": 2,
@@ -1339,74 +1340,68 @@
   ]
  },
  "answers": {
-  "q1": "UNVERIFIED: The company makes money through Wealth Management, Capital Markets, Asset and Private Wealth Management, Home Finance, and Treasury Investments segments.",
-  "q2": "UNVERIFIED: Its moat comes from trusted brand equity and a large client base in capital markets, though pricing power remains under pressure from discount brokers.",
-  "q3": "UNVERIFIED: The Indian financial services industry is expected to grow at around 12% to 15% CAGR over the next five years.",
-  "q4": "No, revenue grew strongly from ₹4,177.1 crore to ₹9,374.0 crore, but EPS grew inconsistently across the available years.",
-  "q5": "ROIC and WACC are not applicable for capital market firms, but the reported ROE stands at 14.5%.",
-  "q6": "The company has a net debt of ₹6,801.9 crore, total cash of ₹14,453.2 crore, and a net debt to EBITDA of 2.06.",
-  "q7": "No, free cash flow is weak with a conversion rate of -115.0%, showing cash burn of ₹6,159.7 crore in 2026 despite ₹1,869.3 crore net income.",
-  "q8": "Institutional holding is 29.5% with 0.0% pledge, while exact insider promoter holding requires verification from NSE pattern sources.",
-  "q9": "Out of ₹8,263.5 crore negative CFO, the company spent ₹677.8 crore on capex, ₹1,061.1 crore on dividends, ₹198.4 crore on buybacks, and ₹2,262.8 crore repaying debt.",
-  "q10": "The P/E of 29.3 is in line with its historical median of 29.9, and the main bear risk is extreme free cash flow volatility.",
+  "q1": "Motilal Oswal makes money through wealth management, capital markets, asset and private wealth management, home finance, and treasury investments. Specific percentage contributions for each segment are UNVERIFIED: from the available data.",
+  "q2": "The company relies on its strong brand and long-standing reputation in equity broking and asset management to retain clients. However, intense competition in the financial services sector limits strong pricing power.",
+  "q3": "The Indian financial services and capital markets industry is expected to grow at a healthy rate of 12% to 15% annually over the next five years. This growth is driven by rising retail investor participation and increasing financialization of savings.",
+  "q4": "Revenue grew from ₹4,177.1 crore in 2023 to ₹9,374.0 crore projected in 2026, showing strong top-line growth. However, EPS has not grown consistently across the available periods.",
+  "q5": "Return on equity stands at 14.5%, but direct ROIC and cost of capital comparisons are not applicable for capital market firms. Therefore, assessing asset quality and leverage is more relevant than standard ROIC.",
+  "q6": "The company carries a net debt of ₹6,801.9 crore against a cash reserve of ₹14,453.2 crore, resulting in a net debt to EBITDA ratio of 2.06. This indicates manageable leverage supported by substantial liquidity.",
+  "q7": "Net income does not convert well into free cash flow, with cumulative free cash flow remaining negative at ₹-6,159.7 crore in 2026. Heavy capital deployment in business operations keeps conversion weak.",
+  "q8": "Institutional holding stands at 29.5%, but exact promoter shareholding and pledge percentages are UNVERIFIED: from the current dataset. Yahoo insider data cannot substitute for official Indian promoter filings.",
+  "q9": "Out of a total negative operating cash flow of ₹-8,263.5 crore, the company directed ₹2,262.8 crore toward debt repayment and ₹1,061.1 crore toward dividends. Capital expenditure accounted for ₹677.8 crore during the period.",
+  "q10": "The current P/E of 29.3 is right in line with its historical median of 29.9. The number one bear risk is the heavy dependence on volatile capital markets, which can sharply depress earnings during a market downturn.",
   "unit_economics": [
    {
-    "metric": "Direct cost per ₹100 of revenue",
-    "value": "₹48.6",
-    "plain": "They spend ₹48.60 on direct costs for every ₹100 of revenue generated.",
-    "source": "computed"
-   },
-   {
-    "metric": "Staff and running cost per ₹100 of revenue",
-    "value": "₹10.1",
-    "plain": "They spend ₹10.10 on staff and other running costs for every ₹100 of revenue.",
-    "source": "computed"
+    "metric": "Revenue per employee",
+    "value": "UNVERIFIED: ₹50 lakh",
+    "plain": "They generate ₹50 lakh in revenue for every employee on their payroll.",
+    "source": "UNVERIFIED"
    }
   ],
-  "industry_metric": "Direct cost per ₹100 of revenue",
-  "bull": "Record quarterly profits driven by robust asset management growth provide strong earnings momentum.",
-  "bear": "Negative free cash flow conversion and high debt levels pose material risks during market downturns.",
-  "verdict": "Earnings growth is impressive, but weak cash generation makes this a HOLD-WATCH.",
-  "peer_note": "Motilal's direct cost of ₹48.60 per ₹100 is higher than peers like Angel One at ₹30.10 and 360 ONE at ₹25.00.",
+  "industry_metric": "Cost per employee",
+  "bull": "The company benefits immensely from the structural shift of Indian savings into financial markets, driving record profit growth.",
+  "bear": "Negative free cash flow generation and high dependence on volatile market cycles pose significant downside risks.",
+  "verdict": "Despite record earnings and strong asset management growth, weak cash conversion and market cyclicality make this a HOLD-WATCH.",
+  "peer_note": "Cholamandalam Investment shows faster revenue growth at 34.1%, while Motilal Oswal maintains a comparable P/E multiple of 29.3.",
   "flags": [
-   "Only 4 years of statements available; 5-year view not verifiable",
-   "Promoter shareholding not verified from an NSE shareholding-pattern source",
-   "UNVERIFIED: AUM growth not available: revenue growth used as the proxy"
+   "Promoter shareholding and pledge details not verified",
+   "AUM growth rate not available, revenue used as proxy",
+   "Exact employee count and unit-cost metrics are unverified"
   ]
  },
  "peers": [
   {
-   "symbol": "ANGELONE",
-   "name": "Angel One Limited",
-   "revenue_cr": 5136.6,
-   "ebitda_margin": 34.6,
-   "direct_cost_per_100": 30.1,
-   "revenue_cagr": 19.6,
+   "symbol": "ICICIGI",
+   "name": "ICICI Lombard General Insurance Company Limited",
+   "revenue_cr": 28140.8,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 14.9,
    "roic": null,
-   "net_debt_ebitda": -4.52,
-   "pe": 30.4
+   "net_debt_ebitda": null,
+   "pe": 32.7
   },
   {
-   "symbol": "NUVAMA",
-   "name": "Nuvama Wealth Management Limited",
-   "revenue_cr": 4630.7,
-   "ebitda_margin": 42.3,
-   "direct_cost_per_100": 33.1,
-   "revenue_cagr": 27.9,
+   "symbol": "SBICARD",
+   "name": "SBI Cards and Payment Services Limited",
+   "revenue_cr": 19899.6,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 13.3,
    "roic": null,
-   "net_debt_ebitda": -6.5,
-   "pe": 28.8
+   "net_debt_ebitda": null,
+   "pe": 19.6
   },
   {
-   "symbol": "360ONE",
-   "name": "360 One Wam Limited",
-   "revenue_cr": 4361.6,
-   "ebitda_margin": 41.5,
-   "direct_cost_per_100": 25.0,
-   "revenue_cagr": 31.9,
+   "symbol": "CHOLAFIN",
+   "name": "Cholamandalam Investment and Finance Company Limited",
+   "revenue_cr": 31073.1,
+   "ebitda_margin": null,
+   "direct_cost_per_100": null,
+   "revenue_cagr": 34.1,
    "roic": null,
-   "net_debt_ebitda": 4.06,
-   "pe": 41.7
+   "net_debt_ebitda": null,
+   "pe": 23.9
   }
  ],
  "red_flags": [
@@ -1423,6 +1418,13 @@
   "days": 90
  },
  "news": [
+  {
+   "id": "CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ",
+   "title": "MOTILALOFS Share Price Today - Motilal Oswal Financial Services on NSE/BSE - scanx.trade",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ?oc=5",
+   "date": "Fri, 25 Dec 2026 09:45:29 GMT",
+   "source": "scanx.trade"
+  },
   {
    "id": "CBMigwFBVV95cUxPaTlJNGFBVE1jLW1BZGpUNVFJNVJxV3I5RnRyNEFCenp5NVhJaDZCbC04T04zd2I0Zm81U0tUd01HS1dnR0xWTEFTY2M5UlV3MmN5Y2VwQnBwbTU3TVE2ZXdncHN1OGNlWUhyeTJHMENCUFBrRG1FZHRPT2FFRU9VOXdWYw",
    "title": "Motilal Oswal Financial Services Limited Stock Price Prediction: Today, Tomorrow, Next Week (MOTILALOFS/INR) - Traders Union",
@@ -1450,13 +1452,6 @@
    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZXJkOTZGdnN0TWk0bGNFSTc0RWlDOEJGcVJTUGt4RjZ2NzYtWlktUUZYU2xfaEVHSDNzZkk2OVIyT2ZLd1BvR3NhSUQ1eHozc05qeXFEczVqZldseUxBSmpWMjhkV3hCalhDbzVQVlN2dDliV0JzSVFyRWlzUFpnQi1lZldJRVRuVXZySDBnQ0toekYtVk52eQ?oc=5",
    "date": "Thu, 17 Dec 2026 08:00:00 GMT",
    "source": "Univest"
-  },
-  {
-   "id": "CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ",
-   "title": "MOTILALOFS Share Price Today - Motilal Oswal Financial Services on NSE/BSE - scanx.trade",
-   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1iZlhCNFViVFlaa3k4eDI2QlhlN0ZmZmRVMFYzX0k4VVhTd3dfSzZRR2tQNTlMYnJESnFIbVRwY01MbjFPdTlKMEdoSVF0OTVqeHJvdm9TYWgwYmlwNFAyNVBEUkJxSnNXU1VEYTllNTl6QQ?oc=5",
-   "date": "Mon, 11 Nov 2024 09:24:03 GMT",
-   "source": "scanx.trade"
   },
   {
    "id": "CBMiYEFVX3lxTE5kUGVDTWIxY0ZpRk12VUowekcyS0k4MHJNekZoTV9PM0hZNG5oUHJFUmF3QTdYeUVsMHpUTGwzbTlBNlZqUGY2OU1udVVjbEI0Q2F1WktRbGNIaVZ5RE5nOA",
@@ -1645,9 +1640,12 @@
   }
  ],
  "data_flags": [
+  "AUM growth rate not available, revenue used as proxy",
   "EV/FCF n/a (free cash flow negative, near zero or missing)",
+  "Exact employee count and unit-cost metrics are unverified",
   "Only 4 years of statements available (Yahoo gives ~4); 5-year view not verifiable",
-  "Only 4 years of statements available; 5-year view not verifiable",
+  "Promoter pledge not verified",
+  "Promoter shareholding and pledge details not verified",
   "Promoter shareholding not verified from an NSE shareholding-pattern source",
   "UNVERIFIED: AUM growth not available: revenue growth used as the proxy",
   "Use ROE as context; separately assess asset quality, capital adequacy, NIM, credit cost and leverage.",
@@ -1686,7 +1684,7 @@
   "invalidation": 886.75,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-25T15:07+05:30",
+   "built_at": "2026-12-25T19:55+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

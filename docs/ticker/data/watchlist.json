@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T15:17+05:30",
+ "updated": "2026-12-25T20:03+05:30",
  "stocks": [
   {
    "symbol": "MOLBIO",
@@ -25,7 +25,7 @@
    ],
    "verdict_plan": null,
    "verdict_source": null,
-   "ai_view": "HOLD-WATCH",
+   "ai_view": "Molbio Diagnostics Limited is a high-growth medical device player with a solid platform moat, but expensive valuation and government-tender dependency suggest a HOLD-WATCH.",
    "checks": {
     "passed": 4,
     "answered": 5
@@ -36,7 +36,7 @@
    "upside": null,
    "red_flags": 0,
    "results": null,
-   "updated": "2026-12-25T15:15+05:30"
+   "updated": "2026-12-25T19:58+05:30"
   },
   {
    "symbol": "AEQUS",
@@ -63,21 +63,21 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-25T15:07+05:30",
+    "built_at": "2026-12-25T19:55+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
-   "ai_view": "Unprofitable operations and heavy capital expenditure funded by debt make this business an immediate AVOID.",
+   "ai_view": "Persistent unprofitability and negative free cash flow make this an AVOID.",
    "checks": {
     "passed": 1,
-    "answered": 5
+    "answered": 4
    },
    "valuation_method": "P/E band vs history/sector, adjusted for growth",
    "pe": null,
    "fair_value": null,
    "upside": null,
-   "red_flags": 2,
+   "red_flags": 1,
    "results": null,
-   "updated": "2026-12-25T15:17+05:30"
+   "updated": "2026-12-25T19:59+05:30"
   },
   {
    "symbol": "MOTILALOFS",
@@ -115,13 +115,13 @@
    },
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-25T15:07+05:30",
+    "built_at": "2026-12-25T19:55+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
-   "ai_view": "Earnings growth is impressive, but weak cash generation makes this a HOLD-WATCH.",
+   "ai_view": "Despite record earnings and strong asset management growth, weak cash conversion and market cyclicality make this a HOLD-WATCH.",
    "checks": {
-    "passed": 3,
-    "answered": 4
+    "passed": 2,
+    "answered": 3
    },
    "valuation_method": "P/E vs history on through-cycle earnings, adjusted for AUM/revenue growth",
    "pe": 29.3,
@@ -129,7 +129,7 @@
    "upside": -36.4,
    "red_flags": 1,
    "results": null,
-   "updated": "2026-12-25T15:17+05:30"
+   "updated": "2026-12-25T20:00+05:30"
   },
   {
    "symbol": "HDFCBANK",
@@ -156,13 +156,13 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-25T15:07+05:30",
+    "built_at": "2026-12-25T19:55+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
-   "ai_view": "Earnings recovery and valuation alignment make this a solid HOLD-WATCH.",
+   "ai_view": "HDFC Bank features solid growth and cash conversion but faces near-term valuation and margin headwinds, making it a HOLD-WATCH.",
    "checks": {
-    "passed": 4,
-    "answered": 4
+    "passed": 3,
+    "answered": 3
    },
    "valuation_method": "P/B justified by ROE and credit cost (residual income)",
    "pe": 18.8,
@@ -170,7 +170,7 @@
    "upside": -55.8,
    "red_flags": 0,
    "results": "2027-01-16",
-   "updated": "2026-12-25T15:17+05:30"
+   "updated": "2026-12-25T20:01+05:30"
   },
   {
    "symbol": "RBA",
@@ -197,21 +197,21 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-25T15:07+05:30",
+    "built_at": "2026-12-25T19:55+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
-   "ai_view": "Financials show deep-seated unprofitability and high leverage despite revenue growth. AVOID",
+   "ai_view": "Heavy debt loads and continuous net losses make this an unappealing investment. AVOID",
    "checks": {
     "passed": 1,
-    "answered": 5
+    "answered": 4
    },
    "valuation_method": "Free-cash-flow DCF (growth capped, faded)",
    "pe": null,
    "fair_value": null,
    "upside": null,
-   "red_flags": 3,
+   "red_flags": 2,
    "results": null,
-   "updated": "2026-12-25T15:17+05:30"
+   "updated": "2026-12-25T20:02+05:30"
   },
   {
    "symbol": "RKFORGE",
@@ -238,21 +238,21 @@
    "verdict_plan": null,
    "verdict_source": {
     "session_date": "2026-12-24",
-    "built_at": "2026-12-25T15:07+05:30",
+    "built_at": "2026-12-25T19:55+05:30",
     "engine": "confluence v1 (5 pillars, vetoes)"
    },
-   "ai_view": "Avoid-watch due to poor return on invested capital and heavy debt load despite strong top-line momentum.",
+   "ai_view": "High debt and negative free cash flow make this an AVOID-WATCH.",
    "checks": {
     "passed": 2,
-    "answered": 7
+    "answered": 6
    },
    "valuation_method": "Mid-cycle earnings x through-cycle sector P/E",
    "pe": 86.5,
    "fair_value": 542.0,
    "upside": -38.3,
-   "red_flags": 4,
+   "red_flags": 3,
    "results": null,
-   "updated": "2026-12-25T15:17+05:30"
+   "updated": "2026-12-25T20:03+05:30"
   }
  ]
 }
