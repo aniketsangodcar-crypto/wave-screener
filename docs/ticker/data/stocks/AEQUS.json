@@ -1,6 +1,6 @@
 {
  "symbol": "AEQUS",
- "updated": "2026-12-24T23:04+05:30",
+ "updated": "2026-12-25T15:17+05:30",
  "added": "2026-12-12",
  "info": {
   "name": "Aequs Limited",
@@ -1384,6 +1384,13 @@
  },
  "news": [
   {
+   "id": "CBMibkFVX3lxTFBqQ3NjZ2paU0JrQlNVY0JELTFuUGNueGdOZjJkQ2o2NGI0dkZ4b0FZTW9Id21BNUlRcmx1VjRTWFMxVlVNbklEZGhSUzVxQlplVkhrcVZhOHA4TUIzTDJIREpCYTNvRGJLc3ZtQVpB",
+   "title": "Aequs Share Price, Stock Price Today - NSE/BSE Live - NDTV Profit",
+   "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBqQ3NjZ2paU0JrQlNVY0JELTFuUGNueGdOZjJkQ2o2NGI0dkZ4b0FZTW9Id21BNUlRcmx1VjRTWFMxVlVNbklEZGhSUzVxQlplVkhrcVZhOHA4TUIzTDJIREpCYTNvRGJLc3ZtQVpB?oc=5",
+   "date": "Tue, 22 Dec 2026 08:00:00 GMT",
+   "source": "NDTV Profit"
+  },
+  {
    "id": "CBMisgFBVV95cUxPSnRSUV9PczIyTzhmejJYTFd0X29KckJRVnhVOGY4VnVKRUFRbE1kbnBFVTZ5dzhxX0tPNS1tazhZMG1hZnpWOEkyaVNIeHNjWnFoc2I3MVhFMUFLUEFzR3hHUXRvMUZZd1JBdFdVa3BNUXF5ZExobWZEZTBVMnUxNngzREdfdFpaN014Y0N6WmRReVJ1TDVSU2dLVXY3WnZiRjJmeHFWV0hfVEdLQTh1Qy13",
    "title": "Aequs revenue surges 55% in Q1FY27 as aerospace order book crosses USD 1 billion - scanx.trade",
    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPSnRSUV9PczIyTzhmejJYTFd0X29KckJRVnhVOGY4VnVKRUFRbE1kbnBFVTZ5dzhxX0tPNS1tazhZMG1hZnpWOEkyaVNIeHNjWnFoc2I3MVhFMUFLUEFzR3hHUXRvMUZZd1JBdFdVa3BNUXF5ZExobWZEZTBVMnUxNngzREdfdFpaN014Y0N6WmRReVJ1TDVSU2dLVXY3WnZiRjJmeHFWV0hfVEdLQTh1Qy13?oc=5",
@@ -1636,7 +1643,7 @@
   "invalidation": null,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-24T23:00+05:30",
+   "built_at": "2026-12-25T15:07+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

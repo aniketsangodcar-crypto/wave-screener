@@ -1,6 +1,6 @@
 {
  "symbol": "MOTILALOFS",
- "updated": "2026-12-24T23:04+05:30",
+ "updated": "2026-12-25T15:17+05:30",
  "added": "2026-12-12",
  "info": {
   "name": "Motilal Oswal Financial Services Limited",
@@ -1686,7 +1686,7 @@
   "invalidation": 886.75,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-24T23:00+05:30",
+   "built_at": "2026-12-25T15:07+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

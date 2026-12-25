@@ -1,6 +1,6 @@
 {
  "symbol": "HDFCBANK",
- "updated": "2026-12-24T23:04+05:30",
+ "updated": "2026-12-25T15:17+05:30",
  "added": "2026-12-13",
  "info": {
   "name": "HDFC Bank Limited",
@@ -309,7 +309,7 @@
   "dma200": 772.93,
   "high_52w": 1006.4,
   "pct_from_52w_high": -14.6,
-  "volume_vs_avg": 0.48,
+  "volume_vs_avg": 0.46,
   "trend": "up",
   "darvas": {
    "status": "in box",
@@ -1647,7 +1647,7 @@
   "invalidation": null,
   "source": {
    "session_date": "2026-12-24",
-   "built_at": "2026-12-24T23:00+05:30",
+   "built_at": "2026-12-25T15:07+05:30",
    "engine": "confluence v1 (5 pillars, vetoes)"
   }
  }

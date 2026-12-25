@@ -16,17 +16,17 @@
   },
   "ticker_scan": {
    "title": "Ticker Analyst scan",
-   "tried": "2026-12-24T23:03+05:30",
+   "tried": "2026-12-25T15:15+05:30",
    "ok": true,
-   "secs": 13,
-   "at": "2026-12-24T23:04+05:30"
+   "secs": 127,
+   "at": "2026-12-25T15:17+05:30"
   },
   "darvas_watch": {
    "title": "Darvas AI watchlist",
-   "tried": "2026-12-24T22:16+05:30",
+   "tried": "2026-12-25T15:15+05:30",
    "ok": true,
    "secs": 1,
-   "at": "2026-12-24T22:16+05:30"
+   "at": "2026-12-25T15:15+05:30"
   },
   "value": {
    "title": "Value Screener",
@@ -37,10 +37,10 @@
   },
   "radar_paper": {
    "title": "Radar paper portfolio",
-   "tried": "2026-12-24T23:04+05:30",
+   "tried": "2026-12-25T15:17+05:30",
    "ok": true,
-   "secs": 5,
-   "at": "2026-12-24T23:04+05:30"
+   "secs": 1,
+   "at": "2026-12-25T15:17+05:30"
   },
   "radar_v2_paper": {
    "title": "Radar v2 paper portfolio",

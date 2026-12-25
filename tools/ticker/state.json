@@ -148,7 +148,8 @@
   "CBMiX0FVX3lxTE5keDlGRUNHOHBkSl9Cb2lNU2xCY1Z6WjhPVWtMVnVYMFQ4LTBoTWNTRURwYWY2clQ0dGpFN0xzNVpxMUY2UDRxRUlTckhNSkh0MjE1LWgwd3BuY19sc08w",
   "CBMijwFBVV95cUxQa1NNeFRBVkdOMy10c3A4cTdmZ08tTEZhTXFsckV3azFlTlY4SktWbkRLMmYzZWRLR0R6X2oyOEo3UlVtNGFIQlZQbTlLaUZ1NVZyZ09sUnZSTU9HS0NzZ2pLWjJyX2RsQW9lWU5EVjRRdU9oTjVldjFRS2JPNHpiQ21rb05SZG5uZW9iVm1HOA",
   "CBMiiAFBVV95cUxONlFMTUlZc1RCbEVBTElrM3g0azJYbDhpMG5FNzZ2T0ZpaDQtMmNlMnB4dDRWOVdQSC0zX0paclVYbERKVDRneDJhZENYNktyNnpDMzFaazJhOERlbWpHMGktVVlBek9vcnFmVlNDejlEeWI0akkyUy1iYUhTR0lDWGxya3EtZ2lE",
-  "CBMiugFBVV95cUxPY1ZTcmtRREMteFFCNmJ5eTh3ZVJxNmxjS2U5QkFlRFE3UDdqU2Zscy13cUdHOEVBOFFkUEdSMjRNbkc3SDVJdnZMSkNZckRQRGpITkc4OGNWRnk0YjdlMXJKZE1ydjE2cy1yWm1MU3Vpb05oVWJJeFhDNUxUQ1F2b2hHTUIxLUdFa2wxRG9DZllMSjcwTnVIcEQ2S3oxRXRnbXFpQ2U3UFpfVU1RNEFNU1c3NmpwMnlQakE"
+  "CBMiugFBVV95cUxPY1ZTcmtRREMteFFCNmJ5eTh3ZVJxNmxjS2U5QkFlRFE3UDdqU2Zscy13cUdHOEVBOFFkUEdSMjRNbkc3SDVJdnZMSkNZckRQRGpITkc4OGNWRnk0YjdlMXJKZE1ydjE2cy1yWm1MU3Vpb05oVWJJeFhDNUxUQ1F2b2hHTUIxLUdFa2wxRG9DZllMSjcwTnVIcEQ2S3oxRXRnbXFpQ2U3UFpfVU1RNEFNU1c3NmpwMnlQakE",
+  "CBMibkFVX3lxTFBqQ3NjZ2paU0JrQlNVY0JELTFuUGNueGdOZjJkQ2o2NGI0dkZ4b0FZTW9Id21BNUlRcmx1VjRTWFMxVlVNbklEZGhSUzVxQlplVkhrcVZhOHA4TUIzTDJIREpCYTNvRGJLc3ZtQVpB"
  ],
  "seen_docs": [
   "106885053",
@@ -191,27 +192,27 @@
  "status": {
   "MOLBIO": {
    "darvas": "in box",
-   "close": NaN,
+   "close": 1497.2,
    "setup": "avoid"
   },
   "AEQUS": {
    "darvas": "forming",
-   "close": NaN,
+   "close": 235.11,
    "setup": "avoid"
   },
   "MOTILALOFS": {
    "darvas": "in box",
-   "close": NaN,
+   "close": 1289.4,
    "setup": "wait"
   },
   "HDFCBANK": {
    "darvas": "in box",
-   "close": NaN,
+   "close": 859.8,
    "setup": "avoid"
   },
   "RBA": {
    "darvas": "in box",
-   "close": NaN,
+   "close": 89.15,
    "setup": "avoid"
   },
   "ARK": {
@@ -221,7 +222,7 @@
   },
   "RKFORGE": {
    "darvas": "forming",
-   "close": NaN,
+   "close": 878.45,
    "setup": "avoid"
   }
  },
