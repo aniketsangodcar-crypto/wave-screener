@@ -58,10 +58,10 @@
   },
   "daily": {
    "title": "Daily Scanner",
-   "tried": "2026-12-24T22:51+05:30",
+   "tried": "2026-12-25T20:03+05:30",
    "ok": true,
-   "secs": 20,
-   "at": "2026-12-24T22:51+05:30"
+   "secs": 28,
+   "at": "2026-12-25T20:04+05:30"
   },
   "history": {
    "title": "5-year price history",
