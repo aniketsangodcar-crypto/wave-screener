@@ -1,0 +1,177 @@
+23:54:12 INFO === Indian Stock Screener run 2026-12-26 ===
+23:54:12 INFO NSE universe: 2663
+23:54:14 INFO BSE universe: 5177
+23:54:14 INFO Universe after dedupe: 5305 stocks
+23:54:14 INFO Fetching 1800 stale/missing stocks from Screener.in
+23:55:17 WARNING 429 from https://www.screener.in/company/540787/, sleeping 30s
+23:56:40 INFO   progress 50/1800 (ok=0 fail=50)
+23:57:12 WARNING 429 from https://www.screener.in/company/543181/, sleeping 30s
+23:58:24 WARNING 429 from https://www.screener.in/company/543357/, sleeping 30s
+23:59:31 WARNING 429 from https://www.screener.in/company/543481/consolidated/, sleeping 30s
+00:00:12 INFO   progress 100/1800 (ok=0 fail=100)
+00:00:40 WARNING 429 from https://www.screener.in/company/543627/, sleeping 30s
+00:01:47 WARNING 429 from https://www.screener.in/company/543944/, sleeping 30s
+00:02:50 WARNING 429 from https://www.screener.in/company/544110/, sleeping 30s
+00:03:20 WARNING GET https://www.screener.in/company/544110/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+00:03:59 INFO   progress 150/1800 (ok=0 fail=150)
+00:04:12 WARNING 429 from https://www.screener.in/company/544323/, sleeping 30s
+00:05:19 WARNING 429 from https://www.screener.in/company/544507/, sleeping 30s
+00:06:38 WARNING 429 from https://www.screener.in/company/544674/, sleeping 30s
+00:07:32 INFO   progress 200/1800 (ok=0 fail=200)
+00:08:03 WARNING 429 from https://www.screener.in/company/544763/, sleeping 30s
+00:08:33 WARNING GET https://www.screener.in/company/544763/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+00:09:37 WARNING 429 from https://www.screener.in/company/544887/, sleeping 30s
+00:10:40 INFO   progress 250/1800 (ok=0 fail=250)
+00:11:10 WARNING 429 from https://www.screener.in/company/590103/consolidated/, sleeping 30s
+00:12:13 WARNING 429 from https://www.screener.in/company/590142/consolidated/, sleeping 30s
+00:13:32 WARNING 429 from https://www.screener.in/company/890234/, sleeping 30s
+00:14:18 INFO   progress 300/1800 (ok=1 fail=299)
+00:16:04 INFO   progress 350/1800 (ok=51 fail=299)
+00:17:55 INFO   progress 400/1800 (ok=101 fail=299)
+00:19:48 INFO   progress 450/1800 (ok=151 fail=299)
+00:21:38 INFO   progress 500/1800 (ok=201 fail=299)
+00:23:24 INFO   progress 550/1800 (ok=251 fail=299)
+00:25:17 INFO   progress 600/1800 (ok=301 fail=299)
+00:27:09 INFO   progress 650/1800 (ok=351 fail=299)
+00:28:56 INFO   progress 700/1800 (ok=401 fail=299)
+00:30:46 INFO   progress 750/1800 (ok=451 fail=299)
+00:32:37 INFO   progress 800/1800 (ok=501 fail=299)
+00:34:27 INFO   progress 850/1800 (ok=551 fail=299)
+00:36:13 INFO   progress 900/1800 (ok=601 fail=299)
+00:38:02 INFO   progress 950/1800 (ok=651 fail=299)
+00:39:53 INFO   progress 1000/1800 (ok=701 fail=299)
+00:41:42 INFO   progress 1050/1800 (ok=751 fail=299)
+00:43:28 INFO   progress 1100/1800 (ok=801 fail=299)
+00:45:17 INFO   progress 1150/1800 (ok=851 fail=299)
+00:47:07 INFO   progress 1200/1800 (ok=901 fail=299)
+00:48:56 INFO   progress 1250/1800 (ok=951 fail=299)
+00:50:45 INFO   progress 1300/1800 (ok=1001 fail=299)
+00:52:35 INFO   progress 1350/1800 (ok=1051 fail=299)
+00:54:25 INFO   progress 1400/1800 (ok=1101 fail=299)
+00:56:11 INFO   progress 1450/1800 (ok=1151 fail=299)
+00:57:58 INFO   progress 1500/1800 (ok=1201 fail=299)
+00:58:33 WARNING 429 from https://www.screener.in/company/539398/consolidated/, sleeping 30s
+00:59:10 WARNING 429 from https://www.screener.in/company/539405/consolidated/, sleeping 30s
+00:59:47 WARNING 429 from https://www.screener.in/company/539409/consolidated/, sleeping 30s
+01:00:26 WARNING 429 from https://www.screener.in/company/539435/consolidated/, sleeping 30s
+01:01:03 WARNING 429 from https://www.screener.in/company/539468/consolidated/, sleeping 30s
+01:01:39 WARNING 429 from https://www.screener.in/company/539486/consolidated/, sleeping 30s
+01:02:09 WARNING GET https://www.screener.in/company/539486/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:02:22 WARNING 429 from https://www.screener.in/company/539494/consolidated/, sleeping 30s
+01:02:59 WARNING 429 from https://www.screener.in/company/539519/consolidated/, sleeping 30s
+01:03:36 WARNING 429 from https://www.screener.in/company/539526/consolidated/, sleeping 30s
+01:04:15 WARNING 429 from https://www.screener.in/company/539544/consolidated/, sleeping 30s
+01:04:45 WARNING GET https://www.screener.in/company/539544/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:04:58 WARNING 429 from https://www.screener.in/company/539559/consolidated/, sleeping 30s
+01:05:35 WARNING 429 from https://www.screener.in/company/539593/consolidated/, sleeping 30s
+01:06:06 INFO   progress 1550/1800 (ok=1251 fail=299)
+01:06:18 WARNING 429 from https://www.screener.in/company/539599/consolidated/, sleeping 30s
+01:06:55 WARNING 429 from https://www.screener.in/company/539659/consolidated/, sleeping 30s
+01:07:31 WARNING 429 from https://www.screener.in/company/539669/consolidated/, sleeping 30s
+01:08:09 WARNING 429 from https://www.screener.in/company/539680/consolidated/, sleeping 30s
+01:08:45 WARNING 429 from https://www.screener.in/company/539683/consolidated/, sleeping 30s
+01:09:22 WARNING 429 from https://www.screener.in/company/539697/consolidated/, sleeping 30s
+01:09:59 WARNING 429 from https://www.screener.in/company/539761/consolidated/, sleeping 30s
+01:10:36 WARNING 429 from https://www.screener.in/company/539770/consolidated/, sleeping 30s
+01:11:13 WARNING 429 from https://www.screener.in/company/539800/consolidated/, sleeping 30s
+01:11:50 WARNING 429 from https://www.screener.in/company/539834/consolidated/, sleeping 30s
+01:12:29 WARNING 429 from https://www.screener.in/company/539884/consolidated/, sleeping 30s
+01:12:59 WARNING GET https://www.screener.in/company/539884/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:13:12 WARNING 429 from https://www.screener.in/company/539911/consolidated/, sleeping 30s
+01:13:49 WARNING 429 from https://www.screener.in/company/539938/consolidated/, sleeping 30s
+01:14:26 WARNING 429 from https://www.screener.in/company/539947/consolidated/, sleeping 30s
+01:15:03 WARNING 429 from https://www.screener.in/company/539984/consolidated/, sleeping 30s
+01:15:33 WARNING GET https://www.screener.in/company/539984/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:15:46 INFO   progress 1600/1800 (ok=1301 fail=299)
+01:15:51 WARNING 429 from https://www.screener.in/company/540062/consolidated/, sleeping 30s
+01:16:31 WARNING 429 from https://www.screener.in/company/540082/consolidated/, sleeping 30s
+01:17:01 WARNING GET https://www.screener.in/company/540082/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:17:14 WARNING 429 from https://www.screener.in/company/540135/consolidated/, sleeping 30s
+01:17:51 WARNING 429 from https://www.screener.in/company/540146/consolidated/, sleeping 30s
+01:18:28 WARNING 429 from https://www.screener.in/company/540150/consolidated/, sleeping 30s
+01:19:07 WARNING 429 from https://www.screener.in/company/540174/consolidated/, sleeping 30s
+01:19:44 WARNING 429 from https://www.screener.in/company/540189/consolidated/, sleeping 30s
+01:20:21 WARNING 429 from https://www.screener.in/company/540199/consolidated/, sleeping 30s
+01:20:58 WARNING 429 from https://www.screener.in/company/540243/consolidated/, sleeping 30s
+01:21:35 WARNING 429 from https://www.screener.in/company/540259/consolidated/, sleeping 30s
+01:22:12 WARNING 429 from https://www.screener.in/company/540269/consolidated/, sleeping 30s
+01:22:49 WARNING 429 from https://www.screener.in/company/540318/consolidated/, sleeping 30s
+01:23:26 WARNING 429 from https://www.screener.in/company/540361/consolidated/, sleeping 30s
+01:24:03 WARNING 429 from https://www.screener.in/company/540401/consolidated/, sleeping 30s
+01:24:40 WARNING 429 from https://www.screener.in/company/540405/consolidated/, sleeping 30s
+01:25:17 WARNING 429 from https://www.screener.in/company/540467/consolidated/, sleeping 30s
+01:25:52 INFO   progress 1650/1800 (ok=1351 fail=299)
+01:25:59 WARNING 429 from https://www.screener.in/company/540515/consolidated/, sleeping 30s
+01:26:36 WARNING 429 from https://www.screener.in/company/540550/consolidated/, sleeping 30s
+01:27:13 WARNING 429 from https://www.screener.in/company/540597/consolidated/, sleeping 30s
+01:27:43 WARNING GET https://www.screener.in/company/540597/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:27:58 WARNING 429 from https://www.screener.in/company/540652/consolidated/, sleeping 30s
+01:28:35 WARNING 429 from https://www.screener.in/company/540686/consolidated/, sleeping 30s
+01:29:12 WARNING 429 from https://www.screener.in/company/540703/consolidated/, sleeping 30s
+01:29:49 WARNING 429 from https://www.screener.in/company/540726/consolidated/, sleeping 30s
+01:30:26 WARNING 429 from https://www.screener.in/company/540730/consolidated/, sleeping 30s
+01:31:03 WARNING 429 from https://www.screener.in/company/540782/consolidated/, sleeping 30s
+01:31:40 WARNING 429 from https://www.screener.in/company/540796/consolidated/, sleeping 30s
+01:32:17 WARNING 429 from https://www.screener.in/company/540821/consolidated/, sleeping 30s
+01:32:54 WARNING 429 from https://www.screener.in/company/540850/consolidated/, sleeping 30s
+01:33:24 WARNING GET https://www.screener.in/company/540850/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:33:38 WARNING 429 from https://www.screener.in/company/540936/consolidated/, sleeping 30s
+01:34:16 WARNING 429 from https://www.screener.in/company/540955/consolidated/, sleeping 30s
+01:34:53 WARNING 429 from https://www.screener.in/company/541006/consolidated/, sleeping 30s
+01:35:30 WARNING 429 from https://www.screener.in/company/541133/consolidated/, sleeping 30s
+01:36:03 INFO   progress 1700/1800 (ok=1401 fail=299)
+01:36:12 WARNING 429 from https://www.screener.in/company/541228/consolidated/, sleeping 30s
+01:36:50 WARNING 429 from https://www.screener.in/company/541338/consolidated/, sleeping 30s
+01:37:26 WARNING 429 from https://www.screener.in/company/541358/consolidated/, sleeping 30s
+01:38:03 WARNING 429 from https://www.screener.in/company/541503/consolidated/, sleeping 30s
+01:38:40 WARNING 429 from https://www.screener.in/company/541633/consolidated/, sleeping 30s
+01:39:17 WARNING 429 from https://www.screener.in/company/541702/consolidated/, sleeping 30s
+01:39:48 WARNING GET https://www.screener.in/company/541702/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:40:03 WARNING 429 from https://www.screener.in/company/541771/consolidated/, sleeping 30s
+01:40:33 WARNING GET https://www.screener.in/company/541771/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:40:45 WARNING 429 from https://www.screener.in/company/541890/consolidated/, sleeping 30s
+01:41:22 WARNING 429 from https://www.screener.in/company/541983/consolidated/, sleeping 30s
+01:41:52 WARNING GET https://www.screener.in/company/541983/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:42:07 WARNING 429 from https://www.screener.in/company/542025/consolidated/, sleeping 30s
+01:42:44 WARNING 429 from https://www.screener.in/company/542123/consolidated/, sleeping 30s
+01:43:21 WARNING 429 from https://www.screener.in/company/542155/consolidated/, sleeping 30s
+01:43:51 WARNING GET https://www.screener.in/company/542155/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:44:06 WARNING 429 from https://www.screener.in/company/542332/consolidated/, sleeping 30s
+01:44:43 WARNING 429 from https://www.screener.in/company/542459/consolidated/, sleeping 30s
+01:45:20 WARNING 429 from https://www.screener.in/company/542524/consolidated/, sleeping 30s
+01:45:55 INFO   progress 1750/1800 (ok=1451 fail=299)
+01:46:02 WARNING 429 from https://www.screener.in/company/542627/consolidated/, sleeping 30s
+01:46:32 WARNING GET https://www.screener.in/company/542627/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:46:45 WARNING 429 from https://www.screener.in/company/542666/consolidated/, sleeping 30s
+01:47:22 WARNING 429 from https://www.screener.in/company/542678/consolidated/, sleeping 30s
+01:47:59 WARNING 429 from https://www.screener.in/company/542694/consolidated/, sleeping 30s
+01:48:36 WARNING 429 from https://www.screener.in/company/542728/consolidated/, sleeping 30s
+01:49:06 WARNING GET https://www.screener.in/company/542728/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:49:21 WARNING 429 from https://www.screener.in/company/542801/consolidated/, sleeping 30s
+01:49:58 WARNING 429 from https://www.screener.in/company/542850/consolidated/, sleeping 30s
+01:50:35 WARNING 429 from https://www.screener.in/company/542865/consolidated/, sleeping 30s
+01:51:12 WARNING 429 from https://www.screener.in/company/542923/consolidated/, sleeping 30s
+01:51:49 WARNING 429 from https://www.screener.in/company/542938/consolidated/, sleeping 30s
+01:52:28 WARNING 429 from https://www.screener.in/company/543194/consolidated/, sleeping 30s
+01:53:05 WARNING 429 from https://www.screener.in/company/543209/consolidated/, sleeping 30s
+01:53:42 WARNING 429 from https://www.screener.in/company/543241/consolidated/, sleeping 30s
+01:54:12 WARNING GET https://www.screener.in/company/543241/consolidated/ failed (('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))), attempt 2
+01:54:25 WARNING 429 from https://www.screener.in/company/543256/consolidated/, sleeping 30s
+01:55:02 WARNING 429 from https://www.screener.in/company/543282/consolidated/, sleeping 30s
+01:55:38 WARNING 429 from https://www.screener.in/company/543289/consolidated/, sleeping 30s
+01:56:12 INFO   progress 1800/1800 (ok=1501 fail=299)
+01:56:17 INFO Screener fetch done: ok=1501 fail=299
+01:56:20 INFO 299 stocks not yet cached (picked up in later runs)
+01:56:21 INFO NSE bhavcopy 2026-12-24: 3464 prices
+01:56:22 INFO ASM/GSM symbols: 233
+01:56:24 INFO Screened 5006 | Green 0 | Yellow 182 | Red 4824 | flagged 1411
+01:56:24 INFO   T1_Profitability pass=216
+01:56:24 INFO   T2_Valuation     pass=1196
+01:56:24 INFO   T3_Moat          pass=1097
+01:56:24 INFO   T4_Growth        pass=1059
+01:56:24 INFO   T5_BalanceSheet  pass=2925
+01:56:24 INFO   T6_CashFlow      pass=497
+01:56:24 INFO   T7_Safety        pass=2326
+01:56:24 INFO Top picks: MUTHOOTFIN, CHOLAHLDNG, VEEDOL, ARIES, PETRONET, ABSLAMC, CAMS, HDFCAMC, NAM-INDIA, 512221
+01:56:24 WARNING Google Sheets skipped (set GOOGLE_CREDENTIALS and GSHEET_ID)
+01:56:24 INFO Done in 7332s

@@ -15,11 +15,11 @@
    "at": "2026-12-25T21:47+05:30"
   },
   "value": {
-   "title": "Value Screener",
-   "tried": "2026-12-25T15:17+05:30",
+   "title": "Value check",
+   "tried": "2026-12-26T23:54+05:30",
    "ok": true,
-   "secs": 2203,
-   "at": "2026-12-25T15:54+05:30"
+   "secs": 7333,
+   "at": "2026-12-27T01:56+05:30"
   },
   "radar_paper": {
    "title": "Early growth portfolio",
@@ -53,7 +53,7 @@
  "alerts": false,
  "pull": {
   "ok": true,
-  "secs": 86,
-  "at": "2026-12-26T12:28+05:30"
+  "secs": 118,
+  "at": "2026-12-26T23:54+05:30"
  }
 }
