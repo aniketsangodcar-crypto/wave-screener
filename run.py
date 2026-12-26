@@ -539,12 +539,15 @@ def _rotation(v2, meta, funds):
     px = {s: df for s, df in v2["comp"].items() if s in keep and df is not None and len(df) > 60}
     if not v2["session"]:
         return None
-    tick, m30 = data.load_benchmark(C.MOM30_TICKERS)
+    tick, m30 = data.load_benchmark(rotation.bench_tickers(rb, C.MOM30_TICKERS))
     if m30 is not None:
         m30, _ = quality.completed({"m": m30})
         m30 = m30.get("m")
     okd = {s for s, v in v2["dq"]["per"].items() if v["status"] == "ok"}
     rb, ranking = rotation.live_update(rb, px, v2["n50"], v2["session"], {"mom30": m30}, buyable=okd)
+    rotation.fill_bench(rb, "mom30", m30)
+    if tick and any(x.get("mom30") for x in rb["history"]):
+        rb.setdefault("mom30_source", tick)
     new_signal = rb.pop("_new_signal", False)
     rotation.save(rb)
     close, _, _ = rotation.panels(px)

@@ -105,7 +105,9 @@ LT_PROMOTER_NEUTRAL = _on("LT_PROMOTER_NEUTRAL")  # B-03 missing promoter holdin
 ROT_INDEX_CALENDAR = _on("ROT_INDEX_CALENDAR")    # D-03 lookbacks on the exchange calendar
 MARK_FFILL_DAYS = int(_f("MARK_FFILL_DAYS", 5))   # A-04 value a holding at its last close up to N sessions old
 # Off-the-shelf benchmark: Nifty200 Momentum 30. Tried in order; the first with data is used (ETFs have shorter history).
-MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM30.NS,^NIFTY200MOMENTM30,MOM30IETF.NS,MOMENTUM.NS,MOMENTUM50.NS").split(",") if t.strip()]
+# Every entry must track that index: MOMENTUM50.NS was removed because it tracks Nifty500 Momentum 50.
+# The live rotation book keeps the source it started with (rotation.bench_tickers), as each has its own price level.
+MOM30_TICKERS = [t.strip() for t in os.getenv("MOM30_TICKERS", "NIFTY200MOMENTM30.NS,^NIFTY200MOMENTM30,MOM30IETF.NS,MOMENTUM.NS").split(",") if t.strip()]
 # The site runs ONE strategy: the Rs 5 lakh monthly rotation. The older 10-lakh swing and core paper books are off.
 SWING_BOOK = os.getenv("SWING_BOOK", "0") == "1"
 CORE_BOOK = os.getenv("CORE_BOOK", "0") == "1"
