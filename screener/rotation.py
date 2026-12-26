@@ -286,6 +286,27 @@ def save(st):
     return integrity.safe_save(st, PATH())
 
 
+BENCH_START = "MOM30IETF.NS"      # what the book used before the source was recorded (4 Dec 2026 onwards)
+
+
+def bench_tickers(st, tickers):
+    """Benchmark sources this book may use. Once it has a benchmark price, only that same source: another fund or the
+    index itself trades at a different level, and mixing them would show a jump that never happened."""
+    if any(x.get("mom30") for x in st["history"]):
+        st.setdefault("mom30_source", BENCH_START)
+    return [st["mom30_source"]] if st.get("mom30_source") else list(tickers)
+
+
+def fill_bench(st, name, bdf):
+    """Fill sessions recorded while the source was unavailable, once it is back. Recorded prices are never changed."""
+    if bdf is None:
+        return
+    px = {str(d.date()): c for d, c in bdf["Close"].items() if pd.notna(c)}
+    for x in st["history"]:
+        if x.get(name) is None and x["date"] in px:
+            x[name] = round(float(px[x["date"]]), 2)
+
+
 def live_update(st, prices, nifty, session_date, benches=None, buyable=None):
     """Process each completed session once: execute the pending rebalance at the open, mark, accrue, and
     on the first session of a new month queue the next rebalance."""
