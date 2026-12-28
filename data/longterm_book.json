@@ -9,8 +9,8 @@
    "cost_basis": 50046.531934997554,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 237.15
+    "date": "2026-12-28",
+    "close": 230.25
    }
   },
   "KIRIINDUS": {
@@ -20,8 +20,8 @@
    "cost_basis": 49953.64699999999,
    "note": "UNVERIFIED: fundamentals missing or implausible - thesis cannot be checked",
    "ref": {
-    "date": "2026-12-24",
-    "close": 474.15
+    "date": "2026-12-28",
+    "close": 468.6
    }
   },
   "BEPL": {
@@ -31,8 +31,8 @@
    "cost_basis": 50049.571702766414,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 100.42
+    "date": "2026-12-28",
+    "close": 100.51
    }
   },
   "OFSS": {
@@ -42,8 +42,8 @@
    "cost_basis": 47545.545,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 9350.0
+    "date": "2026-12-28",
+    "close": 9148.5
    }
   },
   "ENGINERSIN": {
@@ -53,8 +53,8 @@
    "cost_basis": 50185.488249999995,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 333.65
+    "date": "2026-12-28",
+    "close": 341.15
    }
   },
   "AUTOAXLES": {
@@ -64,8 +64,8 @@
    "cost_basis": 50948.770308715815,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 1725.9
+    "date": "2026-12-28",
+    "close": 1747.8
    }
   },
   "CRAMC": {
@@ -75,8 +75,8 @@
    "cost_basis": 50058.912,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 209.03
+    "date": "2026-12-28",
+    "close": 212.23
    }
   },
   "IIFLCAPS": {
@@ -86,8 +86,8 @@
    "cost_basis": 50095.007999999994,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 322.5
+    "date": "2026-12-28",
+    "close": 321.1
    }
   },
   "ALIVUS": {
@@ -97,8 +97,8 @@
    "cost_basis": 50715.77544042968,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 1499.9
+    "date": "2026-12-28",
+    "close": 1510.3
    }
   },
   "FIEMIND": {
@@ -108,8 +108,8 @@
    "cost_basis": 49445.35999999999,
    "note": "thesis intact",
    "ref": {
-    "date": "2026-12-24",
-    "close": 2037.6
+    "date": "2026-12-28",
+    "close": 2107.0
    }
   }
  },
@@ -385,7 +385,7 @@
   "2026-12": 3.57
  },
  "integrity": {
-  "checked_at": "2026-12-26 12:29 IST",
+  "checked_at": "2026-12-29 05:05 IST",
   "errors": [],
   "warnings": []
  }
