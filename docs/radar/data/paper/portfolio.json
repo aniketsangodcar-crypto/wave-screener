@@ -75,11 +75,11 @@
       "qty": 4916,
       "cash": 8.56,
       "bought_on": "2026-12-14",
-      "last_price": 20.42,
-      "last_date": "2026-12-24",
-      "value": 100393.28,
-      "pnl": 393.28,
-      "pnl_pct": 0.39
+      "last_price": 19.73,
+      "last_date": "2026-12-28",
+      "value": 97001.24,
+      "pnl": -2998.76,
+      "pnl_pct": -3.0
     },
     {
       "symbol": "REMSONSIND",
@@ -120,11 +120,11 @@
       "qty": 152,
       "cash": 409.6,
       "bought_on": "2026-12-14",
-      "last_price": 652.55,
-      "last_date": "2026-12-24",
-      "value": 99597.2,
-      "pnl": -402.8,
-      "pnl_pct": -0.4
+      "last_price": 668.2,
+      "last_date": "2026-12-28",
+      "value": 101976.0,
+      "pnl": 1976.0,
+      "pnl_pct": 1.98
     },
     {
       "symbol": "HARIOMPIPE",
@@ -169,7 +169,7 @@
       "bought_on": "2026-12-14"
     }
   },
-  "updated": "2026-12-25T21:47:12+05:30",
+  "updated": "2026-12-29T05:10:05+05:30",
   "invested": 1000000,
-  "value": 968717.34
+  "value": 967704.1
 }
