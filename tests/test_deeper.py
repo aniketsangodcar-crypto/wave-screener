@@ -147,8 +147,8 @@ def test_screen_flags_and_coverage():
     f2 = dict(zip([k for k, _ in D.FLAGS], D.screen_flags(rec(pe=40.0, pledge_pct=5.0, dividend_yield=0.0,
                                                                promoter_hist={"labels": Y, "values": [60, 55]}), MED)))
     assert (f2["cheaper"], f2["no_pledge"], f2["dividend"], f2["founders"], f2["funds"]) == (0, 0, 0, 0, None)
-    recs = {"A": rec(industry="Healthcare / Pharma / x", name="A Ltd"), "B": rec(industry="Healthcare / Pharma / y"),
-            "C": rec(industry="IT / Software / z")}
+    recs = {"A": rec(industry="Pharmaceuticals & Biotechnology / x", name="A Ltd"), "B": rec(industry="Healthcare Services / y"),
+            "C": rec(industry="IT - Software / z")}
     cov = D.coverage(["A", "B", "C", "ZZZ"], recs, {"A": 10.0, "B": 50.0, "C": -5.0}, {"A": 900, "B": 100, "C": 5},
                      {"A": "Medicine ingredients"}, {"A": ["Holding"]})
     assert cov[0]["sector"] == "Healthcare" and [c["s"] for c in cov[0]["companies"]] == ["B", "A"]

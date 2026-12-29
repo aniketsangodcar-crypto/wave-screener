@@ -496,6 +496,25 @@ def screen_flags(rec, med):
     return [out[k] for k, _ in FLAGS]
 
 
+BROAD = [  # Screener industry name (lower case, contains) -> broad sector for grouping the companies we cover
+    ("Financials", ("finance", "bank", "capital market", "insurance", "fintech")),
+    ("Healthcare", ("pharma", "healthcare", "hospital")),
+    ("Technology and telecom", ("it -", "telecom", "software", "electronic")),
+    ("Chemicals, metals and materials", ("chemical", "fertilizer", "agrochem", "metal", "mining", "minerals", "paper",
+                                         "cement", "construction material")),
+    ("Energy and utilities", ("oil", "gas", "petroleum", "power", "utilities", "fuel")),
+    ("Consumer", ("consumer", "textile", "apparel", "food", "beverage", "retail", "fmcg", "personal", "household",
+                  "leisure", "entertainment", "media", "tobacco", "automobile", "realty")),
+    ("Industrials", ("industrial", "electrical", "construction", "engineering", "defense", "defence", "transport",
+                     "auto components", "vehicle", "commercial services", "capital goods")),
+]
+
+
+def broad_sector(rec):
+    seg = sector_of(rec).lower()
+    return next((b for b, keys in BROAD if any(k in seg for k in keys)), "Other sectors")
+
+
 def sector_of(rec):
     """Broad sector for grouping: the first part of Screener's breadcrumb (e.g. 'Healthcare', 'Financial Services')."""
     parts = [p.strip() for p in (rec.get("industry") or "").split("/") if p.strip()]
@@ -509,7 +528,7 @@ def coverage(symbols, records, y1, mcap, desc, tags):
         r = records.get(s)
         if not r:
             continue
-        groups.setdefault(sector_of(r), []).append({"s": s, "n": r.get("name") or s, "d": desc.get(s), "y1": y1.get(s),
+        groups.setdefault(broad_sector(r), []).append({"s": s, "n": r.get("name") or s, "d": desc.get(s), "y1": y1.get(s),
                                                      "mc": mcap.get(s) or r.get("mcap"), "t": tags.get(s, [])})
     singles = [g for g, items in groups.items() if len(items) == 1]
     if len(singles) >= 2:                          # one-company sectors share a single "Other sectors" group
