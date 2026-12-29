@@ -193,7 +193,9 @@ def parse_screener_html(html: str, symbol: str) -> dict | None:
     rt_h, rt = parse_table(soup.find(id="ratios"))
     q_h, q = parse_table(soup.find(id="quarters"))
     shp_node = soup.find(id="quarterly-shp") or soup.find(id="shareholding")
-    _, shp = parse_table(shp_node)
+    shp_h, shp = parse_table(shp_node)
+    about_node = soup.select_one(".company-profile .about p, .about p, .company-profile .sub p")
+    about = about_node.get_text(" ", strip=True)[:600] if about_node else None
     yshp_h, yshp = parse_table(soup.find(id="yearly-shp"))
 
     top = {}
@@ -282,6 +284,8 @@ def parse_screener_html(html: str, symbol: str) -> dict | None:
         "promoter_pct": next((v for v in reversed(promoters) if v is not None), None)
         if promoters else None,
         "pledge_pct": pledge,
+        "about": about,
+        "inst_hist": {"labels": shp_h, "fii": pick(shp, "FIIs") or [], "dii": pick(shp, "DIIs") or []},
         "debtor_hist": {"labels": rt_h, "values": pick(rt, "Debtor Days") or []},
         "promoter_hist": {"labels": yshp_h, "values": pick(yshp, "Promoters") or []},
     }

@@ -185,45 +185,96 @@ function taRows(rows) {
   return `<table class="hold lst"><tr><th>Company</th><th>Operating profit, 9 quarters</th><th>Op. profit</th><th class="x">Margin</th><th>1-yr price</th></tr>${rows.map(r => `<tr><td><a href="#${encodeURIComponent(r.s)}">${esc(r.n)}</a>${(r.tags || []).map(t => ` <span class="tag">${esc(t)}</span>`).join('')}</td>
     <td>${bars(r.ops)}</td><td>${qcell(r.q?.op_yoy)}</td><td class="x">${has(r.q?.opm) ? fmt(r.q.opm, 1) + '%' : '–'}</td><td class="${dir(r.r12)}">${pc(r.r12, 0)}</td></tr>`).join('')}</table>`;
 }
-async function lists() {
+let SCR = null;
+const dtS = x => new Date(x).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+const ART = {
+  mb: `<svg viewBox="0 0 300 150" class="art" aria-hidden="true"><rect width="300" height="150" rx="12" class="bg"/>
+    <polyline points="20,120 80,104 140,86 200,60 280,28" class="l1"/><polyline points="20,128 80,116 140,96 200,74 280,44" class="l2"/><polyline points="20,134 80,126 140,112 200,94 280,66" class="l3"/>
+    <text x="286" y="26" text-anchor="end">Sales</text><text x="286" y="44" text-anchor="end" dy="0">Profit</text><text x="286" y="66" text-anchor="end">Margin</text></svg>`,
+  ta: `<svg viewBox="0 0 300 150" class="art" aria-hidden="true"><rect width="300" height="150" rx="12" class="bg"/>
+    <polyline points="20,40 70,52 110,96 150,118 190,104 230,80 280,62" class="l1"/><circle cx="150" cy="118" r="5" class="dot"/>
+    <text x="150" y="140" text-anchor="middle">bad year</text><text x="236" y="72">healing</text></svg>`,
+  sc: `<div class="art chips-art">${['Little or no debt', 'Growing fast', 'Pays a dividend', 'Founders not selling', 'Cheaper than its peers', 'No shares pledged'].map((c, i) => `<span class="${i % 3 ? '' : 'on'}">${c}</span>`).join('')}</div>`};
+function card(href, art, title, text, cta) { return `<a class="idea" href="${href}">${art}<h3>${title}</h3><p>${text}</p><span class="cta">${cta} →</span></a>`; }
+function coverView(groups) {
+  if (!groups?.length) return '<p class="soft">Filling in after the next run.</p>';
+  return groups.map(g => `<div class="grp"><h3><span>${esc(g.sector)}</span></h3><div class="cov">${g.companies.map(c => `<a class="co${c.largest ? ' big' : ''}" href="#${encodeURIComponent(c.s)}">
+      <div><b>${esc(c.n)}</b>${c.largest ? ' <em>Largest</em>' : ''}<small>${esc(c.d || '')}</small>${c.t?.length ? `<span class="tg">${c.t.map(esc).join(' · ')}</span>` : ''}</div>
+      <span class="r ${dir(c.y1)}">${has(c.y1) ? pc(c.y1, 0) : '–'}</span></a>`).join('')}</div></div>`).join('');
+}
+function screenerView() {
+  const F = SCR?.flags || [], R = SCR?.rows || [], on = new Set((sessionStorage.getItem('scr') || '').split(',').filter(Boolean));
+  const idx = k => (SCR.cols || []).indexOf(k);
+  const hit = R.filter(r => [...on].every(k => r[idx(k)] === 1)).sort((a, b) => (b[5] || 0) - (a[5] || 0));
+  return `<div class="chips">${F.map(([k, l, rule]) => `<button class="chip${on.has(k) ? ' on' : ''}" data-k="${k}" title="${esc(rule)}" aria-pressed="${on.has(k)}">${esc(l)}</button>`).join('')}</div>
+    <p class="soft" style="font-size:14px">${on.size ? `${fmt(hit.length)} companies match all ${on.size} choice${on.size > 1 ? 's' : ''}` : `Tap what matters to you. ${fmt(R.length)} companies`}. A company we can't judge on a choice is left out of it, never counted as a yes. Biggest first.</p>
+    <table class="hold lst"><tr><th>Company</th><th class="x">Industry</th><th class="x">Size</th><th>P/E</th><th>1 year</th></tr>${hit.slice(0, 150).map(r => `<tr><td><a href="#${encodeURIComponent(r[0])}">${esc(r[1])}</a></td><td class="x soft">${esc(r[2])}</td><td class="x">${crore(r[5])}</td><td>${fmt(r[6], 1)}</td><td class="${dir(r[4])}">${has(r[4]) ? pc(r[4], 0) : '–'}</td></tr>`).join('')}</table>
+    ${hit.length > 150 ? `<p class="soft">Showing the 150 largest of ${fmt(hit.length)}.</p>` : ''}
+    <h3>What each choice means</h3><ul class="warn">${F.map(([k, l, rule]) => `<li><b>${esc(l)}</b>: ${esc(rule)}</li>`).join('')}</ul>`;
+}
+async function lists(sub) {
   DPL ||= await get('db/deeper.json?v=' + encodeURIComponent(META.updated || '')) || {};
-  const d = DPL, T = d.thresholds || {}, mb = d.multibagger || {}, ta = d.turnaround || {};
-  const bands = ['under 30', '30 to 60', 'over 60'].map(b => [b, (mb.rows || []).filter(r => r.band === b)]).filter(x => x[1].length);
-  $('#lists').innerHTML = `<h1>Lists</h1><p>Every company held to the same checks, worked out from its own accounts. Nothing is estimated to fill a gap: a figure we don't have leaves the check unknown. These are lists to research, not recommendations.</p>
-  <section class="b"><h2>How the picks have done</h2>${trackView(d.track)}</section>
-  <section class="b"><h2>Multibagger list${d.date ? ` <span class="soft">· ${new Date(d.date).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}</span>` : ''}</h2>
-    <p>Sales, profit and margin rising together in the latest quarter, on top of quality filters. Every check must pass. New names first, then by sales growth. A new list is saved every two weeks${mb.compared_with ? `; compared with the list of ${new Date(mb.compared_with).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}` : ''}.</p>
-    ${bands.length ? bands.map(([b, rows]) => `<h3>P/E ${b} · ${rows.length}</h3>${mbRows(rows)}`).join('') : '<p class="soft">No company passes every check yet. Quarterly results fill in over about a week after this change.</p>'}
-    ${mb.dropped?.length ? `<h3>Dropped since the last list</h3><ul class="warn">${mb.dropped.map(x => `<li><a href="#${encodeURIComponent(x.s)}">${esc(x.n)}</a>: ${esc(x.why)}</li>`).join('')}</ul>` : ''}</section>
-  <section class="b"><h2>Turnaround list</h2><p>A bad year, profits rising again, share price still lower than a year ago. Biggest price fall first. Gold bar: latest quarter; grey: the same quarter a year earlier.</p>
-    ${ta.rows?.length ? taRows(ta.rows) : '<p class="soft">No company passes all ten checks yet.</p>'}
-    ${ta.still_in_loss?.length ? `<h3>Still in loss, but losing less</h3><p class="soft">Earlier in the recovery, and riskier.</p>${taRows(ta.still_in_loss)}` : ''}</section>
-  <section class="b" id="method"><h2>How the checks work</h2>
-    <h3>How the picks are tracked</h3><p>Both lists are saved every two weeks with that day's price, and saved lists are never changed. A stock counts as picked from the first saved list that includes it, and as dropped from the first saved list that leaves it out. Returns run from the pick-day price to today, without dividends, so dropped stocks keep showing what happened after they left the list.</p>
-    <h3>Six checks (each stock's page)</h3><ul class="warn">
+  const d = DPL, T = d.thresholds || {}, mb = d.multibagger || {}, ta = d.turnaround || {}, back = '<a class="back" href="#/lists">← Ideas</a>';
+  const trk = l => ({...d.track, picks: (d.track?.picks || []).filter(p => p[0] === l), summary: {[l]: d.track?.summary?.[l]}});
+  const nMb = (mb.rows || []).length, nTa = (ta.rows || []).length + (ta.still_in_loss || []).length;
+  let html;
+  if (sub === 'multibagger') {
+    const bands = ['under 30', '30 to 60', 'over 60'].map(b => [b, (mb.rows || []).filter(r => r.band === b)]).filter(x => x[1].length);
+    html = `${back}<h1>The multibagger list</h1><p>${nMb} companies whose sales, profit and margins are rising together in the latest quarter, on top of quality filters. Every check must pass. New names first, then by sales growth. A new list is saved every fortnight${d.date ? `; this one is from ${dtS(d.date)}` : ''}.</p>
+      ${bands.length ? bands.map(([b, rows]) => `<h2>P/E ${b} <span class="soft">· ${rows.length}</span></h2>${mbRows(rows)}`).join('') : '<p class="soft">No company passes every check yet.</p>'}
+      ${mb.dropped?.length ? `<h2>Dropped since the last list</h2><ul class="warn">${mb.dropped.map(x => `<li><a href="#${encodeURIComponent(x.s)}">${esc(x.n)}</a>: ${esc(x.why)}</li>`).join('')}</ul>` : ''}
+      <section class="b"><h2>How past picks have done</h2>${trackView(trk('multibagger'))}</section>
+      <p><a href="#/lists/method">Every check explained →</a></p>`;
+  } else if (sub === 'turnaround') {
+    html = `${back}<h1>The turnaround list</h1><p>${nTa} companies coming back from a bad year, with the share price still lower than a year ago. Biggest price fall first. In the bars, gold is the latest quarter and dark grey the same quarter a year earlier.</p>
+      ${ta.rows?.length ? taRows(ta.rows) : '<p class="soft">No company passes all ten checks yet.</p>'}
+      ${ta.still_in_loss?.length ? `<h2>Still in loss, but losing less</h2><p class="soft">Earlier in the recovery, and riskier.</p>${taRows(ta.still_in_loss)}` : ''}
+      <section class="b"><h2>How past picks have done</h2>${trackView(trk('turnaround'))}</section>
+      <p><a href="#/lists/method">Every check explained →</a></p>`;
+  } else if (sub === 'screener') {
+    SCR ||= await get('db/screen.json?v=' + encodeURIComponent(META.updated || '')) || {};
+    html = `${back}<h1>The screener</h1><div id="scr">${screenerView()}</div>`;
+  } else if (sub === 'method') {
+    html = `${back}<h1>How the checks work</h1>
+    <h2>Six checks (on every stock's page)</h2><ul class="warn">
       <li>Return on capital: ROCE at least ${T.roce_min}% in the latest full year (lenders: ROE)</li>
       <li>Cash vs profit: cash from operations at least ${T.cash_ratio_min}× profit after tax over 3 years (not used for lenders)</li>
       <li>Debt: below ${T.de_max}× equity (not used for lenders)</li>
       <li>Margin trend: operating margin no more than ${T.margin_drop_max} point below the year before</li>
       <li>Promoter pledge: none. Read from Screener's summary, not yet checked against the shareholding filing</li>
       <li>Price vs sector: P/E at most ${Math.round((T.pe_premium_max - 1) * 100)}% above the median of at least ${T.sector_min_peers} peers, otherwise the 50 largest companies</li></ul>
-    <h3>Where the move came from (our addition)</h3><p>Share price = P/E × profit per share. So 1 + price change = (1 + profit growth) × (1 + change in P/E). Profit is the last four quarters against the four before, using total profit so splits and bonuses don't distort it; changes in share count are ignored. When profit was negative in either year, P/E has no meaning and no split is shown.</p>
-    <h3>What the price is counting on</h3><p>The profit growth a year for ${T.years} years that today's P/E needs, if the stock then trades at P/E ${T.exit_pe} and you want ${Math.round(T.cost_of_equity * 100)}% a year. Dividends are ignored, so it slightly overstates the growth needed.</p>
-    <h3>Multibagger checks</h3><p>Latest quarter vs the same quarter a year earlier: sales up more than ${T.mb_q_sales_yoy}%, profit and operating profit up more than ${T.mb_q_profit_yoy}%, margin higher. Also: 3-year sales and profit growth above ${T.mb_3y_sales_cagr}% a year (our threshold), market value above ₹${T.mb_mcap_min} Cr, return on capital, debt, cash and pledge checks above, P/E below ${T.mb_pe_max}. Tags flag a profit spike, a promoter holding change of 2 points or more, commodity prices, a listing under 2 years and finance companies; they don't change the list.</p>
-    <h3>Turnaround checks</h3><p>Hurt: last year's EBIT and operating margin below their 5-year averages. Healing: latest quarter's operating profit more than ${T.ta_q_op_ratio}× a year earlier, margin up more than ${T.ta_q_opm_gain} point, last 12 months' operating profit more than ${T.ta_ttm_op_ratio}× last full year, sales more than ${T.ta_q_sales_ratio}× a year earlier. Holding: operating profit not down more than 10% from the previous quarter, positive cash from operations last year. Price: lower than a year ago, market value above ₹${T.ta_mcap_min} Cr.</p>
-    <p class="soft">Method adapted from One Level Deeper's published six checks, multibagger and turnaround lists. Accounts from Screener.in, prices from NSE and Yahoo Finance. Not investment advice.</p></section>`;
+    <h2>Where the move came from</h2><p>Share price = P/E × profit per share, so 1 + price change = (1 + profit growth) × (1 + change in P/E). Profit is the last four quarters against the four before, using total profit so splits and bonuses don't distort it; changes in share count are ignored. When profit was negative in either year, P/E has no meaning and no split is shown.</p>
+    <h2>What the price is counting on</h2><p>The profit growth a year for ${T.years} years that today's P/E needs, if the stock then trades at P/E ${T.exit_pe} and you want ${Math.round(T.cost_of_equity * 100)}% a year. Dividends are ignored, so it slightly overstates the growth needed.</p>
+    <h2>Multibagger checks</h2><p>Latest quarter vs the same quarter a year earlier: sales up more than ${T.mb_q_sales_yoy}%, profit and operating profit up more than ${T.mb_q_profit_yoy}%, margin higher. Also: 3-year sales and profit growth above ${T.mb_3y_sales_cagr}% a year (our threshold), market value above ₹${T.mb_mcap_min} Cr, the return on capital, debt, cash and pledge checks, and P/E below ${T.mb_pe_max}. Tags flag a profit spike, a promoter holding change of 2 points or more, commodity prices, a listing under 2 years and finance companies; they don't change the list.</p>
+    <h2>Turnaround checks</h2><p>Hurt: last year's EBIT and operating margin below their 5-year averages. Healing: latest quarter's operating profit more than ${T.ta_q_op_ratio}× a year earlier, margin up more than ${T.ta_q_opm_gain} point, last 12 months' operating profit more than ${T.ta_ttm_op_ratio}× last full year, sales more than ${T.ta_q_sales_ratio}× a year earlier. Holding: operating profit not down more than 10% from the previous quarter, positive cash from operations last year. Price: lower than a year ago, market value above ₹${T.ta_mcap_min} Cr.</p>
+    <h2>How picks are tracked</h2><p>Both lists are saved every fortnight with that day's price, and saved lists are never changed. A stock counts as picked from the first saved list that includes it, and as dropped from the first saved list that leaves it out. Returns run from the pick-day price to today, without dividends, so dropped stocks keep showing what happened after they left.</p>
+    <h2>Companies we cover</h2><p>Your holdings and watchlist, plus every company the two lists pick. Grouped by industry; the largest by market value in each group is marked. The short line under each name is written by Gemini from the company's own profile and checked by code for length.</p>
+    <p class="soft">Method adapted from One Level Deeper's published six checks, multibagger and turnaround lists. Accounts from Screener.in, prices from NSE and Yahoo Finance. Not investment advice.</p>`;
+  } else {
+    html = `<h1>Give me new ideas</h1><p>Lists built from the numbers, with every check explained. Lists to research, not recommendations.</p>
+      <div class="ideas">${card('#/lists/multibagger', ART.mb, 'The multibagger list', `${nMb} companies whose sales, profit and margins are rising together. New list every fortnight.`, 'See the list')}
+      ${card('#/lists/turnaround', ART.ta, 'The turnaround list', `${nTa} companies coming back from a bad year, with the share price still down.`, 'See the list')}
+      ${card('#/lists/screener', ART.sc, 'The screener', 'Little debt? Growing fast? Founders not selling? Tap what matters to you.', 'Open the screener')}</div>
+      <h1 style="margin-top:34px">Companies we cover</h1><p>Your holdings and watchlist, plus whatever the lists pick. 12-month share price change.</p>
+      ${coverView(d.coverage_groups)}
+      <p class="soft" style="font-size:14px;margin-top:18px">Short descriptions are written by Gemini from each company's profile. <a href="#/lists/method">How everything is worked out</a>.</p>`;
+  }
+  $('#lists').innerHTML = html;
+  if (sub === 'screener') $('#scr').onclick = e => { const b = e.target.closest('.chip'); if (!b) return;
+    const on = new Set((sessionStorage.getItem('scr') || '').split(',').filter(Boolean)); on.has(b.dataset.k) ? on.delete(b.dataset.k) : on.add(b.dataset.k);
+    sessionStorage.setItem('scr', [...on].join(',')); $('#scr').innerHTML = screenerView(); };
 }
 
 /* ---------- moving around ---------- */
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', ls = h === '/lists', sym = pf || ls ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
+  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', ls = h === '/lists' || h.startsWith('/lists/'), sym = pf || ls ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
   document.title = 'Wave Desk';
   if (!was && sym && phone.matches) listY = scrollY;
   document.body.classList.toggle('open', !!sym);
   $('#books').hidden = !pf; $('#lists').hidden = !ls; $('#list').hidden = pf || ls; $('#stock').hidden = pf || ls;
   document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (pf ? 'portfolios' : ls ? 'lists' : 'stocks')));
   if (pf) { cur = null; portfolios(); scrollTo(0, 0); }
-  else if (ls) { cur = null; lists(); scrollTo(0, 0); }
+  else if (ls) { cur = null; lists(h.split('/')[2]); scrollTo(0, 0); }
   else if (sym) open(sym);
   else if (!phone.matches && L.length) open(cur || view[0]?.s || L[0].s);
   else { cur = null; if (was) scrollTo(0, listY); }
@@ -243,7 +294,7 @@ get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
     const t = [c.added.length && `<b>New on the shortlist:</b> ${go(c.added)}.`, c.dropped.length && `<b>Left it:</b> ${go(c.dropped)}.`].filter(Boolean).join(' '); if (t) $('#market').insertAdjacentHTML('beforeend', `<br>${t}`); });
   $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
   $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); top0(); } };
-  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios' || location.hash === '#/lists') location.hash = ''; draw(); top0(); };
+  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios' || location.hash.startsWith('#/lists')) location.hash = ''; draw(); top0(); };
   $('#q').onkeydown = e => { if (e.key === 'Enter' && view[0]) { location.hash = encodeURIComponent(view[0].s); e.target.blur(); } };
   draw(); new IntersectionObserver(x => x[0].isIntersecting && more(), {root: phone.matches ? null : $('#list'), rootMargin: '600px'}).observe($('#more'));
   route();

@@ -452,3 +452,71 @@ def track_summary(entries):
         res[lst] = {"selected_avg": avg(sel)[0], "selected_n": avg(sel)[1], "dropped_avg": avg(dro)[0],
                     "dropped_n": avg(dro)[1]}
     return res
+
+
+# ---------------------------------------------------------------- screener chips
+FLAGS = [("low_debt", "Little or no debt"), ("growing", "Growing fast"), ("dividend", "Pays a dividend"),
+         ("founders", "Founders not selling"), ("funds", "Big funds are buying"), ("cheaper", "Cheaper than its peers"),
+         ("no_pledge", "No shares pledged")]
+FLAG_RULES = {"low_debt": "debt below 0.25× equity (lenders not judged)",
+              "growing": "sales and profit both up more than 15% a year over 3 years",
+              "dividend": "paid a dividend in the latest year",
+              "founders": "promoter holding not down more than a quarter point over the latest year",
+              "funds": "foreign plus domestic institutions hold at least 1 point more than a year ago",
+              "cheaper": "P/E below the sector median",
+              "no_pledge": "no promoter shares pledged (from Screener's summary)"}
+
+
+def screen_flags(rec, med):
+    """One value per FLAGS entry: 1 yes, 0 no, None unknown (not shown as either)."""
+    pl, bs = rec.get("pl") or {}, rec.get("bs") or {}
+    out = {}
+    if is_lender(rec):
+        out["low_debt"] = None
+    else:
+        b, e, r = _last(bs.get("borrowings")), _last(bs.get("equity_capital")), _last(bs.get("reserves"))
+        nw = (e or 0) + (r or 0) if _ok(e) else None
+        out["low_debt"] = None if not nw else int(nw > 0 and (b or 0) / nw < 0.25)
+    s3 = _cagr(_last(pl.get("sales"), 4), _last(pl.get("sales")), 3)
+    p3 = _cagr(_last(pl.get("net_profit"), 4), _last(pl.get("net_profit")), 3)
+    out["growing"] = None if s3 is None or p3 is None else int(s3 > 15 and p3 > 15)
+    dy, pay = rec.get("dividend_yield"), _last(pl.get("payout"))
+    out["dividend"] = int(dy > 0) if _ok(dy) else (int(pay > 0) if _ok(pay) else None)
+    ph = [v for v in ((rec.get("promoter_hist") or {}).get("values") or []) if _ok(v)]
+    out["founders"] = int(ph[-1] >= ph[-2] - 0.25) if len(ph) >= 2 and ph[-1] > 0 else None
+    ih = rec.get("inst_hist") or {}
+    f, d = list(ih.get("fii") or []), list(ih.get("dii") or [])
+    tot = [(a or 0) + (b or 0) if _ok(a) or _ok(b) else None for a, b in zip(f, d)]
+    out["funds"] = int(tot[-1] - tot[-5] >= 1) if len(tot) >= 5 and _ok(tot[-1]) and _ok(tot[-5]) else None
+    pe = rec.get("pe")
+    sec, _ = sector_pe_for(rec, med)
+    out["cheaper"] = int(pe < sec) if _ok(pe) and pe > 0 and _ok(sec) else None
+    pg = rec.get("pledge_pct")
+    out["no_pledge"] = 0 if _ok(pg) and pg > 0 else 1
+    return [out[k] for k, _ in FLAGS]
+
+
+def sector_of(rec):
+    """Broad sector for grouping: the first part of Screener's breadcrumb (e.g. 'Healthcare', 'Financial Services')."""
+    parts = [p.strip() for p in (rec.get("industry") or "").split("/") if p.strip()]
+    return parts[0] if parts else "Other"
+
+
+def coverage(symbols, records, y1, mcap, desc, tags):
+    """Companies we cover, grouped by industry; the largest by market value in each group is marked."""
+    groups = {}
+    for s in symbols:
+        r = records.get(s)
+        if not r:
+            continue
+        groups.setdefault(sector_of(r), []).append({"s": s, "n": r.get("name") or s, "d": desc.get(s), "y1": y1.get(s),
+                                                     "mc": mcap.get(s) or r.get("mcap"), "t": tags.get(s, [])})
+    out = []
+    for g, items in groups.items():
+        items.sort(key=lambda x: -(x["y1"] if x["y1"] is not None else -1e9))
+        if len(items) > 1:
+            big = max(items, key=lambda x: x["mc"] or 0)
+            big["largest"] = True
+        out.append({"sector": g, "companies": items})
+    out.sort(key=lambda g: (-len(g["companies"]), g["sector"]))
+    return out
