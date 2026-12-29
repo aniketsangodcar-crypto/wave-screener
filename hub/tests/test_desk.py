@@ -78,7 +78,7 @@ def test_database_is_complete():
     one = json.loads((db / "s/MARICO.json").read_text())
     assert [c[0] for c in one["checks"]] == ["Trend", "Breakout", "Quality", "Value", "Early growth"] and one["num"]["mcap"]
     assert len(json.loads((db / "books.json").read_text())) == 4
-    assert 5 < sum(r[-1] for r in d["rows"]) < 150
+    assert 5 < sum(dict(zip(d["cols"], r))["best"] for r in d["rows"]) < 150
 
 
 def test_page_never_shrinks_because_a_source_broke(monkeypatch):
