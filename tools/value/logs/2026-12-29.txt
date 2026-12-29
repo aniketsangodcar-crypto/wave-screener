@@ -1,0 +1,50 @@
+17:03:39 INFO === Indian Stock Screener run 2026-12-29 ===
+17:03:39 INFO NSE universe: 2666
+17:03:44 INFO BSE universe: 5188
+17:03:44 INFO Universe after dedupe: 5317 stocks
+17:03:45 INFO Fetching 1507 stale/missing stocks from Screener.in
+17:04:09 INFO   progress 50/1507 (ok=2 fail=48)
+17:05:00 INFO   progress 100/1507 (ok=2 fail=98)
+17:05:05 INFO   progress 150/1507 (ok=2 fail=148)
+17:05:45 INFO   progress 200/1507 (ok=2 fail=198)
+17:06:25 INFO   progress 250/1507 (ok=2 fail=248)
+17:07:01 INFO   progress 300/1507 (ok=4 fail=296)
+17:08:35 INFO   progress 350/1507 (ok=47 fail=303)
+17:10:27 INFO   progress 400/1507 (ok=97 fail=303)
+17:12:19 INFO   progress 450/1507 (ok=147 fail=303)
+17:14:09 INFO   progress 500/1507 (ok=197 fail=303)
+17:16:00 INFO   progress 550/1507 (ok=247 fail=303)
+17:17:52 INFO   progress 600/1507 (ok=297 fail=303)
+17:19:45 INFO   progress 650/1507 (ok=347 fail=303)
+17:21:36 INFO   progress 700/1507 (ok=397 fail=303)
+17:23:27 INFO   progress 750/1507 (ok=447 fail=303)
+17:25:19 INFO   progress 800/1507 (ok=497 fail=303)
+17:27:12 INFO   progress 850/1507 (ok=547 fail=303)
+17:29:03 INFO   progress 900/1507 (ok=597 fail=303)
+17:30:54 INFO   progress 950/1507 (ok=647 fail=303)
+17:32:47 INFO   progress 1000/1507 (ok=697 fail=303)
+17:34:39 INFO   progress 1050/1507 (ok=747 fail=303)
+17:36:29 INFO   progress 1100/1507 (ok=797 fail=303)
+17:38:21 INFO   progress 1150/1507 (ok=847 fail=303)
+17:40:14 INFO   progress 1200/1507 (ok=897 fail=303)
+17:42:07 INFO   progress 1250/1507 (ok=947 fail=303)
+17:43:57 INFO   progress 1300/1507 (ok=997 fail=303)
+17:45:49 INFO   progress 1350/1507 (ok=1047 fail=303)
+17:47:41 INFO   progress 1400/1507 (ok=1097 fail=303)
+17:49:33 INFO   progress 1450/1507 (ok=1147 fail=303)
+17:51:24 INFO   progress 1500/1507 (ok=1197 fail=303)
+17:51:45 INFO Screener fetch done: ok=1204 fail=303
+17:51:48 INFO 303 stocks not yet cached (picked up in later runs)
+17:51:49 INFO NSE bhavcopy 2026-12-29: 3489 prices
+17:51:49 INFO ASM/GSM symbols: 237
+17:51:52 INFO Screened 5014 | Green 0 | Yellow 182 | Red 4832 | flagged 1645
+17:51:52 INFO   T1_Profitability pass=217
+17:51:52 INFO   T2_Valuation     pass=1201
+17:51:52 INFO   T3_Moat          pass=1098
+17:51:52 INFO   T4_Growth        pass=1062
+17:51:52 INFO   T5_BalanceSheet  pass=2929
+17:51:52 INFO   T6_CashFlow      pass=497
+17:51:52 INFO   T7_Safety        pass=2326
+17:51:52 INFO Top picks: MUTHOOTFIN, CHOLAHLDNG, VEEDOL, ARIES, PETRONET, ABSLAMC, CAMS, NAM-INDIA, HDFCAMC, 512221
+17:51:52 WARNING Google Sheets skipped (set GOOGLE_CREDENTIALS and GSHEET_ID)
+17:51:52 INFO Done in 2893s
