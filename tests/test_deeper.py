@@ -123,3 +123,39 @@ def test_build_page_and_fortnight_diff():
     assert [r["s"] for r in page["multibagger"]["rows"]] == ["GOOD"] and page["multibagger"]["rows"][0]["new"] is True
     assert page["multibagger"]["dropped"][0]["s"] == "SLOW" and "sales" in page["multibagger"]["dropped"][0]["why"]
     assert page["coverage"]["companies"] == 2 and page["coverage"]["with_12m_price"] == 1   # BSE code skipped
+
+
+def test_track_record_of_picks():
+    snaps = [{"date": "2026-12-28", "mb_px": {"AAA": 100.0, "BBB": 50.0}, "ta_px": {"TTT": 20.0}},
+             {"date": "2027-01-11", "mb_px": {"AAA": 110.0, "CCC": 10.0}, "ta_px": {"TTT": 22.0}}]
+    tr = D.track(snaps, {"AAA": 130.0, "BBB": 40.0, "CCC": 11.0, "TTT": 25.0}, {"AAA": "Aaa"})
+    by = {(e["list"], e["s"]): e for e in tr}
+    assert by[("multibagger", "AAA")]["p0"] == 100.0 and by[("multibagger", "AAA")]["ret"] == 30.0   # from first entry
+    assert by[("multibagger", "BBB")]["dropped"] == "2027-01-11" and by[("multibagger", "BBB")]["ret"] == -20.0
+    assert by[("multibagger", "CCC")]["added"] == "2027-01-11" and by[("multibagger", "CCC")]["ret"] == 10.0
+    assert by[("turnaround", "TTT")]["ret"] == 25.0 and by[("multibagger", "AAA")]["n"] == "Aaa"
+    assert [e["s"] for e in tr if e["dropped"]] == ["BBB"] and tr[-1]["s"] == "BBB"    # dropped listed last
+    s = D.track_summary(tr)["multibagger"]
+    assert s["selected_n"] == 2 and s["selected_avg"] == 20.0 and s["dropped_avg"] == -20.0
+
+
+def test_screen_flags_and_coverage():
+    r = rec(pledge_pct=None, dividend_yield=1.2, promoter_hist={"labels": Y, "values": [60, 59.9]},
+            inst_hist={"labels": Q[-5:], "fii": [10, 10, 11, 11, 12], "dii": [5, 5, 5, 5, 4.5]})
+    f = dict(zip([k for k, _ in D.FLAGS], D.screen_flags(r, MED)))
+    assert f == {"low_debt": 1, "growing": 1, "dividend": 1, "founders": 1, "funds": 1, "cheaper": 1, "no_pledge": 1}
+    f2 = dict(zip([k for k, _ in D.FLAGS], D.screen_flags(rec(pe=40.0, pledge_pct=5.0, dividend_yield=0.0,
+                                                               promoter_hist={"labels": Y, "values": [60, 55]}), MED)))
+    assert (f2["cheaper"], f2["no_pledge"], f2["dividend"], f2["founders"], f2["funds"]) == (0, 0, 0, 0, None)
+    recs = {"A": rec(industry="Healthcare / Pharma / x", name="A Ltd"), "B": rec(industry="Healthcare / Pharma / y"),
+            "C": rec(industry="IT / Software / z")}
+    cov = D.coverage(["A", "B", "C", "ZZZ"], recs, {"A": 10.0, "B": 50.0, "C": -5.0}, {"A": 900, "B": 100, "C": 5},
+                     {"A": "Medicine ingredients"}, {"A": ["Holding"]})
+    assert cov[0]["sector"] == "Healthcare" and [c["s"] for c in cov[0]["companies"]] == ["B", "A"]
+    assert cov[0]["companies"][1]["largest"] is True and "largest" not in cov[1]["companies"][0]
+
+
+def test_description_cleaning():
+    from hub.describe import clean
+    assert clean("makes phones for brands.") == "Makes phones for brands"
+    assert clean("The leading manufacturer of very many different things") is None and clean("Top 3 maker") is None
