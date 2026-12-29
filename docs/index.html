@@ -15,7 +15,7 @@
 <header id="top">
   <a class="brand" href="#">Wave Desk</a>
   <label class="search"><span class="sr">Search any stock</span><input id="q" type="search" placeholder="Search any stock" autocomplete="off" spellcheck="false"></label>
-  <nav aria-label="Sections"><a href="#" data-tab="stocks">Stocks</a><a href="#/portfolios" data-tab="portfolios">Portfolios</a></nav>
+  <nav aria-label="Sections"><a href="#" data-tab="stocks">Stocks</a><a href="#/lists" data-tab="lists">Lists</a><a href="#/portfolios" data-tab="portfolios">Portfolios</a></nav>
 </header>
 <div id="app">
   <section id="list" aria-label="Stocks">
@@ -28,6 +28,7 @@
   </section>
   <main id="stock" tabindex="-1"></main>
   <section id="books" hidden aria-label="Portfolios"></section>
+  <section id="lists" hidden aria-label="Lists"></section>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js" defer></script>
 <script src="desk.js" defer></script>

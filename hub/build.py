@@ -16,6 +16,7 @@ import re
 import shutil
 from pathlib import Path
 
+from core import deeper as DP
 from hub import feed
 
 ROOT, DOCS = feed.ROOT, feed.ROOT / "docs"
@@ -229,6 +230,40 @@ def books(wave):
     return out
 
 
+def _day(t):
+    from datetime import datetime, timezone
+    return datetime.fromtimestamp(int(t) * 86400, tz=timezone.utc).date().isoformat()
+
+
+def feed_today():
+    from datetime import datetime, timedelta, timezone
+    return datetime.now(timezone(timedelta(hours=5, minutes=30))).date()
+
+
+SNAP_EVERY_DAYS = 14   # a new multibagger list every fortnight; past lists are kept unchanged so they can be judged later
+
+
+def deeper_lists(evs, date):
+    """db/deeper.json: the one-picture points, multibagger and turnaround lists. db/mb/: fortnightly snapshots."""
+    from datetime import date as _d
+    snap = DB / "mb"
+    idx = load("db/mb/index.json", {"snapshots": []}) or {"snapshots": []}
+    last = load(f"db/mb/{idx['snapshots'][0]}.json") if idx["snapshots"] else None
+    page = DP.lists(evs, date, last)
+    comp = {c["s"]: c for c in page.pop("companies")}
+    page["pts"] = [[c["s"], c["n"], (c["i"] or "").split("/")[-1].strip(), c["sc"], c["of"], c["r12"]] for c in comp.values()
+                   if c["r12"] is not None and c["of"]]
+    write(DB / "deeper.json", page)
+    due = not last or (_d.fromisoformat(date) - _d.fromisoformat(last["date"])).days >= SNAP_EVERY_DAYS
+    if due and page["multibagger"]["rows"]:
+        write(snap / f"{date}.json", {"date": date, "symbols": [r["s"] for r in page["multibagger"]["rows"]],
+                                       "rows": page["multibagger"]["rows"]})
+        idx["snapshots"] = [date] + [d for d in idx["snapshots"] if d != date]
+        write(snap / "index.json", idx)
+    print(f"[build] deeper: {len(evs)} companies, multibagger {len(page['multibagger']['rows'])}, "
+          f"turnaround {len(page['turnaround']['rows'])} (+{len(page['turnaround']['still_in_loss'])} still in loss)")
+
+
 def main():
     wave, darvas, daily, val, radar = (load(p) for p in ("data.json", "darvas/data/latest.json", "daily/daily.json", "value/data/latest.json", "radar/data/latest.json"))
     if not wave.get("stocks") or not val.get("rows"):
@@ -246,6 +281,8 @@ def main():
             F = json.load(f)
     except OSError:
         F = {}
+    MED = DP.pe_medians([r for s, r in F.items() if not str(s).isdigit()])
+    evs = []
     bk = books(wave)
     held = {}
     for b in bk:
@@ -294,11 +331,20 @@ def main():
                          "cr": num(f.get("current_ratio")), "beta": num(f.get("beta")), "tcr": num(d.get("daily_traded_cr"), 1), "dlv": num(d.get("delivery_pct"), 0)}),
             "an": drop({"n": num(f.get("analysts"), 0), "lo": num(f.get("target_lo"), 0), "mid": num(f.get("target"), 0), "hi": num(f.get("target_hi"), 0)}) if f.get("analysts") else None,
         })
+        dp = None
+        if F.get(sym):
+            try:                                   # One Level Deeper-style checks, gain breakdown, lists
+                ev = DP.evaluate(F[sym], MED, back(251), _day(k[-252][0]) if len(k) > 251 else None)
+                evs.append(ev)
+                dp = rec["dp"] = DP._compact(ev)
+            except Exception as e:  # noqa: BLE001 - one odd record must not stop the page
+                print(f"[build] deeper {sym}: {e}")
         out.append((sym, rec, accounts(F.get(sym))))
         keep.add(sym)
         rows.append([sym, name, sector, px, chg, verdict, "".join({1: "+", 0: "o", -1: "-", None: "."}[s] for s, _ in checks), good,
                      mcap, pe, roe, back(21), back(251), spark(cl), len(warn), 1 if held.get(sym) else 0, num(t.get("rs"), 0) or 0,
-                     1 if (verdict in ("Buy", "Buy in parts", "Hold") and good >= 2) or (good >= 4 and verdict != "Avoid") else 0])
+                     1 if (verdict in ("Buy", "Buy in parts", "Hold") and good >= 2) or (good >= 4 and verdict != "Avoid") else 0,
+                     dp["sc"] if dp else None, dp["of"] if dp else None])
     before = len(load("db/list.json").get("rows", []))
     if len(rows) < 0.9 * before and not os.getenv("DESK_ALLOW_SHRINK"):
         raise SystemExit(f"Only {len(rows)} stocks, down from {before}: a source is broken. Keeping the existing page")
@@ -318,7 +364,8 @@ def main():
         "session": (wave.get("freshness") or {}).get("latest_seen"), "updated": darvas.get("generated_ist") if darvas.get("generated_ist", "") > "" else wave.get("run_at"),
         "market": drop({"nifty": num(n.get("close"), 0), "chg": num(n.get("chg")), "y1": num(n.get("y1"), 1), "above200": num(b.get("above200"), 0),
                         "adv": b.get("adv"), "dec": b.get("dec")}),
-        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best"], "rows": rows})
+        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best", "d6", "dof"], "rows": rows})
+    deeper_lists(evs, (wave.get("freshness") or {}).get("latest_seen") or str(feed_today()))
     print(f"[build] {len(rows)} stocks, {sum(1 for _ in (DB / 'f').glob('*.json'))} with accounts, {len(bk)} portfolios")
 
 

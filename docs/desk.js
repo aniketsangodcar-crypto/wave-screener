@@ -53,6 +53,22 @@ function more() { if (shown >= view.length) return; $('#rows').insertAdjacentHTM
 const MARK = {1: '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#0a7a55"/><path d="M5 9.3l2.8 2.8L13 6.5" fill="none" stroke="#fff" stroke-width="2"/></svg><span class="sr">Good:</span>',
   0: '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8" fill="none" stroke="#8592a8" stroke-width="2"/></svg><span class="sr">Neutral:</span>',
   '-1': '<svg class="mk" viewBox="0 0 18 18"><circle cx="9" cy="9" r="9" fill="#c0372c"/><path d="M6 6l6 6M12 6l-6 6" stroke="#fff" stroke-width="2"/></svg><span class="sr">Poor:</span>'};
+/* ---------- one level deeper: six checks, where the gain came from, what the price assumes ---------- */
+const SIX = {roce: 'Return on capital', cash: 'Cash vs profit', debt: 'Debt', margin: 'Margin trend', pledge: 'Promoter pledge', price: 'Price vs sector'};
+const sixVal = (k, v) => !has(v) ? '' : ({roce: fmt(v, 1) + '%', cash: fmt(v, 2) + '× profit', debt: fmt(v, 2) + '× equity',
+  margin: (v >= 0 ? '+' : '−') + fmt(Math.abs(v), 1) + ' pts', pledge: fmt(v, 1) + '%', price: fmt(v, 2) + '× sector P/E'}[k] || fmt(v, 2));
+const sixMark = p => p === true ? MARK[1] : p === false ? MARK[-1] : MARK[0];
+function deeper(dp) {
+  const g = dp.g || {}, ck = dp.ck || [];
+  const box = (t, x, sub) => `<div><span>${t}</span><b class="${dir(x)}">${pc(x)}</b>${sub ? `<small class="soft">${esc(sub)}</small>` : ''}</div>`;
+  return `<section class="b deeper"><h2>One level deeper: ${dp.of ? `${dp.sc} of ${dp.of} checks look strong` : 'not enough data for the checks'}</h2>
+    <ul class="checks six">${ck.map(([k, p, v, note]) => `<li>${sixMark(p)}<b>${SIX[k] || esc(k)}</b><span>${p === 'n/a' ? 'Not used for lenders' : esc(sixVal(k, v))}${note ? ` <span class="soft">· ${esc(note)}</span>` : ''}${p === null || p === undefined ? ' <span class="soft">· unknown, not counted</span>' : ''}</span></li>`).join('')}</ul>
+    <h3>Where the 12-month move came from</h3>${g.meaningful ? `<div class="nums gain">${box('Share price', g.price_change_pct)}${box('Profit growth', g.profit_growth_pct, g.profit_window ? 'profit ' + g.profit_window : '')}${box('Change in P/E', g.pe_change_pct, 'what the market pays per rupee of profit')}${has(g.dividend_yield_pct) ? box('Dividends', g.dividend_yield_pct, 'current yield') : ''}</div>
+      <p>${esc(g.summary)}</p>` : `<p class="soft">${esc(g.reason || 'Not available')}.</p>`}
+    ${dp.co ? `<h3>What the share price is counting on</h3><p>${esc(dp.co)}</p>` : ''}
+    <p class="soft" style="font-size:14px">Rules of thumb, not a rating. <a href="#/lists">How the checks work</a>.</p></section>`;
+}
+
 function ruler(d) {                                       // one line from the year's low to high, with every level on it
   const p = d.plan || {}, f = d.fair || {}, pts = [[p.stop, 'Stop', '#c0372c'], [p.entry, 'Entry', '#14284b'], [p.target, 'Target', '#0a7a55'], [f.base, 'Fair value', '#8a5a00']].filter(x => has(x[0]));
   if (!has(d.lo) || !has(d.hi) || d.hi <= d.lo) return '';
@@ -93,6 +109,7 @@ async function open(sym) {
   <div class="verdict"><div class="call ${tone(d.v)}"><div class="big">${esc(d.v)}</div><p>${esc(d.why)}</p>${d.held ? `<p class="soft">Held in: ${d.held.map(esc).join(', ')}</p>` : ''}</div>
   <ul class="checks">${(d.checks || []).map(([k, s, t]) => `<li>${MARK[s] || MARK[0]}<b>${esc(k)}</b><span>${esc(t || 'Not enough data')}</span></li>`).join('')}</ul></div>
   ${d.warn ? `<section class="b"><h2>Watch out for</h2><ul class="warn">${d.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>` : ''}
+  ${d.dp ? deeper(d.dp) : ''}
   <section class="b"><div class="hrow"><h2>Price</h2><div class="seg" role="group" aria-label="Chart period">${['3M', '6M', '1Y', '5Y'].map(r => `<button data-r="${r}" aria-pressed="${r === '1Y'}">${r}</button>`).join('')}</div></div>
     <div id="ohlc"></div><div id="chart"></div>${d.ret ? `<div class="rets">${Object.entries({'1W': '1 week', '1M': '1 month', '3M': '3 months', '6M': '6 months', '1Y': '1 year'}).filter(([k]) => has(d.ret[k])).map(([k, t]) => `<div><span>${t}</span> <b class="${dir(d.ret[k])}">${pc(d.ret[k])}</b></div>`).join('')}</div>` : ''}</section>
   <section class="b"><h2>Where the price stands</h2>${ruler(d)}
@@ -139,15 +156,71 @@ async function portfolios() {
       ${b.holdings?.length ? `<table class="hold"><tr><th>Stock</th><th class="x">Shares</th><th class="x">Bought at</th><th>Now</th><th>Gain</th></tr>${b.holdings.map(([s, n, q, co, la, g]) => `<tr><td><a href="#${encodeURIComponent(s)}">${esc(n)}</a></td><td class="x">${fmt(q)}</td><td class="x">${rs(co)}</td><td>${rs(la)}</td><td class="${dir(g)}">${pc(g)}</td></tr>`).join('')}</table>` : '<p style="margin-bottom:18px">Holding only cash right now.</p>'}</details>`; }).join('') + `<section class="b" style="max-width:70ch"><h2>Stopped on 25 December 2026</h2><p><b>Breakouts:</b> down 1.4% after 10 trades. Too few to judge the method, but it needs watching during the day and trades often. The breakout check on each stock stays.</p><p style="margin-top:8px"><b>Claude + Gemini:</b> never started. It cannot be tested on past years, and it costs money to run.</p></section>`;
 }
 
+/* ---------- lists: every stock on one picture, multibaggers, turnarounds ---------- */
+let DPL = null;
+function picture(pts) {
+  const W = 680, H = 340, X = c => 48 + c / 6 * (W - 72), Y = r => 16 + (1 - (Math.max(-100, Math.min(250, r)) + 100) / 350) * (H - 48);
+  const j = s => ((s.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 1000) / 1000 - 0.5) * 0.6;
+  const dots = pts.map(([s, n, sec, sc, of, r]) => { const c = of ? sc / of * 6 : 0; return `<a href="#${encodeURIComponent(s)}"><circle cx="${(X(c + j(s))).toFixed(1)}" cy="${Y(r).toFixed(1)}" r="3.2" class="${r >= 0 ? 'u' : 'd'}"><title>${esc(n)}: ${sc} of ${of} checks, ${pc(r)} in 12 months</title></circle></a>`; }).join('');
+  const ticks = [-100, -50, 0, 50, 100, 150, 200, 250].map(r => `<line x1="48" x2="${W - 24}" y1="${Y(r)}" y2="${Y(r)}" class="${r ? 'gr' : 'zero'}"/><text x="42" y="${Y(r) + 4}" text-anchor="end">${r > 0 ? '+' : ''}${r}%</text>`).join('');
+  const xt = [0, 1, 2, 3, 4, 5, 6].map(c => `<text x="${X(c)}" y="${H - 14}" text-anchor="middle">${c}</text>`).join('');
+  return `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="Each stock placed by checks passed and 12-month price change">${ticks}${xt}
+    <text x="${W - 26}" y="30" text-anchor="end" class="corner">Strong checks, price up</text><text x="56" y="30" class="corner">Fewer checks, price up</text>
+    <text x="${W - 26}" y="${H - 34}" text-anchor="end" class="corner">Strong checks, price down</text><text x="56" y="${H - 34}" class="corner">Fewer checks, price down</text>${dots}</svg>
+    <p class="soft" style="font-size:14px">Across: checks that look strong (scaled to 6 when some can't be judged). Up: share price change over 12 months, capped at −100% and +250%. Tap a dot to open the stock.</p>`;
+}
+const qcell = x => has(x) ? `<span class="${dir(x)}">${pc(x, 0)}</span>` : '–';
+function mbRows(rows) {
+  return `<table class="hold lst"><tr><th>Company</th><th class="x">Size</th><th>Sales</th><th>Profit</th><th class="x">Margin</th><th>P/E</th></tr>${rows.map(r => `<tr><td><a href="#${encodeURIComponent(r.s)}">${esc(r.n)}</a>${r.new ? ' <b class="new">new</b>' : ''}${(r.tags || []).map(t => ` <span class="tag">${esc(t)}</span>`).join('')}</td>
+    <td class="x">${crore(r.mc)}</td><td>${qcell(r.q?.sales_yoy)}</td><td>${qcell(r.q?.profit_yoy)}</td><td class="x">${has(r.q?.opm) ? fmt(r.q.opm, 1) + '%' : '–'}${has(r.q?.opm_prev_year) ? ` <span class="soft">from ${fmt(r.q.opm_prev_year, 1)}%</span>` : ''}</td><td>${fmt(r.pe, 1)}</td></tr>`).join('')}</table>`;
+}
+function bars(v) {
+  const x = (v || []).filter(has); if (!x.length) return '';
+  const mx = Math.max(...x.map(Math.abs)) || 1;
+  return `<svg class="qb" viewBox="0 0 90 24" aria-hidden="true">${(v || []).map((y, i) => has(y) ? `<rect x="${i * 10}" y="${y >= 0 ? 12 - y / mx * 12 : 12}" width="7" height="${Math.max(1, Math.abs(y) / mx * 12)}" class="${i === v.length - 1 ? 'lq' : i === v.length - 5 ? 'pq' : 'oq'}"/>` : '').join('')}</svg>`;
+}
+function taRows(rows) {
+  return `<table class="hold lst"><tr><th>Company</th><th>Operating profit, 9 quarters</th><th>Op. profit</th><th class="x">Margin</th><th>1-yr price</th></tr>${rows.map(r => `<tr><td><a href="#${encodeURIComponent(r.s)}">${esc(r.n)}</a>${(r.tags || []).map(t => ` <span class="tag">${esc(t)}</span>`).join('')}</td>
+    <td>${bars(r.ops)}</td><td>${qcell(r.q?.op_yoy)}</td><td class="x">${has(r.q?.opm) ? fmt(r.q.opm, 1) + '%' : '–'}</td><td class="${dir(r.r12)}">${pc(r.r12, 0)}</td></tr>`).join('')}</table>`;
+}
+async function lists() {
+  DPL ||= await get('db/deeper.json?v=' + encodeURIComponent(META.updated || '')) || {};
+  const d = DPL, T = d.thresholds || {}, mb = d.multibagger || {}, ta = d.turnaround || {};
+  const bands = ['under 30', '30 to 60', 'over 60'].map(b => [b, (mb.rows || []).filter(r => r.band === b)]).filter(x => x[1].length);
+  $('#lists').innerHTML = `<h1>Lists</h1><p>Every company held to the same checks, worked out from its own accounts. Nothing is estimated to fill a gap: a figure we don't have leaves the check unknown. These are lists to research, not recommendations.</p>
+  <section class="b"><h2>Every stock on one picture</h2>${d.pts?.length ? picture(d.pts) : '<p class="soft">Waiting for the first run with a full year of prices.</p>'}</section>
+  <section class="b"><h2>Multibagger list${d.date ? ` <span class="soft">· ${new Date(d.date).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}</span>` : ''}</h2>
+    <p>Sales, profit and margin rising together in the latest quarter, on top of quality filters. Every check must pass. New names first, then by sales growth. A new list is saved every two weeks${mb.compared_with ? `; compared with the list of ${new Date(mb.compared_with).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}` : ''}.</p>
+    ${bands.length ? bands.map(([b, rows]) => `<h3>P/E ${b} · ${rows.length}</h3>${mbRows(rows)}`).join('') : '<p class="soft">No company passes every check yet. Quarterly results fill in over about a week after this change.</p>'}
+    ${mb.dropped?.length ? `<h3>Dropped since the last list</h3><ul class="warn">${mb.dropped.map(x => `<li><a href="#${encodeURIComponent(x.s)}">${esc(x.n)}</a>: ${esc(x.why)}</li>`).join('')}</ul>` : ''}</section>
+  <section class="b"><h2>Turnaround list</h2><p>A bad year, profits rising again, share price still lower than a year ago. Biggest price fall first. Gold bar: latest quarter; grey: the same quarter a year earlier.</p>
+    ${ta.rows?.length ? taRows(ta.rows) : '<p class="soft">No company passes all ten checks yet.</p>'}
+    ${ta.still_in_loss?.length ? `<h3>Still in loss, but losing less</h3><p class="soft">Earlier in the recovery, and riskier.</p>${taRows(ta.still_in_loss)}` : ''}</section>
+  <section class="b" id="method"><h2>How the checks work</h2>
+    <h3>Six checks (each stock's page)</h3><ul class="warn">
+      <li>Return on capital: ROCE at least ${T.roce_min}% in the latest full year (lenders: ROE)</li>
+      <li>Cash vs profit: cash from operations at least ${T.cash_ratio_min}× profit after tax over 3 years (not used for lenders)</li>
+      <li>Debt: below ${T.de_max}× equity (not used for lenders)</li>
+      <li>Margin trend: operating margin no more than ${T.margin_drop_max} point below the year before</li>
+      <li>Promoter pledge: none. Read from Screener's summary, not yet checked against the shareholding filing</li>
+      <li>Price vs sector: P/E at most ${Math.round((T.pe_premium_max - 1) * 100)}% above the median of at least ${T.sector_min_peers} peers, otherwise the 50 largest companies</li></ul>
+    <h3>Where the move came from (our addition)</h3><p>Share price = P/E × profit per share. So 1 + price change = (1 + profit growth) × (1 + change in P/E). Profit is the last four quarters against the four before, using total profit so splits and bonuses don't distort it; changes in share count are ignored. When profit was negative in either year, P/E has no meaning and no split is shown.</p>
+    <h3>What the price is counting on</h3><p>The profit growth a year for ${T.years} years that today's P/E needs, if the stock then trades at P/E ${T.exit_pe} and you want ${Math.round(T.cost_of_equity * 100)}% a year. Dividends are ignored, so it slightly overstates the growth needed.</p>
+    <h3>Multibagger checks</h3><p>Latest quarter vs the same quarter a year earlier: sales up more than ${T.mb_q_sales_yoy}%, profit and operating profit up more than ${T.mb_q_profit_yoy}%, margin higher. Also: 3-year sales and profit growth above ${T.mb_3y_sales_cagr}% a year (our threshold), market value above ₹${T.mb_mcap_min} Cr, return on capital, debt, cash and pledge checks above, P/E below ${T.mb_pe_max}. Tags flag a profit spike, a promoter holding change of 2 points or more, commodity prices, a listing under 2 years and finance companies; they don't change the list.</p>
+    <h3>Turnaround checks</h3><p>Hurt: last year's EBIT and operating margin below their 5-year averages. Healing: latest quarter's operating profit more than ${T.ta_q_op_ratio}× a year earlier, margin up more than ${T.ta_q_opm_gain} point, last 12 months' operating profit more than ${T.ta_ttm_op_ratio}× last full year, sales more than ${T.ta_q_sales_ratio}× a year earlier. Holding: operating profit not down more than 10% from the previous quarter, positive cash from operations last year. Price: lower than a year ago, market value above ₹${T.ta_mcap_min} Cr.</p>
+    <p class="soft">Method adapted from One Level Deeper's published six checks, multibagger and turnaround lists. Accounts from Screener.in, prices from NSE and Yahoo Finance. Not investment advice.</p></section>`;
+}
+
 /* ---------- moving around ---------- */
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', sym = pf ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
+  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', ls = h === '/lists', sym = pf || ls ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
   document.title = 'Wave Desk';
   if (!was && sym && phone.matches) listY = scrollY;
   document.body.classList.toggle('open', !!sym);
-  $('#books').hidden = !pf; $('#list').hidden = pf; $('#stock').hidden = pf;
-  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', (a.dataset.tab === 'portfolios') === pf));
+  $('#books').hidden = !pf; $('#lists').hidden = !ls; $('#list').hidden = pf || ls; $('#stock').hidden = pf || ls;
+  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (pf ? 'portfolios' : ls ? 'lists' : 'stocks')));
   if (pf) { cur = null; portfolios(); scrollTo(0, 0); }
+  else if (ls) { cur = null; lists(); scrollTo(0, 0); }
   else if (sym) open(sym);
   else if (!phone.matches && L.length) open(cur || view[0]?.s || L[0].s);
   else { cur = null; if (was) scrollTo(0, listY); }
@@ -167,7 +240,7 @@ get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
     const t = [c.added.length && `<b>New on the shortlist:</b> ${go(c.added)}.`, c.dropped.length && `<b>Left it:</b> ${go(c.dropped)}.`].filter(Boolean).join(' '); if (t) $('#market').insertAdjacentHTML('beforeend', `<br>${t}`); });
   $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
   $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); top0(); } };
-  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios') location.hash = ''; draw(); top0(); };
+  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios' || location.hash === '#/lists') location.hash = ''; draw(); top0(); };
   $('#q').onkeydown = e => { if (e.key === 'Enter' && view[0]) { location.hash = encodeURIComponent(view[0].s); e.target.blur(); } };
   draw(); new IntersectionObserver(x => x[0].isIntersecting && more(), {root: phone.matches ? null : $('#list'), rootMargin: '600px'}).observe($('#more'));
   route();
