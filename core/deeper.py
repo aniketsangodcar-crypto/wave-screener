@@ -406,3 +406,49 @@ def lists(good, date, last_snapshot=None):
             "turnaround": {"rows": [r for r in ta_rows if not r["still_loss"]], "still_in_loss": [r for r in ta_rows if r["still_loss"]]},
             "coverage": {"companies": len(good), "with_12m_price": sum(1 for e in good if e["ret_12m"] is not None),
                          "with_8_quarters": sum(1 for e in good if len(e["quarter"].get("op_labels") or []) >= 8)}}
+
+
+# ---------------------------------------------------------------- track record of the lists' own picks
+def track(snapshots, prices, names=None):
+    """How every stock the lists ever picked has done since the day it was picked.
+
+    snapshots: oldest first, each {"date", "mb_px": {symbol: price that day}, "ta_px": {...}}.
+    A pick enters at the price on the snapshot that first lists it, and is "dropped" on the first later
+    snapshot that leaves it out (re-entry later starts a new pick). Returns are to today's price and do not
+    include dividends. Nothing is back-filled: the record starts with the first saved list."""
+    names = names or {}
+    out = []
+    for lst, key in (("multibagger", "mb_px"), ("turnaround", "ta_px")):
+        active = {}
+        for snap in snapshots:
+            cur = snap.get(key)
+            if cur is None:                      # this list was not saved in that snapshot
+                continue
+            for s in [s for s in active if s not in cur]:
+                e = active.pop(s)
+                e["dropped"] = snap["date"]
+                out.append(e)
+            for s, p in cur.items():
+                if s not in active:
+                    active[s] = {"list": lst, "s": s, "n": names.get(s, s), "added": snap["date"],
+                                 "p0": p, "dropped": None}
+        out.extend(active.values())
+    for e in out:
+        now = prices.get(e["s"])
+        e["px"] = now
+        e["ret"] = round((now / e["p0"] - 1) * 100, 1) if _ok(now) and _ok(e["p0"]) and e["p0"] > 0 else None
+    out.sort(key=lambda e: (e["dropped"] is not None, -(e["ret"] if e["ret"] is not None else -1e9)))
+    return out
+
+
+def track_summary(entries):
+    def avg(xs):
+        xs = [x for x in xs if x is not None]
+        return (round(sum(xs) / len(xs), 1), len(xs)) if xs else (None, 0)
+    res = {}
+    for lst in ("multibagger", "turnaround"):
+        sel = [e["ret"] for e in entries if e["list"] == lst and e["dropped"] is None]
+        dro = [e["ret"] for e in entries if e["list"] == lst and e["dropped"] is not None]
+        res[lst] = {"selected_avg": avg(sel)[0], "selected_n": avg(sel)[1], "dropped_avg": avg(dro)[0],
+                    "dropped_n": avg(dro)[1]}
+    return res

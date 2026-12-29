@@ -158,16 +158,18 @@ async function portfolios() {
 
 /* ---------- lists: every stock on one picture, multibaggers, turnarounds ---------- */
 let DPL = null;
-function picture(pts) {
-  const W = 680, H = 340, X = c => 48 + c / 6 * (W - 72), Y = r => 16 + (1 - (Math.max(-100, Math.min(250, r)) + 100) / 350) * (H - 48);
-  const j = s => ((s.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7) % 1000) / 1000 - 0.5) * 0.6;
-  const dots = pts.map(([s, n, sec, sc, of, r]) => { const c = of ? sc / of * 6 : 0; return `<a href="#${encodeURIComponent(s)}"><circle cx="${(X(c + j(s))).toFixed(1)}" cy="${Y(r).toFixed(1)}" r="3.2" class="${r >= 0 ? 'u' : 'd'}"><title>${esc(n)}: ${sc} of ${of} checks, ${pc(r)} in 12 months</title></circle></a>`; }).join('');
-  const ticks = [-100, -50, 0, 50, 100, 150, 200, 250].map(r => `<line x1="48" x2="${W - 24}" y1="${Y(r)}" y2="${Y(r)}" class="${r ? 'gr' : 'zero'}"/><text x="42" y="${Y(r) + 4}" text-anchor="end">${r > 0 ? '+' : ''}${r}%</text>`).join('');
-  const xt = [0, 1, 2, 3, 4, 5, 6].map(c => `<text x="${X(c)}" y="${H - 14}" text-anchor="middle">${c}</text>`).join('');
-  return `<svg class="pic" viewBox="0 0 ${W} ${H}" role="img" aria-label="Each stock placed by checks passed and 12-month price change">${ticks}${xt}
-    <text x="${W - 26}" y="30" text-anchor="end" class="corner">Strong checks, price up</text><text x="56" y="30" class="corner">Fewer checks, price up</text>
-    <text x="${W - 26}" y="${H - 34}" text-anchor="end" class="corner">Strong checks, price down</text><text x="56" y="${H - 34}" class="corner">Fewer checks, price down</text>${dots}</svg>
-    <p class="soft" style="font-size:14px">Across: checks that look strong (scaled to 6 when some can't be judged). Up: share price change over 12 months, capped at −100% and +250%. Tap a dot to open the stock.</p>`;
+function trackView(t) {
+  const P = t?.picks || [], sum = t?.summary || {};
+  if (!P.length) return '<p class="soft">The track record starts with the first saved list.</p>';
+  const dt = x => new Date(x).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  const mx = Math.max(10, ...P.map(p => Math.abs(p[7] ?? 0)));
+  const row = ([l, s, n, added, p0, dropped, px, ret]) => { const w = has(ret) ? Math.abs(ret) / mx * 50 : 0;
+    return `<tr class="${dropped ? 'drop' : 'sel'}"><td><a href="#${encodeURIComponent(s)}">${esc(n)}</a><small class="soft">${l === 'multibagger' ? 'Multibagger' : 'Turnaround'} · picked ${dt(added)} at ${rs(p0)}${dropped ? ` · dropped ${dt(dropped)}` : ''}</small></td>
+      <td class="bar"><span class="axis"></span>${has(ret) ? `<span class="fill" style="${ret >= 0 ? 'left:50%' : `right:50%`};width:${w.toFixed(1)}%"></span>` : ''}</td><td class="${dir(ret)}"><b>${has(ret) ? pc(ret) : '–'}</b></td></tr>`; };
+  const line = (k, label) => { const x = sum[k] || {}; return x.selected_n || x.dropped_n ? `<div><span>${label}</span><b class="${dir(x.selected_avg)}">${pc(x.selected_avg)}</b><small class="soft">${x.selected_n} on the list${x.dropped_n ? ` · dropped ones ${pc(x.dropped_avg)} (${x.dropped_n})` : ''}</small></div>` : ''; };
+  return `<div class="nums gain">${line('multibagger', 'Multibagger picks, average')}${line('turnaround', 'Turnaround picks, average')}</div>
+    <p class="soft" style="font-size:14px"><span class="key sel"></span> still on the list · <span class="key drop"></span> dropped. Return is from the price on the day the stock was picked to today, without dividends. Record kept since ${dt(t.since)} (${t.lists_saved} saved list${t.lists_saved === 1 ? '' : 's'}); nothing before that is filled in.</p>
+    <table class="hold lst trk">${P.map(row).join('')}</table>`;
 }
 const qcell = x => has(x) ? `<span class="${dir(x)}">${pc(x, 0)}</span>` : '–';
 function mbRows(rows) {
@@ -188,7 +190,7 @@ async function lists() {
   const d = DPL, T = d.thresholds || {}, mb = d.multibagger || {}, ta = d.turnaround || {};
   const bands = ['under 30', '30 to 60', 'over 60'].map(b => [b, (mb.rows || []).filter(r => r.band === b)]).filter(x => x[1].length);
   $('#lists').innerHTML = `<h1>Lists</h1><p>Every company held to the same checks, worked out from its own accounts. Nothing is estimated to fill a gap: a figure we don't have leaves the check unknown. These are lists to research, not recommendations.</p>
-  <section class="b"><h2>Every stock on one picture</h2>${d.pts?.length ? picture(d.pts) : '<p class="soft">Waiting for the first run with a full year of prices.</p>'}</section>
+  <section class="b"><h2>How the picks have done</h2>${trackView(d.track)}</section>
   <section class="b"><h2>Multibagger list${d.date ? ` <span class="soft">· ${new Date(d.date).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'})}</span>` : ''}</h2>
     <p>Sales, profit and margin rising together in the latest quarter, on top of quality filters. Every check must pass. New names first, then by sales growth. A new list is saved every two weeks${mb.compared_with ? `; compared with the list of ${new Date(mb.compared_with).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}` : ''}.</p>
     ${bands.length ? bands.map(([b, rows]) => `<h3>P/E ${b} · ${rows.length}</h3>${mbRows(rows)}`).join('') : '<p class="soft">No company passes every check yet. Quarterly results fill in over about a week after this change.</p>'}
@@ -197,6 +199,7 @@ async function lists() {
     ${ta.rows?.length ? taRows(ta.rows) : '<p class="soft">No company passes all ten checks yet.</p>'}
     ${ta.still_in_loss?.length ? `<h3>Still in loss, but losing less</h3><p class="soft">Earlier in the recovery, and riskier.</p>${taRows(ta.still_in_loss)}` : ''}</section>
   <section class="b" id="method"><h2>How the checks work</h2>
+    <h3>How the picks are tracked</h3><p>Both lists are saved every two weeks with that day's price, and saved lists are never changed. A stock counts as picked from the first saved list that includes it, and as dropped from the first saved list that leaves it out. Returns run from the pick-day price to today, without dividends, so dropped stocks keep showing what happened after they left the list.</p>
     <h3>Six checks (each stock's page)</h3><ul class="warn">
       <li>Return on capital: ROCE at least ${T.roce_min}% in the latest full year (lenders: ROE)</li>
       <li>Cash vs profit: cash from operations at least ${T.cash_ratio_min}× profit after tax over 3 years (not used for lenders)</li>

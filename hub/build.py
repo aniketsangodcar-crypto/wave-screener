@@ -243,25 +243,41 @@ def feed_today():
 SNAP_EVERY_DAYS = 14   # a new multibagger list every fortnight; past lists are kept unchanged so they can be judged later
 
 
-def deeper_lists(evs, date):
-    """db/deeper.json: the one-picture points, multibagger and turnaround lists. db/mb/: fortnightly snapshots."""
+def deeper_lists(evs, date, px, names):
+    """db/deeper.json: the multibagger and turnaround lists plus how every past pick has done since it was picked.
+    db/mb/: one saved list per fortnight (both lists, with that day's price); old lists are never rewritten,
+    so the track record can't be tidied up after the fact."""
     from datetime import date as _d
     snap = DB / "mb"
     idx = load("db/mb/index.json", {"snapshots": []}) or {"snapshots": []}
-    last = load(f"db/mb/{idx['snapshots'][0]}.json") if idx["snapshots"] else None
+    snaps = [s for s in (load(f"db/mb/{d}.json") for d in reversed(idx["snapshots"])) if s]
+    last = snaps[-1] if snaps else None
     page = DP.lists(evs, date, last)
-    comp = {c["s"]: c for c in page.pop("companies")}
-    page["pts"] = [[c["s"], c["n"], (c["i"] or "").split("/")[-1].strip(), c["sc"], c["of"], c["r12"]] for c in comp.values()
-                   if c["r12"] is not None and c["of"]]
-    write(DB / "deeper.json", page)
+    page.pop("companies")
+    mb_now = {r["s"]: px.get(r["s"]) for r in page["multibagger"]["rows"]}
+    ta_now = {r["s"]: px.get(r["s"]) for r in page["turnaround"]["rows"] + page["turnaround"]["still_in_loss"]}
     due = not last or (_d.fromisoformat(date) - _d.fromisoformat(last["date"])).days >= SNAP_EVERY_DAYS
-    if due and page["multibagger"]["rows"]:
-        write(snap / f"{date}.json", {"date": date, "symbols": [r["s"] for r in page["multibagger"]["rows"]],
-                                       "rows": page["multibagger"]["rows"]})
+    if last and "ta_px" not in last:              # first list (28 Dec) was saved before the turnaround list was kept:
+        # use the price Screener showed when that list was made, so the entry price matches the pick date
+        last["ta_px"] = {r["s"]: r.get("p") or px.get(r["s"]) for r in page["turnaround"]["rows"] + page["turnaround"]["still_in_loss"]}
+        last.setdefault("mb_px", {r["s"]: r.get("p") or px.get(r["s"]) for r in last.get("rows", [])})
+        write(snap / f"{last['date']}.json", last)
+    if due and (mb_now or ta_now):
+        new = {"date": date, "symbols": list(mb_now), "rows": page["multibagger"]["rows"], "mb_px": mb_now, "ta_px": ta_now}
+        write(snap / f"{date}.json", new)
         idx["snapshots"] = [date] + [d for d in idx["snapshots"] if d != date]
         write(snap / "index.json", idx)
+        snaps.append(new)
+    for s in snaps:                               # lists saved before prices were recorded fall back to Screener's price
+        s.setdefault("mb_px", {r["s"]: r.get("p") for r in s.get("rows", [])})
+    tr = DP.track(snaps, px, names)
+    page["track"] = {"since": snaps[0]["date"] if snaps else None, "lists_saved": len(snaps),
+                     "summary": DP.track_summary(tr),
+                     "picks": [[e["list"], e["s"], e["n"], e["added"], e["p0"], e["dropped"], e["px"], e["ret"]] for e in tr]}
+    write(DB / "deeper.json", page)
     print(f"[build] deeper: {len(evs)} companies, multibagger {len(page['multibagger']['rows'])}, "
-          f"turnaround {len(page['turnaround']['rows'])} (+{len(page['turnaround']['still_in_loss'])} still in loss)")
+          f"turnaround {len(page['turnaround']['rows'])} (+{len(page['turnaround']['still_in_loss'])} still in loss), "
+          f"{len(tr)} picks tracked since {page['track']['since']}")
 
 
 def main():
@@ -365,7 +381,8 @@ def main():
         "market": drop({"nifty": num(n.get("close"), 0), "chg": num(n.get("chg")), "y1": num(n.get("y1"), 1), "above200": num(b.get("above200"), 0),
                         "adv": b.get("adv"), "dec": b.get("dec")}),
         "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best", "d6", "dof"], "rows": rows})
-    deeper_lists(evs, (wave.get("freshness") or {}).get("latest_seen") or str(feed_today()))
+    deeper_lists(evs, (wave.get("freshness") or {}).get("latest_seen") or str(feed_today()),
+                 {r[0]: r[3] for r in rows}, {r[0]: r[1] for r in rows})
     print(f"[build] {len(rows)} stocks, {sum(1 for _ in (DB / 'f').glob('*.json'))} with accounts, {len(bk)} portfolios")
 
 

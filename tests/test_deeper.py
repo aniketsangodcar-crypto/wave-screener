@@ -123,3 +123,17 @@ def test_build_page_and_fortnight_diff():
     assert [r["s"] for r in page["multibagger"]["rows"]] == ["GOOD"] and page["multibagger"]["rows"][0]["new"] is True
     assert page["multibagger"]["dropped"][0]["s"] == "SLOW" and "sales" in page["multibagger"]["dropped"][0]["why"]
     assert page["coverage"]["companies"] == 2 and page["coverage"]["with_12m_price"] == 1   # BSE code skipped
+
+
+def test_track_record_of_picks():
+    snaps = [{"date": "2026-12-28", "mb_px": {"AAA": 100.0, "BBB": 50.0}, "ta_px": {"TTT": 20.0}},
+             {"date": "2027-01-11", "mb_px": {"AAA": 110.0, "CCC": 10.0}, "ta_px": {"TTT": 22.0}}]
+    tr = D.track(snaps, {"AAA": 130.0, "BBB": 40.0, "CCC": 11.0, "TTT": 25.0}, {"AAA": "Aaa"})
+    by = {(e["list"], e["s"]): e for e in tr}
+    assert by[("multibagger", "AAA")]["p0"] == 100.0 and by[("multibagger", "AAA")]["ret"] == 30.0   # from first entry
+    assert by[("multibagger", "BBB")]["dropped"] == "2027-01-11" and by[("multibagger", "BBB")]["ret"] == -20.0
+    assert by[("multibagger", "CCC")]["added"] == "2027-01-11" and by[("multibagger", "CCC")]["ret"] == 10.0
+    assert by[("turnaround", "TTT")]["ret"] == 25.0 and by[("multibagger", "AAA")]["n"] == "Aaa"
+    assert [e["s"] for e in tr if e["dropped"]] == ["BBB"] and tr[-1]["s"] == "BBB"    # dropped listed last
+    s = D.track_summary(tr)["multibagger"]
+    assert s["selected_n"] == 2 and s["selected_avg"] == 20.0 and s["dropped_avg"] == -20.0
