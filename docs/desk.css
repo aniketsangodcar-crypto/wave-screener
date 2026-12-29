@@ -81,7 +81,8 @@ body.open #top,body.open #list{display:none}body.open #stock{display:block}
 @media(min-width:901px) and (max-width:1300px){#app{grid-template-columns:360px minmax(0,1fr)}.sheet{padding:20px 24px 60px}.verdict{grid-template-columns:1fr}.fins,.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.row{padding:12px 16px}}
 
 /* lists + one level deeper */
-#lists{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+#lists{grid-column:1/-1;overflow-y:auto;padding:18px 28px 48px}
+#lists>*{max-width:1280px;margin-left:auto;margin-right:auto}
 #lists>h1{margin:0 0 6px}#lists>p{margin:0 0 14px}
 .deeper h3,#lists h3{font-size:16px;margin:16px 0 6px}
 .checks.six{padding:0}
@@ -127,5 +128,20 @@ body.open #top,body.open #list{display:none}body.open #stock{display:block}
 .co{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 8px;border-radius:10px;color:inherit;text-decoration:none;border:1px solid transparent}
 .co:hover{background:#f4f6fa}.co.big{border-color:#f0a51e}
 .co b{font-size:16px;text-decoration:underline;text-decoration-color:#b5bfcf;text-underline-offset:3px}.co em{font-style:normal;color:#8a5a00;font-size:13px;font-weight:600;margin-left:4px}
-.co small{display:block;color:#566179;font-size:14px}.co .tg{display:block;font-size:12px;color:#8592a8}
+.co small{display:block;color:#566179;font-size:14px}.co .tg{display:inline;font-size:12px;color:#8592a8;margin-left:6px}
 .co .r{font-size:17px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* fit the screen */
+#lists>h1{font-size:26px}
+.ideas{gap:16px}.idea{padding:10px}.idea h3{margin:8px 2px 4px}.idea p{margin-bottom:6px;font-size:15px}
+.art{aspect-ratio:3/1;object-fit:cover}.chips-art{aspect-ratio:3/1;padding:10px;gap:6px}.chips-art span{font-size:13px;padding:3px 10px}
+.covwrap .cov{grid-template-columns:repeat(auto-fill,minmax(290px,1fr));column-gap:18px}
+.grp{margin:10px 0 4px}.grp h3 span{font-size:16px;padding:4px 12px}
+.co{padding:5px 8px}.co b{font-size:15px}.co small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:26ch}
+.scroll{max-height:62vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll.short{max-height:48vh}
+.scroll table{margin:0}.scroll thead th{position:sticky;top:0;background:#fff;z-index:1}
+.scroll .more{margin:10px}
+.means{margin-top:10px}.means summary{cursor:pointer;color:#14284b;font-weight:600}
+
+.lst td,.lst th{padding-top:6px;padding-bottom:6px}

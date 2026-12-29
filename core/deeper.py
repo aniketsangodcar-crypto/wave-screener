@@ -511,6 +511,9 @@ def coverage(symbols, records, y1, mcap, desc, tags):
             continue
         groups.setdefault(sector_of(r), []).append({"s": s, "n": r.get("name") or s, "d": desc.get(s), "y1": y1.get(s),
                                                      "mc": mcap.get(s) or r.get("mcap"), "t": tags.get(s, [])})
+    singles = [g for g, items in groups.items() if len(items) == 1]
+    if len(singles) >= 2:                          # one-company sectors share a single "Other sectors" group
+        groups["Other sectors"] = groups.pop("Other sectors", []) + [groups.pop(g)[0] for g in singles]
     out = []
     for g, items in groups.items():
         items.sort(key=lambda x: -(x["y1"] if x["y1"] is not None else -1e9))
@@ -518,5 +521,5 @@ def coverage(symbols, records, y1, mcap, desc, tags):
             big = max(items, key=lambda x: x["mc"] or 0)
             big["largest"] = True
         out.append({"sector": g, "companies": items})
-    out.sort(key=lambda g: (-len(g["companies"]), g["sector"]))
+    out.sort(key=lambda g: (g["sector"] == "Other sectors", -len(g["companies"]), g["sector"]))
     return out

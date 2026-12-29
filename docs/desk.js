@@ -169,7 +169,7 @@ function trackView(t) {
   const line = (k, label) => { const x = sum[k] || {}; return x.selected_n || x.dropped_n ? `<div><span>${label}</span><b class="${dir(x.selected_avg)}">${pc(x.selected_avg)}</b><small class="soft">${x.selected_n} on the list${x.dropped_n ? ` · dropped ones ${pc(x.dropped_avg)} (${x.dropped_n})` : ''}</small></div>` : ''; };
   return `<div class="nums gain">${line('multibagger', 'Multibagger picks, average')}${line('turnaround', 'Turnaround picks, average')}</div>
     <p class="soft" style="font-size:14px"><span class="key sel"></span> still on the list · <span class="key drop"></span> dropped. Return is from the price on the day the stock was picked to today, without dividends. Record kept since ${dt(t.since)} (${t.lists_saved} saved list${t.lists_saved === 1 ? '' : 's'}); nothing before that is filled in.</p>
-    <table class="hold lst trk">${P.map(row).join('')}</table>`;
+    <div class="scroll short"><table class="hold lst trk">${P.map(row).join('')}</table></div>`;
 }
 const qcell = x => has(x) ? `<span class="${dir(x)}">${pc(x, 0)}</span>` : '–';
 function mbRows(rows) {
@@ -185,7 +185,7 @@ function taRows(rows) {
   return `<table class="hold lst"><tr><th>Company</th><th>Operating profit, 9 quarters</th><th>Op. profit</th><th class="x">Margin</th><th>1-yr price</th></tr>${rows.map(r => `<tr><td><a href="#${encodeURIComponent(r.s)}">${esc(r.n)}</a>${(r.tags || []).map(t => ` <span class="tag">${esc(t)}</span>`).join('')}</td>
     <td>${bars(r.ops)}</td><td>${qcell(r.q?.op_yoy)}</td><td class="x">${has(r.q?.opm) ? fmt(r.q.opm, 1) + '%' : '–'}</td><td class="${dir(r.r12)}">${pc(r.r12, 0)}</td></tr>`).join('')}</table>`;
 }
-let SCR = null;
+let SCR = null, SCRN = 60;
 const dtS = x => new Date(x).toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
 const ART = {
   mb: `<svg viewBox="0 0 300 150" class="art" aria-hidden="true"><rect width="300" height="150" rx="12" class="bg"/>
@@ -198,9 +198,9 @@ const ART = {
 function card(href, art, title, text, cta) { return `<a class="idea" href="${href}">${art}<h3>${title}</h3><p>${text}</p><span class="cta">${cta} →</span></a>`; }
 function coverView(groups) {
   if (!groups?.length) return '<p class="soft">Filling in after the next run.</p>';
-  return groups.map(g => `<div class="grp"><h3><span>${esc(g.sector)}</span></h3><div class="cov">${g.companies.map(c => `<a class="co${c.largest ? ' big' : ''}" href="#${encodeURIComponent(c.s)}">
-      <div><b>${esc(c.n)}</b>${c.largest ? ' <em>Largest</em>' : ''}<small>${esc(c.d || '')}</small>${c.t?.length ? `<span class="tg">${c.t.map(esc).join(' · ')}</span>` : ''}</div>
-      <span class="r ${dir(c.y1)}">${has(c.y1) ? pc(c.y1, 0) : '–'}</span></a>`).join('')}</div></div>`).join('');
+  return '<div class="covwrap">' + groups.map(g => `<div class="grp"><h3><span>${esc(g.sector)}</span></h3><div class="cov">${g.companies.map(c => `<a class="co${c.largest ? ' big' : ''}" href="#${encodeURIComponent(c.s)}">
+      <div><b>${esc(c.n)}</b>${c.largest ? ' <em>Largest</em>' : ''}${c.t?.length ? `<span class="tg">${c.t.map(esc).join(' · ')}</span>` : ''}<small>${esc(c.d || '')}</small></div>
+      <span class="r ${dir(c.y1)}">${has(c.y1) ? pc(c.y1, 0) : '–'}</span></a>`).join('')}</div></div>`).join('') + '</div>';
 }
 function screenerView() {
   const F = SCR?.flags || [], R = SCR?.rows || [], on = new Set((sessionStorage.getItem('scr') || '').split(',').filter(Boolean));
@@ -208,9 +208,9 @@ function screenerView() {
   const hit = R.filter(r => [...on].every(k => r[idx(k)] === 1)).sort((a, b) => (b[5] || 0) - (a[5] || 0));
   return `<div class="chips">${F.map(([k, l, rule]) => `<button class="chip${on.has(k) ? ' on' : ''}" data-k="${k}" title="${esc(rule)}" aria-pressed="${on.has(k)}">${esc(l)}</button>`).join('')}</div>
     <p class="soft" style="font-size:14px">${on.size ? `${fmt(hit.length)} companies match all ${on.size} choice${on.size > 1 ? 's' : ''}` : `Tap what matters to you. ${fmt(R.length)} companies`}. A company we can't judge on a choice is left out of it, never counted as a yes. Biggest first.</p>
-    <table class="hold lst"><tr><th>Company</th><th class="x">Industry</th><th class="x">Size</th><th>P/E</th><th>1 year</th></tr>${hit.slice(0, 150).map(r => `<tr><td><a href="#${encodeURIComponent(r[0])}">${esc(r[1])}</a></td><td class="x soft">${esc(r[2])}</td><td class="x">${crore(r[5])}</td><td>${fmt(r[6], 1)}</td><td class="${dir(r[4])}">${has(r[4]) ? pc(r[4], 0) : '–'}</td></tr>`).join('')}</table>
-    ${hit.length > 150 ? `<p class="soft">Showing the 150 largest of ${fmt(hit.length)}.</p>` : ''}
-    <h3>What each choice means</h3><ul class="warn">${F.map(([k, l, rule]) => `<li><b>${esc(l)}</b>: ${esc(rule)}</li>`).join('')}</ul>`;
+    <div class="scroll"><table class="hold lst"><thead><tr><th>Company</th><th class="x">Industry</th><th class="x">Size</th><th>P/E</th><th>1 year</th></tr></thead>${hit.slice(0, SCRN).map(r => `<tr><td><a href="#${encodeURIComponent(r[0])}">${esc(r[1])}</a></td><td class="x soft">${esc(r[2])}</td><td class="x">${crore(r[5])}</td><td>${fmt(r[6], 1)}</td><td class="${dir(r[4])}">${has(r[4]) ? pc(r[4], 0) : '–'}</td></tr>`).join('')}</table>
+    ${hit.length > SCRN ? `<button class="chip more" data-more="1">Show more (${fmt(Math.min(hit.length - SCRN, 100))} of ${fmt(hit.length - SCRN)} left)</button>` : ''}</div>
+    <details class="means"><summary>What each choice means</summary><ul class="warn">${F.map(([k, l, rule]) => `<li><b>${esc(l)}</b>: ${esc(rule)}</li>`).join('')}</ul></details>`;
 }
 async function lists(sub) {
   DPL ||= await get('db/deeper.json?v=' + encodeURIComponent(META.updated || '')) || {};
@@ -261,6 +261,8 @@ async function lists(sub) {
   }
   $('#lists').innerHTML = html;
   if (sub === 'screener') $('#scr').onclick = e => { const b = e.target.closest('.chip'); if (!b) return;
+    if (b.dataset.more) { SCRN += 100; const y = $('#scr .scroll').scrollTop; $('#scr').innerHTML = screenerView(); $('#scr .scroll').scrollTop = y; return; }
+    SCRN = 60;
     const on = new Set((sessionStorage.getItem('scr') || '').split(',').filter(Boolean)); on.has(b.dataset.k) ? on.delete(b.dataset.k) : on.add(b.dataset.k);
     sessionStorage.setItem('scr', [...on].join(',')); $('#scr').innerHTML = screenerView(); };
 }
