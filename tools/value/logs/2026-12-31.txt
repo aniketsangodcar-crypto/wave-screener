@@ -1,0 +1,38 @@
+02:06:20 INFO === Indian Stock Screener run 2026-12-31 ===
+02:06:20 INFO NSE universe: 2669
+02:06:21 INFO BSE universe: 5190
+02:06:21 INFO Universe after dedupe: 5319 stocks
+02:06:22 INFO Fetching 906 stale/missing stocks from Screener.in
+02:06:44 INFO   progress 50/906 (ok=4 fail=46)
+02:07:37 INFO   progress 100/906 (ok=4 fail=96)
+02:07:41 INFO   progress 150/906 (ok=4 fail=146)
+02:08:15 INFO   progress 200/906 (ok=4 fail=196)
+02:08:53 INFO   progress 250/906 (ok=4 fail=246)
+02:09:21 INFO   progress 300/906 (ok=5 fail=295)
+02:10:53 INFO   progress 350/906 (ok=48 fail=302)
+02:12:41 INFO   progress 400/906 (ok=98 fail=302)
+02:14:29 INFO   progress 450/906 (ok=148 fail=302)
+02:16:17 INFO   progress 500/906 (ok=198 fail=302)
+02:18:04 INFO   progress 550/906 (ok=248 fail=302)
+02:19:53 INFO   progress 600/906 (ok=298 fail=302)
+02:21:41 INFO   progress 650/906 (ok=348 fail=302)
+02:23:32 INFO   progress 700/906 (ok=398 fail=302)
+02:25:20 INFO   progress 750/906 (ok=448 fail=302)
+02:27:08 INFO   progress 800/906 (ok=498 fail=302)
+02:28:57 INFO   progress 850/906 (ok=548 fail=302)
+02:30:46 INFO   progress 900/906 (ok=598 fail=302)
+02:31:03 INFO Screener fetch done: ok=604 fail=302
+02:31:06 INFO 302 stocks not yet cached (picked up in later runs)
+02:31:06 INFO NSE bhavcopy 2026-12-30: 3491 prices
+02:31:07 INFO ASM/GSM symbols: 233
+02:31:09 INFO Screened 5017 | Green 0 | Yellow 184 | Red 4833 | flagged 1647
+02:31:09 INFO   T1_Profitability pass=217
+02:31:09 INFO   T2_Valuation     pass=1218
+02:31:09 INFO   T3_Moat          pass=1101
+02:31:09 INFO   T4_Growth        pass=1064
+02:31:09 INFO   T5_BalanceSheet  pass=2930
+02:31:09 INFO   T6_CashFlow      pass=497
+02:31:09 INFO   T7_Safety        pass=2315
+02:31:09 INFO Top picks: MUTHOOTFIN, CHOLAHLDNG, ARIES, VEEDOL, PETRONET, ABSLAMC, CAMS, HDFCAMC, NAM-INDIA, 512221
+02:31:09 WARNING Google Sheets skipped (set GOOGLE_CREDENTIALS and GSHEET_ID)
+02:31:09 INFO Done in 1489s
