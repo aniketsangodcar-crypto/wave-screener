@@ -5,19 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Wave Desk</title>
 <meta name="description" content="Every NSE stock in one place: verdict, five checks, prices, accounts and news.">
-<meta name="theme-color" content="#14284b">
+<meta name="theme-color" content="#FBFAF6">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preload" href="anek.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="desk.css">
 </head>
 <body>
 <header id="top">
   <a class="brand" href="#">Wave Desk</a>
-  <label class="search"><span class="sr">Search any stock</span><input id="q" type="search" placeholder="Search any stock" autocomplete="off" spellcheck="false"></label>
-  <nav aria-label="Sections"><a href="#" data-tab="stocks">Stocks</a><a href="#/lists" data-tab="lists">Lists</a><a href="#/portfolios" data-tab="portfolios">Portfolios</a></nav>
+  <label class="search"><span class="sr">Search any stock</span><input id="q" type="search" placeholder="Search any NSE stock" autocomplete="off" spellcheck="false"></label>
+  <nav aria-label="Sections"><a href="#" data-tab="home">Today</a><a href="#/stocks" data-tab="stocks">Stocks</a><a href="#/lists" data-tab="lists">Ideas</a><a href="#/portfolios" data-tab="portfolios">Portfolios</a></nav>
 </header>
 <div id="app">
+  <section id="home" hidden aria-label="Today"></section>
   <section id="list" aria-label="Stocks">
     <p id="market"></p>
     <div id="filters" role="group" aria-label="Show"></div>

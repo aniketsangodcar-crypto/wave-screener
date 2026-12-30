@@ -267,15 +267,61 @@ async function lists(sub) {
     sessionStorage.setItem('scr', [...on].join(',')); $('#scr').innerHTML = screenerView(); };
 }
 
+
+/* ---------- today (home) ---------- */
+const VB = {'Buy': 'g', 'Buy in parts': 'g', 'Hold': 'g', 'Watch': 'w', 'Wait for a dip': 'w', 'Avoid': 'b'};
+const y1s = x => !has(x) ? '–' : Math.round(x) === 0 ? '0%' : (x > 0 ? '+' : '−') + fmt(Math.abs(x)) + '%';
+const HART = {
+  mb: `<svg viewBox="0 0 400 170" aria-hidden="true"><g fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><polyline points="24,140 110,122 200,96 290,62 376,24" stroke="#12161F"/><polyline points="24,150 110,136 200,114 290,86 376,52" stroke="#B86E00"/><polyline points="24,158 110,150 200,134 290,112 376,84" stroke="#8C9AB0"/></g><g font-size="13" font-weight="600"><rect x="24" y="22" width="14" height="4" rx="2" fill="#12161F"/><text x="44" y="28" fill="#12161F">Sales</text><rect x="96" y="22" width="14" height="4" rx="2" fill="#B86E00"/><text x="116" y="28" fill="#8A5200">Profit</text><rect x="168" y="22" width="14" height="4" rx="2" fill="#8C9AB0"/><text x="188" y="28" fill="#5D6B82">Margin</text></g></svg>`,
+  ta: `<svg viewBox="0 0 400 170" aria-hidden="true"><polyline points="24,40 90,52 150,104 200,132 250,118 310,84 376,62" fill="none" stroke="#12161F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="132" r="7" fill="#B42318"/><g font-size="13" font-weight="600"><text x="200" y="160" text-anchor="middle" fill="#B42318">bad year</text><text x="322" y="112" fill="#0B7A4B">healing</text></g></svg>`,
+  sc: `<div class="hm-chips"><span class="on">Little or no debt</span><span class="on">Growing fast</span><span>Pays a dividend</span><span class="on">Founders not selling</span><span>Big funds are buying</span><span>Cheaper than its peers</span></div>`};
+const tidy = n => String(n || '').replace(/\s+(Ltd|Limited)\.?$/i, '').replace(/ of India$/, '');
+let HOME = null;
+async function home() {
+  const el = $('#home'), m = META.market || {}, b = L.filter(r => r.best), v = '?v=' + encodeURIComponent(META.updated || '');
+  const day = new Date(META.session), when = day.toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'});
+  const old = Date.now() - day > 5 * 864e5, tot = (m.adv || 0) + (m.dec || 0);
+  if (!HOME) { DPL ||= await get('db/deeper.json' + v) || {};
+    const top = [...b].sort((x, y) => (y.good - x.good) || ((y.d6 || 0) - (x.d6 || 0)) || ((y.rs || 0) - (x.rs || 0))).slice(0, 4);
+    const det = await Promise.all(top.map(r => get(`db/s/${encodeURIComponent(r.s)}.json${v}`)));
+    HOME = {top, det}; }
+  const {top, det} = HOME, mb = (DPL.multibagger?.rows || []).length, ta = (DPL.turnaround?.rows || []).length + (DPL.turnaround?.still_in_loss || []).length;
+  const pick = (r, i) => `<a class="hm-pick" href="#${encodeURIComponent(r.s)}"><div class="hm-pt"><span class="hm-v ${VB[r.v] || ''}">${esc(r.v)}</span><span class="hm-sect">${esc(r.sec)}</span></div>
+    <div class="hm-pn">${esc(r.n)}</div><div class="hm-pp"><b>${rs(r.px)}</b><span class="${dir(r.y1)}">${y1s(r.y1)} in a year</span></div>
+    <div class="hm-dots" role="img" aria-label="${r.good} of 5 checks strong">${[0, 1, 2, 3, 4].map(k => `<i${k < r.good ? ' class="on"' : ''}></i>`).join('')}</div>
+    <p>${esc(det[i]?.why || '')}</p></a>`;
+  const co = c => `<a class="hm-co${c.largest ? ' big' : ''}" href="#${encodeURIComponent(c.s)}"><div><div class="hm-cn"><b>${esc(tidy(c.n))}</b>${c.largest ? '<em>Largest</em>' : ''}<small>${esc((c.t || []).join(' · '))}</small></div><p>${esc(c.d)}</p></div><span class="${has(c.y1) ? dir(c.y1) : 'soft'}">${y1s(c.y1)}</span></a>`;
+  const card = (href, art, t, d, cta) => `<a class="hm-card" href="${href}"><div class="hm-art">${art}</div><div class="hm-cb"><h3>${t}</h3><p>${d}</p><span>${cta} →</span></div></a>`;
+  el.innerHTML = `<div class="hm">
+  <section class="hm-hero"><div class="hm-lead"><div class="hm-kick">${esc(when)}</div>
+    <h1>${b.length} ${b.length === 1 ? 'stock passes' : 'stocks pass'} enough checks to look at today.</h1>
+    <p>Every NSE stock is held to the same checks on trend, quality, value and recent results. These are the ones worth your research time, not a list to buy.</p></div>
+    <div class="hm-mkt"><div class="hm-mr"><span>Nifty 50</span><span class="${dir(m.chg)}">${pc(m.chg, 2)} on the day</span></div>
+      <div class="hm-ml">${fmt(m.nifty)}</div><div class="hm-mr soft"><span>12 months</span><span class="${dir(m.y1)}">${pc(m.y1)}</span></div>
+      ${tot ? `<div class="hm-br" role="img" aria-label="${m.adv} stocks rose, ${m.dec} fell"><i style="width:${(m.adv / tot * 100).toFixed(1)}%"></i></div><div class="hm-mr soft"><span><b class="up">${fmt(m.adv)}</b> rose</span><span><b class="down">${fmt(m.dec)}</b> fell</span></div>` : ''}
+      <div class="hm-mr soft"><span>Above their 200-day average</span><b>${fmt(m.above200)}%</b></div>
+      <div class="hm-fresh"><i class="${old ? 'old' : ''}"></i>${old ? 'These prices are several days old' : `Prices from the ${day.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} session`}</div></div></section>
+  <section class="hm-sec"><div class="hm-h"><h2>Strongest today</h2><a href="#/stocks">All ${b.length} →</a></div><div class="hm-picks">${top.map(pick).join('')}</div></section>
+  <section class="hm-sec"><div class="hm-h"><h2>Give me new ideas</h2><span class="soft">Lists built from the numbers, with every check explained.</span></div><div class="hm-cards">
+    ${card('#/lists/multibagger', HART.mb, 'The multibagger list', `${mb} companies whose sales, profit and margins are rising together. New list every fortnight.`, 'See the list')}
+    ${card('#/lists/turnaround', HART.ta, 'The turnaround list', `${ta} companies coming back from a bad year, with the share price still down.`, 'See the list')}
+    ${card('#/lists/screener', HART.sc, 'The screener', 'Little debt? Growing fast? Founders not selling? Tap what matters to you.', 'Open the screener')}</div></section>
+  ${(DPL.coverage_groups || []).length ? `<section class="hm-sec"><div class="hm-h rule"><h2>Companies we cover</h2><span class="soft">Your holdings and watchlist, plus whatever the lists pick · 12-month price change</span></div>
+    <div class="hm-cov">${DPL.coverage_groups.map(g => `<div class="hm-grp"><div class="hm-gh"><b>${esc(g.sector)}</b><small>${g.companies.length} ${g.companies.length === 1 ? 'company' : 'companies'}</small></div>${g.companies.map(co).join('')}${g.companies.length > 5 ? `<button class="hm-all" type="button">Show all ${g.companies.length}</button>` : ''}</div>`).join('')}</div></section>` : ''}
+  <footer class="hm-foot"><p>Numbers are computed in code from company accounts (Screener.in), NSE end-of-day prices and Yahoo Finance; anything we can't verify is marked. Short descriptions are written by AI from each company's profile. Research only: not investment advice.</p><a href="#/lists/method">How every check works →</a></footer></div>`;
+}
+
 /* ---------- moving around ---------- */
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), pf = h === '/portfolios', ls = h === '/lists' || h.startsWith('/lists/'), sym = pf || ls ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
+  const h = decodeURIComponent(location.hash.slice(1)), hm = h === '', st = h === '/stocks', pf = h === '/portfolios', ls = h === '/lists' || h.startsWith('/lists/'),
+    sym = hm || st || pf || ls ? '' : h.toUpperCase(), was = document.body.classList.contains('open');
   document.title = 'Wave Desk';
   if (!was && sym && phone.matches) listY = scrollY;
-  document.body.classList.toggle('open', !!sym);
-  $('#books').hidden = !pf; $('#lists').hidden = !ls; $('#list').hidden = pf || ls; $('#stock').hidden = pf || ls;
-  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (pf ? 'portfolios' : ls ? 'lists' : 'stocks')));
-  if (pf) { cur = null; portfolios(); scrollTo(0, 0); }
+  document.body.classList.toggle('open', !!sym); document.body.classList.toggle('wide', hm || pf || ls);
+  $('#home').hidden = !hm; $('#books').hidden = !pf; $('#lists').hidden = !ls; $('#list').hidden = hm || pf || ls; $('#stock').hidden = hm || pf || ls;
+  document.querySelectorAll('[data-tab]').forEach(a => a.toggleAttribute('aria-current', a.dataset.tab === (hm ? 'home' : pf ? 'portfolios' : ls ? 'lists' : 'stocks')));
+  if (hm) { cur = null; home(); scrollTo(0, 0); }
+  else if (pf) { cur = null; portfolios(); scrollTo(0, 0); }
   else if (ls) { cur = null; lists(h.split('/')[2]); scrollTo(0, 0); }
   else if (sym) open(sym);
   else if (!phone.matches && L.length) open(cur || view[0]?.s || L[0].s);
@@ -283,7 +329,8 @@ function route() {
 }
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
-  if (e.target.closest('.back')) { if (history.length > 1 && shown) history.back(); else location.hash = ''; }
+  const al = e.target.closest('.hm-all'); if (al) { al.parentElement.classList.add('all'); al.remove(); }
+  if (e.target.closest('.back')) { if (history.length > 1 && shown) history.back(); else location.hash = '/stocks'; }
   if (e.target.closest('.save') && cur) { saved = saved.includes(cur) ? saved.filter(x => x !== cur) : [...saved, cur]; store.set(saved);
     document.querySelectorAll('.save').forEach(b => { const on = saved.includes(cur); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Saved' : 'Save'; }); if (filter === 'saved') draw(); }
 });
@@ -296,7 +343,7 @@ get('db/list.json?v=' + Math.floor(Date.now() / 3e5)).then(d => {
     const t = [c.added.length && `<b>New on the shortlist:</b> ${go(c.added)}.`, c.dropped.length && `<b>Left it:</b> ${go(c.dropped)}.`].filter(Boolean).join(' '); if (t) $('#market').insertAdjacentHTML('beforeend', `<br>${t}`); });
   $('#filters').innerHTML = FILTERS.map(f => `<button data-f="${f[0]}" title="${esc(f[3])}">${f[1]}</button>`).join('');
   $('#filters').onclick = e => { const f = e.target.dataset.f; if (f) { filter = f; $('#q').value = ''; draw(); top0(); } };
-  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '#/portfolios' || location.hash.startsWith('#/lists')) location.hash = ''; draw(); top0(); };
+  $('#sort').onchange = draw; $('#q').oninput = () => { if (location.hash === '' || location.hash === '#' || location.hash === '#/portfolios' || location.hash.startsWith('#/lists')) location.hash = '/stocks'; draw(); top0(); };
   $('#q').onkeydown = e => { if (e.key === 'Enter' && view[0]) { location.hash = encodeURIComponent(view[0].s); e.target.blur(); } };
   draw(); new IntersectionObserver(x => x[0].isIntersecting && more(), {root: phone.matches ? null : $('#list'), rootMargin: '600px'}).observe($('#more'));
   route();
