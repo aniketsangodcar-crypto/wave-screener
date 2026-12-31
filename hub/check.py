@@ -160,14 +160,25 @@ def run(F, start):
         return (len(checked) >= 6 and sum(checked) >= 0.83 * len(checked) and sum(1 for x in val if x) >= 1
                 and (b["mcap"] or 0) >= 1000)
 
+    def core(b):
+        r = b["rules"]
+        return bool(r["Past: return on capital 15% or more"] and r["Past: sales up over 3 years"]
+                    and r["Health: cash from operations at least 0.8× profit, 3 years"] and (b["mcap"] or 0) >= 1000)
+
     def ready(b):
         r = b["rules"]
         return bool(r["Momentum: above its 50- and 200-day averages"] and r["Momentum: stronger than 70% of stocks"] and r["Momentum: within 10% of its 52-week high"])
 
     lanes = {"All stocks": summary(allr), "Strong businesses": summary(lane(strong)), "Ready now (momentum)": summary(lane(ready)),
              "Both": summary(lane(lambda b: strong(b) and ready(b))),
-             "Strong businesses, falling price": summary(lane(lambda b: strong(b) and b["rules"]["Momentum: above its 50- and 200-day averages"] is False))}
-    picks = sorted(((sym, round(b["fwd"], 1)) for sym, b in rows.items() if strong(b)), key=lambda x: -x[1])
+             "Strong businesses, falling price": summary(lane(lambda b: strong(b) and b["rules"]["Momentum: above its 50- and 200-day averages"] is False)),
+             "Core quality (ROCE 15%+, sales up 3y, cash 0.8x)": summary(lane(core)),
+             "Core quality, ₹5,000 Cr+": summary(lane(lambda b: core(b) and (b["mcap"] or 0) >= 5000)),
+             "Core quality + near 52-week high": summary(lane(lambda b: core(b) and b["rules"]["Momentum: within 10% of its 52-week high"])),
+             "Core quality + beat Nifty 1y": summary(lane(lambda b: core(b) and b["rules"]["Momentum: beat the Nifty over 1 year"])),
+             "Ready now, ₹5,000 Cr+": summary(lane(lambda b: ready(b) and (b["mcap"] or 0) >= 5000)),
+             "All stocks ₹5,000 Cr+": summary(lane(lambda b: (b["mcap"] or 0) >= 5000))}
+    picks = sorted(((sym, round(b["fwd"], 1)) for sym, b in rows.items() if core(b) and (b["mcap"] or 0) >= 5000), key=lambda x: -x[1])
     return {"start": start, "end": max(b["s"][-1][0] for b in rows.values()), "stocks": len(rows), "nifty": n_fwd,
             "median_stock": round(med, 1), "lanes": lanes, "rules": per_rule, "strong_best": picks[:10], "strong_worst": picks[-10:]}
 
@@ -183,7 +194,7 @@ def main():
     for r in res:
         print(f"\n=== From {r['start']} to {r['end']}: {r['stocks']} stocks · Nifty {r['nifty']}% · median stock {r['median_stock']}% ===")
         for k, v in r["lanes"].items():
-            print(f"  {k:36s} " + (f"n={v['n']:5d}  median {v['median']:6.1f}%  mean {v['mean']:6.1f}%" if v else "none"))
+            print(f"  {k:52s} " + (f"n={v['n']:5d}  median {v['median']:6.1f}%  mean {v['mean']:6.1f}%" if v else "none"))
         print("  Rules (median of passers minus failers):")
         for x in r["rules"]:
             print(f"   {x['edge']:+6.1f}  pass n={x['pass']['n']:4d} med {x['pass']['median']:6.1f}% | fail n={x['fail']['n']:4d} med {x['fail']['median']:6.1f}% | "
