@@ -19,7 +19,8 @@ let saved = store.get(), L = [], META = {}, view = [], shown = 0, filter = 'best
 /* ---------- list ---------- */
 const FILTERS = [
   ['best', 'Ready now', r => r.best, 'Rated Buy or Hold and passing at least two of the five checks, or passing four'],
-  ['sb', 'Strong businesses', r => r.sb, 'Passes at least 10 of 12 past-performance and health checks, at least 3 of 6 value checks, no red flags, ₹1,000 Cr or more; whatever the price trend'],
+  ['nh', 'Strong, near high', r => r.nh, 'A strong business trading within 10% of its 52-week high: the combination that did best in our check'],
+  ['sb', 'Strong businesses', r => r.sb, 'Return on capital 15%+, sales up over 3 years, cash from operations at least 0.8× profit, no red flags, ₹1,000 Cr or more; whatever the price trend'],
   ['breakout', 'Breaking out', r => r.c[1] === '+' && r.v !== 'Avoid', 'A live price pattern, and not rated Avoid'],
   ['value', 'Good value', r => r.c[2] !== '-' && r.c[3] === '+', 'Passes the value check without a quality failure'],
   ['early', 'Early growth', r => r.c[4] === '+', 'Smaller companies on the possible-multibagger list. Higher risk'],
@@ -163,7 +164,7 @@ async function open(sym) {
     return `<span class="st-score ${!checked ? '' : pass / checked >= .67 ? 'g' : pass / checked >= .34 ? 'w' : 'b'}">${checked ? (full ? `${pass} of ${total}` : `${pass} of ${checked} checked`) : 'not checked'}</span>`; };
   const ruleList = x => `<ul class="st-rules">${x[4].map(([l, ok, val]) => `<li><i class="${ok === 1 ? 'y' : ok === 0 ? 'n' : 'u'}" aria-label="${ok === 1 ? 'Yes' : ok === 0 ? 'No' : 'Not checked'}">${ok === 1 ? '✓' : ok === 0 ? '✕' : '–'}</i><span>${esc(l)}</span><small>${ok === null ? 'not checked' : esc(val)}</small></li>`).join('')}</ul>`;
   const S = Object.fromEntries(sides.map(x => [x[0], x]));
-  const card = (name, title, extra = '') => S[name] ? `<section class="st-card"><div class="st-ch"><h2>${title}</h2>${side(S[name])}</div>${extra}${ruleList(S[name])}</section>` : '';
+  const card = (name, title, extra = '') => S[name] ? `<section class="st-card"><div class="st-ch"><h2>${title}</h2>${side(S[name])}</div>${extra}${ruleList(S[name])}${name === 'Value' ? '<p class="soft" style="font-size:13px">For reference: in our check, cheaper stocks did not do better, so this side no longer moves the lists.</p>' : ''}</section>` : '';
   el.innerHTML = `<div class="sheet st"><div class="stick"><button class="back">‹ All stocks</button>${sv}</div>
   <div class="st-head"><div><div class="st-kick">NSE: ${esc(sym)} · ${esc(d.sec)}${d.held ? ` · <b>In: ${d.held.map(esc).join(', ')}</b>` : ''}</div><h1>${esc(d.n)}</h1></div>
     <div class="st-px"><b>${rs(d.px)}</b><span class="${dir(d.chg)}">${pc(d.chg, 2)} · ${new Date(META.session).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} close</span>${sv}</div></div>
@@ -277,6 +278,23 @@ function screenerView() {
     ${hit.length > SCRN ? `<button class="chip more" data-more="1">Show more (${fmt(Math.min(hit.length - SCRN, 100))} of ${fmt(hit.length - SCRN)} left)</button>` : ''}</div>
     <details class="means"><summary>What each choice means</summary><ul class="warn">${F.map(([k, l, rule]) => `<li><b>${esc(l)}</b>: ${esc(rule)}</li>`).join('')}</ul></details>`;
 }
+let CHK = null;
+function chkView(c) {
+  const runs = c?.runs || [];
+  if (!runs.length) return '';
+  const L = ['All stocks', 'Ready now (momentum)', 'Core quality (ROCE 15%+, sales up 3y, cash 0.8x)', 'Core quality + near 52-week high'];
+  const nm = {'All stocks': 'Median stock', 'Ready now (momentum)': 'Rising, strong stocks', 'Core quality (ROCE 15%+, sales up 3y, cash 0.8x)': 'Strong businesses', 'Core quality + near 52-week high': 'Strong, and near its high'};
+  const d = x => new Date(x).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'});
+  const rule = r => `<tr><td>${esc(r.rule.split(': ')[1].replace(/^./, c => c.toUpperCase()))}</td><td class="${dir(r.edge)}">${r.edge > 0 ? '+' : ''}${fmt(r.edge, 1)} pts</td></tr>`;
+  const r0 = runs[0];
+  return `<section class="chk"><h2>What worked, and what didn't</h2><p>We rebuilt each rule as it stood on a past date, using only accounts and prices known then, and measured what each group of stocks did afterwards. Medians, before costs.</p>
+    <table><tr><th></th>${runs.map(r => `<th>${d(r.start)} to ${d(r.end)}</th>`).join('')}</tr>
+    <tr><td>Nifty 50</td>${runs.map(r => `<td class="${dir(r.nifty)}">${pc(r.nifty)}</td>`).join('')}</tr>
+    ${L.map(k => `<tr${k.includes('near') ? ' class="best"' : ''}><td>${nm[k]}</td>${runs.map(r => { const v = r.lanes[k]?.median; return `<td class="${dir(v)}">${pc(v)}</td>`; }).join('')}</tr>`).join('')}</table>
+    <h3>Each rule: passers minus failers, from ${d(r0.start)}</h3><div class="chk2"><table><tr><th>Helped most</th><th></th></tr>${r0.rules.slice(0, 6).map(rule).join('')}</table>
+    <table><tr><th>Helped least or hurt</th><th></th></tr>${r0.rules.slice(-5).reverse().map(rule).join('')}</table></div>
+    <p class="soft">${esc(c.limits)}</p></section>`;
+}
 async function lists(sub) {
   DPL ||= await get('db/deeper.json?v=' + encodeURIComponent(META.updated || '')) || {};
   const d = DPL, T = d.thresholds || {}, mb = d.multibagger || {}, ta = d.turnaround || {}, back = '<a class="back" href="#/lists">← Ideas</a>';
@@ -300,7 +318,8 @@ async function lists(sub) {
     SCR ||= await get('db/screen.json?v=' + encodeURIComponent(META.updated || '')) || {};
     html = `${back}<h1>The screener</h1><div id="scr">${screenerView()}</div>`;
   } else if (sub === 'method') {
-    html = `${back}<h1>How the checks work</h1>
+    CHK ||= await get('db/check.json?v=' + encodeURIComponent(META.updated || '')) || {};
+    html = `${back}<h1>How the checks work</h1>${chkView(CHK)}
     <h2>Six checks (on every stock's page)</h2><ul class="warn">
       <li>Return on capital: ROCE at least ${T.roce_min}% in the latest full year (lenders: ROE)</li>
       <li>Cash vs profit: cash from operations at least ${T.cash_ratio_min}× profit after tax over 3 years (not used for lenders)</li>
@@ -350,7 +369,8 @@ async function home() {
     const top = [...b].sort((x, y) => (y.good - x.good) || ((y.d6 || 0) - (x.d6 || 0)) || ((y.rs || 0) - (x.rs || 0))).slice(0, 4);
     const det = await Promise.all(top.map(r => get(`db/s/${encodeURIComponent(r.s)}.json${v}`)));
     HOME = {top, det}; }
-  const sb = L.filter(r => r.sb).sort((x, y) => (Math.floor(y.sb) / (Math.round(y.sb % 1 * 100) || 12) - Math.floor(x.sb) / (Math.round(x.sb % 1 * 100) || 12)) || ((y.mcap || 0) - (x.mcap || 0)));
+  const big = (x, y) => (y.mcap || 0) - (x.mcap || 0), sb = L.filter(r => r.sb).sort((x, y) => (y.nh - x.nh) || big(x, y)), nh = sb.filter(r => r.nh).sort((x, y) => (y.rs || 0) - (x.rs || 0) || big(x, y));
+  const sbCard = r => `<a href="#${encodeURIComponent(r.s)}"><div><b>${esc(r.n)}</b><small>${esc(r.sec)}</small></div><div class="hm-sbn"><span>${rs(r.px)}</span><span class="${dir(r.y1)}">${y1s(r.y1)}</span></div><div class="hm-sbk">${has(r.roe) ? `<span>ROE ${fmt(r.roe, 0)}%</span>` : ''}${has(r.pe) && r.pe > 0 ? `<span>P/E ${fmt(r.pe, 0)}</span>` : ''}<span class="${r.nh ? 'hm-rn' : 'soft'}">${r.nh ? 'Near its high' : r.c?.[0] === '-' ? 'Price falling' : 'Below its high'}</span>${r.best ? '<i>Ready now</i>' : ''}</div></a>`;
   const {top, det} = HOME, mb = (DPL.multibagger?.rows || []).length, ta = (DPL.turnaround?.rows || []).length + (DPL.turnaround?.still_in_loss || []).length;
   const pick = (r, i) => `<a class="hm-pick" href="#${encodeURIComponent(r.s)}"><div class="hm-pt"><span class="hm-v ${VB[r.v] || ''}">${esc(r.v)}</span><span class="hm-sect">${esc(r.sec)}</span></div>
     <div class="hm-pn">${esc(r.n)}</div><div class="hm-pp"><b>${rs(r.px)}</b><span class="${dir(r.y1)}">${y1s(r.y1)} in a year</span></div>
@@ -368,9 +388,12 @@ async function home() {
       <div class="hm-mr soft"><span>Above their 200-day average</span><b>${fmt(m.above200)}%</b></div>
       <div class="hm-fresh"><i class="${old ? 'old' : ''}"></i>${old ? 'These prices are several days old' : `Prices from the ${day.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} session`}</div></div></section>
   <section class="hm-sec"><div class="hm-h"><h2>Ready now</h2><a href="#/stocks" data-go="best">All ${b.length} →</a></div><div class="hm-picks">${top.map(pick).join('')}</div></section>
+  ${nh.length ? `<section class="hm-sec"><div class="hm-h"><h2>Strong, and near its high</h2><a href="#/stocks" data-go="nh">All ${nh.length} →</a></div>
+    <p class="hm-note">Strong businesses trading within 10% of their 52-week high. In our check of the last 7 months, this mix did best: <a href="#/lists/method" class="hm-ln">what we tested</a>.</p>
+    <div class="hm-sb">${nh.slice(0, 8).map(sbCard).join('')}</div></section>` : ''}
   ${sb.length ? `<section class="hm-sec"><div class="hm-h"><h2>Strong businesses</h2><a href="#/stocks" data-go="sb">All ${sb.length} →</a></div>
-    <p class="hm-note">Companies that pass at least 10 of 12 checks on past results and financial health, and 3 of 6 on value, whatever the share price is doing.</p>
-    <div class="hm-sb">${sb.slice(0, 12).map(r => `<a href="#${encodeURIComponent(r.s)}"><div><b>${esc(r.n)}</b><small>${esc(r.sec)}</small></div><div class="hm-sbn"><span>${rs(r.px)}</span><span class="${dir(r.y1)}">${y1s(r.y1)}</span></div><div class="hm-sbk"><i>${Math.floor(r.sb)} of ${Math.round(r.sb % 1 * 100) || 12}</i>${has(r.pe) ? `<span>P/E ${fmt(r.pe, 0)}</span>` : ''}<span class="${r.best ? 'hm-rn' : 'soft'}">${r.best ? 'Ready now' : r.c?.[0] === '-' ? 'Price falling' : r.c?.[0] === '+' ? 'Price rising' : 'Price mixed'}</span></div></a>`).join('')}</div></section>` : ''}
+    <p class="hm-note">Return on capital of 15% or more, sales up over 3 years, and cash from operations at least 0.8× profit, whatever the share price is doing. Largest first.</p>
+    <div class="hm-sb">${sb.filter(r => !r.nh).slice(0, 8).map(sbCard).join('')}</div></section>` : ''}
   <section class="hm-sec"><div class="hm-h"><h2>Give me new ideas</h2><span class="soft">Lists built from the numbers, with every check explained.</span></div><div class="hm-cards">
     ${card('#/lists/multibagger', HART.mb, 'The multibagger list', `${mb} companies whose sales, profit and margins are rising together. New list every fortnight.`, 'See the list')}
     ${card('#/lists/turnaround', HART.ta, 'The turnaround list', `${ta} companies coming back from a bad year, with the share price still down.`, 'See the list')}

@@ -36,12 +36,9 @@ def test_dividend_history():
 
 def test_strong_business():
     sd = SD.sides(REC, ACC, {"y1": -3.4}, 87, {})
-    assert SD.strong(sd, [], 50286)                     # Petronet: 11 of 12, value 4
+    assert not SD.strong(sd, [], 50286)                  # Petronet: sales fell over 3 years
+    acc = {**ACC, "sales": [40000, 42000, 45000, 48000]}
+    sd = SD.sides(REC, acc, {"y1": -3.4}, 87, {})
+    assert SD.strong(sd, [], 50286) and SD.near_high(sd)
     assert not SD.strong(sd, ["Quality screen: high red flag"], 50286)
-    assert not SD.strong(sd, [], 500)                   # too small
-    weak = [[n, 2, 6, 6, []] if n in ("Past", "Health") else [n, 4, 6, 6, []] for n in ("Value", "Past", "Health", "Dividend", "Momentum")]
-    assert not SD.strong(weak, [], 50286)
-
-
-def test_ph_carries_checks_run():
-    assert SD.ph(SD.sides(REC, ACC, {"y1": -3.4}, 87, {})) == 11.12
+    assert not SD.strong(sd, [], 500)                    # too small

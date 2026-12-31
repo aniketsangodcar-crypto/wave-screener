@@ -289,3 +289,11 @@ body.open #top,body.open #list{display:none}body.open #stock{display:block}
 .hm-sbk .hm-rn{color:#8A5200;font-weight:600}
 @media(max-width:1100px){.hm-sb{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.hm-sb{grid-template-columns:1fr}}
+.hm-ln{color:#8A5200 !important;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.hm-sbk i{font-style:normal;font-weight:600;color:#7A4A00;background:#FBEFD9;border-radius:999px;padding:2px 8px}
+.chk{margin:8px 0 26px;padding:18px 20px;border:1px solid #E4E0D6;border-radius:14px;background:#fff;font-family:Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.chk h2{margin:0 0 6px}.chk h3{font-size:15px;margin:18px 0 6px}.chk p{font-size:14px;line-height:1.55;color:#3D4555}
+.chk table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}.chk th{text-align:left;font-weight:600;color:#4A5262;font-size:12px;padding:6px 8px;border-bottom:1px solid #E4E0D6}
+.chk td{padding:8px;border-bottom:1px solid #EFECE3}.chk td:not(:first-child),.chk th:not(:first-child){text-align:right}
+.chk tr.best td{font-weight:600;background:#F6FBF8}.chk .up{color:#0B7A4B}.chk .down{color:#B42318}
+.chk2{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:700px){.chk2{grid-template-columns:1fr}}

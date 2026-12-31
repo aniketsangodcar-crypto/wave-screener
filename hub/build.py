@@ -404,10 +404,11 @@ def main():
             print(f"[build] sides {sym}: {e}")
         out.append((sym, rec, acc))
         keep.add(sym)
+        g4 = good - (1 if checks[3][0] == 1 else 0)     # cheapness did not predict returns in our check: it no longer counts here
         rows.append([sym, name, sector, px, chg, verdict, "".join({1: "+", 0: "o", -1: "-", None: "."}[s] for s, _ in checks), good,
                      mcap, pe, roe, back(21), back(251), spark(cl), len(warn), 1 if held.get(sym) else 0, num(t.get("rs"), 0) or 0,
-                     1 if (verdict in ("Buy", "Buy in parts", "Hold") and good >= 2) or (good >= 4 and verdict != "Avoid") else 0,
-                     dp["sc"] if dp else None, dp["of"] if dp else None, SD.ph(rec.get("sides")) if SD.strong(rec.get("sides"), warn, mcap) else 0])
+                     1 if (verdict in ("Buy", "Buy in parts", "Hold") and g4 >= 2) or (g4 >= 4 and verdict != "Avoid") else 0,
+                     dp["sc"] if dp else None, dp["of"] if dp else None, 1 if (sb := SD.strong(rec.get("sides"), warn, mcap)) else 0, 1 if sb and SD.near_high(rec.get("sides")) else 0])
     before = len(load("db/list.json").get("rows", []))
     if len(rows) < 0.9 * before and not os.getenv("DESK_ALLOW_SHRINK"):
         raise SystemExit(f"Only {len(rows)} stocks, down from {before}: a source is broken. Keeping the existing page")
@@ -427,7 +428,7 @@ def main():
         "session": (wave.get("freshness") or {}).get("latest_seen"), "updated": darvas.get("generated_ist") if darvas.get("generated_ist", "") > "" else wave.get("run_at"),
         "market": drop({"nifty": num(n.get("close"), 0), "chg": num(n.get("chg")), "y1": num(n.get("y1"), 1), "above200": num(b.get("above200"), 0),
                         "adv": b.get("adv"), "dec": b.get("dec")}),
-        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best", "d6", "dof", "sb"], "rows": rows})
+        "cols": ["s", "n", "sec", "px", "chg", "v", "c", "good", "mcap", "pe", "roe", "m1", "y1", "sp", "warn", "held", "rs", "best", "d6", "dof", "sb", "nh"], "rows": rows})
     deeper_lists(evs, (wave.get("freshness") or {}).get("latest_seen") or str(feed_today()), rows, F, MED)
     print(f"[build] {len(rows)} stocks, {sum(1 for _ in (DB / 'f').glob('*.json'))} with accounts, {len(bk)} portfolios")
 

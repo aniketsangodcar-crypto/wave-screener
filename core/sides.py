@@ -116,20 +116,27 @@ def sides(rec, acc=None, market=None, rs=None, fund=None):
     return out
 
 
-STRONG = {"pass_share": 0.83, "min_checked": 7, "value_min": 3, "mcap_min": 1000}
+QUALITY_CORE = ("Return on capital 15% or more", "Sales up over 3 years", "Cash from operations at least 0.8× profit, 3 years")
+STRONG = {"mcap_min": 1000}
+
+
+def _rule(sd, label):
+    for x in sd or []:
+        for r in x[4]:
+            if r[0] == label:
+                return r[1]
+    return None
 
 
 def strong(sd, warn=None, mcap=None):
-    """'Strong business' whatever the price trend: Past + Health pass at least 83% of the checks we could run
-    (10 of 12, or 6 of 7 for lenders), Value at least 3 of 6, no red flags, market value of ₹1,000 Cr or more."""
-    s = {x[0]: x for x in sd or []}
-    if not s or warn or not _has(mcap) or mcap < STRONG["mcap_min"]:
+    """'Strong business' (quality core), whatever the price trend: return on capital 15%+, sales up over 3 years,
+    cash from operations at least 0.8x profit over 3 years, no red flags, ₹1,000 Cr or more. These three were the
+    business rules that went with better returns in our check (hub/check.py); cheapness did not."""
+    if not sd or warn or not _has(mcap) or mcap < STRONG["mcap_min"]:
         return False
-    passed, checked = s["Past"][1] + s["Health"][1], s["Past"][2] + s["Health"][2]
-    return checked >= STRONG["min_checked"] and passed >= STRONG["pass_share"] * checked and s["Value"][1] >= STRONG["value_min"]
+    return all(_rule(sd, k) == 1 for k in QUALITY_CORE)
 
 
-def ph(sd):
-    """Past + Health checks passed and run, as passed + run/100 (11.12 = 11 of 12), shown beside a strong business."""
-    s = {x[0]: x for x in sd or []}
-    return round(s["Past"][1] + s["Health"][1] + (s["Past"][2] + s["Health"][2]) / 100, 2) if "Past" in s and "Health" in s else 0
+def near_high(sd):
+    """Within 10% of the 52-week high: the single rule that did best in our check."""
+    return _rule(sd, "Within 10% of its 52-week high") == 1
