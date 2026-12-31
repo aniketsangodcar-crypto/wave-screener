@@ -32,6 +32,36 @@
      "n": 79,
      "median": -3.5,
      "mean": -1.0
+    },
+    "Core quality (ROCE 15%+, sales up 3y, cash 0.8x)": {
+     "n": 339,
+     "median": -0.6,
+     "mean": 3.8
+    },
+    "Core quality, ₹5,000 Cr+": {
+     "n": 238,
+     "median": -0.2,
+     "mean": 2.7
+    },
+    "Core quality + near 52-week high": {
+     "n": 89,
+     "median": 9.5,
+     "mean": 13.4
+    },
+    "Core quality + beat Nifty 1y": {
+     "n": 179,
+     "median": 1.6,
+     "mean": 7.0
+    },
+    "Ready now, ₹5,000 Cr+": {
+     "n": 155,
+     "median": 1.5,
+     "mean": 7.3
+    },
+    "All stocks ₹5,000 Cr+": {
+     "n": 666,
+     "median": -4.3,
+     "mean": 0.1
     }
    },
    "rules": [
@@ -248,16 +278,28 @@
    ],
    "strong_best": [
     [
-     "FILATEX",
-     128.9
+     "PGIL",
+     104.4
     ],
     [
-     "SYNCOMF",
-     96.5
+     "KALYANKJIL",
+     100.5
     ],
     [
-     "INDORAMA",
-     75.6
+     "DIVISLAB",
+     98.6
+    ],
+    [
+     "SAILIFE",
+     91.3
+    ],
+    [
+     "SANSERA",
+     91.3
+    ],
+    [
+     "LAURUSLABS",
+     90.9
     ],
     [
      "AKUMS",
@@ -268,46 +310,30 @@
      68.8
     ],
     [
-     "BLISSGVS",
-     68.0
+     "LUMAXTECH",
+     60.8
     ],
     [
-     "VADILALIND",
-     55.4
-    ],
-    [
-     "ENGINERSIN",
-     50.8
-    ],
-    [
-     "NELCAST",
-     50.2
-    ],
-    [
-     "NRBBEARING",
-     44.9
+     "NAVINFLUOR",
+     58.4
     ]
    ],
    "strong_worst": [
     [
-     "GVPIL",
-     -37.7
+     "AHLUCONT",
+     -35.8
     ],
     [
-     "BHARATWIRE",
+     "AVANTIFEED",
+     -36.5
+    ],
+    [
+     "ATGL",
      -38.6
     ],
     [
      "WAAREEENER",
      -41.0
-    ],
-    [
-     "WEBELSOLAR",
-     -42.4
-    ],
-    [
-     "ASALCBR",
-     -43.5
     ],
     [
      "ASHAPURMIN",
@@ -318,16 +344,20 @@
      -43.7
     ],
     [
+     "WAAREERTL",
+     -44.1
+    ],
+    [
      "JSLL",
      -46.8
     ],
     [
-     "SOLEX",
-     -55.3
+     "SBCL",
+     -48.0
     ],
     [
-     "KPEL",
-     -60.9
+     "PIIND",
+     -54.0
     ]
    ]
   },
@@ -362,6 +392,36 @@
      "n": 89,
      "median": -9.3,
      "mean": -9.0
+    },
+    "Core quality (ROCE 15%+, sales up 3y, cash 0.8x)": {
+     "n": 346,
+     "median": -7.8,
+     "mean": -5.3
+    },
+    "Core quality, ₹5,000 Cr+": {
+     "n": 255,
+     "median": -5.4,
+     "mean": -4.6
+    },
+    "Core quality + near 52-week high": {
+     "n": 123,
+     "median": -3.2,
+     "mean": -1.8
+    },
+    "Core quality + beat Nifty 1y": {
+     "n": 193,
+     "median": -3.8,
+     "mean": -2.0
+    },
+    "Ready now, ₹5,000 Cr+": {
+     "n": 173,
+     "median": -5.3,
+     "mean": -3.5
+    },
+    "All stocks ₹5,000 Cr+": {
+     "n": 715,
+     "median": -9.3,
+     "mean": -7.3
     }
    },
    "rules": [
@@ -582,82 +642,82 @@
      52.1
     ],
     [
-     "SYNCOMF",
-     44.6
+     "SAILIFE",
+     44.3
     ],
     [
-     "KRISHNADEF",
-     41.7
+     "LAURUSLABS",
+     42.4
     ],
     [
-     "FILATEX",
-     40.0
+     "DIVISLAB",
+     42.0
     ],
     [
-     "WHEELS",
-     29.1
+     "PGIL",
+     42.0
     ],
     [
-     "EMCURE",
-     19.4
+     "LUMAXTECH",
+     37.5
     ],
     [
-     "EIHOTEL",
-     18.3
+     "SANSERA",
+     37.5
     ],
     [
-     "INDGN",
-     18.2
+     "GLENMARK",
+     34.8
     ],
     [
-     "NGLFINE",
-     17.5
+     "ACUTAAS",
+     34.3
     ],
     [
-     "ZENSARTECH",
-     17.3
+     "SSWL",
+     31.4
     ]
    ],
    "strong_worst": [
     [
-     "GIPCL",
-     -30.1
-    ],
-    [
-     "DBCORP",
-     -32.1
+     "KENNAMET",
+     -31.2
     ],
     [
      "PREMIERENE",
      -32.1
     ],
     [
+     "SONATSOFTW",
+     -32.9
+    ],
+    [
      "BAJAJCON",
      -33.3
-    ],
-    [
-     "ASALCBR",
-     -33.9
-    ],
-    [
-     "VAIBHAVGBL",
-     -34.5
-    ],
-    [
-     "FMGOETZE",
-     -35.0
     ],
     [
      "NEWGEN",
      -35.1
     ],
     [
-     "KPEL",
-     -43.3
+     "WAAREERTL",
+     -37.1
+    ],
+    [
+     "RRKABEL",
+     -45.2
     ],
     [
      "JSLL",
      -48.0
+    ],
+    [
+     "PIIND",
+     -48.2
+    ],
+    [
+     "SBCL",
+     -63.7
     ]
    ]
   }
