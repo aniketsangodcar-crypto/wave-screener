@@ -1,0 +1,666 @@
+{
+ "made": "2026-12-31",
+ "runs": [
+  {
+   "start": "2026-06-01",
+   "end": "2026-12-31",
+   "stocks": 2084,
+   "nifty": 7.8,
+   "median_stock": -10.4,
+   "lanes": {
+    "All stocks": {
+     "n": 2084,
+     "median": -10.4,
+     "mean": 0.3
+    },
+    "Strong businesses": {
+     "n": 124,
+     "median": -3.2,
+     "mean": 0.0
+    },
+    "Ready now (momentum)": {
+     "n": 291,
+     "median": 0.4,
+     "mean": 7.0
+    },
+    "Both": {
+     "n": 20,
+     "median": 2.6,
+     "mean": 5.6
+    },
+    "Strong businesses, falling price": {
+     "n": 79,
+     "median": -3.5,
+     "mean": -1.0
+    }
+   },
+   "rules": [
+    {
+     "rule": "Momentum: within 10% of its 52-week high",
+     "pass": {
+      "n": 345,
+      "median": 0.7,
+      "mean": 27.0
+     },
+     "fail": {
+      "n": 1739,
+      "median": -12.3,
+      "mean": -5.0
+     },
+     "edge": 13.0,
+     "beat_median_pct": 66
+    },
+    {
+     "rule": "Momentum: beat the Nifty over 1 year",
+     "pass": {
+      "n": 842,
+      "median": -4.3,
+      "mean": 11.8
+     },
+     "fail": {
+      "n": 1242,
+      "median": -14.1,
+      "mean": -7.5
+     },
+     "edge": 9.8,
+     "beat_median_pct": 60
+    },
+    {
+     "rule": "Momentum: stronger than 70% of stocks",
+     "pass": {
+      "n": 625,
+      "median": -3.4,
+      "mean": 3.2
+     },
+     "fail": {
+      "n": 1459,
+      "median": -12.9,
+      "mean": -1.0
+     },
+     "edge": 9.4,
+     "beat_median_pct": 60
+    },
+    {
+     "rule": "Past: sales up over 3 years",
+     "pass": {
+      "n": 1579,
+      "median": -8.2,
+      "mean": -1.0
+     },
+     "fail": {
+      "n": 473,
+      "median": -16.6,
+      "mean": 5.0
+     },
+     "edge": 8.4,
+     "beat_median_pct": 54
+    },
+    {
+     "rule": "Past: return on capital 15% or more",
+     "pass": {
+      "n": 727,
+      "median": -5.0,
+      "mean": 2.2
+     },
+     "fail": {
+      "n": 1176,
+      "median": -13.3,
+      "mean": -0.8
+     },
+     "edge": 8.3,
+     "beat_median_pct": 58
+    },
+    {
+     "rule": "Momentum: above its 50- and 200-day averages",
+     "pass": {
+      "n": 672,
+      "median": -5.2,
+      "mean": 3.7
+     },
+     "fail": {
+      "n": 1412,
+      "median": -12.7,
+      "mean": -1.3
+     },
+     "edge": 7.5,
+     "beat_median_pct": 59
+    },
+    {
+     "rule": "Health: cash from operations at least 0.8× profit, 3 years",
+     "pass": {
+      "n": 1044,
+      "median": -6.4,
+      "mean": -0.3
+     },
+     "fail": {
+      "n": 696,
+      "median": -12.4,
+      "mean": 5.3
+     },
+     "edge": 6.0,
+     "beat_median_pct": 57
+    },
+    {
+     "rule": "Momentum: up over 3 months",
+     "pass": {
+      "n": 1074,
+      "median": -8.7,
+      "mean": 0.6
+     },
+     "fail": {
+      "n": 1010,
+      "median": -12.6,
+      "mean": -0.0
+     },
+     "edge": 3.9,
+     "beat_median_pct": 53
+    },
+    {
+     "rule": "Past: profit up over 3 years",
+     "pass": {
+      "n": 1366,
+      "median": -9.4,
+      "mean": -1.9
+     },
+     "fail": {
+      "n": 686,
+      "median": -12.5,
+      "mean": 4.9
+     },
+     "edge": 3.2,
+     "beat_median_pct": 52
+    },
+    {
+     "rule": "Past: operating margin up over 3 years",
+     "pass": {
+      "n": 986,
+      "median": -8.8,
+      "mean": -2.0
+     },
+     "fail": {
+      "n": 1040,
+      "median": -11.6,
+      "mean": 2.6
+     },
+     "edge": 2.8,
+     "beat_median_pct": 52
+    },
+    {
+     "rule": "Value: P/E below its sector's",
+     "pass": {
+      "n": 874,
+      "median": -8.5,
+      "mean": -0.8
+     },
+     "fail": {
+      "n": 904,
+      "median": -9.2,
+      "mean": -2.5
+     },
+     "edge": 0.7,
+     "beat_median_pct": 53
+    },
+    {
+     "rule": "Health: promoter stake steady or rising",
+     "pass": {
+      "n": 899,
+      "median": -10.6,
+      "mean": -3.2
+     },
+     "fail": {
+      "n": 512,
+      "median": -10.2,
+      "mean": -2.6
+     },
+     "edge": -0.5,
+     "beat_median_pct": 50
+    },
+    {
+     "rule": "Health: borrowings falling over 3 years",
+     "pass": {
+      "n": 783,
+      "median": -11.8,
+      "mean": 3.5
+     },
+     "fail": {
+      "n": 1240,
+      "median": -8.9,
+      "mean": -1.6
+     },
+     "edge": -2.9,
+     "beat_median_pct": 47
+    },
+    {
+     "rule": "Value: P/E below 15",
+     "pass": {
+      "n": 428,
+      "median": -11.2,
+      "mean": -3.5
+     },
+     "fail": {
+      "n": 1364,
+      "median": -8.3,
+      "mean": -1.1
+     },
+     "edge": -2.9,
+     "beat_median_pct": 48
+    }
+   ],
+   "strong_best": [
+    [
+     "FILATEX",
+     128.9
+    ],
+    [
+     "SYNCOMF",
+     96.5
+    ],
+    [
+     "INDORAMA",
+     75.6
+    ],
+    [
+     "AKUMS",
+     73.4
+    ],
+    [
+     "WELCORP",
+     68.8
+    ],
+    [
+     "BLISSGVS",
+     68.0
+    ],
+    [
+     "VADILALIND",
+     55.4
+    ],
+    [
+     "ENGINERSIN",
+     50.8
+    ],
+    [
+     "NELCAST",
+     50.2
+    ],
+    [
+     "NRBBEARING",
+     44.9
+    ]
+   ],
+   "strong_worst": [
+    [
+     "GVPIL",
+     -37.7
+    ],
+    [
+     "BHARATWIRE",
+     -38.6
+    ],
+    [
+     "WAAREEENER",
+     -41.0
+    ],
+    [
+     "WEBELSOLAR",
+     -42.4
+    ],
+    [
+     "ASALCBR",
+     -43.5
+    ],
+    [
+     "ASHAPURMIN",
+     -43.6
+    ],
+    [
+     "BAJAJCON",
+     -43.7
+    ],
+    [
+     "JSLL",
+     -46.8
+    ],
+    [
+     "SOLEX",
+     -55.3
+    ],
+    [
+     "KPEL",
+     -60.9
+    ]
+   ]
+  },
+  {
+   "start": "2026-09-01",
+   "end": "2026-12-31",
+   "stocks": 2129,
+   "nifty": 4.8,
+   "median_stock": -12.7,
+   "lanes": {
+    "All stocks": {
+     "n": 2129,
+     "median": -12.7,
+     "mean": -6.7
+    },
+    "Strong businesses": {
+     "n": 131,
+     "median": -9.0,
+     "mean": -8.0
+    },
+    "Ready now (momentum)": {
+     "n": 350,
+     "median": -9.1,
+     "mean": -3.8
+    },
+    "Both": {
+     "n": 17,
+     "median": -16.3,
+     "mean": -8.8
+    },
+    "Strong businesses, falling price": {
+     "n": 89,
+     "median": -9.3,
+     "mean": -9.0
+    }
+   },
+   "rules": [
+    {
+     "rule": "Momentum: within 10% of its 52-week high",
+     "pass": {
+      "n": 541,
+      "median": -8.8,
+      "mean": 6.7
+     },
+     "fail": {
+      "n": 1588,
+      "median": -13.7,
+      "mean": -11.3
+     },
+     "edge": 4.9,
+     "beat_median_pct": 59
+    },
+    {
+     "rule": "Past: sales up over 3 years",
+     "pass": {
+      "n": 1619,
+      "median": -11.8,
+      "mean": -8.8
+     },
+     "fail": {
+      "n": 476,
+      "median": -16.4,
+      "mean": 1.0
+     },
+     "edge": 4.6,
+     "beat_median_pct": 53
+    },
+    {
+     "rule": "Momentum: beat the Nifty over 1 year",
+     "pass": {
+      "n": 929,
+      "median": -9.7,
+      "mean": 0.1
+     },
+     "fail": {
+      "n": 1200,
+      "median": -14.2,
+      "mean": -11.9
+     },
+     "edge": 4.5,
+     "beat_median_pct": 57
+    },
+    {
+     "rule": "Health: cash from operations at least 0.8× profit, 3 years",
+     "pass": {
+      "n": 1057,
+      "median": -10.7,
+      "mean": -7.7
+     },
+     "fail": {
+      "n": 717,
+      "median": -14.5,
+      "mean": -3.4
+     },
+     "edge": 3.8,
+     "beat_median_pct": 56
+    },
+    {
+     "rule": "Past: return on capital 15% or more",
+     "pass": {
+      "n": 752,
+      "median": -10.7,
+      "mean": -7.6
+     },
+     "fail": {
+      "n": 1192,
+      "median": -13.7,
+      "mean": -5.7
+     },
+     "edge": 3.1,
+     "beat_median_pct": 56
+    },
+    {
+     "rule": "Momentum: stronger than 70% of stocks",
+     "pass": {
+      "n": 638,
+      "median": -10.2,
+      "mean": -5.6
+     },
+     "fail": {
+      "n": 1491,
+      "median": -13.4,
+      "mean": -7.1
+     },
+     "edge": 3.1,
+     "beat_median_pct": 55
+    },
+    {
+     "rule": "Momentum: above its 50- and 200-day averages",
+     "pass": {
+      "n": 775,
+      "median": -10.7,
+      "mean": -6.8
+     },
+     "fail": {
+      "n": 1354,
+      "median": -13.5,
+      "mean": -6.6
+     },
+     "edge": 2.7,
+     "beat_median_pct": 54
+    },
+    {
+     "rule": "Past: profit up over 3 years",
+     "pass": {
+      "n": 1408,
+      "median": -12.1,
+      "mean": -9.4
+     },
+     "fail": {
+      "n": 687,
+      "median": -14.3,
+      "mean": -0.9
+     },
+     "edge": 2.2,
+     "beat_median_pct": 53
+    },
+    {
+     "rule": "Past: operating margin up over 3 years",
+     "pass": {
+      "n": 1015,
+      "median": -11.9,
+      "mean": -9.6
+     },
+     "fail": {
+      "n": 1052,
+      "median": -13.5,
+      "mean": -3.9
+     },
+     "edge": 1.6,
+     "beat_median_pct": 53
+    },
+    {
+     "rule": "Momentum: up over 3 months",
+     "pass": {
+      "n": 1164,
+      "median": -12.0,
+      "mean": -7.8
+     },
+     "fail": {
+      "n": 965,
+      "median": -13.4,
+      "mean": -5.3
+     },
+     "edge": 1.4,
+     "beat_median_pct": 52
+    },
+    {
+     "rule": "Health: promoter stake steady or rising",
+     "pass": {
+      "n": 901,
+      "median": -12.7,
+      "mean": -10.1
+     },
+     "fail": {
+      "n": 515,
+      "median": -12.6,
+      "mean": -10.0
+     },
+     "edge": -0.1,
+     "beat_median_pct": 50
+    },
+    {
+     "rule": "Health: borrowings falling over 3 years",
+     "pass": {
+      "n": 798,
+      "median": -13.3,
+      "mean": -1.9
+     },
+     "fail": {
+      "n": 1264,
+      "median": -12.4,
+      "mean": -9.7
+     },
+     "edge": -0.9,
+     "beat_median_pct": 48
+    },
+    {
+     "rule": "Value: P/E below its sector's",
+     "pass": {
+      "n": 894,
+      "median": -13.0,
+      "mean": -10.1
+     },
+     "fail": {
+      "n": 924,
+      "median": -11.7,
+      "mean": -8.7
+     },
+     "edge": -1.3,
+     "beat_median_pct": 49
+    },
+    {
+     "rule": "Value: P/E below 15",
+     "pass": {
+      "n": 427,
+      "median": -14.6,
+      "mean": -11.5
+     },
+     "fail": {
+      "n": 1406,
+      "median": -11.6,
+      "mean": -8.7
+     },
+     "edge": -3.0,
+     "beat_median_pct": 43
+    }
+   ],
+   "strong_best": [
+    [
+     "FORCEMOT",
+     52.1
+    ],
+    [
+     "SYNCOMF",
+     44.6
+    ],
+    [
+     "KRISHNADEF",
+     41.7
+    ],
+    [
+     "FILATEX",
+     40.0
+    ],
+    [
+     "WHEELS",
+     29.1
+    ],
+    [
+     "EMCURE",
+     19.4
+    ],
+    [
+     "EIHOTEL",
+     18.3
+    ],
+    [
+     "INDGN",
+     18.2
+    ],
+    [
+     "NGLFINE",
+     17.5
+    ],
+    [
+     "ZENSARTECH",
+     17.3
+    ]
+   ],
+   "strong_worst": [
+    [
+     "GIPCL",
+     -30.1
+    ],
+    [
+     "DBCORP",
+     -32.1
+    ],
+    [
+     "PREMIERENE",
+     -32.1
+    ],
+    [
+     "BAJAJCON",
+     -33.3
+    ],
+    [
+     "ASALCBR",
+     -33.9
+    ],
+    [
+     "VAIBHAVGBL",
+     -34.5
+    ],
+    [
+     "FMGOETZE",
+     -35.0
+    ],
+    [
+     "NEWGEN",
+     -35.1
+    ],
+    [
+     "KPEL",
+     -43.3
+    ],
+    [
+     "JSLL",
+     -48.0
+    ]
+   ]
+  }
+ ],
+ "limits": "Today's list of stocks (delisted firms are missing); accounts as they read now; no costs or dividends; a few months of one market. A guide to which rules help, not a promise."
+}
