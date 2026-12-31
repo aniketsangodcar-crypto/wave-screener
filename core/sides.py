@@ -114,3 +114,22 @@ def sides(rec, acc=None, market=None, rs=None, fund=None):
     for name, rules in (("Value", value), ("Past", past), ("Health", health), ("Dividend", dividend), ("Momentum", momentum)):
         out.append([name, sum(1 for x in rules if x[1] == 1), sum(1 for x in rules if x[1] is not None), len(rules), rules])
     return out
+
+
+STRONG = {"pass_share": 0.83, "min_checked": 7, "value_min": 3, "mcap_min": 1000}
+
+
+def strong(sd, warn=None, mcap=None):
+    """'Strong business' whatever the price trend: Past + Health pass at least 83% of the checks we could run
+    (10 of 12, or 6 of 7 for lenders), Value at least 3 of 6, no red flags, market value of ₹1,000 Cr or more."""
+    s = {x[0]: x for x in sd or []}
+    if not s or warn or not _has(mcap) or mcap < STRONG["mcap_min"]:
+        return False
+    passed, checked = s["Past"][1] + s["Health"][1], s["Past"][2] + s["Health"][2]
+    return checked >= STRONG["min_checked"] and passed >= STRONG["pass_share"] * checked and s["Value"][1] >= STRONG["value_min"]
+
+
+def ph(sd):
+    """Past + Health checks passed and run, as passed + run/100 (11.12 = 11 of 12), shown beside a strong business."""
+    s = {x[0]: x for x in sd or []}
+    return round(s["Past"][1] + s["Health"][1] + (s["Past"][2] + s["Health"][2]) / 100, 2) if "Past" in s and "Health" in s else 0

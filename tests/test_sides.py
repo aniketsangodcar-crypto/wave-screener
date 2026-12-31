@@ -32,3 +32,16 @@ def test_lenders_skip_debt_rules():
 def test_dividend_history():
     div = next(x for x in SD.sides(REC, ACC, {}, 87, {"payout": [40, 45, 50, 90]}) if x[0] == "Dividend")
     assert [r[1] for r in div[4]] == [1, 1, 1, 0]
+
+
+def test_strong_business():
+    sd = SD.sides(REC, ACC, {"y1": -3.4}, 87, {})
+    assert SD.strong(sd, [], 50286)                     # Petronet: 11 of 12, value 4
+    assert not SD.strong(sd, ["Quality screen: high red flag"], 50286)
+    assert not SD.strong(sd, [], 500)                   # too small
+    weak = [[n, 2, 6, 6, []] if n in ("Past", "Health") else [n, 4, 6, 6, []] for n in ("Value", "Past", "Health", "Dividend", "Momentum")]
+    assert not SD.strong(weak, [], 50286)
+
+
+def test_ph_carries_checks_run():
+    assert SD.ph(SD.sides(REC, ACC, {"y1": -3.4}, 87, {})) == 11.12

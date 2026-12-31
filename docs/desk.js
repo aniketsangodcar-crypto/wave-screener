@@ -18,7 +18,8 @@ let saved = store.get(), L = [], META = {}, view = [], shown = 0, filter = 'best
 
 /* ---------- list ---------- */
 const FILTERS = [
-  ['best', 'Shortlist', r => r.best, 'Rated Buy or Hold and passing at least two of the five checks, or passing four'],
+  ['best', 'Ready now', r => r.best, 'Rated Buy or Hold and passing at least two of the five checks, or passing four'],
+  ['sb', 'Strong businesses', r => r.sb, 'Passes at least 10 of 12 past-performance and health checks, at least 3 of 6 value checks, no red flags, ₹1,000 Cr or more; whatever the price trend'],
   ['breakout', 'Breaking out', r => r.c[1] === '+' && r.v !== 'Avoid', 'A live price pattern, and not rated Avoid'],
   ['value', 'Good value', r => r.c[2] !== '-' && r.c[3] === '+', 'Passes the value check without a quality failure'],
   ['early', 'Early growth', r => r.c[4] === '+', 'Smaller companies on the possible-multibagger list. Higher risk'],
@@ -349,6 +350,7 @@ async function home() {
     const top = [...b].sort((x, y) => (y.good - x.good) || ((y.d6 || 0) - (x.d6 || 0)) || ((y.rs || 0) - (x.rs || 0))).slice(0, 4);
     const det = await Promise.all(top.map(r => get(`db/s/${encodeURIComponent(r.s)}.json${v}`)));
     HOME = {top, det}; }
+  const sb = L.filter(r => r.sb).sort((x, y) => (Math.floor(y.sb) / (Math.round(y.sb % 1 * 100) || 12) - Math.floor(x.sb) / (Math.round(x.sb % 1 * 100) || 12)) || ((y.mcap || 0) - (x.mcap || 0)));
   const {top, det} = HOME, mb = (DPL.multibagger?.rows || []).length, ta = (DPL.turnaround?.rows || []).length + (DPL.turnaround?.still_in_loss || []).length;
   const pick = (r, i) => `<a class="hm-pick" href="#${encodeURIComponent(r.s)}"><div class="hm-pt"><span class="hm-v ${VB[r.v] || ''}">${esc(r.v)}</span><span class="hm-sect">${esc(r.sec)}</span></div>
     <div class="hm-pn">${esc(r.n)}</div><div class="hm-pp"><b>${rs(r.px)}</b><span class="${dir(r.y1)}">${y1s(r.y1)} in a year</span></div>
@@ -365,7 +367,10 @@ async function home() {
       ${tot ? `<div class="hm-br" role="img" aria-label="${m.adv} stocks rose, ${m.dec} fell"><i style="width:${(m.adv / tot * 100).toFixed(1)}%"></i></div><div class="hm-mr soft"><span><b class="up">${fmt(m.adv)}</b> rose</span><span><b class="down">${fmt(m.dec)}</b> fell</span></div>` : ''}
       <div class="hm-mr soft"><span>Above their 200-day average</span><b>${fmt(m.above200)}%</b></div>
       <div class="hm-fresh"><i class="${old ? 'old' : ''}"></i>${old ? 'These prices are several days old' : `Prices from the ${day.toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} session`}</div></div></section>
-  <section class="hm-sec"><div class="hm-h"><h2>Strongest today</h2><a href="#/stocks">All ${b.length} →</a></div><div class="hm-picks">${top.map(pick).join('')}</div></section>
+  <section class="hm-sec"><div class="hm-h"><h2>Ready now</h2><a href="#/stocks" data-go="best">All ${b.length} →</a></div><div class="hm-picks">${top.map(pick).join('')}</div></section>
+  ${sb.length ? `<section class="hm-sec"><div class="hm-h"><h2>Strong businesses</h2><a href="#/stocks" data-go="sb">All ${sb.length} →</a></div>
+    <p class="hm-note">Companies that pass at least 10 of 12 checks on past results and financial health, and 3 of 6 on value, whatever the share price is doing.</p>
+    <div class="hm-sb">${sb.slice(0, 12).map(r => `<a href="#${encodeURIComponent(r.s)}"><div><b>${esc(r.n)}</b><small>${esc(r.sec)}</small></div><div class="hm-sbn"><span>${rs(r.px)}</span><span class="${dir(r.y1)}">${y1s(r.y1)}</span></div><div class="hm-sbk"><i>${Math.floor(r.sb)} of ${Math.round(r.sb % 1 * 100) || 12}</i>${has(r.pe) ? `<span>P/E ${fmt(r.pe, 0)}</span>` : ''}<span class="${r.best ? 'hm-rn' : 'soft'}">${r.best ? 'Ready now' : r.c?.[0] === '-' ? 'Price falling' : r.c?.[0] === '+' ? 'Price rising' : 'Price mixed'}</span></div></a>`).join('')}</div></section>` : ''}
   <section class="hm-sec"><div class="hm-h"><h2>Give me new ideas</h2><span class="soft">Lists built from the numbers, with every check explained.</span></div><div class="hm-cards">
     ${card('#/lists/multibagger', HART.mb, 'The multibagger list', `${mb} companies whose sales, profit and margins are rising together. New list every fortnight.`, 'See the list')}
     ${card('#/lists/turnaround', HART.ta, 'The turnaround list', `${ta} companies coming back from a bad year, with the share price still down.`, 'See the list')}
@@ -394,6 +399,7 @@ function route() {
 addEventListener('hashchange', route);
 document.addEventListener('click', e => {
   const al = e.target.closest('.hm-all'); if (al) { al.parentElement.classList.add('all'); al.remove(); }
+  const go = e.target.closest('[data-go]'); if (go) { filter = go.dataset.go; document.querySelectorAll('#filters button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filter)); draw(); }
   if (e.target.closest('.back')) { if (history.length > 1 && shown) history.back(); else location.hash = '/stocks'; }
   if (e.target.closest('.save') && cur) { saved = saved.includes(cur) ? saved.filter(x => x !== cur) : [...saved, cur]; store.set(saved);
     document.querySelectorAll('.save').forEach(b => { const on = saved.includes(cur); b.setAttribute('aria-pressed', on); b.textContent = on ? 'Saved' : 'Save'; }); if (filter === 'saved') draw(); }

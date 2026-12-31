@@ -43,6 +43,7 @@ TOOLS = [
     T("radar_v2_paper", ["19:00"], ["radar scripts/radar_v2_paper.py"], limit=15, title="Early growth portfolio, version 2"),
     T("history", ["19:00"], ["HISTORY"], limit=40, title="Price charts and news"),
     T("brokers", ["19:00"], ["BROKERS"], limit=15, title="Broker targets"),
+    T("check", [], ["CHECK"], limit=30, title="What works: rule check (run by hand)"),
     # company accounts change once a quarter: three passes a week cover every company once
     T("value", ["19:00"], ["value scripts/daily_screen.py --max-fetch 1800"], days=(2, 5, 6), limit=130, title="Value check"),
     T("radar", ["02:00"], ["radar scripts/radar.py --limit 0 --budget-min 90"], days=EVERY, dates=(2, 17), lookback=6, limit=130,
@@ -229,6 +230,8 @@ def main():
                 ok = history(tool["limit"]) and ok
             elif cmd[-1] == "BROKERS":
                 ok = sh([sys.executable, "-u", "-m", "hub.brokers"], tool["limit"], env) and ok
+            elif cmd[-1] == "CHECK":
+                ok = sh([sys.executable, "-u", "-m", "hub.check"], tool["limit"], env) and ok
             else:
                 ok = sh(cmd, tool["limit"], env) and ok
         if tool["name"] == "daily":
