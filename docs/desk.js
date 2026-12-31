@@ -90,6 +90,52 @@ function fins(f, at) {
       `${has(z) ? `<rect x="${j * w + 1.5}" width="${w - 3}" y="${Math.min(y(z), y(0))}" height="${Math.max(1.5, Math.abs(y(z) - y(0)))}" fill="${z < 0 ? '#c0372c' : col}" opacity="${j === i ? 1 : .38}"/>` : ''}<rect data-y="${j}" x="${j * w}" y="0" width="${w}" height="84" fill="transparent"/>`).join('')}</svg>
       <div class="yrs"><span>${f.y[0]}</span><span>${f.y.at(-1)}</span></div></div>`; }).join('');
 }
+
+/* ---------- stock page pieces ---------- */
+let BK = null;
+function snow(sides) {
+  const C = 160, R = 108, pt = (i, r) => { const t = (-90 + i * 72) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
+  const ring = f => sides.map((_, i) => pt(i, R * f).map(x => x.toFixed(1)).join(',')).join(' ');
+  const A = sides.map(([k, pass, checked, total], i) => { const r = checked ? R * pass / checked : 0, [x, y] = pt(i, r), [lx, ly] = pt(i, R + 24);
+    return {k, x, y, lx, ly, anc: Math.abs(lx - C) < 10 ? 'middle' : lx > C ? 'start' : 'end', full: checked === total, sc: checked ? (checked === total ? `${pass} of ${total}` : `${pass} of ${checked} checked`) : 'not checked'}; });
+  return `<svg class="st-radar" viewBox="-78 -8 476 326" role="img" aria-label="${A.map(a => a.k + ' ' + a.sc).join(', ')}">
+    <g fill="none" stroke="#EFECE3"><polygon points="${ring(.5)}"/><polygon points="${ring(1)}"/>${sides.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`; }).join('')}</g>
+    <polygon points="${A.map(a => a.x.toFixed(1) + ',' + a.y.toFixed(1)).join(' ')}" fill="rgba(11,122,75,.16)" stroke="#0B7A4B" stroke-width="2" stroke-linejoin="round"/>
+    ${A.map(a => `<circle cx="${a.x.toFixed(1)}" cy="${a.y.toFixed(1)}" r="4.5" fill="${a.full ? '#0B7A4B' : '#fff'}" stroke="#0B7A4B" stroke-width="2"/>
+      <text x="${a.lx.toFixed(1)}" y="${(a.ly - 2).toFixed(1)}" text-anchor="${a.anc}" class="k">${a.k}</text><text x="${a.lx.toFixed(1)}" y="${(a.ly + 13).toFixed(1)}" text-anchor="${a.anc}" class="s">${a.sc}</text>`).join('')}</svg>`;
+}
+const r0 = x => '₹' + fmt(x, 0);
+function brokerStrip(d, calls) {
+  const a = d.an, vals = [d.px, ...calls.map(c => c.target), ...(a ? [a.lo, a.hi, a.mid] : [])].filter(has);
+  if (vals.length < 2) return '';
+  const lo = Math.min(...vals), hi = Math.max(...vals), pad = (hi - lo) * .08 || hi * .05, W = 1000, x = v => 30 + (v - lo + pad) / (hi - lo + 2 * pad) * (W - 60);
+  const col = {Buy: '#0B7A4B', Hold: '#8A5200', Sell: '#B42318'}, lanes = [];
+  const icons = [...calls].sort((p, q) => p.target - q.target).map(c => { const X = x(c.target); let l = lanes.findIndex(e => X - e > 34); if (l < 0) l = lanes.length; lanes[l] = X;
+    const dt = new Date(c.iso).toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric'}), y = 22 + l * 34;
+    return `<a class="st-brk" href="${/^https:\/\//.test(c.link) ? esc(c.link) : '#'}" target="_blank" rel="noopener" style="left:${(X / W * 100).toFixed(2)}%;top:${y - 14}px;--c:${col[c.rating]}"
+      aria-label="${esc(c.broker)}, ${c.rating}, target ${rs(c.target)}, ${dt}"><span>${esc(c.code)}</span><em>${esc(c.broker)} · ${c.rating}<br>${r0(c.target)} target · ${dt}</em></a>
+      <i class="st-stem" style="left:${(X / W * 100).toFixed(2)}%;top:${y + 14}px;height:${Math.max(0, 22 + lanes.length * 34 + 6 - y - 14)}px;--c:${col[c.rating]}"></i>`; });
+  const base = 22 + Math.max(1, lanes.length) * 34 + 6, P = v => (x(v) / W * 100).toFixed(2) + '%';
+  return `<div class="st-bk" style="height:${base + 34}px"><div class="st-bkh"><span>${calls.length ? `${calls.length} broker${calls.length > 1 ? 's' : ''}, last 6 months` : 'No calls from our 8 brokers in the last 6 months'}</span><span>${calls.length ? 'tap an icon for the report' : ''}</span></div>
+    ${a ? `<i class="st-rng" style="left:${P(a.lo)};width:calc(${P(a.hi)} - ${P(a.lo)});top:${base}px"></i><i class="st-avg" style="left:${P(a.mid)};top:${base - 3}px"></i>
+      ${Math.abs(x(a.lo) - x(d.px)) > 90 ? `<span class="st-lbl" style="left:${P(a.lo)};top:${base + 12}px">${r0(a.lo)} low</span>` : ''}${Math.abs(x(a.hi) - x(d.px)) > 90 ? `<span class="st-lbl" style="left:${P(a.hi)};top:${base + 12}px">${r0(a.hi)} high</span>` : ''}<span class="st-lbl gold" style="left:${P(a.mid)};top:${base + 12}px">${fmt(a.n)} analysts avg ${r0(a.mid)}${Math.abs(x(a.lo) - x(d.px)) > 90 && Math.abs(x(a.hi) - x(d.px)) > 90 ? '' : ` · range ${r0(a.lo)}–${r0(a.hi)}`}</span>` : ''}
+    <i class="st-now" style="left:${P(d.px)};top:24px;height:${base - 16}px"></i><span class="st-lbl now" style="left:${P(d.px)};top:${base + 12}px">now ${rs(d.px)}</span>${icons.join('')}</div>`;
+}
+function valueBar(d) {
+  const f = d.fair || {}, a = d.an, vals = [d.px, f.bear, f.bull, a?.lo, a?.hi].filter(has);
+  if (vals.length < 3) return '';
+  const lo = Math.min(...vals) * .92, hi = Math.max(...vals) * 1.04, P = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + '%';
+  const bar = (t, l, r, c) => has(l) && has(r) ? `<div class="st-vb"><span>${t}</span><div><i style="left:${P(l)};width:calc(${P(r)} - ${P(l)});background:${c}"></i></div><small>${r0(l)}–${r0(r)}</small></div>` : '';
+  return `<div class="st-val">${bar('Our cash-flow value', f.bear, f.bull, '#8C9AB0')}${a ? bar(`${fmt(a.n)} analysts`, a.lo, a.hi, '#D9A441') : ''}<i class="st-vnow" style="left:calc(150px + (100% - 250px) * ${((d.px - lo) / (hi - lo)).toFixed(4)})"><b>${r0(d.px)} now</b></i></div>`;
+}
+function miniBars(f, k1, k2, n1, n2, c1, c2, own) {
+  const ys = f.y.slice(-5), A = f[k1]?.slice(-5) || [], B = f[k2]?.slice(-5) || [], top = Math.max(1, ...A.filter(has), ...B.filter(has));
+  const tA = own ? Math.max(1, ...A.filter(has)) : top, tB = own ? Math.max(1, ...B.filter(has)) : top;
+  if (!A.some(has) && !B.some(has)) return '';
+  return `<div class="st-mb"><div class="st-mbb">${ys.map((y, i) => `<div><span><i style="height:${has(A[i]) ? Math.max(1, A[i] / tA * 100) : 0}%;background:${c1}" title="${n1} ${y}: ${crore(A[i])}"></i><i style="height:${has(B[i]) ? Math.max(1, Math.max(0, B[i]) / tB * 100) : 0}%;background:${c2}" title="${n2} ${y}: ${crore(B[i])}"></i></span><small>FY${String(y).slice(-2)}</small></div>`).join('')}</div>
+    <div class="st-mbk"><span><i style="background:${c1}"></i>${n1}</span><span><i style="background:${c2}"></i>${n2}</span><small class="soft">${own ? 'each scaled to its own peak · ' : ''}latest ${crore(A.at(-1))} · ${crore(B.at(-1))}</small></div></div>`;
+}
+
 const get = u => fetch(u).then(r => r.ok ? r.json() : null).catch(() => null);
 async function open(sym) {
   cur = sym; document.querySelectorAll('.row').forEach(a => a.toggleAttribute('aria-current', a.dataset.s === sym));
@@ -99,26 +145,44 @@ async function open(sym) {
   if (cur !== sym) return;
   if (!d) { el.innerHTML = `<div class="sheet"><div class="stick"><button class="back">‹ All stocks</button></div><p class="empty">${esc(sym)} is not in the list. It may be delisted or traded only on BSE. Search for another stock.</p></div>`; return; }
   document.title = `${d.n} · Wave Desk`;
-  const p = d.plan || {}, n = d.num || {}, a = d.an, isS = saved.includes(sym), sv = `<button class="save" aria-pressed="${isS}">${isS ? 'Saved' : 'Save'}</button>`;
+  BK ||= await get('db/brokers.json' + v) || {s: {}};
+  if (cur !== sym) return;
+  const p = d.plan || {}, n = d.num || {}, a = d.an, g = d.dp?.g || {}, isS = saved.includes(sym), sv = `<button class="save" aria-pressed="${isS}">${isS ? 'Saved' : 'Save'}</button>`;
   const gain = p.target && p.entry ? (p.target / p.entry - 1) * 100 : null, loss = p.stop && p.entry ? (p.stop / p.entry - 1) * 100 : null;
-  const N = [['Market value', crore(n.mcap)], ['P/E', fmt(n.pe, 1)], ['Sector P/E', fmt(n.spe, 1)], ['Price to book', fmt(n.pb, 1)], ['Return on equity', has(n.roe) ? fmt(n.roe, 1) + '%' : '–'], ['Return on capital', has(n.roce) ? fmt(n.roce, 1) + '%' : '–'],
-    ['Sales growth, 3 years', has(n.sg) ? pc(n.sg) + ' a year' : '–'], ['Profit growth, 3 years', has(n.pg) ? pc(n.pg) + ' a year' : '–'], ['Debt to equity', fmt(n.de, 2)], ['Current ratio', fmt(n.cr, 2)], ['Promoters own', has(n.own) ? fmt(n.own, 1) + '%' : '–'],
-    ['Institutions own', has(n.inst) ? fmt(n.inst, 1) + '%' : '–'], ['Dividend yield', has(n.dy) ? fmt(n.dy, 2) + '%' : '–'], ['Traded per day', crore(n.tcr)], ['Delivery share', has(n.dlv) ? fmt(n.dlv) + '%' : '–']].filter(x => x[1] !== '–');
-  el.innerHTML = `<div class="sheet"><div class="stick"><button class="back">‹ All stocks</button>${sv}</div>
-  <div class="head"><h1>${esc(d.n)}</h1><div class="px">${rs(d.px)}</div><div class="meta"><span>${esc(sym)}</span><span>${esc(d.sec)}</span>${sv}</div><div class="ch ${dir(d.chg)}">${pc(d.chg, 2)} on ${new Date(META.session).toLocaleDateString('en-IN', {day: 'numeric', month: 'short'})}</div></div>
-  <div class="verdict"><div class="call ${tone(d.v)}"><div class="big">${esc(d.v)}</div><p>${esc(d.why)}</p>${d.held ? `<p class="soft">Held in: ${d.held.map(esc).join(', ')}</p>` : ''}</div>
-  <ul class="checks">${(d.checks || []).map(([k, s, t]) => `<li>${MARK[s] || MARK[0]}<b>${esc(k)}</b><span>${esc(t || 'Not enough data')}</span></li>`).join('')}</ul></div>
-  ${d.warn ? `<section class="b"><h2>Watch out for</h2><ul class="warn">${d.warn.map(w => `<li>${esc(w)}</li>`).join('')}</ul></section>` : ''}
-  ${d.dp ? deeper(d.dp) : ''}
-  <section class="b"><div class="hrow"><h2>Price</h2><div class="seg" role="group" aria-label="Chart period">${['3M', '6M', '1Y', '5Y'].map(r => `<button data-r="${r}" aria-pressed="${r === '1Y'}">${r}</button>`).join('')}</div></div>
-    <div id="ohlc"></div><div id="chart"></div>${d.ret ? `<div class="rets">${Object.entries({'1W': '1 week', '1M': '1 month', '3M': '3 months', '6M': '6 months', '1Y': '1 year'}).filter(([k]) => has(d.ret[k])).map(([k, t]) => `<div><span>${t}</span> <b class="${dir(d.ret[k])}">${pc(d.ret[k])}</b></div>`).join('')}</div>` : ''}</section>
-  <section class="b"><h2>Where the price stands</h2>${ruler(d)}
-    ${p.entry ? `<div class="lv"><div><span>Entry</span><b>${rs(p.entry)}</b></div>${p.stop ? `<div><span>Stop loss</span><b>${rs(p.stop)}</b> <small>${pc(loss)}</small></div>` : ''}${p.target ? `<div><span>Target</span><b>${rs(p.target)}</b> <small>${pc(gain)}</small></div>` : ''}</div><p class="soft" style="margin-top:8px">${esc(p.note || '')}</p>` : '<p class="soft" style="margin-top:8px">No trade levels, because there is no buy signal.</p>'}
-    ${d.fair ? `<p style="margin-top:8px">Our fair-value estimate is ${rs(d.fair.base)}, within a wide range of ${rs(d.fair.bear)} to ${rs(d.fair.bull)}.${d.fair.base > d.px * 1.8 || d.fair.base < d.px * .55 ? ' That is far from the market price, so treat it with caution.' : ''}</p>` : ''}${a ? `<p style="margin-top:4px">${fmt(a.n)} ${a.n === 1 ? 'analyst expects' : 'analysts expect'} ${rs(a.mid)} on average${a.n > 1 ? `, from ${rs(a.lo)} to ${rs(a.hi)}` : ''}.</p>` : ''}</section>
-  ${f ? `<section class="b"><h2>The business over ${f.y.length} years</h2><div class="fins">${fins(f)}</div><p class="soft" style="margin-top:10px;font-size:14px">Tap any bar to see that year in every chart. Years end in March for most companies.</p></section>` : ''}
-  <section class="b"><h2>Key numbers</h2><div class="nums">${N.map(([k, x]) => `<div><span>${k}</span><b>${x}</b></div>`).join('')}</div></section>
-  <section class="b" id="news" hidden></section>
-  <p class="foot">Prices from Yahoo Finance and NSE, accounts from Screener.in. The verdict and checks are computer rules, not advice, and they are often wrong.</p></div>`;
+  const sides = d.sides || [], rules = sides.flatMap(x => x[4].map(r => [x[0], ...r]));
+  const tile = (k, val, sub, c = '') => val === '–' ? '' : `<div class="st-tile"><span>${k}</span><b class="${c}">${val}</b><small>${sub}</small></div>`;
+  const tiles = [tile('Market value', crore(n.mcap), n.mcap >= 20000 ? 'large company' : n.mcap >= 5000 ? 'mid-sized company' : 'small company'),
+    tile('P/E', fmt(n.pe, 1), has(n.spe) ? 'sector ' + fmt(n.spe, 1) : 'price ÷ profit'), tile('Return on capital', has(n.roce) ? fmt(n.roce, 0) + '%' : '–', 'ROCE, latest year'),
+    tile('Debt to equity', d.dp?.ck?.some(c => c[0] === 'debt' && c[1] === 'n/a') ? '–' : fmt(n.de, 2), has(n.de) ? (n.de < 0.1 ? 'almost no debt' : n.de < 1 ? 'less debt than equity' : 'more debt than equity') : ''),
+    tile('Dividend yield', has(n.dy) ? fmt(n.dy, 2) + '%' : '–', 'at today’s price'), tile('1-year return', pc(d.ret?.['1Y']), has(META.market?.y1) ? 'Nifty ' + pc(META.market.y1) : '', dir(d.ret?.['1Y']))].join('');
+  /* rewards and risks come straight from the rules: passes and fails, in a fixed order of importance */
+  const order = ['Health', 'Past', 'Value', 'Momentum', 'Dividend'], pick = ok => order.flatMap(k => rules.filter(r => r[0] === k && r[2] === ok)).slice(0, 4);
+  const good = pick(1).map(r => `${r[1]} <span class="soft">· ${esc(r[3])}</span>`), bad = [...(d.warn || []).map(esc), ...pick(0).map(r => `Fails: ${esc(r[1].charAt(0).toLowerCase() + r[1].slice(1))} <span class="soft">· ${esc(r[3])}</span>`)].slice(0, 4);
+  const side = x => { const [name, pass, checked, total] = x, full = checked === total;
+    return `<span class="st-score ${!checked ? '' : pass / checked >= .67 ? 'g' : pass / checked >= .34 ? 'w' : 'b'}">${checked ? (full ? `${pass} of ${total}` : `${pass} of ${checked} checked`) : 'not checked'}</span>`; };
+  const ruleList = x => `<ul class="st-rules">${x[4].map(([l, ok, val]) => `<li><i class="${ok === 1 ? 'y' : ok === 0 ? 'n' : 'u'}" aria-label="${ok === 1 ? 'Yes' : ok === 0 ? 'No' : 'Not checked'}">${ok === 1 ? '✓' : ok === 0 ? '✕' : '–'}</i><span>${esc(l)}</span><small>${ok === null ? 'not checked' : esc(val)}</small></li>`).join('')}</ul>`;
+  const S = Object.fromEntries(sides.map(x => [x[0], x]));
+  const card = (name, title, extra = '') => S[name] ? `<section class="st-card"><div class="st-ch"><h2>${title}</h2>${side(S[name])}</div>${extra}${ruleList(S[name])}</section>` : '';
+  el.innerHTML = `<div class="sheet st"><div class="stick"><button class="back">‹ All stocks</button>${sv}</div>
+  <div class="st-head"><div><div class="st-kick">NSE: ${esc(sym)} · ${esc(d.sec)}${d.held ? ` · <b>In: ${d.held.map(esc).join(', ')}</b>` : ''}</div><h1>${esc(d.n)}</h1></div>
+    <div class="st-px"><b>${rs(d.px)}</b><span class="${dir(d.chg)}">${pc(d.chg, 2)} · ${new Date(META.session).toLocaleDateString('en-GB', {day: 'numeric', month: 'short'})} close</span>${sv}</div></div>
+  <div class="st-tiles">${tiles}</div>
+  <div class="st-top">${sides.length ? `<section class="st-card st-snow"><div class="st-ch"><h2>Five sides</h2><small class="soft">six checks each</small></div>${snow(sides)}<p class="soft">Hollow point: only part of that side could be checked from our data.</p></section>` : ''}
+    <div class="st-call"><div class="st-verdict"><span class="st-v ${tone(d.v)}">${esc(d.v)}</span><div><p>${esc(d.why)}</p><small class="soft">Verdict from our checks · not investment advice</small></div></div>
+      <div class="st-rr"><section class="st-card"><h3 class="g">Going for it</h3><ul>${good.map(x => `<li><i class="y">✓</i><span>${x}</span></li>`).join('') || '<li class="soft">Nothing stands out yet.</li>'}</ul></section>
+      <section class="st-card"><h3 class="b">Watch out for</h3><ul>${bad.map(x => `<li><i class="n">!</i><span>${x}</span></li>`).join('') || '<li class="soft">No failed checks.</li>'}</ul></section></div></div></div>
+  <section class="st-card st-price"><div class="st-ch"><h2>Price${a || BK.s?.[sym] ? ' and what brokers expect' : ''}</h2><div class="seg" role="group" aria-label="Chart period">${['3M', '6M', '1Y', '5Y'].map(r => `<button data-r="${r}" aria-pressed="${r === '1Y'}">${r}</button>`).join('')}</div></div>
+    ${brokerStrip(d, BK.s?.[sym] || [])}<div id="ohlc"></div><div id="chart"></div>
+    ${d.ret ? `<div class="st-rets">${Object.entries({'1W': '1 week', '1M': '1 month', '3M': '3 months', '6M': '6 months', '1Y': '1 year'}).filter(([k]) => has(d.ret[k])).map(([k, t]) => `<div><span>${t}</span><b class="${dir(d.ret[k])}">${pc(d.ret[k])}</b></div>`).join('')}</div>` : ''}
+    ${p.entry ? `<div class="st-plan"><span>Trade plan</span><div><small>Buy above</small><b>${rs(p.entry)}</b></div>${p.stop ? `<div><small>Stop</small><b class="down">${rs(p.stop)}</b><small>${pc(loss)}</small></div>` : ''}${p.target ? `<div><small>Target</small><b class="up">${rs(p.target)}</b><small>${pc(gain)}</small></div>` : ''}<p class="soft">${esc(p.note || '')}</p></div>` : ''}</section>
+  <div class="st-grid">${card('Value', 'Value', valueBar(d))}${card('Past', 'Past performance', f ? miniBars(f, 'sales', 'profit', 'Sales', 'Net profit', '#C9D0DC', '#12161F', true) : '')}
+    ${card('Health', 'Financial health', f ? miniBars(f, 'debt', 'cash', 'Borrowings', 'Cash from operations', '#E9C9C4', '#0B7A4B') : '')}<div class="st-col">${card('Momentum', 'Momentum')}${card('Dividend', 'Dividend')}</div></div>
+  <div class="st-grid">${has(n.own) ? `<section class="st-card"><h2>Who owns it</h2><div class="st-own"><i style="width:${n.own}%"></i><i style="width:${n.inst || 0}%"></i><i style="flex:1"></i></div>
+      <div class="st-ownk"><span><b>${fmt(n.own, 1)}%</b> promoters</span>${has(n.inst) ? `<span><b>${fmt(n.inst, 1)}%</b> institutions</span><span><b>${fmt(100 - n.own - n.inst, 1)}%</b> public and others</span>` : ''}</div></section>` : ''}
+    ${g.meaningful ? `<section class="st-card"><h2>Where the 12-month move came from</h2><div class="st-gain"><div><span>Share price</span><b class="${dir(g.price_change_pct)}">${pc(g.price_change_pct)}</b></div><div><span>Profit growth</span><b class="${dir(g.profit_growth_pct)}">${pc(g.profit_growth_pct)}</b></div><div><span>Change in P/E</span><b class="${dir(g.pe_change_pct)}">${pc(g.pe_change_pct)}</b></div>${has(g.dividend_yield_pct) ? `<div><span>Dividends</span><b class="up">${pc(g.dividend_yield_pct)}</b></div>` : ''}</div><p>${esc(g.summary)}${d.dp?.co ? ' ' + esc(d.dp.co) : ''}</p></section>` : ''}</div>
+  ${f ? `<section class="st-card"><h2>The business over ${f.y.length} years</h2><div class="fins">${fins(f)}</div><p class="soft" style="margin-top:10px;font-size:14px">Tap any bar to see that year in every chart. Years end in March for most companies.</p></section>` : ''}
+  <section class="st-card" id="news" hidden></section>
+  <p class="foot">Every check is a fixed rule computed in code from Screener.in accounts, NSE prices and Yahoo Finance; a check we can't run is shown as not checked, never as a pass. Broker targets are read from news headlines and link to them. Research only, not investment advice.</p></div>`;
   if (phone.matches) scrollTo(0, 0); else el.scrollTop = 0;
   if (f) $('.fins', el).addEventListener('click', e => { const y = e.target.dataset?.y; if (y) $('.fins', el).innerHTML = fins(f, +y); });
   const h = await get(HIST + id + '.json?d=' + (META.session || ''));

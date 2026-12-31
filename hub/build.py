@@ -17,6 +17,7 @@ import shutil
 from pathlib import Path
 
 from core import deeper as DP
+from core import sides as SD
 from hub import feed
 
 ROOT, DOCS = feed.ROOT, feed.ROOT / "docs"
@@ -395,7 +396,13 @@ def main():
                 dp = rec["dp"] = DP._compact(ev)
             except Exception as e:  # noqa: BLE001 - one odd record must not stop the page
                 print(f"[build] deeper {sym}: {e}")
-        out.append((sym, rec, accounts(F.get(sym))))
+        acc = accounts(F.get(sym))
+        try:                                       # five sides, six fixed rules each
+            rec["sides"] = SD.sides(rec, acc, {"y1": num(((wave.get("market") or {}).get("nifty") or {}).get("y1"), 1)},
+                                    num(t.get("rs"), 0), F.get(sym))
+        except Exception as e:  # noqa: BLE001
+            print(f"[build] sides {sym}: {e}")
+        out.append((sym, rec, acc))
         keep.add(sym)
         rows.append([sym, name, sector, px, chg, verdict, "".join({1: "+", 0: "o", -1: "-", None: "."}[s] for s, _ in checks), good,
                      mcap, pe, roe, back(21), back(251), spark(cl), len(warn), 1 if held.get(sym) else 0, num(t.get("rs"), 0) or 0,
