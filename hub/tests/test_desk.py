@@ -13,7 +13,7 @@ def names(when, ran=None):
     return [t["name"] for t in desk.due(at(when), st)]
 
 
-DAILY = {"wave", "daily", "darvas", "radar_paper", "radar_v2_paper", "history"}
+DAILY = {"wave", "daily", "darvas", "radar_paper", "radar_v2_paper", "history", "brokers"}
 
 
 def test_once_a_day_after_the_close():

@@ -42,6 +42,7 @@ TOOLS = [
     T("radar_paper", ["19:00"], ["radar scripts/paper.py"], limit=15, title="Early growth portfolio"),
     T("radar_v2_paper", ["19:00"], ["radar scripts/radar_v2_paper.py"], limit=15, title="Early growth portfolio, version 2"),
     T("history", ["19:00"], ["HISTORY"], limit=40, title="Price charts and news"),
+    T("brokers", ["19:00"], ["BROKERS"], limit=15, title="Broker targets"),
     # company accounts change once a quarter: three passes a week cover every company once
     T("value", ["19:00"], ["value scripts/daily_screen.py --max-fetch 1800"], days=(2, 5, 6), limit=130, title="Value check"),
     T("radar", ["02:00"], ["radar scripts/radar.py --limit 0 --budget-min 90"], days=EVERY, dates=(2, 17), lookback=6, limit=130,
@@ -224,7 +225,12 @@ def main():
         env = environment(tool, started)
         ok = True
         for cmd in tool["cmds"]:
-            ok = (history(tool["limit"]) if cmd[-1] == "HISTORY" else sh(cmd, tool["limit"], env)) and ok
+            if cmd[-1] == "HISTORY":
+                ok = history(tool["limit"]) and ok
+            elif cmd[-1] == "BROKERS":
+                ok = sh([sys.executable, "-u", "-m", "hub.brokers"], tool["limit"], env) and ok
+            else:
+                ok = sh(cmd, tool["limit"], env) and ok
         if tool["name"] == "daily":
             ok = ok and daily_site()
         if tool["name"] == "value":
