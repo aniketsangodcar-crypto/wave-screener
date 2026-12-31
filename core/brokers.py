@@ -56,10 +56,16 @@ def _upgrade_to(title):
     return None
 
 
+_FROM_TO = re.compile(r"\bfrom\s+(?:₹|Rs\.?|INR)\s?[\d,]+(?:\.\d+)?\s+to\s+(?:₹|Rs\.?|INR)\s?([\d,]+(?:\.\d+)?)", re.I)
+
+
 def target_of(title):
     m = _TARGET.search(title)
     if not m:
         return None
+    ft = _FROM_TO.search(title, m.start())          # "target: from ₹1,973 to ₹2,820" -> the new figure
+    if ft and ft.start() - m.end() < 30:
+        m = ft
     try:
         v = float(m.group(1).replace(",", ""))
     except ValueError:
@@ -69,11 +75,12 @@ def target_of(title):
 
 def parse(title, name, symbol, price=None):
     """One headline -> {code, broker, rating, target} or None, with the reason when None."""
-    if not mentions(title, name, symbol):
-        return None, "not about this company"
     b = broker_of(title)
     if not b:
         return None, "no single named broker"
+    rx = next(x for c, _, x in _BROKER if c == b[0])
+    if not mentions(rx.sub(" ", title), name, symbol):   # the broker's own name ("ICICI Securities") is not the company
+        return None, "not about this company"
     t = target_of(title)
     if t is None:
         return None, "no rupee target"

@@ -71,12 +71,12 @@ def main(argv):
             failed += 1
             seen[sym] = old.get(sym, [])           # keep what we had; a failed search proves nothing
             continue
-        calls = list(old.get(sym, []))
-        for it in items:
+        calls = []
+        for it in old.get(sym, []) + items:              # old calls are re-checked too, so a rule fix cleans them out
             c, _ = B.parse(it["title"], r["n"], sym, r.get("px"))
             if c:
-                found += 1
-                calls.append({**c, **it})
+                found += it in items
+                calls.append({**c, "title": it["title"], "link": it["link"], "iso": it["iso"]})
         uniq = {(c["code"], c["iso"], c["target"]): c for c in calls}
         seen[sym] = B.latest_per_broker(uniq.values())
         kept += len(seen[sym])

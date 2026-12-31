@@ -46,3 +46,24 @@ def test_latest_per_broker():
              {"code": "CL", "target": 300, "iso": "2026-03-01"}, {"code": "JF", "target": 350, "iso": "2026-12-01"}]
     out = B.latest_per_broker(calls, now)
     assert [(c["code"], c["target"]) for c in out] == [("JF", 350), ("MO", 410)]            # CLSA is 10 months old
+
+
+def test_broker_name_is_not_the_company():
+    assert B.parse("Buy HDFC Bank; target of Rs 920: ICICI Securities", "ICICI Bank", "ICICIBANK", 1300)[0] is None
+    assert B.parse("Buy IIFL Finance Ltd For Target Rs.610 by Motilal Oswal Financial Services Ltd",
+                   "Motilal Oswal Financial Services", "MOTILALOFS", 600)[0] is None
+    assert B.parse("Buy ICICI Bank Ltd for the Target Rs.1,750 by Motilal Oswal Financial Services Ltd", "ICICI Bank", "ICICIBANK", 1300)[0]["target"] == 1750
+
+
+def test_from_to_takes_the_new_target():
+    r = B.parse("HUL share price target: From ₹1973 to ₹2820 in 12 months - Buy rating from Nuvama for Hindustan Unilever",
+                "Hindustan Unilever", "HINDUNILVR", 2300)[0]
+    assert r["target"] == 2820 and r["code"] == "NU"
+    r = B.parse("Jefferies Adjusts ICICI Bank's Price Target to INR1,750 From INR1,670, Keeps at Buy", "ICICI Bank", "ICICIBANK", 1300)[0]
+    assert r["target"] == 1750
+
+
+def test_real_headline_shapes():
+    assert p("Buy Petronet LNG; target of Rs 362: Motilal Oswal") == {"code": "MO", "broker": "Motilal Oswal", "rating": "Buy", "target": 362.0}
+    assert B.parse("Neutral Eicher Motors Ltd For Target Rs.7,420 by Motilal Oswal Financial Services Ltd", "Eicher Motors", "EICHERMOT", 8400)[0]["rating"] == "Hold"
+    assert B.parse("Reduce Infosys: target of Rs 1030: ICICI Securities", "Infosys", "INFY", 1200)[0]["rating"] == "Sell"
