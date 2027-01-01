@@ -1,0 +1,197 @@
+02:44:47 INFO === Multibagger Radar 2027-01-02 (rules 0405b714, pick hash 3e6bbe2487, matches pre-registration) ===
+02:44:47 INFO NSE universe: 2669
+02:44:48 INFO BSE universe: 5194
+02:44:48 INFO Universe after dedupe: 5323 stocks
+02:44:50 INFO BSE Delisted list: 4628
+02:44:50 INFO BSE Suspended list: 1248
+02:44:51 INFO Fetching 5323 stale/missing stocks from Screener.in
+02:45:09 INFO   progress 50/5323 (ok=20 fail=30)
+02:46:13 INFO   progress 100/5323 (ok=21 fail=79)
+02:46:18 INFO   progress 150/5323 (ok=21 fail=129)
+02:46:34 INFO   progress 200/5323 (ok=21 fail=179)
+02:47:27 INFO   progress 250/5323 (ok=21 fail=229)
+02:47:55 INFO   progress 300/5323 (ok=27 fail=273)
+02:48:07 INFO   progress 350/5323 (ok=46 fail=304)
+02:48:15 INFO   progress 400/5323 (ok=96 fail=304)
+02:48:23 INFO   progress 450/5323 (ok=146 fail=304)
+02:48:31 INFO   progress 500/5323 (ok=196 fail=304)
+02:48:40 INFO   progress 550/5323 (ok=246 fail=304)
+02:48:48 INFO   progress 600/5323 (ok=296 fail=304)
+02:48:56 INFO   progress 650/5323 (ok=346 fail=304)
+02:49:05 INFO   progress 700/5323 (ok=396 fail=304)
+02:49:13 INFO   progress 750/5323 (ok=446 fail=304)
+02:49:22 INFO   progress 800/5323 (ok=496 fail=304)
+02:49:30 INFO   progress 850/5323 (ok=546 fail=304)
+02:49:39 INFO   progress 900/5323 (ok=596 fail=304)
+02:49:47 INFO   progress 950/5323 (ok=646 fail=304)
+02:49:56 INFO   progress 1000/5323 (ok=696 fail=304)
+02:50:04 INFO   progress 1050/5323 (ok=746 fail=304)
+02:50:12 INFO   progress 1100/5323 (ok=796 fail=304)
+02:50:21 INFO   progress 1150/5323 (ok=846 fail=304)
+02:50:29 INFO   progress 1200/5323 (ok=896 fail=304)
+02:50:38 INFO   progress 1250/5323 (ok=946 fail=304)
+02:50:47 INFO   progress 1300/5323 (ok=996 fail=304)
+02:50:56 INFO   progress 1350/5323 (ok=1046 fail=304)
+02:51:04 INFO   progress 1400/5323 (ok=1096 fail=304)
+02:51:13 INFO   progress 1450/5323 (ok=1146 fail=304)
+02:51:22 INFO   progress 1500/5323 (ok=1196 fail=304)
+02:51:31 INFO   progress 1550/5323 (ok=1246 fail=304)
+02:51:40 INFO   progress 1600/5323 (ok=1296 fail=304)
+02:51:49 INFO   progress 1650/5323 (ok=1346 fail=304)
+02:51:57 INFO   progress 1700/5323 (ok=1396 fail=304)
+02:52:06 INFO   progress 1750/5323 (ok=1446 fail=304)
+02:52:15 INFO   progress 1800/5323 (ok=1496 fail=304)
+02:52:24 INFO   progress 1850/5323 (ok=1546 fail=304)
+02:52:32 INFO   progress 1900/5323 (ok=1596 fail=304)
+02:52:42 INFO   progress 1950/5323 (ok=1646 fail=304)
+02:52:50 INFO   progress 2000/5323 (ok=1696 fail=304)
+02:52:59 INFO   progress 2050/5323 (ok=1746 fail=304)
+02:53:08 INFO   progress 2100/5323 (ok=1796 fail=304)
+02:53:17 INFO   progress 2150/5323 (ok=1846 fail=304)
+02:53:26 INFO   progress 2200/5323 (ok=1896 fail=304)
+02:53:35 INFO   progress 2250/5323 (ok=1946 fail=304)
+02:53:43 INFO   progress 2300/5323 (ok=1996 fail=304)
+02:53:53 INFO   progress 2350/5323 (ok=2046 fail=304)
+02:54:02 INFO   progress 2400/5323 (ok=2096 fail=304)
+02:54:10 INFO   progress 2450/5323 (ok=2146 fail=304)
+02:54:19 INFO   progress 2500/5323 (ok=2196 fail=304)
+02:54:28 INFO   progress 2550/5323 (ok=2246 fail=304)
+02:54:37 INFO   progress 2600/5323 (ok=2296 fail=304)
+02:54:46 INFO   progress 2650/5323 (ok=2346 fail=304)
+02:54:55 INFO   progress 2700/5323 (ok=2396 fail=304)
+02:56:06 INFO   progress 2750/5323 (ok=2446 fail=304)
+02:57:53 INFO   progress 2800/5323 (ok=2496 fail=304)
+02:59:40 INFO   progress 2850/5323 (ok=2546 fail=304)
+03:01:27 INFO   progress 2900/5323 (ok=2596 fail=304)
+03:03:14 INFO   progress 2950/5323 (ok=2646 fail=304)
+03:05:09 INFO   progress 3000/5323 (ok=2696 fail=304)
+03:07:00 INFO   progress 3050/5323 (ok=2746 fail=304)
+03:08:47 INFO   progress 3100/5323 (ok=2796 fail=304)
+03:10:35 INFO   progress 3150/5323 (ok=2846 fail=304)
+03:12:26 INFO   progress 3200/5323 (ok=2896 fail=304)
+03:14:16 INFO   progress 3250/5323 (ok=2946 fail=304)
+03:16:07 INFO   progress 3300/5323 (ok=2996 fail=304)
+03:16:46 INFO   progress 3350/5323 (ok=3046 fail=304)
+03:16:54 INFO   progress 3400/5323 (ok=3096 fail=304)
+03:17:01 INFO   progress 3450/5323 (ok=3146 fail=304)
+03:17:09 INFO   progress 3500/5323 (ok=3196 fail=304)
+03:17:17 INFO   progress 3550/5323 (ok=3246 fail=304)
+03:17:24 INFO   progress 3600/5323 (ok=3296 fail=304)
+03:17:32 INFO   progress 3650/5323 (ok=3346 fail=304)
+03:17:40 INFO   progress 3700/5323 (ok=3396 fail=304)
+03:17:47 INFO   progress 3750/5323 (ok=3446 fail=304)
+03:17:55 INFO   progress 3800/5323 (ok=3496 fail=304)
+03:18:02 INFO   progress 3850/5323 (ok=3546 fail=304)
+03:18:10 INFO   progress 3900/5323 (ok=3596 fail=304)
+03:18:18 INFO   progress 3950/5323 (ok=3646 fail=304)
+03:18:25 INFO   progress 4000/5323 (ok=3696 fail=304)
+03:18:33 INFO   progress 4050/5323 (ok=3746 fail=304)
+03:18:40 INFO   progress 4100/5323 (ok=3796 fail=304)
+03:18:48 INFO   progress 4150/5323 (ok=3846 fail=304)
+03:18:56 INFO   progress 4200/5323 (ok=3896 fail=304)
+03:19:04 INFO   progress 4250/5323 (ok=3946 fail=304)
+03:19:12 INFO   progress 4300/5323 (ok=3996 fail=304)
+03:19:20 INFO   progress 4350/5323 (ok=4046 fail=304)
+03:19:27 INFO   progress 4400/5323 (ok=4096 fail=304)
+03:19:35 INFO   progress 4450/5323 (ok=4146 fail=304)
+03:19:43 INFO   progress 4500/5323 (ok=4196 fail=304)
+03:19:51 INFO   progress 4550/5323 (ok=4246 fail=304)
+03:19:58 INFO   progress 4600/5323 (ok=4296 fail=304)
+03:20:06 INFO   progress 4650/5323 (ok=4346 fail=304)
+03:20:14 INFO   progress 4700/5323 (ok=4396 fail=304)
+03:20:22 INFO   progress 4750/5323 (ok=4446 fail=304)
+03:20:30 INFO   progress 4800/5323 (ok=4496 fail=304)
+03:20:37 INFO   progress 4850/5323 (ok=4546 fail=304)
+03:20:44 INFO   progress 4900/5323 (ok=4596 fail=304)
+03:20:51 INFO   progress 4950/5323 (ok=4646 fail=304)
+03:20:58 INFO   progress 5000/5323 (ok=4696 fail=304)
+03:21:05 INFO   progress 5050/5323 (ok=4746 fail=304)
+03:21:12 INFO   progress 5100/5323 (ok=4796 fail=304)
+03:21:18 INFO   progress 5150/5323 (ok=4846 fail=304)
+03:21:25 INFO   progress 5200/5323 (ok=4896 fail=304)
+03:21:31 INFO   progress 5250/5323 (ok=4946 fail=304)
+03:21:37 INFO   progress 5300/5323 (ok=4996 fail=304)
+03:21:42 INFO Screener fetch done: ok=5019 fail=304
+03:21:42 INFO Fetching 3056 stale/missing stocks from Screener.in
+03:22:51 WARNING 429 from https://www.screener.in/company/500149/, sleeping 30s
+03:24:02 INFO   progress 50/3056 (ok=0 fail=50)
+03:24:16 WARNING 429 from https://www.screener.in/company/500289/, sleeping 30s
+03:25:36 WARNING 429 from https://www.screener.in/company/500397/, sleeping 30s
+03:26:47 WARNING 429 from https://www.screener.in/company/500888/, sleeping 30s
+03:27:29 INFO   progress 100/3056 (ok=0 fail=100)
+03:28:31 WARNING 429 from https://www.screener.in/company/504278/, sleeping 30s
+03:29:45 INFO   progress 150/3056 (ok=0 fail=150)
+03:30:23 WARNING 429 from https://www.screener.in/company/506737/, sleeping 30s
+03:32:02 INFO   progress 200/3056 (ok=0 fail=200)
+03:32:19 WARNING 429 from https://www.screener.in/company/508939/, sleeping 30s
+03:34:07 WARNING 429 from https://www.screener.in/company/511555/, sleeping 30s
+03:34:51 INFO   progress 250/3056 (ok=0 fail=250)
+03:36:24 WARNING 429 from https://www.screener.in/company/513242/, sleeping 30s
+03:37:07 INFO   progress 300/3056 (ok=0 fail=300)
+03:38:36 WARNING 429 from https://www.screener.in/company/515139/, sleeping 30s
+03:39:25 INFO   progress 350/3056 (ok=0 fail=350)
+03:40:31 WARNING 429 from https://www.screener.in/company/519210/, sleeping 30s
+03:41:41 INFO   progress 400/3056 (ok=6 fail=394)
+03:43:30 INFO   progress 450/3056 (ok=31 fail=419)
+03:44:14 INFO Fetch time budget used up after 469 stocks
+03:44:14 INFO Screener fetch done: ok=45 fail=424
+03:44:17 INFO Yahoo prices: 8833 tickers to download
+03:44:20 INFO   prices 80/8833
+03:44:52 INFO   prices 880/8833
+03:45:26 INFO   prices 1680/8833
+03:45:59 INFO   prices 2480/8833
+03:46:34 INFO   prices 3280/8833
+03:46:58 INFO   prices 4080/8833
+03:47:05 INFO   prices 4880/8833
+03:47:14 INFO   prices 5680/8833
+03:47:21 INFO   prices 6480/8833
+03:47:30 INFO   prices 7280/8833
+03:47:37 INFO   prices 8080/8833
+03:47:43 INFO   prices 8833/8833
+03:47:46 INFO Price series held: 2737
+03:47:46 INFO Records: 5518 (delisted/suspended 499) | price series: 2737
+03:47:49 INFO Quality gate: 902 of 4957 stock-years kept
+03:47:49 INFO   trait asset_turn   edge  118.8%  (+ in 7/7 years)
+03:47:49 INFO   trait log_mcap     edge   77.7%  (+ in 5/7 years)
+03:47:49 INFO   trait cfo_pat3     edge   25.1%  (+ in 4/7 years)
+03:47:49 INFO   trait roce         edge   21.6%  (+ in 5/7 years)
+03:47:49 INFO   trait roe          edge   16.4%  (+ in 3/7 years)
+03:47:49 INFO   trait pb           edge   11.4%  (+ in 5/7 years)
+03:47:49 INFO   trait earn_yield   edge    9.8%  (+ in 4/7 years)
+03:47:49 INFO   trait near_high    edge    8.7%  (+ in 3/7 years)
+03:47:49 INFO   trait de           edge    5.2%  (+ in 4/7 years)
+03:47:49 INFO   trait pat_accel    edge    0.9%  (+ in 1/7 years)
+03:47:49 INFO   trait roce_chg3    edge   -0.6%  (+ in 2/7 years)
+03:47:49 INFO   trait mom6         edge   -0.9%  (+ in 4/7 years)
+03:47:49 INFO   trait sales_cagr3  edge   -2.4%  (+ in 3/7 years)
+03:47:49 INFO   trait sales_g1     edge   -3.3%  (+ in 2/7 years)
+03:47:49 INFO   trait mom12        edge   -4.6%  (+ in 4/7 years)
+03:47:49 INFO   trait fcf_pos3     edge   -9.8%  (+ in 0/7 years)
+03:47:49 INFO   trait int_cover    edge  -21.5%  (+ in 3/7 years)
+03:47:49 INFO   trait peg_inv      edge  -22.1%  (+ in 2/7 years)
+03:47:49 INFO   trait opm_chg3     edge  -25.3%  (+ in 2/7 years)
+03:47:49 INFO   trait promoter     edge  -27.1%  (+ in 3/7 years)
+03:47:49 INFO   trait dilution3    edge  -27.7%  (+ in 2/7 years)
+03:47:49 INFO   trait mom12_1      edge  -28.7%  (+ in 4/7 years)
+03:47:49 INFO   trait pat_cagr3    edge  -57.8%  (+ in 1/7 years)
+03:47:49 INFO   trait opm          edge  -73.5%  (+ in 1/7 years)
+03:47:49 INFO Backtest rows 902 (delisted 0, stopped early 0), hits 128, features 24
+03:47:53 INFO Old learned model for comparison: [(2020, np.float64(0.6), -4.6), (2021, np.float64(0.97), -1.6), (2022, np.float64(0.86), -3.5), (2023, np.float64(1.07), -4.6)]
+03:47:53 INFO   2017: CAGR top -8.5% vs quality -4.2% vs all -7.9% | IC -0.293 | hit 6.0% (random 4.0-12.0%)
+03:47:53 INFO   2017 (trained on []): hit top 6.0% | quality 7.9% | all 4.7% || lost half: top 46.0% | quality 37.1% | all 36.2%
+03:47:53 INFO   2018: CAGR top 20.5% vs quality 20.6% vs all 19.0% | IC -0.132 | hit 16.0% (random 12.0-26.0%)
+03:47:53 INFO   2018 (trained on []): hit top 16.0% | quality 18.6% | all 15.0% || lost half: top 6.0% | quality 5.1% | all 7.7%
+03:47:53 INFO   2019: CAGR top 30.1% vs quality 26.7% vs all 26.6% | IC 0.058 | hit 22.0% (random 10.0-24.0%)
+03:47:53 INFO   2019 (trained on []): hit top 22.0% | quality 17.7% | all 17.6% || lost half: top 6.0% | quality 3.5% | all 5.4%
+03:47:53 INFO   2020: CAGR top 49.6% vs quality 42.6% vs all 50.3% | IC 0.211 | hit 14.0% (random 4.0-14.0%)
+03:47:53 INFO   2020 (trained on []): hit top 14.0% | quality 10.0% | all 16.1% || lost half: top 0.0% | quality 0.0% | all 1.6%
+03:47:53 INFO   2021: CAGR top 31.1% vs quality 23.6% vs all 38.9% | IC 0.304 | hit 14.0% (random 4.0-12.0%)
+03:47:53 INFO   2021 (trained on []): hit top 14.0% | quality 8.2% | all 19.5% || lost half: top 0.0% | quality 1.0% | all 1.9%
+03:47:53 INFO   2022: CAGR top 33.2% vs quality 32.7% vs all 38.7% | IC 0.01 | hit 10.0% (random 6.0-18.0%)
+03:47:53 INFO   2022 (trained on []): hit top 10.0% | quality 11.7% | all 18.3% || lost half: top 4.0% | quality 1.3% | all 3.1%
+03:47:53 INFO   2023: CAGR top 26.3% vs quality 26.7% vs all 22.6% | IC 0.179 | hit 28.0% (random 10.0-26.0%)
+03:47:53 INFO   2023 (trained on []): hit top 28.0% | quality 18.7% | all 17.5% || lost half: top 10.0% | quality 5.4% | all 8.9%
+03:47:53 INFO Young / recent listings kept off the radar: 31
+03:47:54 INFO Wrote 135 stock deep-dive files
+03:47:54 INFO Ledger: 5 runs recorded
+03:47:54 INFO Radar: 50 names; walk-forward hit rates [6.0, 16.0, 22.0, 14.0, 14.0, 10.0, 28.0]; done in 63.1 min

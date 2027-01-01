@@ -62,6 +62,13 @@
    "ok": true,
    "secs": 24,
    "at": "2026-12-31T15:24+05:30"
+  },
+  "radar": {
+   "title": "Early growth check",
+   "tried": "2027-01-02T02:44+05:30",
+   "ok": true,
+   "secs": 3788,
+   "at": "2027-01-02T03:47+05:30"
   }
  },
  "alerts": false,
