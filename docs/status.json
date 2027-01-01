@@ -23,10 +23,10 @@
   },
   "radar_paper": {
    "title": "Early growth portfolio",
-   "tried": "2027-01-01T02:21+05:30",
+   "tried": "2027-01-02T02:39+05:30",
    "ok": true,
    "secs": 1,
-   "at": "2027-01-01T02:21+05:30"
+   "at": "2027-01-02T02:39+05:30"
   },
   "radar_v2_paper": {
    "title": "Early growth portfolio, version 2",
@@ -44,17 +44,17 @@
   },
   "history": {
    "title": "Price charts and news",
-   "tried": "2027-01-01T02:21+05:30",
+   "tried": "2027-01-02T02:39+05:30",
    "ok": true,
-   "secs": 166,
-   "at": "2027-01-01T02:24+05:30"
+   "secs": 194,
+   "at": "2027-01-02T02:43+05:30"
   },
   "brokers": {
    "title": "Broker targets",
-   "tried": "2027-01-01T02:24+05:30",
+   "tried": "2027-01-02T02:43+05:30",
    "ok": true,
-   "secs": 81,
-   "at": "2027-01-01T02:26+05:30"
+   "secs": 82,
+   "at": "2027-01-02T02:44+05:30"
   },
   "check": {
    "title": "What works: rule check (run by hand)",
