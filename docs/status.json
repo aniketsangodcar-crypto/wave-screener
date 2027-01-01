@@ -69,6 +69,13 @@
    "ok": true,
    "secs": 3788,
    "at": "2027-01-02T03:47+05:30"
+  },
+  "radar_v2": {
+   "title": "Early growth check, version 2",
+   "tried": "2027-01-02T03:48+05:30",
+   "ok": true,
+   "secs": 271,
+   "at": "2027-01-02T03:52+05:30"
   }
  },
  "alerts": false,
